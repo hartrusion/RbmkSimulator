@@ -85,8 +85,8 @@ public class MnemonicTurbineBackground extends MnemonicBackground {
         drawPolyline(g2d, 255, 48, 282, 48); // path2-3-1-0-0
         drawPolyline(g2d, 173, 28, 214, 28); // path2-3-1-0-0-3
         drawPolyline(g2d, 450, 260, 450, 236); // path2-3-1-6
-        drawPolyline(g2d, 471, 414, 471, 390); // path2-3-1-6-0
-        drawPolyline(g2d, 471, 311, 471, 268); // path2-3-1-6-0-2
+        drawPolyline(g2d, 471, 414, 471, 373); // path2-3-1-6-0
+        drawPolyline(g2d, 471, 329, 471, 268); // path2-3-1-6-0-2
         drawPolyline(g2d, 337, 208, 284, 208); // path2-48-7
         g2d.setStroke(STROKE_4_BUTT_MITER);
         drawPolyline(g2d, // path2-48-7-7
@@ -104,8 +104,8 @@ public class MnemonicTurbineBackground extends MnemonicBackground {
         drawPolyline(g2d, 161, 266, 161, 302); // path2-3-1-5-8
         drawPolyline(g2d, 161, 346, 161, 360); // path2-3-1-5-7-8
         drawPolyline(g2d, 49, 346, 49, 360); // path2-3-1-7-3
-        drawPolyline(g2d, 473, 386, 446, 386); // path2-48-7-8-0-8-2
-        drawPolyline(g2d, 473, 315, 446, 315); // path2-48-7-8-0-8-2-7
+        drawPolyline(g2d, 467, 386, 446, 386); // path2-48-7-8-0-8-2
+        drawPolyline(g2d, 467, 315, 446, 315); // path2-48-7-8-0-8-2-7
         fillPolygon(g2d, 395, 386, 402, 397, 402, 375); // path7-7-1-4-2-0
         fillPolygon(g2d, 402, 315, 395, 326, 395, 304); // path7-7-1-4-2-0-9
         fillPolygon(g2d, 237, 296, 226, 289, 248, 289); // path7-7-1-4-2-0-9-3

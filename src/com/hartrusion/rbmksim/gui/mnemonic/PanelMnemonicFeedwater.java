@@ -46,9 +46,7 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
         jLabelReadingFlow2 = new javax.swing.JLabel();
         jLabelReadingFlow1 = new javax.swing.JLabel();
         jLabelReadingPressure2 = new javax.swing.JLabel();
-        jLabelReadingTemperature1 = new javax.swing.JLabel();
         jLabelReadingPressure1 = new javax.swing.JLabel();
-        jLabelReadingTemperature2 = new javax.swing.JLabel();
         pump11 = new com.hartrusion.rbmksim.gui.mnemonic.Pump();
         pump12 = new com.hartrusion.rbmksim.gui.mnemonic.Pump();
         pump3 = new com.hartrusion.rbmksim.gui.mnemonic.Pump();
@@ -72,6 +70,8 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
         jLabel20 = new javax.swing.JLabel();
         jLabel21 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
+        valveReturn1 = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
+        valveReturn2 = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         mnemonicBackground = new com.hartrusion.rbmksim.gui.mnemonic.MnemonicFeedwaterBackground();
 
         setMaximumSize(new java.awt.Dimension(400, 208));
@@ -105,15 +105,7 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
         jLabelReadingPressure2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingPressure2.setText("___ bar");
         jLabelReadingPressure2.setOpaque(true);
-        add(jLabelReadingPressure2, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 188, 56, 16));
-
-        jLabelReadingTemperature1.setBackground(new java.awt.Color(77, 69, 27));
-        jLabelReadingTemperature1.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
-        jLabelReadingTemperature1.setForeground(new java.awt.Color(231, 255, 166));
-        jLabelReadingTemperature1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingTemperature1.setText("___ °C");
-        jLabelReadingTemperature1.setOpaque(true);
-        add(jLabelReadingTemperature1, new org.netbeans.lib.awtextra.AbsoluteConstraints(64, 188, 56, 16));
+        add(jLabelReadingPressure2, new org.netbeans.lib.awtextra.AbsoluteConstraints(302, 188, 56, 16));
 
         jLabelReadingPressure1.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingPressure1.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -121,15 +113,7 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
         jLabelReadingPressure1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingPressure1.setText("___ bar");
         jLabelReadingPressure1.setOpaque(true);
-        add(jLabelReadingPressure1, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 188, 56, 16));
-
-        jLabelReadingTemperature2.setBackground(new java.awt.Color(77, 69, 27));
-        jLabelReadingTemperature2.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
-        jLabelReadingTemperature2.setForeground(new java.awt.Color(231, 255, 166));
-        jLabelReadingTemperature2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingTemperature2.setText("___ °C");
-        jLabelReadingTemperature2.setOpaque(true);
-        add(jLabelReadingTemperature2, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 188, 56, 16));
+        add(jLabelReadingPressure1, new org.netbeans.lib.awtextra.AbsoluteConstraints(64, 188, 56, 16));
 
         pump11.setOrientation(3);
         pump11.setPreferredSize(new java.awt.Dimension(36, 41));
@@ -199,14 +183,19 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
         jLabel21.setFont(jLabel21.getFont().deriveFont(jLabel21.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel21.getFont().getSize()-3));
         jLabel21.setForeground(new java.awt.Color(14, 222, 194));
         jLabel21.setText("Drum 1");
-        add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(2, 154, 40, -1));
+        add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 192, 40, -1));
 
         jLabel22.setFont(jLabel22.getFont().deriveFont(jLabel22.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel22.getFont().getSize()-3));
         jLabel22.setForeground(new java.awt.Color(14, 222, 194));
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel22.setText("Drum 2");
-        add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 154, 38, -1));
+        add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(358, 192, 38, -1));
 
+        valveReturn1.setVertical(true);
+        add(valveReturn1, new org.netbeans.lib.awtextra.AbsoluteConstraints(11, 36, -1, -1));
+
+        valveReturn2.setVertical(true);
+        add(valveReturn2, new org.netbeans.lib.awtextra.AbsoluteConstraints(371, 36, -1, -1));
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
@@ -220,8 +209,6 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
     private javax.swing.JLabel jLabelReadingFlow2;
     private javax.swing.JLabel jLabelReadingPressure1;
     private javax.swing.JLabel jLabelReadingPressure2;
-    private javax.swing.JLabel jLabelReadingTemperature1;
-    private javax.swing.JLabel jLabelReadingTemperature2;
     private com.hartrusion.rbmksim.gui.mnemonic.MnemonicFeedwaterBackground mnemonicBackground;
     private com.hartrusion.rbmksim.gui.mnemonic.Pump pump11;
     private com.hartrusion.rbmksim.gui.mnemonic.Pump pump12;
@@ -242,6 +229,8 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valve3in2;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valve3out1;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valve3out2;
+    private com.hartrusion.rbmksim.gui.mnemonic.Valve valveReturn1;
+    private com.hartrusion.rbmksim.gui.mnemonic.Valve valveReturn2;
     // End of variables declaration//GEN-END:variables
 
     @Override
@@ -333,10 +322,6 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
                 jLabelReadingPressure1.setText(
                         String.format("%.1f", newValue)
                                 .replaceAll("(\\.\\d+?)0*$", "$1") + " bar");
-            case "Feedwater1#Temperature" ->
-                jLabelReadingTemperature1.setText(
-                        String.format("%.1f", newValue)
-                                .replaceAll("(\\.\\d+?)0*$", "$1") + " °C");
             case "Deaerator1#FeedFlow" ->
                 jLabelReadingFlow1.setText(
                         String.format("%.0f", newValue) + " kg/s");
@@ -344,10 +329,6 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
                 jLabelReadingPressure2.setText(
                         String.format("%.1f", newValue)
                                 .replaceAll("(\\.\\d+?)0*$", "$1") + " bar");
-            case "Feedwater2#Temperature" ->
-                jLabelReadingTemperature2.setText(
-                        String.format("%.1f", newValue)
-                                .replaceAll("(\\.\\d+?)0*$", "$1") + " °C");
             case "Deaerator2#FeedFlow" ->
                 jLabelReadingFlow2.setText(
                         String.format("%.0f", newValue) + " kg/s");

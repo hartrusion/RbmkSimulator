@@ -89,6 +89,8 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
         jLabelReadingSteamFlow2 = new javax.swing.JLabel();
         valveReheaterCondensate1 = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveReheaterCondensate2 = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
+        jLabelReadingDA1Conductivity = new javax.swing.JLabel();
+        jLabelReadingDA2Conductivity = new javax.swing.JLabel();
         mnemonicBackground = new com.hartrusion.rbmksim.gui.mnemonic.MnemonicDeaeratorBackground();
 
         setMaximumSize(new java.awt.Dimension(400, 291));
@@ -203,6 +205,7 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDA1Pressure.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingDA1Pressure.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDA1Pressure.setText("0,0");
+        jLabelReadingDA1Pressure.setToolTipText("Pressure");
         jLabelReadingDA1Pressure.setOpaque(true);
         add(jLabelReadingDA1Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 182, 32, 16));
 
@@ -211,6 +214,7 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDA1Temperature.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingDA1Temperature.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDA1Temperature.setText("000");
+        jLabelReadingDA1Temperature.setToolTipText("Temperature");
         jLabelReadingDA1Temperature.setOpaque(true);
         add(jLabelReadingDA1Temperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 200, 32, 16));
 
@@ -219,6 +223,7 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDA2Pressure.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingDA2Pressure.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDA2Pressure.setText("0,0");
+        jLabelReadingDA2Pressure.setToolTipText("Pressure");
         jLabelReadingDA2Pressure.setOpaque(true);
         add(jLabelReadingDA2Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(344, 182, 32, 16));
 
@@ -227,6 +232,7 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDA2Temperature.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingDA2Temperature.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDA2Temperature.setText("000");
+        jLabelReadingDA2Temperature.setToolTipText("Temperature");
         jLabelReadingDA2Temperature.setOpaque(true);
         add(jLabelReadingDA2Temperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(344, 200, 32, 16));
 
@@ -363,6 +369,23 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
         valveReheaterCondensate2.setVertical(true);
         add(valveReheaterCondensate2, new org.netbeans.lib.awtextra.AbsoluteConstraints(374, 11, -1, -1));
 
+        jLabelReadingDA1Conductivity.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDA1Conductivity.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDA1Conductivity.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDA1Conductivity.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDA1Conductivity.setText("00,0");
+        jLabelReadingDA1Conductivity.setToolTipText("Conductivity (µS/cm)");
+        jLabelReadingDA1Conductivity.setOpaque(true);
+        add(jLabelReadingDA1Conductivity, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 238, 32, 16));
+
+        jLabelReadingDA2Conductivity.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDA2Conductivity.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDA2Conductivity.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDA2Conductivity.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDA2Conductivity.setText("00,0");
+        jLabelReadingDA2Conductivity.setToolTipText("Conductivity (µS/cm)");
+        jLabelReadingDA2Conductivity.setOpaque(true);
+        add(jLabelReadingDA2Conductivity, new org.netbeans.lib.awtextra.AbsoluteConstraints(366, 238, 32, 16));
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
@@ -385,9 +408,11 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
     private javax.swing.JLabel jLabelReadingCondIn2Valve;
     private javax.swing.JLabel jLabelReadingCondensateFromPreheater1;
     private javax.swing.JLabel jLabelReadingCondensateFromPreheater2;
+    private javax.swing.JLabel jLabelReadingDA1Conductivity;
     private javax.swing.JLabel jLabelReadingDA1Level;
     private javax.swing.JLabel jLabelReadingDA1Pressure;
     private javax.swing.JLabel jLabelReadingDA1Temperature;
+    private javax.swing.JLabel jLabelReadingDA2Conductivity;
     private javax.swing.JLabel jLabelReadingDA2Level;
     private javax.swing.JLabel jLabelReadingDA2Pressure;
     private javax.swing.JLabel jLabelReadingDA2Temperature;

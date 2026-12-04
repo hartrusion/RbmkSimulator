@@ -49,7 +49,7 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        valve1 = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
+        valvePolisherBypass = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveEjector1In = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveEjector1Out = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveEjector1Steam = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
@@ -75,6 +75,7 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
         valveCondensatePump2Discharge = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveCondensatePump3Discharge = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveEjectorBypass = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
+        valveBoosterBypass = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         jLabelFromHotwell = new javax.swing.JLabel();
         jLabelToDA = new javax.swing.JLabel();
         jLabelReadingSteamInFlow = new javax.swing.JLabel();
@@ -90,6 +91,7 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
         jLabelEjector3 = new javax.swing.JLabel();
         jLabelEjector4 = new javax.swing.JLabel();
         jLabelReadingCondensateTempFromHotwell = new javax.swing.JLabel();
+        jLabelReadingHotwellConductivity = new javax.swing.JLabel();
         mnemonicBackground = new com.hartrusion.rbmksim.gui.mnemonic.MnemonicCondensateBackground();
 
         setMaximumSize(new java.awt.Dimension(652, 228));
@@ -97,9 +99,9 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
         setPreferredSize(new java.awt.Dimension(652, 228));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        valve1.setActive(true);
-        valve1.setVertical(true);
-        add(valve1, new org.netbeans.lib.awtextra.AbsoluteConstraints(72, 17, -1, -1));
+        valvePolisherBypass.setActive(true);
+        valvePolisherBypass.setVertical(true);
+        add(valvePolisherBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(72, 17, -1, -1));
 
         valveEjector1In.setVertical(true);
         add(valveEjector1In, new org.netbeans.lib.awtextra.AbsoluteConstraints(567, 152, -1, -1));
@@ -163,7 +165,8 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
 
         valveCondensatePump3Discharge.setVertical(true);
         add(valveCondensatePump3Discharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(146, 168, -1, -1));
-        add(valveEjectorBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 203, -1, -1));
+        add(valveEjectorBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 203, -1, -1));
+        add(valveBoosterBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(178, 203, -1, -1));
 
         jLabelFromHotwell.setFont(jLabelFromHotwell.getFont().deriveFont(jLabelFromHotwell.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelFromHotwell.getFont().getSize()-3));
         jLabelFromHotwell.setForeground(new java.awt.Color(14, 222, 194));
@@ -263,7 +266,7 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
         jLabelEjector4.setForeground(new java.awt.Color(14, 222, 194));
         jLabelEjector4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelEjector4.setText("Bypass");
-        add(jLabelEjector4, new org.netbeans.lib.awtextra.AbsoluteConstraints(206, 188, 50, -1));
+        add(jLabelEjector4, new org.netbeans.lib.awtextra.AbsoluteConstraints(228, 188, 44, -1));
 
         jLabelReadingCondensateTempFromHotwell.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingCondensateTempFromHotwell.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -271,8 +274,15 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
         jLabelReadingCondensateTempFromHotwell.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingCondensateTempFromHotwell.setText("___,_ °C");
         jLabelReadingCondensateTempFromHotwell.setOpaque(true);
-        add(jLabelReadingCondensateTempFromHotwell, new org.netbeans.lib.awtextra.AbsoluteConstraints(576, 20, 64, 16));
+        add(jLabelReadingCondensateTempFromHotwell, new org.netbeans.lib.awtextra.AbsoluteConstraints(578, 38, 64, 16));
 
+        jLabelReadingHotwellConductivity.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingHotwellConductivity.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingHotwellConductivity.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingHotwellConductivity.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingHotwellConductivity.setText("__,_ µS/cm");
+        jLabelReadingHotwellConductivity.setOpaque(true);
+        add(jLabelReadingHotwellConductivity, new org.netbeans.lib.awtextra.AbsoluteConstraints(566, 18, 76, 16));
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
@@ -290,6 +300,7 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
     private javax.swing.JLabel jLabelReadingEjector1CondensateValve;
     private javax.swing.JLabel jLabelReadingEjector2CondensateValve;
     private javax.swing.JLabel jLabelReadingEjector3CondensateValve;
+    private javax.swing.JLabel jLabelReadingHotwellConductivity;
     private javax.swing.JLabel jLabelReadingSteamInFlow;
     private javax.swing.JLabel jLabelReadingSteamInPressure;
     private javax.swing.JLabel jLabelToDA;
@@ -297,7 +308,7 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
     private com.hartrusion.rbmksim.gui.mnemonic.Pump pumpCondensate1;
     private com.hartrusion.rbmksim.gui.mnemonic.Pump pumpCondensate2;
     private com.hartrusion.rbmksim.gui.mnemonic.Pump pumpCondensate3;
-    private com.hartrusion.rbmksim.gui.mnemonic.Valve valve1;
+    private com.hartrusion.rbmksim.gui.mnemonic.Valve valveBoosterBypass;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveCondensatePump1Discharge;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveCondensatePump1Suction;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveCondensatePump2Discharge;
@@ -320,6 +331,7 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveEjector3Steam;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveEjector3Suction;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveEjectorBypass;
+    private com.hartrusion.rbmksim.gui.mnemonic.Valve valvePolisherBypass;
     // End of variables declaration//GEN-END:variables
 
     @Override

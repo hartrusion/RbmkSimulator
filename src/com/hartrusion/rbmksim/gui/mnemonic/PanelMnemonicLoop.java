@@ -54,7 +54,6 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabelRegeneratedIn2 = new javax.swing.JLabel();
         valveMcpSuction1 = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveMcpSuction2 = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveMcpSuction3 = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
@@ -98,7 +97,6 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
         jLabelReadingTrim3 = new javax.swing.JLabel();
         jLabelReadingTrim4 = new javax.swing.JLabel();
         jLabelReadingTrim1 = new javax.swing.JLabel();
-        valveECCS = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveBlowdownOut = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveBlowdownFromDrum = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveBlowdownFromDistributor = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
@@ -111,12 +109,9 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
         jLabelCoreOut1 = new javax.swing.JLabel();
         jLabelCoreOut = new javax.swing.JLabel();
         jLabelBlowdown1 = new javax.swing.JLabel();
+        jLabelReadingDrumConductivity = new javax.swing.JLabel();
+        jLabelReadingECCSFlow = new javax.swing.JLabel();
         mnemonicBackground = new com.hartrusion.rbmksim.gui.mnemonic.MnemonicLoopBackground();
-
-        jLabelRegeneratedIn2.setFont(jLabelRegeneratedIn2.getFont().deriveFont(jLabelRegeneratedIn2.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelRegeneratedIn2.getFont().getSize()-3));
-        jLabelRegeneratedIn2.setForeground(new java.awt.Color(14, 222, 194));
-        jLabelRegeneratedIn2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabelRegeneratedIn2.setText("Regen.");
 
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -345,9 +340,6 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
         jLabelReadingTrim1.setOpaque(true);
         add(jLabelReadingTrim1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 538, 24, -1));
 
-        valveECCS.setControlIndicator(true);
-        add(valveECCS, new org.netbeans.lib.awtextra.AbsoluteConstraints(54, 596, -1, -1));
-
         valveBlowdownOut.setControlIndicator(true);
         add(valveBlowdownOut, new org.netbeans.lib.awtextra.AbsoluteConstraints(197, 167, -1, -1));
 
@@ -363,9 +355,9 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
 
         jLabelECCS.setFont(jLabelECCS.getFont().deriveFont(jLabelECCS.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelECCS.getFont().getSize()-3));
         jLabelECCS.setForeground(new java.awt.Color(14, 222, 194));
-        jLabelECCS.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabelECCS.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabelECCS.setText("ECCS");
-        add(jLabelECCS, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 598, 30, -1));
+        add(jLabelECCS, new org.netbeans.lib.awtextra.AbsoluteConstraints(88, 588, 30, -1));
 
         jLabelRegeneratedIn3.setFont(jLabelRegeneratedIn3.getFont().deriveFont(jLabelRegeneratedIn3.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelRegeneratedIn3.getFont().getSize()-3));
         jLabelRegeneratedIn3.setForeground(new java.awt.Color(14, 222, 194));
@@ -409,6 +401,22 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
         jLabelBlowdown1.setText("Cooldown");
         add(jLabelBlowdown1, new org.netbeans.lib.awtextra.AbsoluteConstraints(198, 598, 62, -1));
 
+        jLabelReadingDrumConductivity.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDrumConductivity.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDrumConductivity.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDrumConductivity.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDrumConductivity.setText("__,_ µS/cm");
+        jLabelReadingDrumConductivity.setOpaque(true);
+        add(jLabelReadingDrumConductivity, new org.netbeans.lib.awtextra.AbsoluteConstraints(174, 50, 76, 16));
+
+        jLabelReadingECCSFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingECCSFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingECCSFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingECCSFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingECCSFlow.setText("____ kg/s");
+        jLabelReadingECCSFlow.setToolTipText("");
+        jLabelReadingECCSFlow.setOpaque(true);
+        add(jLabelReadingECCSFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 596, 56, 16));
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
@@ -422,9 +430,11 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
     private javax.swing.JLabel jLabelECCS;
     private javax.swing.JLabel jLabelFeedwater;
     private javax.swing.JLabel jLabelFeedwaterFlow;
+    private javax.swing.JLabel jLabelReadingDrumConductivity;
     private javax.swing.JLabel jLabelReadingDrumLevel;
     private javax.swing.JLabel jLabelReadingDrumPressure;
     private javax.swing.JLabel jLabelReadingDrumTemp;
+    private javax.swing.JLabel jLabelReadingECCSFlow;
     private javax.swing.JLabel jLabelReadingFeed0Pos;
     private javax.swing.JLabel jLabelReadingFeed0PosRedValve;
     private javax.swing.JLabel jLabelReadingFeed1Pos;
@@ -438,7 +448,6 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
     private javax.swing.JLabel jLabelReadingTrim4;
     private javax.swing.JLabel jLabelRegeneratedIn;
     private javax.swing.JLabel jLabelRegeneratedIn1;
-    private javax.swing.JLabel jLabelRegeneratedIn2;
     private javax.swing.JLabel jLabelRegeneratedIn3;
     private javax.swing.JLabel jLabelSteamDrum;
     private javax.swing.JLabel jLabelSteamFlow;
@@ -450,7 +459,6 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveBlowdownFromDistributor;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveBlowdownFromDrum;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveBlowdownOut;
-    private com.hartrusion.rbmksim.gui.mnemonic.Valve valveECCS;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveFeed0FlowReg;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveFeed0Gate;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveFeed1FlowReg;

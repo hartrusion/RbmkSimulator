@@ -118,6 +118,6 @@ public class MnemonicLoopBackground extends MnemonicBackground {
         fillPolygon(g2d, 104, 176, 111, 187, 111, 165); // path7-7-84-8-9-6
         g2d.draw(new Ellipse2D.Double(86, 120, 20, 20)); // path20
         g2d.draw(new Ellipse2D.Double(32, 18, 128, 128)); // path21
-        fillPolygon(g2d, 52, 605, 45, 594, 45, 616); // path7-7-84-8-1
+        fillPolygon(g2d, 94, 605, 87, 594, 87, 616); // path7-7-84-8-1
     }
 }

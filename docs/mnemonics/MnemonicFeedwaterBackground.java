@@ -46,24 +46,30 @@ public class MnemonicFeedwaterBackground extends MnemonicBackground {
         // Layer "Line"
         g2d.setColor(MnemonicColors.ACTIVE);
         g2d.setStroke(STROKE_4_BUTT_ROUND);
-        drawPolyline(g2d, 142, 183, 4, 183); // path2
-        drawPolyline(g2d, 361.867, 31.688, 263.867, 31.688); // path2-48-0-8-0
-        drawPolyline(g2d, 129, 32, 38, 32); // path2-48-0-8-9
+        drawPolyline(g2d, 142, 183, 13, 183); // path2
+        drawPolyline(g2d, 360, 32, 264, 32); // path2-48-0-8-0
+        drawPolyline(g2d, 129, 32, 40, 32); // path2-48-0-8-9
         drawPolyline(g2d, 221, 32, 173, 32); // path2-48-0-8-9-4
         drawPolyline(g2d, 40, 0, 40, 28); // path2-48-4-3-9-5-2
         drawPolyline(g2d, 360, 0, 360, 28); // path2-48-4-3-9-5-2-3
         g2d.setStroke(STROKE_4_SQUARE_ROUND);
         drawPolyline(g2d, 67, 135, 67, 124); // path2-3-53
+        g2d.setStroke(STROKE_4_BUTT_ROUND);
+        drawPolyline(g2d, 20, 179, 20, 78); // path2-3-53-5
+        g2d.setStroke(STROKE_4_SQUARE_ROUND);
         drawPolyline(g2d, 119, 135, 119, 124); // path2-3-1-5
         drawPolyline(g2d, 303, 135, 303, 124); // path2-3-53-2
         drawPolyline(g2d, 355, 135, 355, 124); // path2-3-1-5-3
         drawPolyline(g2d, 211, 135, 211, 124); // path2-3-1-5-2
         g2d.setStroke(STROKE_4_BUTT_ROUND);
-        drawPolyline(g2d, 396, 183, 278, 183); // path2-48-0-8-9-4-5-5
+        drawPolyline(g2d, 387, 183, 278, 183); // path2-48-0-8-9-4-5-5
         drawPolyline(g2d, 234, 183, 186, 183); // path2-48-0-8-9-4-5
+        drawPolyline(g2d, 380, 179, 380, 78); // path2-3-53-5-6
 
         // Layer "Elements"
-        fillPolygon(g2d, 385, 172, 374, 179, 396, 179); // path7-7
-        fillPolygon(g2d, 15, 172, 4, 179, 26, 179); // path7-7-7
+        fillPolygon(g2d, 396, 183, 389, 172, 389, 194); // path7-7
+        fillPolygon(g2d, 4, 183, 11, 194, 11, 172); // path7-7-7
+        fillPolygon(g2d, 20, 27, 9, 34, 31, 34); // path7-7-7-8
+        fillPolygon(g2d, 380, 27, 369, 34, 391, 34); // path7-7-7-8-1
     }
 }
