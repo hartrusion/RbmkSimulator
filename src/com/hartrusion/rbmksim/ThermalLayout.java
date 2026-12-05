@@ -2772,6 +2772,17 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
         // </editor-fold>
         turbine.initElementProperties();
+        
+        // Material Layer: This transports properties through the fluid and gets
+        // added on top. Materials are abstract and made to represent values and
+        // situations that occur during operation and accidents. There is a 
+        // total of 5 elements: gas, salt, corrosion, activation and fission.
+        // Two values are measured: Radiation and conductance. Those are made 
+        // from material concentration as follows:
+        // Conductivity: 0.055 + gas + salt + corrosion
+        // Radiation: 0.1 + activation + fission + 200 * corrosion
+        
+        
         // <editor-fold defaultstate="collapsed" desc="Set Initial conditions">
         // Makeup storage has 2 meters fill level initially, quite low:
         // ... but use 6.5 as long as there's no fill thing implemented:
