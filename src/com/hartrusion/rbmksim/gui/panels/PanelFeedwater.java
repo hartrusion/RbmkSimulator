@@ -138,11 +138,18 @@ public class PanelFeedwater extends AbstractPanelWidget
         jLabelFeed21 = new javax.swing.JLabel();
         jButtonFeed21Open = new javax.swing.JButton();
         jButtonFeed21Close = new javax.swing.JButton();
+        jLabelFeed14 = new javax.swing.JLabel();
+        jButtonFeed12Close1 = new javax.swing.JButton();
+        jButtonFeed12Open1 = new javax.swing.JButton();
+        jLabelFeed15 = new javax.swing.JLabel();
+        jButtonFeed12Close2 = new javax.swing.JButton();
+        jButtonFeed12Open2 = new javax.swing.JButton();
+        jLabelCaptionPump13 = new javax.swing.JLabel();
 
-        setMaximumSize(new java.awt.Dimension(390, 340));
-        setMinimumSize(new java.awt.Dimension(390, 340));
+        setMaximumSize(new java.awt.Dimension(450, 340));
+        setMinimumSize(new java.awt.Dimension(450, 340));
         setName(""); // NOI18N
-        setPreferredSize(new java.awt.Dimension(390, 340));
+        setPreferredSize(new java.awt.Dimension(450, 340));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabelCaptionFeed22.setFont(jLabelCaptionFeed22.getFont().deriveFont(jLabelCaptionFeed22.getFont().getSize()-2f));
@@ -276,13 +283,13 @@ public class PanelFeedwater extends AbstractPanelWidget
         add(panelWidgetPump12, new org.netbeans.lib.awtextra.AbsoluteConstraints(218, 82, -1, -1));
 
         panelWidgetPump21.setChornobylPrefix("Feedwater2#Pump1");
-        add(panelWidgetPump21, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 82, -1, -1));
+        add(panelWidgetPump21, new org.netbeans.lib.awtextra.AbsoluteConstraints(276, 82, -1, -1));
 
         panelWidgetPump22.setChornobylPrefix("Feedwater2#Pump2");
-        add(panelWidgetPump22, new org.netbeans.lib.awtextra.AbsoluteConstraints(336, 82, -1, -1));
+        add(panelWidgetPump22, new org.netbeans.lib.awtextra.AbsoluteConstraints(334, 82, -1, -1));
 
         panelWidgetPump3.setChornobylPrefix("Feedwater#Pump3");
-        add(panelWidgetPump3, new org.netbeans.lib.awtextra.AbsoluteConstraints(336, 216, -1, -1));
+        add(panelWidgetPump3, new org.netbeans.lib.awtextra.AbsoluteConstraints(394, 24, -1, -1));
 
         jLabelLoop1DA1Dis.setFont(jLabelLoop1DA1Dis.getFont().deriveFont(jLabelLoop1DA1Dis.getFont().getSize()-2f));
         jLabelLoop1DA1Dis.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -290,7 +297,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         jLabelLoop1DA1Dis.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelLoop1DA1Dis.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelLoop1DA1Dis.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelLoop1DA1Dis, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 302, 52, 14));
+        add(jLabelLoop1DA1Dis, new org.netbeans.lib.awtextra.AbsoluteConstraints(392, 188, 52, 14));
 
         jButton3to1Open.setText("O");
         jButton3to1Open.setToolTipText("");
@@ -300,7 +307,7 @@ public class PanelFeedwater extends AbstractPanelWidget
                 jButton3to1OpenActionPerformed(evt);
             }
         });
-        add(jButton3to1Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 316, 20, 20));
+        add(jButton3to1Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(422, 202, 20, 20));
 
         jButton3to1Close.setText("C");
         jButton3to1Close.setToolTipText("");
@@ -310,7 +317,7 @@ public class PanelFeedwater extends AbstractPanelWidget
                 jButton3to1CloseActionPerformed(evt);
             }
         });
-        add(jButton3to1Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(224, 316, 20, 20));
+        add(jButton3to1Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(394, 202, 20, 20));
 
         jLabelCaptionDA1.setFont(jLabelCaptionDA1.getFont().deriveFont(jLabelCaptionDA1.getFont().getSize()-2f));
         jLabelCaptionDA1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -318,7 +325,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         jLabelCaptionDA1.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDA1.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDA1.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionDA1, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 268, 52, 14));
+        add(jLabelCaptionDA1, new org.netbeans.lib.awtextra.AbsoluteConstraints(392, 154, 52, 14));
 
         jButton1to3Open.setText("O");
         jButton1to3Open.setToolTipText("");
@@ -328,7 +335,7 @@ public class PanelFeedwater extends AbstractPanelWidget
                 jButton1to3OpenActionPerformed(evt);
             }
         });
-        add(jButton1to3Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 282, 20, 20));
+        add(jButton1to3Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(422, 168, 20, 20));
 
         jButton1to3Close.setText("C");
         jButton1to3Close.setToolTipText("");
@@ -338,12 +345,12 @@ public class PanelFeedwater extends AbstractPanelWidget
                 jButton1to3CloseActionPerformed(evt);
             }
         });
-        add(jButton1to3Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(224, 282, 20, 20));
+        add(jButton1to3Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(394, 168, 20, 20));
 
         jLabel8.setFont(jLabel8.getFont().deriveFont(jLabel8.getFont().getSize()-2f));
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel8.setText("2");
-        add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(218, 242, 8, 14));
+        jLabel8.setText("Drum 2");
+        add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(228, 312, 46, 14));
 
         jLabelCaptionDrain.setFont(jLabelCaptionDrain.getFont().deriveFont(jLabelCaptionDrain.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionDrain.getFont().getSize()-2));
         jLabelCaptionDrain.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -351,7 +358,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         jLabelCaptionDrain.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDrain.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDrain.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionDrain, new org.netbeans.lib.awtextra.AbsoluteConstraints(328, 66, 64, 14));
+        add(jLabelCaptionDrain, new org.netbeans.lib.awtextra.AbsoluteConstraints(326, 66, 64, 14));
 
         jLabelCaptionPump11.setFont(jLabelCaptionPump11.getFont().deriveFont(jLabelCaptionPump11.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionPump11.getFont().getSize()-2));
         jLabelCaptionPump11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -363,11 +370,11 @@ public class PanelFeedwater extends AbstractPanelWidget
 
         jLabelCaptionPump12.setFont(jLabelCaptionPump12.getFont().deriveFont(jLabelCaptionPump12.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionPump12.getFont().getSize()-2));
         jLabelCaptionPump12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelCaptionPump12.setText("Pump 1.2");
+        jLabelCaptionPump12.setText("Flow Recirculation Valves");
         jLabelCaptionPump12.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPump12.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPump12.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPump12, new org.netbeans.lib.awtextra.AbsoluteConstraints(212, 66, 64, 14));
+        add(jLabelCaptionPump12, new org.netbeans.lib.awtextra.AbsoluteConstraints(218, 202, 146, 14));
 
         jLabelCaptionump21.setFont(jLabelCaptionump21.getFont().deriveFont(jLabelCaptionump21.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionump21.getFont().getSize()-2));
         jLabelCaptionump21.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -375,7 +382,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         jLabelCaptionump21.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionump21.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionump21.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionump21, new org.netbeans.lib.awtextra.AbsoluteConstraints(272, 66, 64, 14));
+        add(jLabelCaptionump21, new org.netbeans.lib.awtextra.AbsoluteConstraints(268, 66, 64, 14));
 
         jLabeljLabelCaptionRegenToCooler11.setFont(jLabeljLabelCaptionRegenToCooler11.getFont().deriveFont(jLabeljLabelCaptionRegenToCooler11.getFont().getSize()-2f));
         jLabeljLabelCaptionRegenToCooler11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -383,7 +390,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         jLabeljLabelCaptionRegenToCooler11.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabeljLabelCaptionRegenToCooler11.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabeljLabelCaptionRegenToCooler11.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabeljLabelCaptionRegenToCooler11, new org.netbeans.lib.awtextra.AbsoluteConstraints(278, 302, 52, 14));
+        add(jLabeljLabelCaptionRegenToCooler11, new org.netbeans.lib.awtextra.AbsoluteConstraints(392, 260, 52, 14));
 
         jButton3to2Open.setText("O");
         jButton3to2Open.setToolTipText("");
@@ -393,7 +400,7 @@ public class PanelFeedwater extends AbstractPanelWidget
                 jButton3to2OpenActionPerformed(evt);
             }
         });
-        add(jButton3to2Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(308, 316, 20, 20));
+        add(jButton3to2Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(422, 274, 20, 20));
 
         jButton3to2Close.setText("C");
         jButton3to2Close.setToolTipText("");
@@ -403,7 +410,7 @@ public class PanelFeedwater extends AbstractPanelWidget
                 jButton3to2CloseActionPerformed(evt);
             }
         });
-        add(jButton3to2Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 316, 20, 20));
+        add(jButton3to2Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(394, 274, 20, 20));
 
         jLabelCaptionDA2.setFont(jLabelCaptionDA2.getFont().deriveFont(jLabelCaptionDA2.getFont().getSize()-2f));
         jLabelCaptionDA2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -411,7 +418,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         jLabelCaptionDA2.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDA2.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDA2.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionDA2, new org.netbeans.lib.awtextra.AbsoluteConstraints(278, 268, 52, 14));
+        add(jLabelCaptionDA2, new org.netbeans.lib.awtextra.AbsoluteConstraints(392, 226, 52, 14));
 
         jButton2to3Open.setText("O");
         jButton2to3Open.setToolTipText("");
@@ -421,7 +428,7 @@ public class PanelFeedwater extends AbstractPanelWidget
                 jButton2to3OpenActionPerformed(evt);
             }
         });
-        add(jButton2to3Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(308, 282, 20, 20));
+        add(jButton2to3Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(422, 240, 20, 20));
 
         jButton2to3Close.setText("C");
         jButton2to3Close.setToolTipText("");
@@ -431,7 +438,7 @@ public class PanelFeedwater extends AbstractPanelWidget
                 jButton2to3CloseActionPerformed(evt);
             }
         });
-        add(jButton2to3Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 282, 20, 20));
+        add(jButton2to3Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(394, 240, 20, 20));
 
         jLabelCaptionPump3.setFont(jLabelCaptionPump3.getFont().deriveFont(jLabelCaptionPump3.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionPump3.getFont().getSize()-2));
         jLabelCaptionPump3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -439,7 +446,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         jLabelCaptionPump3.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPump3.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPump3.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPump3, new org.netbeans.lib.awtextra.AbsoluteConstraints(334, 200, 56, 14));
+        add(jLabelCaptionPump3, new org.netbeans.lib.awtextra.AbsoluteConstraints(392, 8, 56, 14));
 
         jLabelCaptionSetpoints.setFont(jLabelCaptionSetpoints.getFont().deriveFont(jLabelCaptionSetpoints.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionSetpoints.getFont().getSize()-2));
         jLabelCaptionSetpoints.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -447,7 +454,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         jLabelCaptionSetpoints.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionSetpoints.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionSetpoints.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionSetpoints, new org.netbeans.lib.awtextra.AbsoluteConstraints(218, 196, 110, 14));
+        add(jLabelCaptionSetpoints, new org.netbeans.lib.awtextra.AbsoluteConstraints(266, 262, 110, 14));
 
         jLabel5.setFont(jLabel5.getFont().deriveFont(jLabel5.getFont().getSize()-2f));
         jLabel5.setText("Feed 1");
@@ -508,16 +515,16 @@ public class PanelFeedwater extends AbstractPanelWidget
         add(chornobylGaugeFeed2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 4, -1, -1));
 
         setpointControl1.setComponent("Loop1#DrumLevelSetpoint");
-        add(setpointControl1, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 212, -1, -1));
+        add(setpointControl1, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 282, -1, -1));
 
         setpointControl2.setComponent("Loop2#DrumLevelSetpoint");
-        add(setpointControl2, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 238, -1, -1));
+        add(setpointControl2, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 308, -1, -1));
 
         jLabel9.setFont(jLabel9.getFont().deriveFont(jLabel9.getFont().getSize()-2f));
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel9.setText("Drum 1");
         jLabel9.setToolTipText("");
-        add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 216, 46, 14));
+        add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(228, 286, 46, 14));
 
         jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -596,6 +603,70 @@ public class PanelFeedwater extends AbstractPanelWidget
         jPanel2.add(jButtonFeed21Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(104, 18, 20, 20));
 
         add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 292, 202, 46));
+
+        jLabelFeed14.setFont(jLabelFeed14.getFont().deriveFont(jLabelFeed14.getFont().getSize()-2f));
+        jLabelFeed14.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelFeed14.setText("Pumps 1.x");
+        jLabelFeed14.setMaximumSize(new java.awt.Dimension(52, 14));
+        jLabelFeed14.setMinimumSize(new java.awt.Dimension(52, 14));
+        jLabelFeed14.setPreferredSize(new java.awt.Dimension(52, 14));
+        add(jLabelFeed14, new org.netbeans.lib.awtextra.AbsoluteConstraints(228, 218, 52, 14));
+
+        jButtonFeed12Close1.setText("C");
+        jButtonFeed12Close1.setToolTipText("");
+        jButtonFeed12Close1.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        jButtonFeed12Close1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonFeed12Close1ActionPerformed(evt);
+            }
+        });
+        add(jButtonFeed12Close1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 232, 20, 20));
+
+        jButtonFeed12Open1.setText("O");
+        jButtonFeed12Open1.setToolTipText("");
+        jButtonFeed12Open1.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        jButtonFeed12Open1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonFeed12Open1ActionPerformed(evt);
+            }
+        });
+        add(jButtonFeed12Open1, new org.netbeans.lib.awtextra.AbsoluteConstraints(258, 232, 20, 20));
+
+        jLabelFeed15.setFont(jLabelFeed15.getFont().deriveFont(jLabelFeed15.getFont().getSize()-2f));
+        jLabelFeed15.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelFeed15.setText("Pumps 2.x");
+        jLabelFeed15.setMaximumSize(new java.awt.Dimension(52, 14));
+        jLabelFeed15.setMinimumSize(new java.awt.Dimension(52, 14));
+        jLabelFeed15.setPreferredSize(new java.awt.Dimension(52, 14));
+        add(jLabelFeed15, new org.netbeans.lib.awtextra.AbsoluteConstraints(298, 218, 52, 14));
+
+        jButtonFeed12Close2.setText("C");
+        jButtonFeed12Close2.setToolTipText("");
+        jButtonFeed12Close2.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        jButtonFeed12Close2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonFeed12Close2ActionPerformed(evt);
+            }
+        });
+        add(jButtonFeed12Close2, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 232, 20, 20));
+
+        jButtonFeed12Open2.setText("O");
+        jButtonFeed12Open2.setToolTipText("");
+        jButtonFeed12Open2.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        jButtonFeed12Open2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonFeed12Open2ActionPerformed(evt);
+            }
+        });
+        add(jButtonFeed12Open2, new org.netbeans.lib.awtextra.AbsoluteConstraints(328, 232, 20, 20));
+
+        jLabelCaptionPump13.setFont(jLabelCaptionPump13.getFont().deriveFont(jLabelCaptionPump13.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionPump13.getFont().getSize()-2));
+        jLabelCaptionPump13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelCaptionPump13.setText("Pump 1.2");
+        jLabelCaptionPump13.setMaximumSize(new java.awt.Dimension(52, 14));
+        jLabelCaptionPump13.setMinimumSize(new java.awt.Dimension(52, 14));
+        jLabelCaptionPump13.setPreferredSize(new java.awt.Dimension(52, 14));
+        add(jLabelCaptionPump13, new org.netbeans.lib.awtextra.AbsoluteConstraints(212, 66, 64, 14));
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonFeed23OpenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFeed23OpenActionPerformed
@@ -678,6 +749,22 @@ public class PanelFeedwater extends AbstractPanelWidget
         controller.userAction(new ActionCommand("Feedwater1#SparePumpOutValve", true));
     }//GEN-LAST:event_jButton3to1OpenActionPerformed
 
+    private void jButtonFeed12Close1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFeed12Close1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonFeed12Close1ActionPerformed
+
+    private void jButtonFeed12Open1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFeed12Open1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonFeed12Open1ActionPerformed
+
+    private void jButtonFeed12Close2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFeed12Close2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonFeed12Close2ActionPerformed
+
+    private void jButtonFeed12Open2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFeed12Open2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonFeed12Open2ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private com.hartrusion.rbmksim.gui.elements.ChornobylGauge chornobylGaugeFeed1Flow;
@@ -697,7 +784,11 @@ public class PanelFeedwater extends AbstractPanelWidget
     private javax.swing.JButton jButtonFeed11Close;
     private javax.swing.JButton jButtonFeed11Open;
     private javax.swing.JButton jButtonFeed12Close;
+    private javax.swing.JButton jButtonFeed12Close1;
+    private javax.swing.JButton jButtonFeed12Close2;
     private javax.swing.JButton jButtonFeed12Open;
+    private javax.swing.JButton jButtonFeed12Open1;
+    private javax.swing.JButton jButtonFeed12Open2;
     private javax.swing.JButton jButtonFeed13Close;
     private javax.swing.JButton jButtonFeed13Open;
     private javax.swing.JButton jButtonFeed21Close;
@@ -722,12 +813,15 @@ public class PanelFeedwater extends AbstractPanelWidget
     private javax.swing.JLabel jLabelCaptionFeed22;
     private javax.swing.JLabel jLabelCaptionPump11;
     private javax.swing.JLabel jLabelCaptionPump12;
+    private javax.swing.JLabel jLabelCaptionPump13;
     private javax.swing.JLabel jLabelCaptionPump3;
     private javax.swing.JLabel jLabelCaptionSetpoints;
     private javax.swing.JLabel jLabelCaptionump21;
     private javax.swing.JLabel jLabelFeed11;
     private javax.swing.JLabel jLabelFeed12;
     private javax.swing.JLabel jLabelFeed13;
+    private javax.swing.JLabel jLabelFeed14;
+    private javax.swing.JLabel jLabelFeed15;
     private javax.swing.JLabel jLabelFeed21;
     private javax.swing.JLabel jLabelFeed22;
     private javax.swing.JLabel jLabelLoop1DA1Dis;

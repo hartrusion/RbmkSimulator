@@ -156,6 +156,14 @@ public class PanelCondensation extends AbstractPanelWidget {
         jButtonColdCondensateFillOpen = new javax.swing.JButton();
         jLabelCaptionPump26 = new javax.swing.JLabel();
         jLabelCaptionPump17 = new javax.swing.JLabel();
+        jLabelBypass4 = new javax.swing.JLabel();
+        jButtonEjectorBypassClose1 = new javax.swing.JButton();
+        jButtonEjectorBypassOpen1 = new javax.swing.JButton();
+        jLabelBypass5 = new javax.swing.JLabel();
+        jButtonRecirculationClose = new javax.swing.JButton();
+        jButtonRecirculationOpen = new javax.swing.JButton();
+        jLabelRecirc1 = new javax.swing.JLabel();
+        jLabelRecirc2 = new javax.swing.JLabel();
 
         setMaximumSize(new java.awt.Dimension(568, 340));
         setMinimumSize(new java.awt.Dimension(568, 340));
@@ -209,13 +217,13 @@ public class PanelCondensation extends AbstractPanelWidget {
         add(jLabelHotwellFill1, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 84, 50, 14));
 
         integralSwitch1.setComponent("EjectorMain1#SteamValve");
-        add(integralSwitch1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 226, -1, -1));
+        add(integralSwitch1, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 226, -1, -1));
 
         integralSwitch2.setComponent("EjectorMain2#SteamValve");
-        add(integralSwitch2, new org.netbeans.lib.awtextra.AbsoluteConstraints(136, 226, -1, -1));
+        add(integralSwitch2, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 226, -1, -1));
 
         integralSwitch3.setComponent("EjectorMain3#SteamValve");
-        add(integralSwitch3, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 226, -1, -1));
+        add(integralSwitch3, new org.netbeans.lib.awtextra.AbsoluteConstraints(194, 226, -1, -1));
 
         jLabelEjectorSuction.setFont(jLabelEjectorSuction.getFont().deriveFont(jLabelEjectorSuction.getFont().getSize()-2f));
         jLabelEjectorSuction.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -233,7 +241,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector1SuctionCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector1SuctionClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(66, 198, 20, 20));
+        add(jButtonEjector1SuctionClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 198, 20, 20));
 
         jButtonEjector1SuctionOpen.setText("O");
         jButtonEjector1SuctionOpen.setToolTipText("");
@@ -243,7 +251,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector1SuctionOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector1SuctionOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(94, 198, 20, 20));
+        add(jButtonEjector1SuctionOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(88, 198, 20, 20));
 
         jButtonEjector1InClose.setText("C");
         jButtonEjector1InClose.setToolTipText("");
@@ -253,7 +261,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector1InCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector1InClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(66, 258, 20, 20));
+        add(jButtonEjector1InClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 258, 20, 20));
 
         jButtonEjector1InOpen.setText("O");
         jButtonEjector1InOpen.setToolTipText("");
@@ -263,7 +271,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector1InOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector1InOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(94, 258, 20, 20));
+        add(jButtonEjector1InOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(88, 258, 20, 20));
 
         jButtonEjector2InOpen.setText("O");
         jButtonEjector2InOpen.setToolTipText("");
@@ -273,7 +281,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector2InOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector2InOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(158, 258, 20, 20));
+        add(jButtonEjector2InOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(152, 258, 20, 20));
 
         jButtonEjector2InClose.setText("C");
         jButtonEjector2InClose.setToolTipText("");
@@ -283,7 +291,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector2InCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector2InClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 258, 20, 20));
+        add(jButtonEjector2InClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(124, 258, 20, 20));
 
         jLabelEjectorInlet.setFont(jLabelEjectorInlet.getFont().deriveFont(jLabelEjectorInlet.getFont().getSize()-2f));
         jLabelEjectorInlet.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -309,7 +317,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector3InOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector3InOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 258, 20, 20));
+        add(jButtonEjector3InOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 258, 20, 20));
 
         jButtonEjector3InClose.setText("C");
         jButtonEjector3InClose.setToolTipText("");
@@ -319,7 +327,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector3InCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector3InClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(194, 258, 20, 20));
+        add(jButtonEjector3InClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 258, 20, 20));
 
         jButtonEjector1OutClose.setText("C");
         jButtonEjector1OutClose.setToolTipText("");
@@ -329,7 +337,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector1OutCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector1OutClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(66, 284, 20, 20));
+        add(jButtonEjector1OutClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 284, 20, 20));
 
         jButtonEjector1OutOpen.setText("O");
         jButtonEjector1OutOpen.setToolTipText("");
@@ -339,7 +347,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector1OutOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector1OutOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(94, 284, 20, 20));
+        add(jButtonEjector1OutOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(88, 284, 20, 20));
 
         jButtonEjector2OutOpen.setText("O");
         jButtonEjector2OutOpen.setToolTipText("");
@@ -349,7 +357,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector2OutOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector2OutOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(158, 284, 20, 20));
+        add(jButtonEjector2OutOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(152, 284, 20, 20));
 
         jButtonEjector2OutClose.setText("C");
         jButtonEjector2OutClose.setToolTipText("");
@@ -359,7 +367,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector2OutCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector2OutClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 284, 20, 20));
+        add(jButtonEjector2OutClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(124, 284, 20, 20));
 
         jButtonEjector3OutOpen.setText("O");
         jButtonEjector3OutOpen.setToolTipText("");
@@ -369,7 +377,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector3OutOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector3OutOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 284, 20, 20));
+        add(jButtonEjector3OutOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 284, 20, 20));
 
         jButtonEjector3OutClose.setText("C");
         jButtonEjector3OutClose.setToolTipText("");
@@ -379,7 +387,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector3OutCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector3OutClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(194, 284, 20, 20));
+        add(jButtonEjector3OutClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 284, 20, 20));
 
         jButtonEjector2SuctionOpen.setText("O");
         jButtonEjector2SuctionOpen.setToolTipText("");
@@ -389,7 +397,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector2SuctionOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector2SuctionOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(158, 198, 20, 20));
+        add(jButtonEjector2SuctionOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(152, 198, 20, 20));
 
         jButtonEjector2SuctionClose.setText("C");
         jButtonEjector2SuctionClose.setToolTipText("");
@@ -399,7 +407,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector2SuctionCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector2SuctionClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 198, 20, 20));
+        add(jButtonEjector2SuctionClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(124, 198, 20, 20));
 
         jButtonEjector3SuctionOpen.setText("O");
         jButtonEjector3SuctionOpen.setToolTipText("");
@@ -409,7 +417,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector3SuctionOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector3SuctionOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 198, 20, 20));
+        add(jButtonEjector3SuctionOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 198, 20, 20));
 
         jButtonEjector3SuctionClose.setText("C");
         jButtonEjector3SuctionClose.setToolTipText("");
@@ -419,7 +427,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector3SuctionCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector3SuctionClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(194, 198, 20, 20));
+        add(jButtonEjector3SuctionClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 198, 20, 20));
 
         jLabelEjectorOutlet.setFont(jLabelEjectorOutlet.getFont().deriveFont(jLabelEjectorOutlet.getFont().getSize()-2f));
         jLabelEjectorOutlet.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -436,7 +444,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelBypass.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelBypass.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(294, 296, 52, 14));
+        add(jLabelBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 296, 52, 14));
 
         jButtonEjectorBypassClose.setText("C");
         jButtonEjectorBypassClose.setToolTipText("Main Ejector Bypass");
@@ -446,7 +454,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjectorBypassCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjectorBypassClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(296, 310, 20, 20));
+        add(jButtonEjectorBypassClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(254, 310, 20, 20));
 
         jButtonEjectorBypassOpen.setText("O");
         jButtonEjectorBypassOpen.setToolTipText("Main Ejector Bypass");
@@ -456,7 +464,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjectorBypassOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjectorBypassOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(324, 310, 20, 20));
+        add(jButtonEjectorBypassOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(282, 310, 20, 20));
 
         jLabelCaptionEjector3.setFont(jLabelCaptionEjector3.getFont().deriveFont(jLabelCaptionEjector3.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionEjector3.getFont().getSize()-2));
         jLabelCaptionEjector3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -464,7 +472,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelCaptionEjector3.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionEjector3.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionEjector3.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionEjector3, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 180, 64, 14));
+        add(jLabelCaptionEjector3, new org.netbeans.lib.awtextra.AbsoluteConstraints(178, 180, 64, 14));
 
         jLabelCaptionEjector1.setFont(jLabelCaptionEjector1.getFont().deriveFont(jLabelCaptionEjector1.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionEjector1.getFont().getSize()-2));
         jLabelCaptionEjector1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -472,7 +480,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelCaptionEjector1.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionEjector1.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionEjector1.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionEjector1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 180, 64, 14));
+        add(jLabelCaptionEjector1, new org.netbeans.lib.awtextra.AbsoluteConstraints(54, 180, 64, 14));
 
         jLabelCaptionEjector2.setFont(jLabelCaptionEjector2.getFont().deriveFont(jLabelCaptionEjector2.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionEjector2.getFont().getSize()-2));
         jLabelCaptionEjector2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -480,7 +488,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelCaptionEjector2.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionEjector2.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionEjector2.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionEjector2, new org.netbeans.lib.awtextra.AbsoluteConstraints(122, 180, 64, 14));
+        add(jLabelCaptionEjector2, new org.netbeans.lib.awtextra.AbsoluteConstraints(116, 180, 64, 14));
 
         jLabelDA1Level1.setFont(jLabelDA1Level1.getFont().deriveFont(jLabelDA1Level1.getFont().getSize()-2f));
         jLabelDA1Level1.setText("Cold Cnd.");
@@ -660,7 +668,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass1.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelBypass1.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelBypass1.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelBypass1, new org.netbeans.lib.awtextra.AbsoluteConstraints(294, 230, 52, 14));
+        add(jLabelBypass1, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 230, 52, 14));
 
         jButtonEjectorTurbineTapClose.setText("C");
         jButtonEjectorTurbineTapClose.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
@@ -670,7 +678,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjectorTurbineTapCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjectorTurbineTapClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(296, 256, 20, 20));
+        add(jButtonEjectorTurbineTapClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(254, 256, 20, 20));
 
         jButtonEjectorTurbineTapOpen.setText("O");
         jButtonEjectorTurbineTapOpen.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
@@ -680,16 +688,13 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjectorTurbineTapOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjectorTurbineTapOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(324, 256, 20, 20));
+        add(jButtonEjectorTurbineTapOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(282, 256, 20, 20));
 
         jLabelBypass2.setFont(jLabelBypass2.getFont().deriveFont(jLabelBypass2.getFont().getSize()-2f));
         jLabelBypass2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelBypass2.setText("Turbine Tap");
         jLabelBypass2.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
-        jLabelBypass2.setMaximumSize(new java.awt.Dimension(52, 14));
-        jLabelBypass2.setMinimumSize(new java.awt.Dimension(52, 14));
-        jLabelBypass2.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelBypass2, new org.netbeans.lib.awtextra.AbsoluteConstraints(282, 242, 78, 14));
+        add(jLabelBypass2, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 242, 52, 14));
 
         jButtonEjector1CondensateClose.setText("C");
         jButtonEjector1CondensateClose.setToolTipText("");
@@ -699,7 +704,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector1CondensateCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector1CondensateClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(66, 310, 20, 20));
+        add(jButtonEjector1CondensateClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 310, 20, 20));
 
         jButtonEjector1CondensateOpen.setText("O");
         jButtonEjector1CondensateOpen.setToolTipText("");
@@ -709,7 +714,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector1CondensateOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector1CondensateOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(94, 310, 20, 20));
+        add(jButtonEjector1CondensateOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(88, 310, 20, 20));
 
         jButtonEjector2CondensateOpen.setText("O");
         jButtonEjector2CondensateOpen.setToolTipText("");
@@ -719,7 +724,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector2CondensateOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector2CondensateOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(158, 310, 20, 20));
+        add(jButtonEjector2CondensateOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(152, 310, 20, 20));
 
         jButtonEjector2CondensateClose.setText("C");
         jButtonEjector2CondensateClose.setToolTipText("");
@@ -729,7 +734,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector2CondensateCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector2CondensateClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 310, 20, 20));
+        add(jButtonEjector2CondensateClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(124, 310, 20, 20));
 
         jButtonEjector3CondensateOpen.setText("O");
         jButtonEjector3CondensateOpen.setToolTipText("");
@@ -739,7 +744,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector3CondensateOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjector3CondensateOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 310, 20, 20));
+        add(jButtonEjector3CondensateOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 310, 20, 20));
 
         jButtonEjector3CondensateClose.setText("C");
         jButtonEjector3CondensateClose.setToolTipText("");
@@ -749,7 +754,7 @@ public class PanelCondensation extends AbstractPanelWidget {
                 jButtonEjector3CondensateCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjector3CondensateClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(194, 310, 20, 20));
+        add(jButtonEjector3CondensateClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 310, 20, 20));
 
         jLabelBypass3.setFont(jLabelBypass3.getFont().deriveFont(jLabelBypass3.getFont().getSize()-2f));
         jLabelBypass3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -758,7 +763,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass3.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelBypass3.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelBypass3.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelBypass3, new org.netbeans.lib.awtextra.AbsoluteConstraints(282, 284, 76, 14));
+        add(jLabelBypass3, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 284, 52, 14));
 
         jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -844,6 +849,79 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelCaptionPump17.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPump17.setPreferredSize(new java.awt.Dimension(52, 14));
         add(jLabelCaptionPump17, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 36, 170, 14));
+
+        jLabelBypass4.setFont(jLabelBypass4.getFont().deriveFont(jLabelBypass4.getFont().getSize()-2f));
+        jLabelBypass4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelBypass4.setText("Bypass");
+        jLabelBypass4.setToolTipText("Main Ejector Bypass");
+        jLabelBypass4.setMaximumSize(new java.awt.Dimension(52, 14));
+        jLabelBypass4.setMinimumSize(new java.awt.Dimension(52, 14));
+        jLabelBypass4.setPreferredSize(new java.awt.Dimension(52, 14));
+        add(jLabelBypass4, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 296, 52, 14));
+
+        jButtonEjectorBypassClose1.setText("C");
+        jButtonEjectorBypassClose1.setToolTipText("Main Ejector Bypass");
+        jButtonEjectorBypassClose1.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        jButtonEjectorBypassClose1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonEjectorBypassClose1ActionPerformed(evt);
+            }
+        });
+        add(jButtonEjectorBypassClose1, new org.netbeans.lib.awtextra.AbsoluteConstraints(322, 310, 20, 20));
+
+        jButtonEjectorBypassOpen1.setText("O");
+        jButtonEjectorBypassOpen1.setToolTipText("Main Ejector Bypass");
+        jButtonEjectorBypassOpen1.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        jButtonEjectorBypassOpen1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonEjectorBypassOpen1ActionPerformed(evt);
+            }
+        });
+        add(jButtonEjectorBypassOpen1, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 310, 20, 20));
+
+        jLabelBypass5.setFont(jLabelBypass5.getFont().deriveFont(jLabelBypass5.getFont().getSize()-2f));
+        jLabelBypass5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelBypass5.setText("Condensate");
+        jLabelBypass5.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
+        jLabelBypass5.setMaximumSize(new java.awt.Dimension(52, 14));
+        jLabelBypass5.setMinimumSize(new java.awt.Dimension(52, 14));
+        jLabelBypass5.setPreferredSize(new java.awt.Dimension(52, 14));
+        add(jLabelBypass5, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 230, 52, 14));
+
+        jButtonRecirculationClose.setText("C");
+        jButtonRecirculationClose.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
+        jButtonRecirculationClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        jButtonRecirculationClose.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonRecirculationCloseActionPerformed(evt);
+            }
+        });
+        add(jButtonRecirculationClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(322, 256, 20, 20));
+
+        jButtonRecirculationOpen.setText("O");
+        jButtonRecirculationOpen.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
+        jButtonRecirculationOpen.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        jButtonRecirculationOpen.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonRecirculationOpenActionPerformed(evt);
+            }
+        });
+        add(jButtonRecirculationOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 256, 20, 20));
+
+        jLabelRecirc1.setFont(jLabelRecirc1.getFont().deriveFont(jLabelRecirc1.getFont().getSize()-2f));
+        jLabelRecirc1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelRecirc1.setText("Recirc");
+        jLabelRecirc1.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
+        add(jLabelRecirc1, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 242, 52, 14));
+
+        jLabelRecirc2.setFont(jLabelRecirc2.getFont().deriveFont(jLabelRecirc2.getFont().getSize()-2f));
+        jLabelRecirc2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelRecirc2.setText("Boost Pumps");
+        jLabelRecirc2.setToolTipText("Main Ejector Bypass");
+        jLabelRecirc2.setMaximumSize(new java.awt.Dimension(52, 14));
+        jLabelRecirc2.setMinimumSize(new java.awt.Dimension(52, 14));
+        jLabelRecirc2.setPreferredSize(new java.awt.Dimension(52, 14));
+        add(jLabelRecirc2, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 284, 72, 14));
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonEjector1SuctionCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEjector1SuctionCloseActionPerformed
@@ -974,6 +1052,22 @@ public class PanelCondensation extends AbstractPanelWidget {
         controller.userAction(new ActionCommand("EjectorMain3#CondensateValve", false));
     }//GEN-LAST:event_jButtonEjector3CondensateCloseActionPerformed
 
+    private void jButtonEjectorBypassClose1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEjectorBypassClose1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonEjectorBypassClose1ActionPerformed
+
+    private void jButtonEjectorBypassOpen1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEjectorBypassOpen1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonEjectorBypassOpen1ActionPerformed
+
+    private void jButtonRecirculationCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRecirculationCloseActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonRecirculationCloseActionPerformed
+
+    private void jButtonRecirculationOpenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRecirculationOpenActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonRecirculationOpenActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private com.hartrusion.rbmksim.gui.elements.ChornobylGauge chornobylGaugeCondensateFlow;
@@ -1016,9 +1110,13 @@ public class PanelCondensation extends AbstractPanelWidget {
     private javax.swing.JButton jButtonEjector3SuctionClose;
     private javax.swing.JButton jButtonEjector3SuctionOpen;
     private javax.swing.JButton jButtonEjectorBypassClose;
+    private javax.swing.JButton jButtonEjectorBypassClose1;
     private javax.swing.JButton jButtonEjectorBypassOpen;
+    private javax.swing.JButton jButtonEjectorBypassOpen1;
     private javax.swing.JButton jButtonEjectorTurbineTapClose;
     private javax.swing.JButton jButtonEjectorTurbineTapOpen;
+    private javax.swing.JButton jButtonRecirculationClose;
+    private javax.swing.JButton jButtonRecirculationOpen;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
@@ -1029,6 +1127,8 @@ public class PanelCondensation extends AbstractPanelWidget {
     private javax.swing.JLabel jLabelBypass1;
     private javax.swing.JLabel jLabelBypass2;
     private javax.swing.JLabel jLabelBypass3;
+    private javax.swing.JLabel jLabelBypass4;
+    private javax.swing.JLabel jLabelBypass5;
     private javax.swing.JLabel jLabelCaption1;
     private javax.swing.JLabel jLabelCaption2;
     private javax.swing.JLabel jLabelCaption3;
@@ -1059,6 +1159,8 @@ public class PanelCondensation extends AbstractPanelWidget {
     private javax.swing.JLabel jLabelHotwellDrain2;
     private javax.swing.JLabel jLabelHotwellFill1;
     private javax.swing.JLabel jLabelHotwellFill2;
+    private javax.swing.JLabel jLabelRecirc1;
+    private javax.swing.JLabel jLabelRecirc2;
     private javax.swing.JPanel jPanel1;
     private com.hartrusion.rbmksim.gui.widgets.PanelWidgetPump panelWidgetMakeupPump1;
     private com.hartrusion.rbmksim.gui.widgets.PanelWidgetPump panelWidgetMakeupPump2;
