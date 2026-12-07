@@ -32,8 +32,9 @@ import java.beans.PropertyChangeEvent;
  * controller.
  * 
  * <p>
- * The component identification strings are matching those used in HeatFluidPump
- * class.
+ * The component identification strings are matching those used in
+ * ThermalHeatFluidPump and ThermalHeatFluidPumpSimple, which kept the names
+ * of HeatFluidPump and HeatFluidPumpSimple of PhxNetMod.
  *
  * @author Viktor Alexander Hartung
  */

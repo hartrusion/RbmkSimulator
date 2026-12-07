@@ -30,8 +30,6 @@ import com.hartrusion.control.PIDControl;
 import com.hartrusion.control.Setpoint;
 import com.hartrusion.control.TwoPointControl;
 import com.hartrusion.modeling.assemblies.HeatExchangerNoMass;
-import com.hartrusion.modeling.automated.HeatFluidPump;
-import com.hartrusion.modeling.automated.HeatFluidPumpSimple;
 import com.hartrusion.modeling.automated.HeatValve;
 import com.hartrusion.modeling.automated.HeatValveControlled;
 import com.hartrusion.modeling.assemblies.PhasedCondenserNoMass;
@@ -61,7 +59,12 @@ import com.hartrusion.modeling.phasedfluid.PhasedThermalExchanger;
 import com.hartrusion.modeling.phasedfluid.PhasedVolumizedFlowResistance;
 import com.hartrusion.modeling.solvers.DomainAnalogySolver;
 import com.hartrusion.mvc.ActionCommand;
+import com.hartrusion.rbmksim.pump.AbstractThermalPump;
+import com.hartrusion.rbmksim.pump.ThermalHeatFluidPump;
+import com.hartrusion.rbmksim.pump.ThermalHeatFluidPumpSimple;
 import java.beans.PropertyChangeEvent;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 
@@ -94,8 +97,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final HeatFluidTank makeupStorage;
     private final HeatNode makeupStorageDrainCollector;
     private final HeatNode makeupStorageOut;
-    private final HeatFluidPump[] makeupPumps
-            = new HeatFluidPump[2];
+    private final ThermalHeatFluidPump[] makeupPumps
+            = new ThermalHeatFluidPump[2];
     private final HeatNode makeupPumpsOut;
     private final HeatOrigin makeupOrigin;
     private final HeatNode makeupOriginNode;
@@ -106,10 +109,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
     // Coolant system
     private final HeatOrigin coolantOrigin;
     private final HeatNode coolantOriginNode;
-    private final HeatFluidPumpSimple coolantAuxPump;
+    private final ThermalHeatFluidPumpSimple coolantAuxPump;
     private final HeatNode coolantAuxNode;
-    private final HeatFluidPumpSimple[] coolantMainPumps
-            = new HeatFluidPumpSimple[4];
+    private final ThermalHeatFluidPumpSimple[] coolantMainPumps
+            = new ThermalHeatFluidPumpSimple[4];
     private final HeatNode coolantMainNode;
     private final HeatValve coolantMainToAux;
     private final HeatOrigin coolantSink;
@@ -132,8 +135,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final HeatVolumizedFlowResistance[] loopDownflow
             = new HeatVolumizedFlowResistance[2];
     private final HeatNode[] loopCollector = new HeatNode[2];
-    private final HeatFluidPump[][] loopMcpAssembly
-            = new HeatFluidPump[2][4];
+    private final ThermalHeatFluidPump[][] loopMcpAssembly
+            = new ThermalHeatFluidPump[2][4];
     private final HeatNode[][] loopTrimNode = new HeatNode[2][4];
     private final HeatValve[][] loopTrimValve = new HeatValve[2][4];
     private final HeatNode[] loopMcpCollector = new HeatNode[2];
@@ -149,7 +152,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final HeatNode[] blowdownFromLoopNode = new HeatNode[2];
     private final HeatValve[] blowdownValveFromLoop = new HeatValve[2];
     private final HeatNode blowdownInCollectorNode; // lower line
-    private final HeatFluidPump[] blowdownCooldownPumps = new HeatFluidPump[2];
+    private final ThermalHeatFluidPump[] blowdownCooldownPumps
+            = new ThermalHeatFluidPump[2];
     private final HeatNode blowdownPumpCollectorNode; // line above pumps
     // Placed before the first input into regenerator above the valve from pumps
     private final HeatVolumizedFlowResistance blowdownToRegeneratorFirstResistance;
@@ -202,13 +206,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
     // Feedwater pumps system
     // Two feedwater pumps per side
-    private final HeatFluidPump[][] feedwaterPump
-            = new HeatFluidPump[2][2];
+    private final ThermalHeatFluidPump[][] feedwaterPump
+            = new ThermalHeatFluidPump[2][2];
     // the spare pump can be used on both sides so it has some valves allowing 
     // to connect it to both sides.
     private final HeatValve[] feedwaterSparePumpInValve = new HeatValve[2];
     private final HeatNode feedwaterSparePumpIn;
-    private final HeatFluidPump feedwaterPump3;
+    private final ThermalHeatFluidPump feedwaterPump3;
     private final HeatNode feedwaterSparePumpOut;
     private final HeatValve[] feedwaterSparePumpOutValve = new HeatValve[2];
     // Main feed pumps go to this nodes:
@@ -241,8 +245,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
             = new HeatValveControlled[2];
     private final HeatNode auxCondCondInNode;
     private final HeatValve auxCondBypass;
-    private final HeatFluidPumpSimple[] auxCondPumps
-            = new HeatFluidPumpSimple[2];
+    private final ThermalHeatFluidPumpSimple[] auxCondPumps
+            = new ThermalHeatFluidPumpSimple[2];
     private final HeatNode auxCondCollectorNode;
     private final HeatEffortSource auxCondHeightDifference;
     private final HeatNode auxCondDistributorNode;
@@ -260,13 +264,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final PhasedCondenserNoMass hotwell;
     private final PhasedHeatFluidConverter hotwellOutConverter;
     private final HeatNode hotwellOutNode;
-    private final HeatFluidPump[] condensationHotwellPump
-            = new HeatFluidPump[3];
+    private final ThermalHeatFluidPump[] condensationHotwellPump
+            = new ThermalHeatFluidPump[3];
     private final HeatNode condensationPumpOut;
     // private final HeatVolumizedFlowResistance condensationEjectorDummy;
     private final HeatNode condensationBoosterPumpIn;
-    private final HeatFluidPump[] condensationCondensatePump
-            = new HeatFluidPump[3];
+    private final ThermalHeatFluidPump[] condensationCondensatePump
+            = new ThermalHeatFluidPump[3];
     private final HeatValveControlled[] condensationValveToDA
             = new HeatValveControlled[2];
     private final HeatNode[] condensationValveOut = new HeatNode[2];
@@ -404,8 +408,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
     // private final HeatNode eccsCoolantDistributionNode;
     // private final HeatNode eccsCoolantCollectorNode;
     // Sprinkler coolant loop for pressure suppression pool
-    private final HeatFluidPumpSimple[] bubblerSprinklerPump
-            = new HeatFluidPumpSimple[2];
+    private final ThermalHeatFluidPumpSimple[] bubblerSprinklerPump
+            = new ThermalHeatFluidPumpSimple[2];
     private final HeatNode[] bubblerSprinklerPumpOut = new HeatNode[2];
     private final HeatExchangerNoMass[] bubblerSprinklerCooler
             = new HeatExchangerNoMass[2];
@@ -423,7 +427,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final HeatValveControlled[][] eccsPspPumpValve
             = new HeatValveControlled[2][3];
     private final HeatNode[] eccsPspPumpOut = new HeatNode[3];
-    private final HeatFluidPump[] eccsPspPump = new HeatFluidPump[3];
+    private final ThermalHeatFluidPump[] eccsPspPump
+            = new ThermalHeatFluidPump[3];
     private final HeatExchangerNoMass[] eccsPspCooler
             = new HeatExchangerNoMass[3];
     private final HeatNode[] eccsPspPumpCoolerOut = new HeatNode[3];
@@ -433,9 +438,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final HeatValveControlled[][] eccsCcsPumpValve
             = new HeatValveControlled[2][3];
     private final HeatNode[] eccsCcsPumpOut = new HeatNode[3];
-    private final HeatFluidPump[] eccsCcsPump = new HeatFluidPump[3];
+    private final ThermalHeatFluidPump[] eccsCcsPump
+            = new ThermalHeatFluidPump[3];
     // Pressure vessels
-    private final HeatFluidPumpSimple eccsPvFillPump;
+    private final ThermalHeatFluidPumpSimple eccsPvFillPump;
     private final HeatNode eccsPvFillPumpOut;
     private final HeatValve[] eccsPvFillValve = new HeatValve[2];
     private final HeatClosedFluidTank[] eccsPressureVessel
@@ -554,7 +560,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         makeupStorageOut = new HeatNode();
         makeupStorageOut.setName("MakeupStorage#Out");
         for (int idx = 0; idx < 2; idx++) {
-            makeupPumps[idx] = new HeatFluidPump();
+            makeupPumps[idx] = new ThermalHeatFluidPump();
             makeupPumps[idx].initName("Makeup" + (idx + 1)
                     + "#Pumps");
         }
@@ -575,12 +581,12 @@ public class ThermalLayout extends Subsystem implements Runnable {
         coolantOrigin.setName("Coolant#Origin");
         coolantOriginNode = new HeatNode();
         coolantOriginNode.setName("Coolant#OriginNode");
-        coolantAuxPump = new HeatFluidPumpSimple();
+        coolantAuxPump = new ThermalHeatFluidPumpSimple();
         coolantAuxPump.initName("Coolant#AuxPump");
         coolantAuxNode = new HeatNode();
         coolantAuxNode.setName("Coolant#AuxNode");
         for (int idx = 0; idx < 4; idx++) {
-            coolantMainPumps[idx] = new HeatFluidPumpSimple();
+            coolantMainPumps[idx] = new ThermalHeatFluidPumpSimple();
             coolantMainPumps[idx].initName("Coolant" + (idx + 1)
                     + "#MainPump");
         }
@@ -631,7 +637,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
             loopCollector[idx] = new HeatNode();
             loopCollector[idx].setName("Loop" + (idx + 1) + "#Collector");
             for (int jdx = 0; jdx < 4; jdx++) {
-                loopMcpAssembly[idx][jdx] = new HeatFluidPump();
+                loopMcpAssembly[idx][jdx] = new ThermalHeatFluidPump();
                 // Will be named something like Loop1#mcp3DischargeValve
                 loopMcpAssembly[idx][jdx].initName("Loop" + (idx + 1)
                         + "#mcp" + (jdx + 1));
@@ -669,7 +675,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         blowdownInCollectorNode = new HeatNode();
         blowdownInCollectorNode.setName("Blowdown#InCollectorNode");
         for (int idx = 0; idx < 2; idx++) {
-            blowdownCooldownPumps[idx] = new HeatFluidPump();
+            blowdownCooldownPumps[idx] = new ThermalHeatFluidPump();
             blowdownCooldownPumps[idx].initName(
                     "Blowdown#CooldownPump" + (idx + 1));
         }
@@ -783,7 +789,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
         for (int idx = 0; idx < 2; idx++) {
             for (int jdx = 0; jdx < 2; jdx++) {
-                feedwaterPump[idx][jdx] = new HeatFluidPump();
+                feedwaterPump[idx][jdx] = new ThermalHeatFluidPump();
                 feedwaterPump[idx][jdx].initName(
                         "Feedwater" + (idx + 1) + "#Pump" + (jdx + 1));
             }
@@ -793,7 +799,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         }
         feedwaterSparePumpIn = new HeatNode();
         feedwaterSparePumpIn.setName("Feedwater#SparePumpIn");
-        feedwaterPump3 = new HeatFluidPump();
+        feedwaterPump3 = new ThermalHeatFluidPump();
         feedwaterPump3.initName("Feedwater#Pump3");
         feedwaterSparePumpOut = new HeatNode();
         feedwaterSparePumpOut.setName("Feedwater#SparePumpOut");
@@ -863,7 +869,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         auxCondBypass = new HeatValve();
         auxCondBypass.initName("AuxCond#Bypass");
         for (int idx = 0; idx < 2; idx++) {
-            auxCondPumps[idx] = new HeatFluidPumpSimple();
+            auxCondPumps[idx] = new ThermalHeatFluidPumpSimple();
             auxCondPumps[idx].initName("AuxCond" + (idx + 1) + "#CondPumps");
         }
         auxCondCollectorNode = new HeatNode();
@@ -900,7 +906,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         hotwellOutNode = new HeatNode();
         hotwellOutNode.setName("Hotwell#OutNode");
         for (int idx = 0; idx < 3; idx++) {
-            condensationHotwellPump[idx] = new HeatFluidPump();
+            condensationHotwellPump[idx] = new ThermalHeatFluidPump();
             condensationHotwellPump[idx].initName(
                     "Condensation" + (idx + 1) + "#HotwellPump");
         }
@@ -911,7 +917,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         condensationBoosterPumpIn = new HeatNode();
         condensationBoosterPumpIn.setName("Condensation#BoosterPumpIn");
         for (int idx = 0; idx < 3; idx++) {
-            condensationCondensatePump[idx] = new HeatFluidPump();
+            condensationCondensatePump[idx] = new ThermalHeatFluidPump();
             condensationCondensatePump[idx].initName(
                     "Condensation" + (idx + 1) + "#CondensatePump");
         }
@@ -1213,7 +1219,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         }
 
         for (int idx = 0; idx < 2; idx++) {
-            bubblerSprinklerPump[idx] = new HeatFluidPumpSimple();
+            bubblerSprinklerPump[idx] = new ThermalHeatFluidPumpSimple();
             bubblerSprinklerPump[idx].initName("Bubbler"
                     + (idx + 1) + "#SprinklerPump");
             bubblerSprinklerPumpOut[idx] = new HeatNode();
@@ -1258,7 +1264,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
             eccsPspPumpOut[idx] = new HeatNode();
             eccsPspPumpOut[idx].setName("ECCS"
                     + (idx + 1) + "#PspPumpOut");
-            eccsPspPump[idx] = new HeatFluidPump();
+            eccsPspPump[idx] = new ThermalHeatFluidPump();
             eccsPspPump[idx].initName("ECCS"
                     + (idx + 1) + "#PspPump");
             eccsPspCooler[idx] = new HeatExchangerNoMass();
@@ -1286,11 +1292,11 @@ public class ThermalLayout extends Subsystem implements Runnable {
             eccsCcsPumpOut[idx] = new HeatNode();
             eccsCcsPumpOut[idx].setName("ECCS"
                     + (idx + 1) + "#CcsPumpOut");
-            eccsCcsPump[idx] = new HeatFluidPump();
+            eccsCcsPump[idx] = new ThermalHeatFluidPump();
             eccsCcsPump[idx].initName("ECCS"
                     + (idx + 1) + "#CcsPump");
         }
-        eccsPvFillPump = new HeatFluidPumpSimple();
+        eccsPvFillPump = new ThermalHeatFluidPumpSimple();
         eccsPvFillPump.initName("ECCS#PvFillPump");
         eccsPvFillPumpOut = new HeatNode();
         eccsPvFillPumpOut.setName("ECCS#PvFillPumpOut");
@@ -4650,6 +4656,58 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 "PRV1toEnvironment", alarmManager);
         pressureReliefValveToEnvironment[1].initSafeOpenAlarmMessage(
                 "PRV2toEnvironment", alarmManager);
+
+        // Temperature alarms of all pumps, whose upper limit also trips the
+        // pump. The limits have to lie above the highest operating temperature
+        // of the pumped water, because the pump housing is about 5 K warmer
+        // than the water at nominal flow and even warmer at low flow, so the
+        // pumps are grouped by the temperature of the water they pump.
+        // Cold group: Condensate storage, cooling water and condensate from
+        // the hotwell with up to about 50 °C.
+        List<AbstractThermalPump> coldPumps = new ArrayList<>();
+        coldPumps.addAll(List.of(makeupPumps));
+        coldPumps.addAll(List.of(eccsCcsPump));
+        coldPumps.add(eccsPvFillPump);
+        coldPumps.add(coolantAuxPump);
+        coldPumps.addAll(List.of(coolantMainPumps));
+        coldPumps.addAll(List.of(condensationHotwellPump));
+        coldPumps.addAll(List.of(condensationCondensatePump));
+        for (AbstractThermalPump pump : coldPumps) {
+            pump.setTemperatureAlarmLimits(80.0, 95.0, 110.0);
+            pump.registerAlarm(alarmManager, alarmUpdater);
+        }
+        // Warm group: Condensate of the auxiliary condensers and water of the
+        // bubbler pool with up to about 100 °C.
+        List<AbstractThermalPump> warmPumps = new ArrayList<>();
+        warmPumps.addAll(List.of(auxCondPumps));
+        warmPumps.addAll(List.of(bubblerSprinklerPump));
+        warmPumps.addAll(List.of(eccsPspPump));
+        for (AbstractThermalPump pump : warmPumps) {
+            pump.setTemperatureAlarmLimits(120.0, 135.0, 150.0);
+            pump.registerAlarm(alarmManager, alarmUpdater);
+        }
+        // Feedwater group: Water from the deaerators, whose MAX1 alarm is at
+        // 180 °C.
+        List<AbstractThermalPump> feedwaterPumps = new ArrayList<>();
+        for (ThermalHeatFluidPump[] pumps : feedwaterPump) {
+            feedwaterPumps.addAll(List.of(pumps));
+        }
+        feedwaterPumps.add(feedwaterPump3);
+        for (AbstractThermalPump pump : feedwaterPumps) {
+            pump.setTemperatureAlarmLimits(195.0, 210.0, 225.0);
+            pump.registerAlarm(alarmManager, alarmUpdater);
+        }
+        // Loop group: Water from the steam drums, which has a saturation
+        // temperature of about 289 °C at the MAX2 drum pressure of 74 bar.
+        List<AbstractThermalPump> loopPumps = new ArrayList<>();
+        for (ThermalHeatFluidPump[] pumps : loopMcpAssembly) {
+            loopPumps.addAll(List.of(pumps));
+        }
+        loopPumps.addAll(List.of(blowdownCooldownPumps));
+        for (AbstractThermalPump pump : loopPumps) {
+            pump.setTemperatureAlarmLimits(305.0, 315.0, 325.0);
+            pump.registerAlarm(alarmManager, alarmUpdater);
+        }
 
         // </editor-fold>
         // <editor-fold defaultstate="collapsed" desc="Safety">
