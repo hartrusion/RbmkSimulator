@@ -33,10 +33,13 @@ import com.hartrusion.modeling.heatfluid.HeatNode;
  * <p>
  * The thermal model is a HeatNoMassWallExchanger of PhxNetMod, which the
  * derived pump assemblies place between their pump effort source and their
- * discharge valve by using pumpOutNode. The water inside the pump has no mass,
- * and the small thermal network of the housing is solved by the element itself
- * while the solver of the thermal layout calculates the heat fluid network, so
- * that no additional solver call is needed in the thermal layout.
+ * discharge valve by using pumpOutNode. The water inside the pump has no mass.
+ * The small thermal network of the housing is coupled to the wall exchanger,
+ * so that the solver of the thermal layout finds it together with the heat
+ * fluid network and solves it in the same cycle. The housing temperature is
+ * therefore saved with the state of that solver under the name of the wall
+ * mass, and the thermal layout needs neither an additional solver call nor
+ * code to restore it.
  * <p>
  * The thermal parameters are derived from the characteristic of the pump, so
  * that the derived classes call initThermalCharacteristic from their
