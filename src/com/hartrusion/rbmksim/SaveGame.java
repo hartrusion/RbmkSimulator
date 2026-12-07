@@ -34,7 +34,7 @@ import java.util.Map;
  */
 public class SaveGame implements Serializable {
 
-    private static final long serialVersionUID = 8L;
+    private static final long serialVersionUID = 11L;
 
     private final LocalDateTime timestamp;
 
