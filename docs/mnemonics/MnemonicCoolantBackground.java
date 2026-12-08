@@ -37,9 +37,9 @@ public class MnemonicCoolantBackground extends MnemonicBackground {
             = new BasicStroke(2F, BasicStroke.CAP_SQUARE,
                     BasicStroke.JOIN_ROUND, 4F);
 
-    private static final BasicStroke STROKE_4_BUTT_MITER
-            = new BasicStroke(4F, BasicStroke.CAP_BUTT,
-                    BasicStroke.JOIN_MITER, 4F);
+    private static final BasicStroke STROKE_2_BUTT_ROUND
+            = new BasicStroke(2F, BasicStroke.CAP_BUTT,
+                    BasicStroke.JOIN_ROUND, 4F);
 
     public MnemonicCoolantBackground() {
         super(692, 424);
@@ -88,6 +88,7 @@ public class MnemonicCoolantBackground extends MnemonicBackground {
         drawPolyline(g2d, 488, 187, 488, 227); // line36
         drawPolyline(g2d, 488, 231, 571, 231); // line37
         drawPolyline(g2d, 573, 231, 599, 231); // line38
+        drawPolyline(g2d, 416, 357, 432, 357); // line38-1
         drawPolyline(g2d, 601, 231, 676, 231); // line39
         drawPolyline(g2d, 160, 155, 160, 276); // line40
         drawPolyline(g2d, 160, 278, 160, 409); // line41
@@ -100,82 +101,89 @@ public class MnemonicCoolantBackground extends MnemonicBackground {
         drawPolyline(g2d, 198, 277, 292, 277); // line48
         drawPolyline(g2d, 294, 277, 389, 277); // line49
         drawPolyline(g2d, 197, 397, 197, 409); // line50
-        drawPolyline(g2d, 223, 344, 231, 344); // line51
         drawPolyline(g2d, 293, 397, 293, 409); // line52
-        drawPolyline(g2d, 319, 344, 327, 344); // line53
-        drawPolyline(g2d, 389, 397, 389, 409); // line54
-        drawPolyline(g2d, 415, 344, 423, 344); // line55
-        drawPolyline(g2d, 485, 397, 485, 409); // line56
+        drawPolyline(g2d, 397, 397, 397, 409); // line54
+        drawPolyline(g2d, 545, 397, 545, 409); // line56
         drawPolyline(g2d, 160, 413, 196, 413); // line57
         drawPolyline(g2d, 198, 413, 292, 413); // line58
-        drawPolyline(g2d, 294, 413, 388, 413); // line59
-        drawPolyline(g2d, 390, 413, 485, 413); // line60
+        drawPolyline(g2d, 294, 413, 396, 413); // line59
+        drawPolyline(g2d, 398, 413, 545, 413); // line60
         drawPolyline(g2d, 415, 208, 472, 208); // line61
-        drawPolyline(g2d, 472, 212, 472, 285); // line62
-        drawPolyline(g2d, 472, 289, 596, 289); // line63
-        drawPolyline(g2d, 511, 344, 600, 344); // line64
-        drawPolyline(g2d, 600, 235, 600, 288); // line65
-        drawPolyline(g2d, 600, 290, 600, 340); // line66
+        drawPolyline(g2d, 472, 212, 472, 273); // line62
+        drawPolyline(g2d, 472, 277, 599, 277); // line63
+        drawPolyline(g2d, 223, 344, 248, 344); // line64
+        drawPolyline(g2d, 600, 235, 600, 273); // line65
+        drawPolyline(g2d, 661, 277, 661, 355); // line65-6
+        drawPolyline(g2d, 601, 277, 657, 277); // line66
+        drawPolyline(g2d, 456, 315, 472, 315); // line38-1-9
+        drawPolyline(g2d, 564, 357, 580, 357); // line38-1-7
+        drawPolyline(g2d, 604, 315, 620, 315); // line38-1-9-7
 
         // Layer "Elements"
         fillPolygon(g2d, 14, 392, 25, 399, 3, 399); // arrow1
         g2d.setStroke(STROKE_2_SQUARE_ROUND);
         drawPolygon(g2d, 243, 55, 275, 55, 275, 87, 243, 87); // box2
-        g2d.setStroke(STROKE_4_BUTT_MITER);
-        drawPolyline(g2d, 246, 63, 268, 63, 260, 71, 268, 79, 246, 79); // coil3
-        g2d.setStroke(STROKE_2_SQUARE_ROUND);
         drawPolygon(g2d, 336, 55, 368, 55, 368, 87, 336, 87); // box4
-        g2d.setStroke(STROKE_4_BUTT_MITER);
-        drawPolyline(g2d, 365, 63, 343, 63, 351, 71, 343, 79, 365, 79); // coil5
-        g2d.setStroke(STROKE_2_SQUARE_ROUND);
         drawPolygon(g2d, 507, 55, 539, 55, 539, 87, 507, 87); // box6
-        g2d.setStroke(STROKE_4_BUTT_MITER);
-        drawPolyline(g2d, 510, 63, 532, 63, 524, 71, 532, 79, 510, 79); // coil7
-        g2d.setStroke(STROKE_2_SQUARE_ROUND);
         drawPolygon(g2d, 508, 143, 556, 143, 556, 191, 508, 191); // box8
-        g2d.setStroke(STROKE_4_BUTT_MITER);
+        g2d.setStroke(STROKE_4_BUTT_ROUND);
         drawPolyline(g2d, // coil9
-                511, 151, 549, 151, 533, 167, 549, 183, 511, 183);
+                511, 151, 538, 151, 528, 167, 538, 183, 511, 183);
         fillPolygon(g2d, 678, 220, 685, 231, 678, 242); // arrow10
+        fillPolygon(g2d, 503, 342, 510, 353, 503, 364); // arrow10-9
+        fillPolygon(g2d, 651, 342, 658, 353, 651, 364); // arrow10-9-7
+        fillPolygon(g2d, 250, 333, 257, 344, 250, 355); // arrow10-6
         g2d.setStroke(STROKE_2_SQUARE_ROUND);
         drawPolygon(g2d, 188, 184, 220, 184, 220, 216, 188, 216); // box11
-        g2d.setStroke(STROKE_4_BUTT_MITER);
-        drawPolyline(g2d, // coil12
-                197, 213, 197, 193, 204, 201, 211, 193, 211, 208, 217, 208);
         fillPolygon(g2d, 233, 202, 239, 208, 233, 214); // arrow13
-        g2d.setStroke(STROKE_2_SQUARE_ROUND);
         drawPolygon(g2d, 284, 184, 316, 184, 316, 216, 284, 216); // box14
-        g2d.setStroke(STROKE_4_BUTT_MITER);
-        drawPolyline(g2d, // coil15
-                293, 213, 293, 193, 300, 201, 307, 193, 307, 208, 313, 208);
         fillPolygon(g2d, 329, 202, 335, 208, 329, 214); // arrow16
-        g2d.setStroke(STROKE_2_SQUARE_ROUND);
         drawPolygon(g2d, 380, 184, 412, 184, 412, 216, 380, 216); // box17
-        g2d.setStroke(STROKE_4_BUTT_MITER);
-        drawPolyline(g2d, // coil18
-                389, 213, 389, 193, 396, 201, 403, 193, 403, 208, 409, 208);
-        g2d.setStroke(STROKE_2_SQUARE_ROUND);
         drawPolygon(g2d, 188, 320, 220, 320, 220, 352, 188, 352); // box19
-        g2d.setStroke(STROKE_4_BUTT_MITER);
-        drawPolyline(g2d, // coil20
-                197, 349, 197, 329, 204, 337, 211, 329, 211, 344, 217, 344);
-        fillPolygon(g2d, 233, 338, 239, 344, 233, 350); // arrow21
-        g2d.setStroke(STROKE_2_SQUARE_ROUND);
         drawPolygon(g2d, 284, 320, 316, 320, 316, 352, 284, 352); // box22
-        g2d.setStroke(STROKE_4_BUTT_MITER);
-        drawPolyline(g2d, // coil23
-                293, 349, 293, 329, 300, 337, 307, 329, 307, 344, 313, 344);
-        fillPolygon(g2d, 329, 338, 335, 344, 329, 350); // arrow24
+        drawPolygon(g2d, 388, 320, 420, 320, 420, 352, 388, 352); // box25
+        drawPolygon(g2d, 468, 320, 500, 320, 500, 352, 468, 352); // box28
+        g2d.setStroke(STROKE_4_BUTT_ROUND);
+        drawPolyline(g2d, 319, 344, 344, 344); // line64-7
+        fillPolygon(g2d, 346, 333, 353, 344, 346, 355); // arrow10-6-5
+        g2d.setStroke(STROKE_2_BUTT_ROUND);
+        drawPolyline(g2d, // coil29-3
+                291, 349, 291, 339, 300, 343, 309, 339, 309, 349);
+        drawPolyline(g2d, // coil29-6
+                195, 349, 195, 339, 204, 343, 213, 339, 213, 349);
+        drawPolyline(g2d, // coil29-61
+                195, 213, 195, 203, 204, 207, 213, 203, 213, 213);
+        drawPolyline(g2d, // coil29-7
+                291, 213, 291, 203, 300, 207, 309, 203, 309, 213);
+        drawPolyline(g2d, // coil29-9
+                387, 213, 387, 203, 396, 207, 405, 203, 405, 213);
+        drawPolyline(g2d, // coil29-74
+                365, 80, 343, 80, 352, 71, 343, 62, 365, 62);
+        drawPolyline(g2d, // coil29-74-3
+                510, 62, 532, 62, 523, 71, 532, 80, 510, 80);
+        drawPolyline(g2d, // coil29-74-2
+                246, 62, 268, 62, 259, 71, 268, 80, 246, 80);
+        drawPolyline(g2d, // path1-1
+                391, 344, 397, 344, 404, 340, 404, 348, 410, 344, 417, 344);
         g2d.setStroke(STROKE_2_SQUARE_ROUND);
-        drawPolygon(g2d, 380, 320, 412, 320, 412, 352, 380, 352); // box25
-        g2d.setStroke(STROKE_4_BUTT_MITER);
-        drawPolyline(g2d, // coil26
-                389, 349, 389, 329, 396, 337, 403, 329, 403, 344, 409, 344);
-        fillPolygon(g2d, 425, 338, 431, 344, 425, 350); // arrow27
+        drawPolygon(g2d, 428, 320, 460, 320, 460, 352, 428, 352); // box25-0
+        g2d.setStroke(STROKE_2_BUTT_ROUND);
+        drawPolyline(g2d, // path1-1-4
+                431, 344, 437, 344, 444, 340, 444, 348, 450, 344, 457, 344);
+        drawPolyline(g2d, // path1-1-6
+                471, 344, 477, 344, 484, 340, 484, 348, 490, 344, 497, 344);
         g2d.setStroke(STROKE_2_SQUARE_ROUND);
-        drawPolygon(g2d, 476, 320, 508, 320, 508, 352, 476, 352); // box28
-        g2d.setStroke(STROKE_4_BUTT_MITER);
-        drawPolyline(g2d, // coil29
-                485, 349, 485, 329, 492, 337, 499, 329, 499, 344, 505, 344);
+        drawPolygon(g2d, 536, 320, 568, 320, 568, 352, 536, 352); // box25-7
+        drawPolygon(g2d, 616, 320, 648, 320, 648, 352, 616, 352); // box28-2
+        g2d.setStroke(STROKE_2_BUTT_ROUND);
+        drawPolyline(g2d, // path1-1-7
+                539, 344, 545, 344, 552, 340, 552, 348, 558, 344, 565, 344);
+        g2d.setStroke(STROKE_2_SQUARE_ROUND);
+        drawPolygon(g2d, 576, 320, 608, 320, 608, 352, 576, 352); // box25-0-2
+        g2d.setStroke(STROKE_2_BUTT_ROUND);
+        drawPolyline(g2d, // path1-1-4-2
+                579, 344, 585, 344, 592, 340, 592, 348, 598, 344, 605, 344);
+        drawPolyline(g2d, // path1-1-6-6
+                619, 344, 625, 344, 632, 340, 632, 348, 638, 344, 645, 344);
     }
 }
