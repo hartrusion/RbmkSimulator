@@ -40,6 +40,7 @@ import com.hartrusion.modeling.automated.DummyValve;
 import com.hartrusion.modeling.automated.PhasedValve;
 import com.hartrusion.modeling.automated.PhasedValveControlled;
 import com.hartrusion.modeling.converters.PhasedHeatFluidConverter;
+import com.hartrusion.modeling.general.AbstractElement;
 import com.hartrusion.modeling.heatfluid.HeatClosedFluidTank;
 import com.hartrusion.modeling.heatfluid.HeatEffortSource;
 import com.hartrusion.modeling.heatfluid.HeatFlowSource;
@@ -5573,6 +5574,59 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 coolantSinkNode.getFlow(coolantSink));
         outputValues.setParameterValue("Coolant#OutTemperature",
                 coolantSinkNode.getTemperature() - 273.15);
+        // Flows and outlet temperatures of the coolant consumers for the
+        // coolant mnemonic. The valve between the main and the aux node is
+        // connected from the aux node to the main node, so its flow is
+        // negated to show the supply of the aux node by the main pumps as a
+        // positive value. The subtraction from 0.0 avoids a negative zero for
+        // a closed valve, which would be displayed as "-0". LLM code
+        // generated with Claude Opus 5.5.
+        outputValues.setParameterValue("Coolant#AuxPumpFlow",
+                coolantAuxPump.getDischargeValve().getFlow());
+        double coolantMainPumpsFlow = 0.0;
+        for (ThermalHeatFluidPumpSimple pump : coolantMainPumps) {
+            coolantMainPumpsFlow += pump.getDischargeValve().getFlow();
+        }
+        outputValues.setParameterValue("Coolant#MainPumpsFlow",
+                coolantMainPumpsFlow);
+        outputValues.setParameterValue("Coolant#MainToAuxFlow",
+                0.0 - coolantMainToAux.getValveElement().getFlow());
+        outputValues.setParameterValue("CircCoolant#CondenserFlow",
+                condenserCoolantCollector.getFlow());
+        for (int idx = 0; idx < 2; idx++) {
+            outputValues.setParameterValue(
+                    "AuxCond" + (idx + 1) + "#CoolantFlow",
+                    auxCondCoolantValve[idx].getValveElement().getFlow());
+            outputValues.setParameterValue(
+                    "AuxCond" + (idx + 1) + "#CoolantOutTemp",
+                    auxCondensers[idx].getHeatNode(
+                            PhasedCondenserNoMass.SECONDARY_OUT)
+                            .getTemperature() - 273.15);
+            outputValues.setParameterValue(
+                    "Bubbler" + (idx + 1) + "#SprinklerCoolantFlow",
+                    bubblerSprinklerCoolerValve[idx].getValveElement()
+                            .getFlow());
+            outputValues.setParameterValue(
+                    "Bubbler" + (idx + 1) + "#SprinklerCoolantOutTemp",
+                    getCoolerOutTemperature(
+                            bubblerSprinklerCooler[idx].getSecondarySide()));
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#DrainCoolerCoolantFlow",
+                    eccsDrainCoolerValve[idx].getValveElement().getFlow());
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#DrainCoolerCoolantOutTemp",
+                    getCoolerOutTemperature(
+                            eccsDrainCooler[idx].getSecondarySide()));
+        }
+        for (int idx = 0; idx < 3; idx++) {
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#PspCoolantFlow",
+                    eccsPspCoolantValve[idx].getValveElement().getFlow());
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#PspCoolantOutTemp",
+                    getCoolerOutTemperature(
+                            eccsPspCooler[idx].getSecondarySide()));
+        }
         for (int idx = 0; idx < 2; idx++) {
             // -20 cm = 0 kg, 0 cm = 10.000 kg - as with RxModel
             outputValues.setParameterValue("Loop" + (idx + 1) + "#DrumLevel",
@@ -6448,6 +6502,34 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // loading. Alarms will be cleared and as those alarm value monitors 
         // work on monitoring changes only, they need to be triggered here.
         alarmUpdater.clearAlarmUpdaters();
+    }
+
+    /**
+     * Returns the temperature of the coolant that leaves a cooler into the
+     * common sink node of the coolant system. The sprinkler coolers, the
+     * coolers of the PSP pumps and the drum drain coolers have no outlet node
+     * of their own, so that the temperature of the sink node would be the
+     * mixed temperature of all consumers. The node holds the temperature of
+     * the flow from each connected element, which is the outlet temperature of
+     * that cooler. Without a flow through the cooler, the node has no
+     * temperature for it, and the temperature of the coolant origin is
+     * returned instead, because the standing water takes the temperature of
+     * the coolant supply. Called from run to set the output values of the
+     * coolant mnemonic.
+     *
+     * LLM code generated with Claude Opus 5.5
+     *
+     * @param coolerSecondarySide secondary side of the cooler, which is the
+     * element that is connected to the sink node
+     * @return outlet temperature in °C
+     */
+    private double getCoolerOutTemperature(AbstractElement coolerSecondarySide) {
+        if (coolantSinkNode.temperatureUpdated(coolerSecondarySide)
+                && !coolantSinkNode.noTemperature(coolerSecondarySide)) {
+            return coolantSinkNode.getTemperature(coolerSecondarySide)
+                    - 273.15;
+        }
+        return coolantOriginNode.getTemperature() - 273.15;
     }
 
     public void registerReactor(ReactorCore core) {
