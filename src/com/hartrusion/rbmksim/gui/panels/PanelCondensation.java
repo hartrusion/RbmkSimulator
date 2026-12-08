@@ -157,8 +157,8 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelCaptionPump26 = new javax.swing.JLabel();
         jLabelCaptionPump17 = new javax.swing.JLabel();
         jLabelBypass4 = new javax.swing.JLabel();
-        jButtonEjectorBypassClose1 = new javax.swing.JButton();
-        jButtonEjectorBypassOpen1 = new javax.swing.JButton();
+        jButtonBoostBypassClose = new javax.swing.JButton();
+        jButtonBoostBypassOpen = new javax.swing.JButton();
         jLabelBypass5 = new javax.swing.JLabel();
         jButtonRecirculationClose = new javax.swing.JButton();
         jButtonRecirculationOpen = new javax.swing.JButton();
@@ -859,25 +859,25 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass4.setPreferredSize(new java.awt.Dimension(52, 14));
         add(jLabelBypass4, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 296, 52, 14));
 
-        jButtonEjectorBypassClose1.setText("C");
-        jButtonEjectorBypassClose1.setToolTipText("Main Ejector Bypass");
-        jButtonEjectorBypassClose1.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        jButtonEjectorBypassClose1.addActionListener(new java.awt.event.ActionListener() {
+        jButtonBoostBypassClose.setText("C");
+        jButtonBoostBypassClose.setToolTipText("Main Ejector Bypass");
+        jButtonBoostBypassClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        jButtonBoostBypassClose.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButtonEjectorBypassClose1ActionPerformed(evt);
+                jButtonBoostBypassCloseActionPerformed(evt);
             }
         });
-        add(jButtonEjectorBypassClose1, new org.netbeans.lib.awtextra.AbsoluteConstraints(322, 310, 20, 20));
+        add(jButtonBoostBypassClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(322, 310, 20, 20));
 
-        jButtonEjectorBypassOpen1.setText("O");
-        jButtonEjectorBypassOpen1.setToolTipText("Main Ejector Bypass");
-        jButtonEjectorBypassOpen1.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        jButtonEjectorBypassOpen1.addActionListener(new java.awt.event.ActionListener() {
+        jButtonBoostBypassOpen.setText("O");
+        jButtonBoostBypassOpen.setToolTipText("Main Ejector Bypass");
+        jButtonBoostBypassOpen.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        jButtonBoostBypassOpen.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButtonEjectorBypassOpen1ActionPerformed(evt);
+                jButtonBoostBypassOpenActionPerformed(evt);
             }
         });
-        add(jButtonEjectorBypassOpen1, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 310, 20, 20));
+        add(jButtonBoostBypassOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 310, 20, 20));
 
         jLabelBypass5.setFont(jLabelBypass5.getFont().deriveFont(jLabelBypass5.getFont().getSize()-2f));
         jLabelBypass5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -1052,13 +1052,13 @@ public class PanelCondensation extends AbstractPanelWidget {
         controller.userAction(new ActionCommand("EjectorMain3#CondensateValve", false));
     }//GEN-LAST:event_jButtonEjector3CondensateCloseActionPerformed
 
-    private void jButtonEjectorBypassClose1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEjectorBypassClose1ActionPerformed
+    private void jButtonBoostBypassCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonBoostBypassCloseActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonEjectorBypassClose1ActionPerformed
+    }//GEN-LAST:event_jButtonBoostBypassCloseActionPerformed
 
-    private void jButtonEjectorBypassOpen1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEjectorBypassOpen1ActionPerformed
+    private void jButtonBoostBypassOpenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonBoostBypassOpenActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonEjectorBypassOpen1ActionPerformed
+    }//GEN-LAST:event_jButtonBoostBypassOpenActionPerformed
 
     private void jButtonRecirculationCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRecirculationCloseActionPerformed
         // TODO add your handling code here:
@@ -1081,6 +1081,8 @@ public class PanelCondensation extends AbstractPanelWidget {
     private com.hartrusion.rbmksim.gui.elements.IntegralSwitch integralSwitch3;
     private com.hartrusion.rbmksim.gui.elements.IntegralSwitch integralSwitch4;
     private com.hartrusion.rbmksim.gui.elements.IntegralSwitch integralSwitch5;
+    private javax.swing.JButton jButtonBoostBypassClose;
+    private javax.swing.JButton jButtonBoostBypassOpen;
     private javax.swing.JButton jButtonColdCondensateDrainClose;
     private javax.swing.JButton jButtonColdCondensateDrainOpen;
     private javax.swing.JButton jButtonColdCondensateFillClose;
@@ -1110,9 +1112,7 @@ public class PanelCondensation extends AbstractPanelWidget {
     private javax.swing.JButton jButtonEjector3SuctionClose;
     private javax.swing.JButton jButtonEjector3SuctionOpen;
     private javax.swing.JButton jButtonEjectorBypassClose;
-    private javax.swing.JButton jButtonEjectorBypassClose1;
     private javax.swing.JButton jButtonEjectorBypassOpen;
-    private javax.swing.JButton jButtonEjectorBypassOpen1;
     private javax.swing.JButton jButtonEjectorTurbineTapClose;
     private javax.swing.JButton jButtonEjectorTurbineTapOpen;
     private javax.swing.JButton jButtonRecirculationClose;
