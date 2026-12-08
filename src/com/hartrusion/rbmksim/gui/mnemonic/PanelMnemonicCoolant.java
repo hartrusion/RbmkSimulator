@@ -124,7 +124,7 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelDrumDrain = new javax.swing.JLabel();
         mnemonicBackground = new com.hartrusion.rbmksim.gui.mnemonic.MnemonicCoolantBackground();
 
-        setMaximumSize(new java.awt.Dimension(600, 424));
+        setMaximumSize(new java.awt.Dimension(692, 424));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         add(valveAuxPumpDischarge, new org.netbeans.lib.awtextra.AbsoluteConstraints(69, 54, -1, -1));
         add(valveMainPump1Discharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(69, 142, -1, -1));
@@ -136,29 +136,29 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         add(valveMainToAux, new org.netbeans.lib.awtextra.AbsoluteConstraints(115, 80, -1, -1));
 
         add(valveAftercooler, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 54, -1, -1));
-        add(valveAuxCond1, new org.netbeans.lib.awtextra.AbsoluteConstraints(375, 54, -1, -1));
-        add(valveAuxCond2, new org.netbeans.lib.awtextra.AbsoluteConstraints(436, 54, -1, -1));
+        add(valveAuxCond1, new org.netbeans.lib.awtextra.AbsoluteConstraints(371, 54, -1, -1));
+        add(valveAuxCond2, new org.netbeans.lib.awtextra.AbsoluteConstraints(464, 54, -1, -1));
 
         valvePsp1.setVertical(true);
         add(valvePsp1, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 219, -1, -1));
 
         valvePsp2.setVertical(true);
-        add(valvePsp2, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 219, -1, -1));
+        add(valvePsp2, new org.netbeans.lib.awtextra.AbsoluteConstraints(284, 219, -1, -1));
 
         valvePsp3.setVertical(true);
-        add(valvePsp3, new org.netbeans.lib.awtextra.AbsoluteConstraints(332, 219, -1, -1));
+        add(valvePsp3, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 219, -1, -1));
 
         valveSprinkler1.setVertical(true);
         add(valveSprinkler1, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 355, -1, -1));
 
         valveSprinkler2.setVertical(true);
-        add(valveSprinkler2, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 355, -1, -1));
+        add(valveSprinkler2, new org.netbeans.lib.awtextra.AbsoluteConstraints(284, 355, -1, -1));
 
         valveDrumDrain1.setVertical(true);
-        add(valveDrumDrain1, new org.netbeans.lib.awtextra.AbsoluteConstraints(332, 355, -1, -1));
+        add(valveDrumDrain1, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 355, -1, -1));
 
         valveDrumDrain2.setVertical(true);
-        add(valveDrumDrain2, new org.netbeans.lib.awtextra.AbsoluteConstraints(404, 355, -1, -1));
+        add(valveDrumDrain2, new org.netbeans.lib.awtextra.AbsoluteConstraints(476, 355, -1, -1));
 
         add(pumpAux, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 32, -1, -1));
         add(pumpMain1, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 120, -1, -1));
@@ -172,7 +172,7 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingAuxPumpFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingAuxPumpFlow.setText("____ kg/s");
         jLabelReadingAuxPumpFlow.setOpaque(true);
-        add(jLabelReadingAuxPumpFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(57, 74, 56, 16));
+        add(jLabelReadingAuxPumpFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(49, 74, 64, 16));
 
         jLabelReadingMainToAuxFlow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingMainToAuxFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -180,15 +180,15 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingMainToAuxFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingMainToAuxFlow.setText("____ kg/s");
         jLabelReadingMainToAuxFlow.setOpaque(true);
-        add(jLabelReadingMainToAuxFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(137, 92, 56, 16));
+        add(jLabelReadingMainToAuxFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(137, 92, 64, 16));
 
         jLabelReadingMainPumpsFlow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingMainPumpsFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
         jLabelReadingMainPumpsFlow.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingMainPumpsFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingMainPumpsFlow.setText("______ kg/s");
+        jLabelReadingMainPumpsFlow.setText("___._ t/s");
         jLabelReadingMainPumpsFlow.setOpaque(true);
-        add(jLabelReadingMainPumpsFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 320, 68, 16));
+        add(jLabelReadingMainPumpsFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 320, 64, 16));
 
         jLabelReadingAftercoolerFlow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingAftercoolerFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -196,7 +196,7 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingAftercoolerFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingAftercoolerFlow.setText("____ kg/s");
         jLabelReadingAftercoolerFlow.setOpaque(true);
-        add(jLabelReadingAftercoolerFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(192, 36, 56, 16));
+        add(jLabelReadingAftercoolerFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 36, 64, 16));
 
         jLabelReadingAftercoolerTemp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingAftercoolerTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -204,7 +204,7 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingAftercoolerTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingAftercoolerTemp.setText("__._ °C");
         jLabelReadingAftercoolerTemp.setOpaque(true);
-        add(jLabelReadingAftercoolerTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 87, 44, 16));
+        add(jLabelReadingAftercoolerTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 89, 64, 16));
 
         jLabelReadingAuxCond1Flow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingAuxCond1Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -212,7 +212,7 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingAuxCond1Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingAuxCond1Flow.setText("____ kg/s");
         jLabelReadingAuxCond1Flow.setOpaque(true);
-        add(jLabelReadingAuxCond1Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(365, 36, 56, 16));
+        add(jLabelReadingAuxCond1Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(359, 36, 64, 16));
 
         jLabelReadingAuxCond1Temp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingAuxCond1Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -220,7 +220,7 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingAuxCond1Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingAuxCond1Temp.setText("__._ °C");
         jLabelReadingAuxCond1Temp.setOpaque(true);
-        add(jLabelReadingAuxCond1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(376, 87, 44, 16));
+        add(jLabelReadingAuxCond1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 89, 64, 16));
 
         jLabelReadingAuxCond2Flow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingAuxCond2Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -228,7 +228,7 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingAuxCond2Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingAuxCond2Flow.setText("____ kg/s");
         jLabelReadingAuxCond2Flow.setOpaque(true);
-        add(jLabelReadingAuxCond2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(429, 36, 56, 16));
+        add(jLabelReadingAuxCond2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(452, 36, 64, 16));
 
         jLabelReadingAuxCond2Temp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingAuxCond2Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -236,15 +236,15 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingAuxCond2Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingAuxCond2Temp.setText("__._ °C");
         jLabelReadingAuxCond2Temp.setOpaque(true);
-        add(jLabelReadingAuxCond2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(431, 87, 44, 16));
+        add(jLabelReadingAuxCond2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 89, 64, 16));
 
         jLabelReadingCondenserFlow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingCondenserFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
         jLabelReadingCondenserFlow.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingCondenserFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingCondenserFlow.setText("______ kg/s");
+        jLabelReadingCondenserFlow.setText("___._ t/s");
         jLabelReadingCondenserFlow.setOpaque(true);
-        add(jLabelReadingCondenserFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(352, 157, 68, 16));
+        add(jLabelReadingCondenserFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 157, 64, 16));
 
         jLabelReadingCondenserTemp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingCondenserTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -252,15 +252,15 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingCondenserTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingCondenserTemp.setText("__._ °C");
         jLabelReadingCondenserTemp.setOpaque(true);
-        add(jLabelReadingCondenserTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(376, 177, 44, 16));
+        add(jLabelReadingCondenserTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 177, 64, 16));
 
         jLabelReadingTotalFlow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingTotalFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
         jLabelReadingTotalFlow.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingTotalFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingTotalFlow.setText("______ kg/s");
+        jLabelReadingTotalFlow.setText("___._ t/s");
         jLabelReadingTotalFlow.setOpaque(true);
-        add(jLabelReadingTotalFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 203, 68, 16));
+        add(jLabelReadingTotalFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(606, 203, 64, 16));
 
         jLabelReadingTotalTemp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingTotalTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -268,15 +268,15 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingTotalTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingTotalTemp.setText("__._ °C");
         jLabelReadingTotalTemp.setOpaque(true);
-        add(jLabelReadingTotalTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 243, 44, 16));
+        add(jLabelReadingTotalTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(606, 243, 64, 16));
 
         jLabelReadingPsp1Flow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingPsp1Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
         jLabelReadingPsp1Flow.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingPsp1Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingPsp1Flow.setText("___ kg/s");
+        jLabelReadingPsp1Flow.setText("____ kg/s");
         jLabelReadingPsp1Flow.setOpaque(true);
-        add(jLabelReadingPsp1Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(208, 220, 48, 16));
+        add(jLabelReadingPsp1Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(208, 220, 64, 16));
 
         jLabelReadingPsp1Temp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingPsp1Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -284,15 +284,15 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingPsp1Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingPsp1Temp.setText("__._ °C");
         jLabelReadingPsp1Temp.setOpaque(true);
-        add(jLabelReadingPsp1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(208, 240, 44, 16));
+        add(jLabelReadingPsp1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(208, 240, 64, 16));
 
         jLabelReadingPsp2Flow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingPsp2Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
         jLabelReadingPsp2Flow.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingPsp2Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingPsp2Flow.setText("___ kg/s");
+        jLabelReadingPsp2Flow.setText("____ kg/s");
         jLabelReadingPsp2Flow.setOpaque(true);
-        add(jLabelReadingPsp2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 220, 48, 16));
+        add(jLabelReadingPsp2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(304, 220, 64, 16));
 
         jLabelReadingPsp2Temp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingPsp2Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -300,15 +300,15 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingPsp2Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingPsp2Temp.setText("__._ °C");
         jLabelReadingPsp2Temp.setOpaque(true);
-        add(jLabelReadingPsp2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 240, 44, 16));
+        add(jLabelReadingPsp2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(304, 240, 64, 16));
 
         jLabelReadingPsp3Flow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingPsp3Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
         jLabelReadingPsp3Flow.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingPsp3Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingPsp3Flow.setText("___ kg/s");
+        jLabelReadingPsp3Flow.setText("____ kg/s");
         jLabelReadingPsp3Flow.setOpaque(true);
-        add(jLabelReadingPsp3Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(352, 220, 48, 16));
+        add(jLabelReadingPsp3Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 220, 64, 16));
 
         jLabelReadingPsp3Temp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingPsp3Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -316,15 +316,15 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingPsp3Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingPsp3Temp.setText("__._ °C");
         jLabelReadingPsp3Temp.setOpaque(true);
-        add(jLabelReadingPsp3Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(352, 240, 44, 16));
+        add(jLabelReadingPsp3Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 240, 64, 16));
 
         jLabelReadingSprinkler1Flow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingSprinkler1Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
         jLabelReadingSprinkler1Flow.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingSprinkler1Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingSprinkler1Flow.setText("___ kg/s");
+        jLabelReadingSprinkler1Flow.setText("____ kg/s");
         jLabelReadingSprinkler1Flow.setOpaque(true);
-        add(jLabelReadingSprinkler1Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(208, 356, 48, 16));
+        add(jLabelReadingSprinkler1Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(208, 356, 64, 16));
 
         jLabelReadingSprinkler1Temp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingSprinkler1Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -332,15 +332,15 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingSprinkler1Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingSprinkler1Temp.setText("__._ °C");
         jLabelReadingSprinkler1Temp.setOpaque(true);
-        add(jLabelReadingSprinkler1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(208, 376, 44, 16));
+        add(jLabelReadingSprinkler1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(208, 376, 64, 16));
 
         jLabelReadingSprinkler2Flow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingSprinkler2Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
         jLabelReadingSprinkler2Flow.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingSprinkler2Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingSprinkler2Flow.setText("___ kg/s");
+        jLabelReadingSprinkler2Flow.setText("____ kg/s");
         jLabelReadingSprinkler2Flow.setOpaque(true);
-        add(jLabelReadingSprinkler2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 356, 48, 16));
+        add(jLabelReadingSprinkler2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(304, 356, 64, 16));
 
         jLabelReadingSprinkler2Temp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingSprinkler2Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -348,15 +348,15 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingSprinkler2Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingSprinkler2Temp.setText("__._ °C");
         jLabelReadingSprinkler2Temp.setOpaque(true);
-        add(jLabelReadingSprinkler2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 376, 44, 16));
+        add(jLabelReadingSprinkler2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(304, 376, 64, 16));
 
         jLabelReadingDrumDrain1Flow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingDrumDrain1Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
         jLabelReadingDrumDrain1Flow.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingDrumDrain1Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingDrumDrain1Flow.setText("___ kg/s");
+        jLabelReadingDrumDrain1Flow.setText("____ kg/s");
         jLabelReadingDrumDrain1Flow.setOpaque(true);
-        add(jLabelReadingDrumDrain1Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(352, 356, 48, 16));
+        add(jLabelReadingDrumDrain1Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 356, 64, 16));
 
         jLabelReadingDrumDrain1Temp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingDrumDrain1Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -364,15 +364,15 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDrumDrain1Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDrumDrain1Temp.setText("__._ °C");
         jLabelReadingDrumDrain1Temp.setOpaque(true);
-        add(jLabelReadingDrumDrain1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(352, 376, 44, 16));
+        add(jLabelReadingDrumDrain1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 376, 64, 16));
 
         jLabelReadingDrumDrain2Flow.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingDrumDrain2Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
         jLabelReadingDrumDrain2Flow.setForeground(new java.awt.Color(231, 255, 166));
         jLabelReadingDrumDrain2Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelReadingDrumDrain2Flow.setText("___ kg/s");
+        jLabelReadingDrumDrain2Flow.setText("____ kg/s");
         jLabelReadingDrumDrain2Flow.setOpaque(true);
-        add(jLabelReadingDrumDrain2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(424, 356, 48, 16));
+        add(jLabelReadingDrumDrain2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(496, 356, 64, 16));
 
         jLabelReadingDrumDrain2Temp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingDrumDrain2Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -380,7 +380,7 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDrumDrain2Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDrumDrain2Temp.setText("__._ °C");
         jLabelReadingDrumDrain2Temp.setOpaque(true);
-        add(jLabelReadingDrumDrain2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(424, 376, 44, 16));
+        add(jLabelReadingDrumDrain2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(496, 376, 64, 16));
 
         jLabelAuxPump.setFont(jLabelAuxPump.getFont().deriveFont(jLabelAuxPump.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelAuxPump.getFont().getSize()-3));
         jLabelAuxPump.setForeground(new java.awt.Color(14, 222, 194));
@@ -398,31 +398,31 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelAftercooler.setForeground(new java.awt.Color(14, 222, 194));
         jLabelAftercooler.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabelAftercooler.setText("Aftercooler");
-        add(jLabelAftercooler, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 38, 60, -1));
+        add(jLabelAftercooler, new org.netbeans.lib.awtextra.AbsoluteConstraints(256, 38, 60, -1));
 
         jLabelAuxCond1.setFont(jLabelAuxCond1.getFont().deriveFont(jLabelAuxCond1.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelAuxCond1.getFont().getSize()-3));
         jLabelAuxCond1.setForeground(new java.awt.Color(14, 222, 194));
         jLabelAuxCond1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelAuxCond1.setText("Aux 1");
-        add(jLabelAuxCond1, new org.netbeans.lib.awtextra.AbsoluteConstraints(336, 38, 28, -1));
+        add(jLabelAuxCond1, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 38, 28, -1));
 
         jLabelAuxCond2.setFont(jLabelAuxCond2.getFont().deriveFont(jLabelAuxCond2.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelAuxCond2.getFont().getSize()-3));
         jLabelAuxCond2.setForeground(new java.awt.Color(14, 222, 194));
         jLabelAuxCond2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelAuxCond2.setText("Aux 2");
-        add(jLabelAuxCond2, new org.netbeans.lib.awtextra.AbsoluteConstraints(486, 38, 28, -1));
+        add(jLabelAuxCond2, new org.netbeans.lib.awtextra.AbsoluteConstraints(518, 38, 28, -1));
 
         jLabelCondenser.setFont(jLabelCondenser.getFont().deriveFont(jLabelCondenser.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelCondenser.getFont().getSize()-3));
         jLabelCondenser.setForeground(new java.awt.Color(14, 222, 194));
         jLabelCondenser.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCondenser.setText("Condenser");
-        add(jLabelCondenser, new org.netbeans.lib.awtextra.AbsoluteConstraints(438, 128, 60, -1));
+        add(jLabelCondenser, new org.netbeans.lib.awtextra.AbsoluteConstraints(502, 128, 60, -1));
 
         jLabelHotwell.setFont(jLabelHotwell.getFont().deriveFont(jLabelHotwell.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelHotwell.getFont().getSize()-3));
         jLabelHotwell.setForeground(new java.awt.Color(14, 222, 194));
         jLabelHotwell.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelHotwell.setText("Hotwell");
-        add(jLabelHotwell, new org.netbeans.lib.awtextra.AbsoluteConstraints(438, 194, 60, -1));
+        add(jLabelHotwell, new org.netbeans.lib.awtextra.AbsoluteConstraints(502, 194, 60, -1));
 
         jLabelPsp.setFont(jLabelPsp.getFont().deriveFont(jLabelPsp.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelPsp.getFont().getSize()-3));
         jLabelPsp.setForeground(new java.awt.Color(14, 222, 194));
@@ -434,13 +434,13 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelSprinkler.setForeground(new java.awt.Color(14, 222, 194));
         jLabelSprinkler.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelSprinkler.setText("Sprinkler");
-        add(jLabelSprinkler, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 304, 104, -1));
+        add(jLabelSprinkler, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 304, 128, -1));
 
         jLabelDrumDrain.setFont(jLabelDrumDrain.getFont().deriveFont(jLabelDrumDrain.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelDrumDrain.getFont().getSize()-3));
         jLabelDrumDrain.setForeground(new java.awt.Color(14, 222, 194));
         jLabelDrumDrain.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelDrumDrain.setText("Drum Drain");
-        add(jLabelDrumDrain, new org.netbeans.lib.awtextra.AbsoluteConstraints(332, 304, 104, -1));
+        add(jLabelDrumDrain, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 304, 128, -1));
 
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
@@ -605,7 +605,7 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
                         String.format("%.0f", newValue) + " kg/s");
             case "Coolant#MainPumpsFlow" ->
                 jLabelReadingMainPumpsFlow.setText(
-                        String.format("%.0f", newValue) + " kg/s");
+                        String.format("%.1f", newValue / 1000.0) + " t/s");
             case "Blowdown#CoolantOutFlow" ->
                 jLabelReadingAftercoolerFlow.setText(
                         String.format("%.0f", newValue) + " kg/s");
@@ -626,13 +626,13 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
                         String.format("%.1f", newValue) + " °C");
             case "CircCoolant#CondenserFlow" ->
                 jLabelReadingCondenserFlow.setText(
-                        String.format("%.0f", newValue) + " kg/s");
+                        String.format("%.1f", newValue / 1000.0) + " t/s");
             case "CircCoolant#CondensorOutTemp" ->
                 jLabelReadingCondenserTemp.setText(
                         String.format("%.1f", newValue) + " °C");
             case "Coolant#TotalFlow" ->
                 jLabelReadingTotalFlow.setText(
-                        String.format("%.0f", newValue) + " kg/s");
+                        String.format("%.1f", newValue / 1000.0) + " t/s");
             case "Coolant#OutTemperature" ->
                 jLabelReadingTotalTemp.setText(
                         String.format("%.1f", newValue) + " °C");
