@@ -134,7 +134,6 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
 
         valveMainToAux.setVertical(true);
         add(valveMainToAux, new org.netbeans.lib.awtextra.AbsoluteConstraints(115, 80, -1, -1));
-
         add(valveAftercooler, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 54, -1, -1));
         add(valveAuxCond1, new org.netbeans.lib.awtextra.AbsoluteConstraints(371, 54, -1, -1));
         add(valveAuxCond2, new org.netbeans.lib.awtextra.AbsoluteConstraints(464, 54, -1, -1));
@@ -159,7 +158,6 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
 
         valveDrumDrain2.setVertical(true);
         add(valveDrumDrain2, new org.netbeans.lib.awtextra.AbsoluteConstraints(476, 355, -1, -1));
-
         add(pumpAux, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 32, -1, -1));
         add(pumpMain1, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 120, -1, -1));
         add(pumpMain2, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 168, -1, -1));
@@ -416,32 +414,31 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelCondenser.setForeground(new java.awt.Color(14, 222, 194));
         jLabelCondenser.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCondenser.setText("Condenser");
-        add(jLabelCondenser, new org.netbeans.lib.awtextra.AbsoluteConstraints(502, 128, 60, -1));
+        add(jLabelCondenser, new org.netbeans.lib.awtextra.AbsoluteConstraints(502, 124, 60, -1));
 
         jLabelHotwell.setFont(jLabelHotwell.getFont().deriveFont(jLabelHotwell.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelHotwell.getFont().getSize()-3));
         jLabelHotwell.setForeground(new java.awt.Color(14, 222, 194));
         jLabelHotwell.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelHotwell.setText("Hotwell");
-        add(jLabelHotwell, new org.netbeans.lib.awtextra.AbsoluteConstraints(502, 194, 60, -1));
+        jLabelHotwell.setText("ECCS System");
+        add(jLabelHotwell, new org.netbeans.lib.awtextra.AbsoluteConstraints(284, 286, 134, -1));
 
         jLabelPsp.setFont(jLabelPsp.getFont().deriveFont(jLabelPsp.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelPsp.getFont().getSize()-3));
         jLabelPsp.setForeground(new java.awt.Color(14, 222, 194));
-        jLabelPsp.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabelPsp.setText("Suppression Pool Pumps");
-        add(jLabelPsp, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 168, 140, -1));
+        jLabelPsp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelPsp.setText("Pressure Suppression Pool Pumps");
+        add(jLabelPsp, new org.netbeans.lib.awtextra.AbsoluteConstraints(208, 166, 184, -1));
 
         jLabelSprinkler.setFont(jLabelSprinkler.getFont().deriveFont(jLabelSprinkler.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelSprinkler.getFont().getSize()-3));
         jLabelSprinkler.setForeground(new java.awt.Color(14, 222, 194));
         jLabelSprinkler.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelSprinkler.setText("Sprinkler");
-        add(jLabelSprinkler, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 304, 128, -1));
+        jLabelSprinkler.setText("Sprinkler Cooler");
+        add(jLabelSprinkler, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 302, 128, -1));
 
         jLabelDrumDrain.setFont(jLabelDrumDrain.getFont().deriveFont(jLabelDrumDrain.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelDrumDrain.getFont().getSize()-3));
         jLabelDrumDrain.setForeground(new java.awt.Color(14, 222, 194));
         jLabelDrumDrain.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelDrumDrain.setText("Drum Drain");
-        add(jLabelDrumDrain, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 304, 128, -1));
-
+        add(jLabelDrumDrain, new org.netbeans.lib.awtextra.AbsoluteConstraints(382, 302, 128, -1));
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
