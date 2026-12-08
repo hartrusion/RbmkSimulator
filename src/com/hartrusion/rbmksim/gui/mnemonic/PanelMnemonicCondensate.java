@@ -436,6 +436,8 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
 
             case "EjectorMain#Bypass_Pos" ->
                 valveEjectorBypass.setActive(evt.getNewValue() != ValveState.CLOSED);
+            case "Condensation#BoosterBypass_Pos" ->
+                valveBoosterBypass.setActive(evt.getNewValue() != ValveState.CLOSED);
             case "EjectorMain1#SuctionValve_Pos" ->
                 valveEjector1Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
             case "EjectorMain2#SuctionValve_Pos" ->

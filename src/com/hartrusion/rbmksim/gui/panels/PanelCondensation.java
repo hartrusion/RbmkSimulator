@@ -860,7 +860,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         add(jLabelBypass4, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 296, 52, 14));
 
         jButtonBoostBypassClose.setText("C");
-        jButtonBoostBypassClose.setToolTipText("Main Ejector Bypass");
+        jButtonBoostBypassClose.setToolTipText("Booster Pump Bypass");
         jButtonBoostBypassClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonBoostBypassClose.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -870,7 +870,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         add(jButtonBoostBypassClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(322, 310, 20, 20));
 
         jButtonBoostBypassOpen.setText("O");
-        jButtonBoostBypassOpen.setToolTipText("Main Ejector Bypass");
+        jButtonBoostBypassOpen.setToolTipText("Booster Pump Bypass");
         jButtonBoostBypassOpen.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonBoostBypassOpen.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -889,7 +889,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         add(jLabelBypass5, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 230, 52, 14));
 
         jButtonRecirculationClose.setText("C");
-        jButtonRecirculationClose.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
+        jButtonRecirculationClose.setToolTipText("Condensate Pump Minimum Flow Valve");
         jButtonRecirculationClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonRecirculationClose.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -899,7 +899,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         add(jButtonRecirculationClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(322, 256, 20, 20));
 
         jButtonRecirculationOpen.setText("O");
-        jButtonRecirculationOpen.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
+        jButtonRecirculationOpen.setToolTipText("Condensate Pump Minimum Flow Valve");
         jButtonRecirculationOpen.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonRecirculationOpen.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1053,19 +1053,19 @@ public class PanelCondensation extends AbstractPanelWidget {
     }//GEN-LAST:event_jButtonEjector3CondensateCloseActionPerformed
 
     private void jButtonBoostBypassCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonBoostBypassCloseActionPerformed
-        // TODO add your handling code here:
+        controller.userAction(new ActionCommand("Condensation#BoosterBypass", false));
     }//GEN-LAST:event_jButtonBoostBypassCloseActionPerformed
 
     private void jButtonBoostBypassOpenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonBoostBypassOpenActionPerformed
-        // TODO add your handling code here:
+        controller.userAction(new ActionCommand("Condensation#BoosterBypass", true));
     }//GEN-LAST:event_jButtonBoostBypassOpenActionPerformed
 
     private void jButtonRecirculationCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRecirculationCloseActionPerformed
-        // TODO add your handling code here:
+        controller.userAction(new ActionCommand("Condensation#MinFlowValve", false));
     }//GEN-LAST:event_jButtonRecirculationCloseActionPerformed
 
     private void jButtonRecirculationOpenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRecirculationOpenActionPerformed
-        // TODO add your handling code here:
+        controller.userAction(new ActionCommand("Condensation#MinFlowValve", true));
     }//GEN-LAST:event_jButtonRecirculationOpenActionPerformed
 
 
@@ -1218,6 +1218,12 @@ public class PanelCondensation extends AbstractPanelWidget {
             case "EjectorMain#Bypass_Pos" ->
                 setValveButtons(jButtonEjectorBypassClose,
                         jButtonEjectorBypassOpen, evt.getNewValue());
+            case "Condensation#BoosterBypass_Pos" ->
+                setValveButtons(jButtonBoostBypassClose,
+                        jButtonBoostBypassOpen, evt.getNewValue());
+            case "Condensation#MinFlowValve_Pos" ->
+                setValveButtons(jButtonRecirculationClose,
+                        jButtonRecirculationOpen, evt.getNewValue());
             case "Turbine4#LowPressureTapValve_Pos" ->
                 setValveButtons(jButtonEjectorTurbineTapClose,
                         jButtonEjectorTurbineTapOpen, evt.getNewValue());

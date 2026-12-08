@@ -613,7 +613,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         add(jLabelFeedRecirc1, new org.netbeans.lib.awtextra.AbsoluteConstraints(228, 218, 52, 14));
 
         jButtonRecirc1Close.setText("C");
-        jButtonRecirc1Close.setToolTipText("");
+        jButtonRecirc1Close.setToolTipText("Feed Pumps 1.x Minimum Flow Valve");
         jButtonRecirc1Close.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonRecirc1Close.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -623,7 +623,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         add(jButtonRecirc1Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 232, 20, 20));
 
         jButtonRecirc1Open.setText("O");
-        jButtonRecirc1Open.setToolTipText("");
+        jButtonRecirc1Open.setToolTipText("Feed Pumps 1.x Minimum Flow Valve");
         jButtonRecirc1Open.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonRecirc1Open.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -641,7 +641,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         add(jLabelRecirc2, new org.netbeans.lib.awtextra.AbsoluteConstraints(298, 218, 52, 14));
 
         jButtonRecirc2Close.setText("C");
-        jButtonRecirc2Close.setToolTipText("");
+        jButtonRecirc2Close.setToolTipText("Feed Pumps 2.x Minimum Flow Valve");
         jButtonRecirc2Close.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonRecirc2Close.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -651,7 +651,7 @@ public class PanelFeedwater extends AbstractPanelWidget
         add(jButtonRecirc2Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 232, 20, 20));
 
         jButtonRecirc2Open.setText("O");
-        jButtonRecirc2Open.setToolTipText("");
+        jButtonRecirc2Open.setToolTipText("Feed Pumps 2.x Minimum Flow Valve");
         jButtonRecirc2Open.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonRecirc2Open.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -750,19 +750,19 @@ public class PanelFeedwater extends AbstractPanelWidget
     }//GEN-LAST:event_jButton3to1OpenActionPerformed
 
     private void jButtonRecirc1CloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRecirc1CloseActionPerformed
-        // TODO add your handling code here:
+        controller.userAction(new ActionCommand("Feedwater1#MinFlowValve", false));
     }//GEN-LAST:event_jButtonRecirc1CloseActionPerformed
 
     private void jButtonRecirc1OpenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRecirc1OpenActionPerformed
-        // TODO add your handling code here:
+        controller.userAction(new ActionCommand("Feedwater1#MinFlowValve", true));
     }//GEN-LAST:event_jButtonRecirc1OpenActionPerformed
 
     private void jButtonRecirc2CloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRecirc2CloseActionPerformed
-        // TODO add your handling code here:
+        controller.userAction(new ActionCommand("Feedwater2#MinFlowValve", false));
     }//GEN-LAST:event_jButtonRecirc2CloseActionPerformed
 
     private void jButtonRecirc2OpenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRecirc2OpenActionPerformed
-        // TODO add your handling code here:
+        controller.userAction(new ActionCommand("Feedwater2#MinFlowValve", true));
     }//GEN-LAST:event_jButtonRecirc2OpenActionPerformed
 
 
@@ -891,6 +891,12 @@ public class PanelFeedwater extends AbstractPanelWidget
             case "Feedwater2#SparePumpOutValve_Pos" ->
                 setValveButtons(jButton3to2Close,
                         jButton3to2Open, evt.getNewValue());
+            case "Feedwater1#MinFlowValve_Pos" ->
+                setValveButtons(jButtonRecirc1Close,
+                        jButtonRecirc1Open, evt.getNewValue());
+            case "Feedwater2#MinFlowValve_Pos" ->
+                setValveButtons(jButtonRecirc2Close,
+                        jButtonRecirc2Open, evt.getNewValue());
         }
     }
 

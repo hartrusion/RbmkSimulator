@@ -1211,7 +1211,7 @@
     <Component class="javax.swing.JButton" name="jButtonRecirc1Close">
       <Properties>
         <Property name="text" type="java.lang.String" value="C"/>
-        <Property name="toolTipText" type="java.lang.String" value=""/>
+        <Property name="toolTipText" type="java.lang.String" value="Feed Pumps 1.x Minimum Flow Valve"/>
         <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
           <Insets value="[0, 0, 0, 0]"/>
         </Property>
@@ -1228,7 +1228,7 @@
     <Component class="javax.swing.JButton" name="jButtonRecirc1Open">
       <Properties>
         <Property name="text" type="java.lang.String" value="O"/>
-        <Property name="toolTipText" type="java.lang.String" value=""/>
+        <Property name="toolTipText" type="java.lang.String" value="Feed Pumps 1.x Minimum Flow Valve"/>
         <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
           <Insets value="[0, 0, 0, 0]"/>
         </Property>
@@ -1270,7 +1270,7 @@
     <Component class="javax.swing.JButton" name="jButtonRecirc2Close">
       <Properties>
         <Property name="text" type="java.lang.String" value="C"/>
-        <Property name="toolTipText" type="java.lang.String" value=""/>
+        <Property name="toolTipText" type="java.lang.String" value="Feed Pumps 2.x Minimum Flow Valve"/>
         <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
           <Insets value="[0, 0, 0, 0]"/>
         </Property>
@@ -1287,7 +1287,7 @@
     <Component class="javax.swing.JButton" name="jButtonRecirc2Open">
       <Properties>
         <Property name="text" type="java.lang.String" value="O"/>
-        <Property name="toolTipText" type="java.lang.String" value=""/>
+        <Property name="toolTipText" type="java.lang.String" value="Feed Pumps 2.x Minimum Flow Valve"/>
         <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
           <Insets value="[0, 0, 0, 0]"/>
         </Property>

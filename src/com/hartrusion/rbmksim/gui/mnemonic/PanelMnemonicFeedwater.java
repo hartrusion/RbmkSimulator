@@ -301,6 +301,10 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
                 valve3Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
             case "Feedwater1#SparePumpInValve_Pos" ->
                 valve3In1.setActive(evt.getNewValue() != ValveState.CLOSED);
+            case "Feedwater1#MinFlowValve_Pos" ->
+                valveReturn1.setActive(evt.getNewValue() != ValveState.CLOSED);
+            case "Feedwater2#MinFlowValve_Pos" ->
+                valveReturn2.setActive(evt.getNewValue() != ValveState.CLOSED);
             case "Feedwater2#SparePumpInValve_Pos" ->
                 valve3in2.setActive(evt.getNewValue() != ValveState.CLOSED);
             case "Feedwater1#SparePumpOutValve_Pos" ->

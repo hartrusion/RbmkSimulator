@@ -1732,7 +1732,7 @@
     <Component class="javax.swing.JButton" name="jButtonBoostBypassClose">
       <Properties>
         <Property name="text" type="java.lang.String" value="C"/>
-        <Property name="toolTipText" type="java.lang.String" value="Main Ejector Bypass"/>
+        <Property name="toolTipText" type="java.lang.String" value="Booster Pump Bypass"/>
         <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
           <Insets value="[0, 0, 0, 0]"/>
         </Property>
@@ -1749,7 +1749,7 @@
     <Component class="javax.swing.JButton" name="jButtonBoostBypassOpen">
       <Properties>
         <Property name="text" type="java.lang.String" value="O"/>
-        <Property name="toolTipText" type="java.lang.String" value="Main Ejector Bypass"/>
+        <Property name="toolTipText" type="java.lang.String" value="Booster Pump Bypass"/>
         <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
           <Insets value="[0, 0, 0, 0]"/>
         </Property>
@@ -1792,7 +1792,7 @@
     <Component class="javax.swing.JButton" name="jButtonRecirculationClose">
       <Properties>
         <Property name="text" type="java.lang.String" value="C"/>
-        <Property name="toolTipText" type="java.lang.String" value="Steam Supply for Main Ejectors from Turbine Tap"/>
+        <Property name="toolTipText" type="java.lang.String" value="Condensate Pump Minimum Flow Valve"/>
         <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
           <Insets value="[0, 0, 0, 0]"/>
         </Property>
@@ -1809,7 +1809,7 @@
     <Component class="javax.swing.JButton" name="jButtonRecirculationOpen">
       <Properties>
         <Property name="text" type="java.lang.String" value="O"/>
-        <Property name="toolTipText" type="java.lang.String" value="Steam Supply for Main Ejectors from Turbine Tap"/>
+        <Property name="toolTipText" type="java.lang.String" value="Condensate Pump Minimum Flow Valve"/>
         <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
           <Insets value="[0, 0, 0, 0]"/>
         </Property>

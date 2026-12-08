@@ -718,6 +718,8 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
     @Override
     public void updateComponent(PropertyChangeEvent evt) {
         switch (evt.getPropertyName()) {
+            case "Condensation#MinFlowValve_Pos" ->
+                valveCondPumpFlowback.setActive(evt.getNewValue() != ValveState.CLOSED);
             case "Hotwell#FillValve_Pos" ->
                 valveHotwellFill.setActive(evt.getNewValue() != ValveState.CLOSED);
             case "Hotwell#FillValveControlState" -> {

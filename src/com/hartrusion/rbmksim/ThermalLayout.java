@@ -218,6 +218,18 @@ public class ThermalLayout extends Subsystem implements Runnable {
     // Main feed pumps go to this nodes:
     private final HeatNode[] feedwaterPumpCollectorNodes = new HeatNode[2];
 
+    // Minimum flow valves of the feed pumps lead the feedwater from the
+    // collector node of each side back into the deaerator of the same side,
+    // so that the running pumps of a side always have a flow that removes the
+    // heat of their housing even if all valves towards the drum are closed.
+    // The converter allows the solver to treat the return as a separate
+    // transfer subnet towards the deaerator. LLM code generated with Claude
+    // Opus 5.5.
+    private final HeatValve[] feedwaterMinFlowValve = new HeatValve[2];
+    private final HeatNode[] feedwaterMinFlowNode = new HeatNode[2];
+    private final PhasedHeatFluidConverter[] feedwaterMinFlowConverter
+            = new PhasedHeatFluidConverter[2];
+
     // There are three flow regulation valves with shutoff valves before them,
     // the third one is used for startup and has higher flow resistance. 
     // The startup valve has another flow reduction valve before to achieve even
@@ -271,6 +283,22 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final HeatNode condensationBoosterPumpIn;
     private final ThermalHeatFluidPump[] condensationCondensatePump
             = new ThermalHeatFluidPump[3];
+
+    // The minimum flow valve leads the condensate from the common discharge
+    // node of the hotwell pumps back into the hotwell, so that the pumps keep
+    // a flow that removes the heat of their housing while the condensate path
+    // is closed. The return enters the hotwell through its own condenser
+    // cooler, so that the heat is only removed if the main condenser has a
+    // coolant flow. LLM code generated with Claude Opus 5.5.
+    private final HeatValve condensationMinFlowValve;
+    private final HeatNode condensationMinFlowNode;
+    private final PhasedHeatFluidConverter condensationMinFlowConverter;
+
+    // The booster bypass connects the outlet of the main ejectors directly
+    // with the discharge side of the booster pumps, so that the hotwell pumps
+    // can supply the preheaters without running booster pumps. LLM code
+    // generated with Claude Opus 5.5.
+    private final HeatValve condensationBoosterBypass;
     private final HeatValveControlled[] condensationValveToDA
             = new HeatValveControlled[2];
     private final HeatNode[] condensationValveOut = new HeatNode[2];
@@ -288,11 +316,12 @@ public class ThermalLayout extends Subsystem implements Runnable {
     // coolant flow (heat domain). This allows the TransferSubnet solver to 
     // view those networks all as separate networks towards the pressure 
     // defining reservoir part of the hotwell. This will be used for
-    // Ejectors, Reheater Drain, Aux Cond, Preheater condensate
+    // Ejectors, Reheater Drain, Aux Cond, Preheater condensate and the
+    // minimum flow return of the hotwell pumps.
     private final PhasedHeatExchangerNoMass[] condenserCooler
-            = new PhasedHeatExchangerNoMass[5];
-    private final PhasedNode[] condenserCoolerIn = new PhasedNode[5];
-    private final HeatNode[] condenserCoolerSecondaryNode = new HeatNode[4];
+            = new PhasedHeatExchangerNoMass[6];
+    private final PhasedNode[] condenserCoolerIn = new PhasedNode[6];
+    private final HeatNode[] condenserCoolerSecondaryNode = new HeatNode[5];
     private final HeatSimpleFlowResistance condenserCoolantCollector;
 
     // Ejectors (both startup and main)
@@ -810,6 +839,16 @@ public class ThermalLayout extends Subsystem implements Runnable {
             feedwaterPumpCollectorNodes[idx] = new HeatNode();
             feedwaterPumpCollectorNodes[idx].setName(
                     "Feedwater" + (idx + 1) + "#PumpCollectorNodes");
+            feedwaterMinFlowValve[idx] = new HeatValve();
+            feedwaterMinFlowValve[idx].initName(
+                    "Feedwater" + (idx + 1) + "#MinFlowValve");
+            feedwaterMinFlowNode[idx] = new HeatNode();
+            feedwaterMinFlowNode[idx].setName(
+                    "Feedwater" + (idx + 1) + "#MinFlowNode");
+            feedwaterMinFlowConverter[idx]
+                    = new PhasedHeatFluidConverter(Water.INSTANCE);
+            feedwaterMinFlowConverter[idx].setName(
+                    "Feedwater" + (idx + 1) + "#MinFlowConverter");
             feedwaterStartupReductionValve[idx] = new HeatValve();
             feedwaterStartupReductionValve[idx].initName(
                     "Feedwater" + (idx + 1) + "#StartupReductionValve");
@@ -912,6 +951,15 @@ public class ThermalLayout extends Subsystem implements Runnable {
         }
         condensationPumpOut = new HeatNode();
         condensationPumpOut.setName("Condensation#PumpOut");
+        condensationMinFlowValve = new HeatValve();
+        condensationMinFlowValve.initName("Condensation#MinFlowValve");
+        condensationMinFlowNode = new HeatNode();
+        condensationMinFlowNode.setName("Condensation#MinFlowNode");
+        condensationMinFlowConverter
+                = new PhasedHeatFluidConverter(Water.INSTANCE);
+        condensationMinFlowConverter.setName("Condensation#MinFlowConverter");
+        condensationBoosterBypass = new HeatValve();
+        condensationBoosterBypass.initName("Condensation#BoosterBypass");
         // condensationEjectorDummy = new HeatVolumizedFlowResistance();
         // condensationEjectorDummy.setName("Condensation#EjectorDummy");
         condensationBoosterPumpIn = new HeatNode();
@@ -946,7 +994,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         hotwellDrainValve.registerController(new PIControl());
         hotwellDrainValve.initName("Hotwell#DrainValve");
 
-        for (int idx = 0; idx < 5; idx++) {
+        for (int idx = 0; idx < condenserCooler.length; idx++) {
             condenserCooler[idx] = new PhasedHeatExchangerNoMass(Water.INSTANCE);
             condenserCooler[idx].initName(
                     "Condenser#Cooler" + (idx + 1));
@@ -954,7 +1002,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
             condenserCoolerIn[idx].setName(
                     "Condenser#Cooler" + (idx + 1) + "#In");
         }
-        for (int idx = 0; idx < 4; idx++) {
+        for (int idx = 0; idx < condenserCoolerSecondaryNode.length; idx++) {
             condenserCoolerSecondaryNode[idx] = new HeatNode();
             condenserCoolerSecondaryNode[idx].setName(
                     "Condenser" + (idx + 1) + "#SecondaryNode");
@@ -1601,6 +1649,12 @@ public class ThermalLayout extends Subsystem implements Runnable {
             // Distribution to both sides with out valves:
             feedwaterSparePumpOutValve[idx].getValveElement().connectBetween(
                     feedwaterPumpCollectorNodes[idx], feedwaterSparePumpOut);
+            // Minimum flow return from the collector node into the deaerator
+            // of the same side, entering it like the condensate does.
+            feedwaterMinFlowValve[idx].getValveElement().connectBetween(
+                    feedwaterPumpCollectorNodes[idx], feedwaterMinFlowNode[idx]);
+            feedwaterMinFlowConverter[idx].connectBetween(
+                    feedwaterMinFlowNode[idx], deaeratorInNode[idx]);
             // Connect 1 Startup and 2 Main flow valves:
             feedwaterStartupReductionValve[idx].getValveElement()
                     .connectBetween(feedwaterPumpCollectorNodes[idx],
@@ -1703,6 +1757,14 @@ public class ThermalLayout extends Subsystem implements Runnable {
         ejectorMainBypass.getValveElement().connectBetween(
                 condensationPumpOut, condensationBoosterPumpIn);
 
+        // Minimum flow return of the hotwell pumps into the hotwell. It enters
+        // through condenser cooler 6, so that the main coolant flow removes
+        // the heat that the pumps put into the condensate.
+        condensationMinFlowValve.getValveElement().connectBetween(
+                condensationPumpOut, condensationMinFlowNode);
+        condensationMinFlowConverter.connectBetween(
+                condensationMinFlowNode, condenserCoolerIn[5]);
+
         // After main ejectors, another set of condensate booster pumps will
         // force the water through the preheaters.
         for (int idx = 0; idx < condensationCondensatePump.length; idx++) {
@@ -1712,6 +1774,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
             condensationCondensatePump[idx].getDischargeValve().connectTo(
                     preheaterCondensateIn);
         }
+        // The booster bypass allows the condensate to pass the booster pumps
+        // from their suction to their discharge side.
+        condensationBoosterBypass.getValveElement().connectBetween(
+                condensationBoosterPumpIn, preheaterCondensateIn);
 
         // Condensate gets pumped through secondary side of low pressure 
         // preheaters. The elements are in following order, as seen for 
@@ -2355,6 +2421,17 @@ public class ThermalLayout extends Subsystem implements Runnable {
         }
         // spare pump has the same characteristic as the main pumps.
         feedwaterPump3.initCharacteristic(95e5, 65e5, 388);
+        // The minimum flow valve returns into the deaerator from which the
+        // pumps take their suction, so that only the pump itself drives the
+        // flow. With the internal resistance of the linear pump
+        // characteristic R_i = (95e5 - 65e5) / 388 = 7732, a single running
+        // pump circulates 20 % of its working flow (78 kg/s) through the
+        // valve if R = 95e5 / 78 - 7732 = 1.14e5, while the pressure of the
+        // pump drops from 95 to about 89 bar. Parallel pumps of a side share
+        // this flow.
+        for (int idx = 0; idx < 2; idx++) {
+            feedwaterMinFlowValve[idx].initCharacteristicSimple(1.14e5);
+        }
         // Shutoff valves do not add a considerable amount of resistance.
         for (int idx = 0; idx < 2; idx++) {
             for (int jdx = 0; jdx < 3; jdx++) {
@@ -2453,6 +2530,15 @@ public class ThermalLayout extends Subsystem implements Runnable {
         for (int idx = 0; idx < condensationHotwellPump.length; idx++) {
             condensationCondensatePump[idx].initCharacteristic(20e5, 9e5, 600);
         }
+        // The minimum flow valve returns into the hotwell from which the
+        // hotwell pumps take their suction. With the internal resistance of
+        // R_i = (14e5 - 8e5) / 600 = 1000, a single running pump circulates
+        // 20 % of its working flow (120 kg/s) if the valve has
+        // R = 14e5 / 120 - 1000 = 10700, while the pressure of the pump drops
+        // from 14 to about 12.8 bar.
+        condensationMinFlowValve.initCharacteristicSimple(10700);
+        // The booster bypass gets the low resistance of the ejector bypass.
+        condensationBoosterBypass.initCharacteristicSimple(200);
         // 3 bar diff on full opening at 1555 kg/s
         // this was 800, reduced to 400 and added 400 on preheater piping.
         // now replaced with a better calculation:
@@ -2484,7 +2570,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
         // Condenser: Has to have a very high flow, resistance is only set to
         // one of the elements.
-        for (int idx = 0; idx < 5; idx++) {
+        for (int idx = 0; idx < condenserCooler.length; idx++) {
             condenserCooler[idx].getSecondarySide().setBridgedConnection();
         }
         hotwell.getSecondarysideCondenser().setBridgedConnection();
@@ -2975,6 +3061,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
         for (int idx = 0; idx < 2; idx++) {
             runner.submit(feedwaterSparePumpOutValve[idx]);
+            runner.submit(feedwaterMinFlowValve[idx]);
             runner.submit(feedwaterStartupReductionValve[idx]);
         }
         for (int idx = 0; idx < 2; idx++) {
@@ -3021,6 +3108,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
             runner.submit(ejectorMainFlowOut[idx]);
         }
         runner.submit(ejectorMainBypass);
+        runner.submit(condensationMinFlowValve);
+        runner.submit(condensationBoosterBypass);
         for (int idx = 0; idx < 3; idx++) {
             runner.submit(preheaterCondensateValve[idx]);
         }
@@ -6110,6 +6199,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 if (feedwaterStartupReductionValve[idx].handleAction(ac)) {
                     return;
                 }
+                if (feedwaterMinFlowValve[idx].handleAction(ac)) {
+                    return;
+                }
             }
         } else if (ac.getPropertyName().startsWith("Deaerator")) {
             setpointDAPressure[0].handleAction(ac);
@@ -6142,6 +6234,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
             for (int idx = 0; idx < 2; idx++) {
                 condensationValveToDA[idx].handleAction(ac);
             }
+            condensationMinFlowValve.handleAction(ac);
+            condensationBoosterBypass.handleAction(ac);
         } else if (ac.getPropertyName().startsWith("Ejector")) {
             for (int idx = 0; idx < 2; idx++) {
                 ejectorStartup[idx].handleAction(ac);
