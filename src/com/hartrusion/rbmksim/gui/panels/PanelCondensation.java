@@ -444,7 +444,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelBypass.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelBypass.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 296, 52, 14));
+        add(jLabelBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(248, 296, 60, 14));
 
         jButtonEjectorBypassClose.setText("C");
         jButtonEjectorBypassClose.setToolTipText("Main Ejector Bypass");
@@ -668,7 +668,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass1.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelBypass1.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelBypass1.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelBypass1, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 230, 52, 14));
+        add(jLabelBypass1, new org.netbeans.lib.awtextra.AbsoluteConstraints(248, 230, 60, 14));
 
         jButtonEjectorTurbineTapClose.setText("C");
         jButtonEjectorTurbineTapClose.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
@@ -694,7 +694,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelBypass2.setText("Turbine Tap");
         jLabelBypass2.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
-        add(jLabelBypass2, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 242, 52, 14));
+        add(jLabelBypass2, new org.netbeans.lib.awtextra.AbsoluteConstraints(248, 242, 60, 14));
 
         jButtonEjector1CondensateClose.setText("C");
         jButtonEjector1CondensateClose.setToolTipText("");
@@ -763,7 +763,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass3.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelBypass3.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelBypass3.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelBypass3, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 284, 52, 14));
+        add(jLabelBypass3, new org.netbeans.lib.awtextra.AbsoluteConstraints(248, 284, 60, 14));
 
         jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -857,7 +857,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass4.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelBypass4.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelBypass4.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelBypass4, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 296, 52, 14));
+        add(jLabelBypass4, new org.netbeans.lib.awtextra.AbsoluteConstraints(316, 296, 62, 14));
 
         jButtonBoostBypassClose.setText("C");
         jButtonBoostBypassClose.setToolTipText("Booster Pump Bypass");
@@ -886,7 +886,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass5.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelBypass5.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelBypass5.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelBypass5, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 230, 52, 14));
+        add(jLabelBypass5, new org.netbeans.lib.awtextra.AbsoluteConstraints(316, 230, 62, 14));
 
         jButtonRecirculationClose.setText("C");
         jButtonRecirculationClose.setToolTipText("Condensate Pump Minimum Flow Valve");
@@ -912,7 +912,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelRecirc1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelRecirc1.setText("Recirc");
         jLabelRecirc1.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
-        add(jLabelRecirc1, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 242, 52, 14));
+        add(jLabelRecirc1, new org.netbeans.lib.awtextra.AbsoluteConstraints(316, 242, 62, 14));
 
         jLabelRecirc2.setFont(jLabelRecirc2.getFont().deriveFont(jLabelRecirc2.getFont().getSize()-2f));
         jLabelRecirc2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -921,7 +921,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelRecirc2.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelRecirc2.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelRecirc2.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelRecirc2, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 284, 72, 14));
+        add(jLabelRecirc2, new org.netbeans.lib.awtextra.AbsoluteConstraints(316, 284, 62, 14));
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonEjector1SuctionCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEjector1SuctionCloseActionPerformed

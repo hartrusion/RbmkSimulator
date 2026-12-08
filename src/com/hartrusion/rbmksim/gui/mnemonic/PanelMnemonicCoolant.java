@@ -420,19 +420,19 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
         jLabelHotwell.setForeground(new java.awt.Color(14, 222, 194));
         jLabelHotwell.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelHotwell.setText("ECCS System");
-        add(jLabelHotwell, new org.netbeans.lib.awtextra.AbsoluteConstraints(284, 286, 134, -1));
+        add(jLabelHotwell, new org.netbeans.lib.awtextra.AbsoluteConstraints(66, 402, 84, -1));
 
         jLabelPsp.setFont(jLabelPsp.getFont().deriveFont(jLabelPsp.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelPsp.getFont().getSize()-3));
         jLabelPsp.setForeground(new java.awt.Color(14, 222, 194));
         jLabelPsp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelPsp.setText("Pressure Suppression Pool Pumps");
-        add(jLabelPsp, new org.netbeans.lib.awtextra.AbsoluteConstraints(208, 154, 184, -1));
+        add(jLabelPsp, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 152, 184, -1));
 
         jLabelSprinkler.setFont(jLabelSprinkler.getFont().deriveFont(jLabelSprinkler.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelSprinkler.getFont().getSize()-3));
         jLabelSprinkler.setForeground(new java.awt.Color(14, 222, 194));
         jLabelSprinkler.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelSprinkler.setText("Sprinkler Cooler");
-        add(jLabelSprinkler, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 286, 92, -1));
+        add(jLabelSprinkler, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 284, 92, -1));
 
         jLabelDrumDrain.setFont(jLabelDrumDrain.getFont().deriveFont(jLabelDrumDrain.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelDrumDrain.getFont().getSize()-3));
         jLabelDrumDrain.setForeground(new java.awt.Color(14, 222, 194));
