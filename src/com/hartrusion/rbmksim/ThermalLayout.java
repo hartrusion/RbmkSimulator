@@ -2768,6 +2768,33 @@ public class ThermalLayout extends Subsystem implements Runnable {
             eccsPvValve[1][idx].initCharacteristicSimple(2000);
         }
 
+        // Static masses of all elements with a variable mass. The static mass
+        // always takes part in the mixing of temperature or heat energy, so
+        // that a vessel which runs empty or gets a negative mass by an
+        // overshoot of the model does not stop the simulation. It represents
+        // a residual water layer of 1 cm on the base area of each vessel,
+        // which is 10 kg per m^2, so that it stays small compared to the
+        // normal content but large compared to the flows of a single step.
+        // The ECCS vessels have no base area, so 1 % of their total volume of
+        // 25 m^3 is used. The evaporators of the reactor core set their static
+        // mass themselves with setThermalDimension.
+        for (int idx = 0; idx < 2; idx++) {
+            loopSteamDrum[idx].setStaticMass(200); // 20 m^2
+            deaerator[idx].setStaticMass(400); // 40 m^2
+            auxCondensers[idx].getPrimarySideReservoir()
+                    .setStaticMass(40); // 4 m^2
+            eccsPressureVessel[idx].setStaticMass(250); // 1 % of 25 m^3
+        }
+        for (int idx = 0; idx < 3; idx++) {
+            preheater[idx].getPrimarySideReservoir()
+                    .setStaticMass(20); // 2 m^2
+        }
+        hotwell.getPrimarySideReservoir().setStaticMass(600); // 60 m^2
+        turbineReheater.getPrimarySideReservoir()
+                .setStaticMass(250); // 25 m^2
+        bubblerPool.setStaticMass(4000); // 400 m^2
+        makeupStorage.setStaticMass(1000); // 100 m^2 from time constant
+
         // Both pumps should be able to press against the full
         // reactor pressure so they use same characteristic pressure like the
         // feedwater pumps
