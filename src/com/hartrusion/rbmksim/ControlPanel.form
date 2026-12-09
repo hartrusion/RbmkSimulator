@@ -267,6 +267,8 @@
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemGeneratorActionPerformed"/>
               </Events>
             </MenuItem>
+            <MenuItem class="javax.swing.JPopupMenu$Separator" name="jSeparator13">
+            </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="jMenuItemCoolant">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Coolant"/>
@@ -693,7 +695,7 @@
             </Menu>
             <MenuItem class="javax.swing.JMenuItem" name="jMenuItemShowCoreInfo">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Show Core Info"/>
+                <Property name="text" type="java.lang.String" value="Show Simulation Core Info"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemShowCoreInfoActionPerformed"/>

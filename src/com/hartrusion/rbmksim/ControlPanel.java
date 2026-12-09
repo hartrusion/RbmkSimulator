@@ -226,6 +226,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemCondensation = new javax.swing.JMenuItem();
         jMenuItemPreheaters = new javax.swing.JMenuItem();
         jMenuItemGenerator = new javax.swing.JMenuItem();
+        jSeparator13 = new javax.swing.JPopupMenu.Separator();
         jMenuItemCoolant = new javax.swing.JMenuItem();
         jMenuMnemonics = new javax.swing.JMenu();
         jMenuItemMnemonicBlowdown = new javax.swing.JMenuItem();
@@ -423,6 +424,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemGenerator.setText("Generator");
         jMenuItemGenerator.addActionListener(this::jMenuItemGeneratorActionPerformed);
         jMenuControls.add(jMenuItemGenerator);
+        jMenuControls.add(jSeparator13);
 
         jMenuItemCoolant.setText("Coolant");
         jMenuItemCoolant.addActionListener(this::jMenuItemCoolantActionPerformed);
@@ -640,7 +642,7 @@ public class ControlPanel extends javax.swing.JFrame implements
 
         jMenuHelp.add(jMenuSecret);
 
-        jMenuItemShowCoreInfo.setText("Show Core Info");
+        jMenuItemShowCoreInfo.setText("Show Simulation Core Info");
         jMenuItemShowCoreInfo.addActionListener(this::jMenuItemShowCoreInfoActionPerformed);
         jMenuHelp.add(jMenuItemShowCoreInfo);
 
@@ -2056,6 +2058,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JPopupMenu.Separator jSeparator10;
     private javax.swing.JPopupMenu.Separator jSeparator11;
     private javax.swing.JPopupMenu.Separator jSeparator12;
+    private javax.swing.JPopupMenu.Separator jSeparator13;
     private javax.swing.JPopupMenu.Separator jSeparator2;
     private javax.swing.JPopupMenu.Separator jSeparator3;
     private javax.swing.JSeparator jSeparator4;
