@@ -204,6 +204,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
             = new PhasedHeatFluidConverter[2];
     private final HeatNode[] deaeratorDrainOutHeatNode = new HeatNode[2];
     private final HeatValve[] deaeratorDrain = new HeatValve[2];
+    // The vent of each deaerator leads steam from the steam space of the
+    // deaerator into the main condenser. It is a strong simplification which
+    // only models the steam part as a valve, in the same way as the startup
+    // ejectors, while the gases that the vent removes in reality are not part
+    // of the model. LLM code generated with Claude Opus 5.5.
+    private final PhasedNode[] deaeratorVentNode = new PhasedNode[2];
+    private final PhasedValve[] deaeratorVent = new PhasedValve[2];
 
     // Feedwater pumps system
     // Two feedwater pumps per side
@@ -317,8 +324,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
     // coolant flow (heat domain). This allows the TransferSubnet solver to 
     // view those networks all as separate networks towards the pressure 
     // defining reservoir part of the hotwell. This will be used for
-    // Ejectors, Reheater Drain, Aux Cond, Preheater condensate and the
-    // minimum flow return of the hotwell pumps.
+    // Ejectors, Reheater Drain, Aux Cond, Preheater condensate, the
+    // minimum flow return of the hotwell pumps and the deaerator vents, which
+    // share the cooler of the startup ejectors.
     private final PhasedHeatExchangerNoMass[] condenserCooler
             = new PhasedHeatExchangerNoMass[6];
     private final PhasedNode[] condenserCoolerIn = new PhasedNode[6];
@@ -815,6 +823,11 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     "Deaerator" + (idx + 1) + "#DrainOutHeatNode");
             deaeratorDrain[idx] = new HeatValve();
             deaeratorDrain[idx].initName("Deaerator" + (idx + 1) + "#Drain");
+            deaeratorVentNode[idx] = new PhasedNode();
+            deaeratorVentNode[idx].setName(
+                    "Deaerator" + (idx + 1) + "#VentNode");
+            deaeratorVent[idx] = new PhasedValve();
+            deaeratorVent[idx].initName("Deaerator" + (idx + 1) + "#Vent");
         }
 
         for (int idx = 0; idx < 2; idx++) {
@@ -1625,6 +1638,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     deaeratorSteamInNode[idx], deaeratorSteamMiddle);
             // The turbine tap gets connected between both steam valves.
             // See Turbine section for this connection.
+            // The vent takes the steam out of the DA like the steam drums
+            // deliver their steam and leads it through the same condenser
+            // cooler as the startup ejectors into the hotwell.
+            deaerator[idx].connectTo(deaeratorVentNode[idx]);
+            deaerator[idx].setSteamOut(deaeratorVentNode[idx]);
+            deaeratorVent[idx].getValveElement().connectBetween(
+                    deaeratorVentNode[idx], condenserCoolerIn[1]);
         }
         // Feedwater Pumps
         for (int idx = 0; idx < 2; idx++) {
@@ -2391,6 +2411,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
             // Only used on startup from main: reduce resistance significantly
             deaeratorSteamFromMain[idx].initCharacteristicSimple(5e4);
             deaeratorDrain[idx].initCharacteristicSimple(50);
+
+            // The fully opened vent shall lead 15 kg/s of steam into the
+            // condenser while the DA is at 6.4 bar (7.4 barabs) and the
+            // condenser is nearly at 0 barabs. The simple characteristic
+            // has its given resistance at full opening, which is therefore
+            // R = 7.4e5 Pa / 15 kg/s = 4.93e4 Pa*s/kg.
+            deaeratorVent[idx].initCharacteristicSimple(4.93e4);
         }
 
         // Some words on reheating: 
@@ -3051,6 +3078,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
             runner.submit(deaeratorSteamInRegValve[idx]);
             runner.submit(deaeratorSteamFromMain[idx]);
             runner.submit(deaeratorDrain[idx]);
+            runner.submit(deaeratorVent[idx]);
         }
         for (int idx = 0; idx < 2; idx++) {
             for (int jdx = 0; jdx < 2; jdx++) {
@@ -6268,6 +6296,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
             deaeratorSteamInRegValve[1].handleAction(ac);
             deaeratorSteamFromMain[0].handleAction(ac);
             deaeratorSteamFromMain[1].handleAction(ac);
+            deaeratorVent[0].handleAction(ac);
+            deaeratorVent[1].handleAction(ac);
 
         } else if (ac.getPropertyName().startsWith("AuxCond")) {
             for (int idx = 0; idx < 2; idx++) {

@@ -400,7 +400,7 @@
     </Component>
     <Component class="com.hartrusion.rbmksim.gui.elements.IntegralSwitch" name="integralSwitchVent1">
       <Properties>
-        <Property name="enabled" type="boolean" value="false"/>
+        <Property name="component" type="java.lang.String" value="Deaerator1#Vent"/>
       </Properties>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -410,7 +410,7 @@
     </Component>
     <Component class="com.hartrusion.rbmksim.gui.elements.IntegralSwitch" name="integralSwitchVent2">
       <Properties>
-        <Property name="enabled" type="boolean" value="false"/>
+        <Property name="component" type="java.lang.String" value="Deaerator2#Vent"/>
       </Properties>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">

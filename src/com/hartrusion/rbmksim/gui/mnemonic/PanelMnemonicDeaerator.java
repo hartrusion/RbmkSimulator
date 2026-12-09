@@ -91,6 +91,8 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
         valveReheaterCondensate2 = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         jLabelReadingDA1Conductivity = new javax.swing.JLabel();
         jLabelReadingDA2Conductivity = new javax.swing.JLabel();
+        jLabelReadingVent1Valve = new javax.swing.JLabel();
+        jLabelReadingVent2Valve = new javax.swing.JLabel();
         mnemonicBackground = new com.hartrusion.rbmksim.gui.mnemonic.MnemonicDeaeratorBackground();
 
         setMaximumSize(new java.awt.Dimension(400, 291));
@@ -386,6 +388,22 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDA2Conductivity.setToolTipText("Conductivity (µS/cm)");
         jLabelReadingDA2Conductivity.setOpaque(true);
         add(jLabelReadingDA2Conductivity, new org.netbeans.lib.awtextra.AbsoluteConstraints(366, 238, 32, 16));
+
+        jLabelReadingVent1Valve.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingVent1Valve.setFont(new java.awt.Font("Monospaced", 0, 10)); // NOI18N
+        jLabelReadingVent1Valve.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingVent1Valve.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingVent1Valve.setText("___");
+        jLabelReadingVent1Valve.setOpaque(true);
+        add(jLabelReadingVent1Valve, new org.netbeans.lib.awtextra.AbsoluteConstraints(136, 22, 24, -1));
+
+        jLabelReadingVent2Valve.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingVent2Valve.setFont(new java.awt.Font("Monospaced", 0, 10)); // NOI18N
+        jLabelReadingVent2Valve.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingVent2Valve.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingVent2Valve.setText("___");
+        jLabelReadingVent2Valve.setOpaque(true);
+        add(jLabelReadingVent2Valve, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 22, 24, -1));
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
@@ -425,6 +443,8 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
     private javax.swing.JLabel jLabelReadingSteamIn1Valve;
     private javax.swing.JLabel jLabelReadingSteamIn2Valve;
     private javax.swing.JLabel jLabelReadingTurbineTapValve;
+    private javax.swing.JLabel jLabelReadingVent1Valve;
+    private javax.swing.JLabel jLabelReadingVent2Valve;
     private com.hartrusion.rbmksim.gui.mnemonic.MnemonicDeaeratorBackground mnemonicBackground;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveCondIn1;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveCondIn2;
@@ -488,6 +508,10 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
                 valveDrain1.setActive(evt.getNewValue() != ValveState.CLOSED);
             case "Deaerator2#Drain_Pos" ->
                 valveDrain2.setActive(evt.getNewValue() != ValveState.CLOSED);
+            case "Deaerator1#Vent_Pos" ->
+                valveVent1.setActive(evt.getNewValue() != ValveState.CLOSED);
+            case "Deaerator2#Vent_Pos" ->
+                valveVent2.setActive(evt.getNewValue() != ValveState.CLOSED);
             case "Turbine#HighPressureTapValve_Pos" ->
                 valveTurbineTap.setActive(evt.getNewValue() != ValveState.CLOSED);
                 
@@ -593,6 +617,12 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
                         String.format("%.0f", newValue));
             case "Deaerator2#Drain" ->
                 jLabelReadingDrain2Valve.setText(
+                        String.format("%.0f", newValue));
+            case "Deaerator1#Vent" ->
+                jLabelReadingVent1Valve.setText(
+                        String.format("%.0f", newValue));
+            case "Deaerator2#Vent" ->
+                jLabelReadingVent2Valve.setText(
                         String.format("%.0f", newValue));
             case "Deaerator1#SteamFlow" -> 
                 jLabelReadingSteamFlow1.setText(
