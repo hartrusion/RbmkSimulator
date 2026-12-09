@@ -364,9 +364,9 @@ public class Turbine extends Subsystem implements Runnable {
             // 3200 mw thermal
             if (oilPressure.getEffort() < 1.6e5) {
                 // Model bearing lube oil missing here
-                generatorPower = (shaftPower - HOLD_POWER * 10.0) * 0.57313;
+                generatorPower = (shaftPower - HOLD_POWER * 10.0) * 0.58304;
             } else {
-                generatorPower = (shaftPower - HOLD_POWER) * 0.57313;
+                generatorPower = (shaftPower - HOLD_POWER) * 0.58304;
             }
 
         }
