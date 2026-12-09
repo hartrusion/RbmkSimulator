@@ -2712,7 +2712,21 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // difference over the steam supply is 62.3 bar.
         turbineReheaterTripValve.getIntegrator().setMaxRate(200);
         turbineReheaterTripValve.initCharacteristicSimple(1400);
-        turbineReheaterTrimValve.initCharacteristicAdvanced(230, 6e6, 1.2e4);
+
+        // The trim valve sets the steam flow for warming up the reheater,
+        // while both steam valves are kept in manual at 10 %. Its
+        // characteristic is therefore designed for this warm up path, in
+        // which the drums at 65.0 barabs drive the steam into the cold primary
+        // side at about 0.5 barabs through the parallel steam valves (93000 at
+        // 10 %) and the trip valve (1400), so that U = 64.5 bar and
+        // R = 94400. Because of the exponent 2, the flow in this path follows
+        // 59.454 kg/s * (s / 100)^2, which gives about 10 kg/s at 41 %
+        // opening, while the resistance at full opening stays at 14087 and
+        // the full load does not change. Up to about 40 %, the trim valve
+        // dominates the path, so that the warm up flow hardly depends on the
+        // exact position of the steam valves.
+        turbineReheaterTrimValve.initCharacteristicAdvanced(
+                59.454, 64.5e5, 94400, 2.0);
 
         // The advanced characteristic of the steam valves assumes U = 5e6 Pa
         // and R = 1.4e4 per valve, whereas each valve of the parallel pair
