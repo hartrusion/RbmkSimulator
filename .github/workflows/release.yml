@@ -187,12 +187,20 @@ jobs:
                    --name RbmkSimulator `
                    --input artifact-jar `
                    --main-jar RbmkSimulator.jar `
+                   --java-options "-Xms64m" `
+                   --java-options "-Xmx512m" `
+                   --java-options "-XX:MaxGCPauseMillis=10" `
+                   --java-options "-XX:G1HeapRegionSize=4m" `
                    --dest build-win
 
           jpackage --type app-image `
                    --name RbmkSimulatorClient `
                    --input artifact-jar `
                    --main-jar RbmkSimulatorClient.jar `
+                   --java-options "-Xms64m" `
+                   --java-options "-Xmx512m" `
+                   --java-options "-XX:MaxGCPauseMillis=10" `
+                   --java-options "-XX:G1HeapRegionSize=4m" `
                    --dest build-win
 
       - name: Merge client launcher into simulator package
