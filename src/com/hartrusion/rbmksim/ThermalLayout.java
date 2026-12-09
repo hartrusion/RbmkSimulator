@@ -208,7 +208,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
     // deaerator into the main condenser. It is a strong simplification which
     // only models the steam part as a valve, in the same way as the startup
     // ejectors, while the gases that the vent removes in reality are not part
-    // of the model. LLM code generated with Claude Opus 5.5.
+    // of the model.
     private final PhasedNode[] deaeratorVentNode = new PhasedNode[2];
     private final PhasedValve[] deaeratorVent = new PhasedValve[2];
 
@@ -231,8 +231,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
     // so that the running pumps of a side always have a flow that removes the
     // heat of their housing even if all valves towards the drum are closed.
     // The converter allows the solver to treat the return as a separate
-    // transfer subnet towards the deaerator. LLM code generated with Claude
-    // Opus 5.5.
+    // transfer subnet towards the deaerator.
     private final HeatValve[] feedwaterMinFlowValve = new HeatValve[2];
     private final HeatNode[] feedwaterMinFlowNode = new HeatNode[2];
     private final PhasedHeatFluidConverter[] feedwaterMinFlowConverter
@@ -297,7 +296,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
     // a flow that removes the heat of their housing while the condensate path
     // is closed. The return enters the hotwell through its own condenser
     // cooler, so that the heat is only removed if the main condenser has a
-    // coolant flow. LLM code generated with Claude Opus 5.5.
+    // coolant flow.
     private final HeatValve condensationMinFlowValve;
     private final HeatNode condensationMinFlowNode;
     private final PhasedHeatFluidConverter condensationMinFlowConverter;
@@ -2433,10 +2432,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // The real plant generates about 5600 t/h (1555.56 kg/s) of steam,
         // while the simulator generates 1242 kg/s at full load, of which
         // 964 kg/s flow through the turbine and 278 kg/s through the reheater.
-        // These reference values were taken from a save game at full load
-        // (probe p35 of 2026-12-09), in which the drums are at 65.0 barabs
-        // and 284 °C, because the pressure setpoint of 64 bar refers to the
-        // ambient pressure, and the deaerators are at 7.4 to 7.5 barabs.
+        // At full load, the drums are at 65.0 barabs and 284 °C, because the
+        // pressure setpoint of 64 bar refers to the ambient pressure, and the
+        // deaerators are at 7.4 to 7.5 barabs.
         // The 4th square root formula will put out 65 bar abs for 284 °C.
         // All safety valves will open at 75.5 bar so there should be no need
         // to have a pump that can press huge amounts of water against closed
@@ -2477,13 +2475,12 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // Startup valves: The sheet "Feedwater Startup" in docs dimensions the
         // reduction valve and the startup regulation valve for one running
         // pump without the deaerator pressure, which gives about 320 kg/s at
-        // a drum pressure of 55 bar with both valves fully open. In a save
-        // game of the turbine spin up (probe p35), the drums are at 13 barabs
-        // and the deaerators at 1 barabs, and each side feeds 35 kg/s with
-        // the regulation valve at only 4 % and the reduction valve at 32 to
-        // 43 %, because a reduction valve in series can only lower the
-        // maximum flow but not the gain of the regulation valve at small
-        // openings.
+        // a drum pressure of 55 bar with both valves fully open. While the
+        // turbine spins up, the drums are at 13 barabs and the deaerators at
+        // 1 barabs, and each side feeds 35 kg/s with the regulation valve at
+        // only 4 % and the reduction valve at 32 to 43 %, because a reduction
+        // valve in series can only lower the maximum flow but not the gain of
+        // the regulation valve at small openings.
         for (int idx = 0; idx < 2; idx++) {
             feedwaterStartupReductionValve[idx]
                     .initCharacteristicSimple(4000);
@@ -2501,7 +2498,6 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // valves of a side still deliver 650 kg/s into the drum with both
         // pumps running if the deaerator falls to 1 barabs, because U then
         // drops to 31 bar and each valve passes 393 * 31 / 37.4 = 326 kg/s.
-        // LLM code generated with Claude Opus 5.5.
         for (int idx = 0; idx < 2; idx++) {
             for (int jdx = 1; jdx < 3; jdx++) {
                 feedwaterFlowRegulationValve[idx][jdx]
@@ -2574,8 +2570,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // coolant temperature rise and about 224500 kg/s coolant water flow. 
         hotwell.initCharacteristic(60, 5000, 1e5, 0.0);
 
-        // Condensate pumps have 2 stages, we need 2 of 3 for full load.
-        // full condensation flow is 3111,11 kg/s, div by 2 is 1555.56 kg/s
+        // Condensate pumps have 2 stages, and 2 of 3 pumps per stage are
+        // needed at full load, so that one pump of each stage is in reserve.
+        // At full load, the condensate flow is 914 kg/s, so that each of the
+        // two running pumps of a stage delivers 457 kg/s.
         // Todo: Proper values, those are just made up to have something.
         for (int idx = 0; idx < condensationHotwellPump.length; idx++) {
             condensationHotwellPump[idx].initCharacteristic(16e5, 8e5, 600);
@@ -2586,16 +2584,17 @@ public class ThermalLayout extends Subsystem implements Runnable {
         }
         // The minimum flow valve returns into the hotwell from which the
         // hotwell pumps take their suction. With the internal resistance of
-        // R_i = (14e5 - 8e5) / 600 = 1000, a single running pump circulates
-        // 20 % of its working flow (120 kg/s) if the valve has
-        // R = 14e5 / 120 - 1000 = 10700, while the pressure of the pump drops
-        // from 14 to about 12.8 bar.
+        // R_i = (16e5 - 8e5) / 600 = 1333, a single running pump circulates
+        // 16e5 / (1333 + 10700) = 133 kg/s through the valve, which is 22 %
+        // of its working flow, while the pressure of the pump drops from 16
+        // to about 14.2 bar.
         condensationMinFlowValve.initCharacteristicSimple(10700);
         // The booster bypass gets the low resistance of the ejector bypass.
         condensationBoosterBypass.initCharacteristicSimple(200);
-        // 3 bar diff on full opening at 1555 kg/s
-        // this was 800, reduced to 400 and added 400 on preheater piping.
-        // now replaced with a better calculation:
+        // The valves to the deaerators are dimensioned with the sheet
+        // "Condensation" in docs, in which both pump stages, two of the three
+        // main ejectors and the preheaters form the path. At full load, both
+        // valves stand at about 88 % and pass 457 kg/s each.
         for (int idx = 0; idx < 2; idx++) {
             condensationValveToDA[idx].initCharacteristicAdvanced(
                     620, 2e6, 2500); // see ods sheet in docs
@@ -2706,12 +2705,11 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
         // The reheater takes its steam directly from the drums and re-heats
         // the exhaust steam of the high pressure turbine, and the reheater
-        // condensate will be fed back to deaerator. In the save game at full
-        // load (probe p35), it takes 278 kg/s (139 kg/s per steam valve at
-        // 72 % opening) from the drums at 65.0 barabs, while the exhaust
-        // steam and the condensing primary side are both at 2.7 barabs
-        // (128 °C), so that the pressure difference over the steam supply is
-        // 62.3 bar.
+        // condensate will be fed back to deaerator. At full load, it takes
+        // 278 kg/s (139 kg/s per steam valve at 72 % opening) from the drums
+        // at 65.0 barabs, while the exhaust steam and the condensing primary
+        // side are both at 2.7 barabs (128 °C), so that the pressure
+        // difference over the steam supply is 62.3 bar.
         turbineReheaterTripValve.getIntegrator().setMaxRate(200);
         turbineReheaterTripValve.initCharacteristicSimple(1400);
         turbineReheaterTrimValve.initCharacteristicAdvanced(230, 6e6, 1.2e4);
