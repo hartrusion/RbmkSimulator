@@ -2430,16 +2430,23 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // Preheater 3: 155 °C
         // Deaerator Inlet Steam Mixing: 165 °C
         // Feedwater
-        // Steam generation is about 5600 t/h which is 1555.56 kg/s 
-        // Expected pressure in steam drum is 65 barabs and 284 °C. 
-        // All safety valves will open at 75.5
-        // bar so there should be no need to have a pump that can press huge 
-        // amounts of water against closed valves.
+        // The real plant generates about 5600 t/h (1555.56 kg/s) of steam,
+        // while the simulator generates 1242 kg/s at full load, of which
+        // 964 kg/s flow through the turbine and 278 kg/s through the reheater.
+        // These reference values were taken from a save game at full load
+        // (probe p35 of 2026-12-09), in which the drums are at 65.0 barabs
+        // and 284 °C, because the pressure setpoint of 64 bar refers to the
+        // ambient pressure, and the deaerators are at 7.4 to 7.5 barabs.
         // The 4th square root formula will put out 65 bar abs for 284 °C.
-        // It is assumed that we need two pumps per side and two flow regulation
-        // valves per side so it's all in use on full power. The real plant has
-        // more valves on the feed side but the simulation core cannot calculate
-        // this. So per pump it will be 388.88 kg/s.
+        // All safety valves will open at 75.5 bar so there should be no need
+        // to have a pump that can press huge amounts of water against closed
+        // valves. Two pumps and two flow regulation valves per side are in
+        // use at full power, so that each pump delivers about 310 kg/s while
+        // its pressure rise drops from 95 bar at zero flow to 71 bar. The
+        // real plant has more valves on the feed side but the simulation core
+        // cannot calculate this. The pump characteristic below keeps its
+        // design point of 65 bar at 388 kg/s, which defines the internal
+        // resistance R_i = 7732 that all valve calculations here rely on.
         // For details on the feedwater valves and pump dimensions, take a look
         // at the spreadsheet in docs folder.
         for (int idx = 0; idx < 2; idx++) {
@@ -2467,19 +2474,38 @@ public class ThermalLayout extends Subsystem implements Runnable {
                         .initCharacteristicSimple(500);
             }
         }
-        // Startup valves: 300 kg/s for last hold point when full open.
-        // see sheet in docs for calculation. shutoff matches with 500.
+        // Startup valves: The sheet "Feedwater Startup" in docs dimensions the
+        // reduction valve and the startup regulation valve for one running
+        // pump without the deaerator pressure, which gives about 320 kg/s at
+        // a drum pressure of 55 bar with both valves fully open. In a save
+        // game of the turbine spin up (probe p35), the drums are at 13 barabs
+        // and the deaerators at 1 barabs, and each side feeds 35 kg/s with
+        // the regulation valve at only 4 % and the reduction valve at 32 to
+        // 43 %, because a reduction valve in series can only lower the
+        // maximum flow but not the gain of the regulation valve at small
+        // openings.
         for (int idx = 0; idx < 2; idx++) {
             feedwaterStartupReductionValve[idx]
                     .initCharacteristicSimple(4000);
             feedwaterFlowRegulationValve[idx][0].initCharacteristicAdvanced(
                     430, 35e5, 8000);
         }
-        // Full power valves
+        // Full power valves: Both pumps of a side share both valves, so that
+        // the path of one valve consists of one pump with R_i = 7732 and one
+        // shutoff valve with 500, which is R = 8232, driven by
+        // U = 95 bar + 7.4 barabs (deaerator) - 65 barabs (drum) = 37.4 bar.
+        // The advanced characteristic is set to exactly this path, so that
+        // the valve is linear at full load and passes 393 kg/s when fully
+        // open, which places the full load flow of 310 kg/s per valve at
+        // about 79 % opening. The flow of 393 kg/s was chosen so that both
+        // valves of a side still deliver 650 kg/s into the drum with both
+        // pumps running if the deaerator falls to 1 barabs, because U then
+        // drops to 31 bar and each valve passes 393 * 31 / 37.4 = 326 kg/s.
+        // LLM code generated with Claude Opus 5.5.
         for (int idx = 0; idx < 2; idx++) {
             for (int jdx = 1; jdx < 3; jdx++) {
                 feedwaterFlowRegulationValve[idx][jdx]
-                        .initCharacteristicAdvanced(1200, 45e5, 3100);
+                        .initCharacteristicAdvanced(393, 37.4e5, 8232);
             }
         }
 
@@ -2678,16 +2704,23 @@ public class ThermalLayout extends Subsystem implements Runnable {
             turbineMainSteamValve[idx].getIntegrator().setMaxRate(30);
         }
 
-        // Reheater is designed to have a flow of 359.0 kg/s (from the linear
-        // equation system) which comes from drums directly, it will re-heat the
-        // steam from 136.7 with X=0.85 at 3.5 barabs and 136.7 °C to 263 °C. 
-        // the reheater condensate will be fed back to deaerator.
+        // The reheater takes its steam directly from the drums and re-heats
+        // the exhaust steam of the high pressure turbine, and the reheater
+        // condensate will be fed back to deaerator. In the save game at full
+        // load (probe p35), it takes 278 kg/s (139 kg/s per steam valve at
+        // 72 % opening) from the drums at 65.0 barabs, while the exhaust
+        // steam and the condensing primary side are both at 2.7 barabs
+        // (128 °C), so that the pressure difference over the steam supply is
+        // 62.3 bar.
         turbineReheaterTripValve.getIntegrator().setMaxRate(200);
         turbineReheaterTripValve.initCharacteristicSimple(1400);
         turbineReheaterTrimValve.initCharacteristicAdvanced(230, 6e6, 1.2e4);
 
-        // So we have R = 2.2e4 and U = 6e6 Pa describing the system, use the 
-        // advanced characteristic on the valve to get a linear behavior.
+        // The advanced characteristic of the steam valves assumes U = 5e6 Pa
+        // and R = 1.4e4 per valve, whereas each valve of the parallel pair
+        // sees twice the series resistance of trip and trim valve (30974 with
+        // an open trim valve) and 62.3 bar at full load, so that the steam
+        // valves are not linear in their actual path.
         for (int idx = 0; idx < 2; idx++) {
             turbineReheaterSteamValve[idx].initCharacteristicAdvanced(
                     250, 5e6, 1.4e4);
