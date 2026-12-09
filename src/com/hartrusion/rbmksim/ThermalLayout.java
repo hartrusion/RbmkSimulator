@@ -2552,11 +2552,11 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // full condensation flow is 3111,11 kg/s, div by 2 is 1555.56 kg/s
         // Todo: Proper values, those are just made up to have something.
         for (int idx = 0; idx < condensationHotwellPump.length; idx++) {
-            condensationHotwellPump[idx].initCharacteristic(14e5, 8e5, 600);
+            condensationHotwellPump[idx].initCharacteristic(16e5, 8e5, 600);
         }
         // this one has slightly higher pressure
         for (int idx = 0; idx < condensationHotwellPump.length; idx++) {
-            condensationCondensatePump[idx].initCharacteristic(20e5, 9e5, 600);
+            condensationCondensatePump[idx].initCharacteristic(22e5, 9e5, 600);
         }
         // The minimum flow valve returns into the hotwell from which the
         // hotwell pumps take their suction. With the internal resistance of
