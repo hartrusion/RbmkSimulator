@@ -694,7 +694,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelBypass2.setText("Turbine Tap");
         jLabelBypass2.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
-        add(jLabelBypass2, new org.netbeans.lib.awtextra.AbsoluteConstraints(248, 242, 60, 14));
+        add(jLabelBypass2, new org.netbeans.lib.awtextra.AbsoluteConstraints(242, 242, 74, 14));
 
         jButtonEjector1CondensateClose.setText("C");
         jButtonEjector1CondensateClose.setToolTipText("");
@@ -853,7 +853,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass4.setFont(jLabelBypass4.getFont().deriveFont(jLabelBypass4.getFont().getSize()-2f));
         jLabelBypass4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelBypass4.setText("Bypass");
-        jLabelBypass4.setToolTipText("Main Ejector Bypass");
+        jLabelBypass4.setToolTipText("Bypasses the booster pumps for startup");
         jLabelBypass4.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelBypass4.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelBypass4.setPreferredSize(new java.awt.Dimension(52, 14));
@@ -882,7 +882,7 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelBypass5.setFont(jLabelBypass5.getFont().deriveFont(jLabelBypass5.getFont().getSize()-2f));
         jLabelBypass5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelBypass5.setText("Condensate");
-        jLabelBypass5.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
+        jLabelBypass5.setToolTipText("Condensate Pump Minimum Flow Valve");
         jLabelBypass5.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelBypass5.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelBypass5.setPreferredSize(new java.awt.Dimension(52, 14));
@@ -911,17 +911,17 @@ public class PanelCondensation extends AbstractPanelWidget {
         jLabelRecirc1.setFont(jLabelRecirc1.getFont().deriveFont(jLabelRecirc1.getFont().getSize()-2f));
         jLabelRecirc1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelRecirc1.setText("Recirc");
-        jLabelRecirc1.setToolTipText("Steam Supply for Main Ejectors from Turbine Tap");
+        jLabelRecirc1.setToolTipText("Condensate Pump Minimum Flow Valve");
         add(jLabelRecirc1, new org.netbeans.lib.awtextra.AbsoluteConstraints(316, 242, 62, 14));
 
         jLabelRecirc2.setFont(jLabelRecirc2.getFont().deriveFont(jLabelRecirc2.getFont().getSize()-2f));
         jLabelRecirc2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelRecirc2.setText("Boost Pumps");
-        jLabelRecirc2.setToolTipText("Main Ejector Bypass");
+        jLabelRecirc2.setToolTipText("Bypasses the booster pumps for startup");
         jLabelRecirc2.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelRecirc2.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelRecirc2.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelRecirc2, new org.netbeans.lib.awtextra.AbsoluteConstraints(316, 284, 62, 14));
+        add(jLabelRecirc2, new org.netbeans.lib.awtextra.AbsoluteConstraints(308, 284, 78, 14));
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonEjector1SuctionCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEjector1SuctionCloseActionPerformed

@@ -1361,7 +1361,7 @@
       </Properties>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-          <AbsoluteConstraints x="248" y="242" width="60" height="14"/>
+          <AbsoluteConstraints x="242" y="242" width="74" height="14"/>
         </Constraint>
       </Constraints>
     </Component>
@@ -1712,7 +1712,7 @@
         </Property>
         <Property name="horizontalAlignment" type="int" value="0"/>
         <Property name="text" type="java.lang.String" value="Bypass"/>
-        <Property name="toolTipText" type="java.lang.String" value="Main Ejector Bypass"/>
+        <Property name="toolTipText" type="java.lang.String" value="Bypasses the booster pumps for startup"/>
         <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
           <Dimension value="[52, 14]"/>
         </Property>
@@ -1772,7 +1772,7 @@
         </Property>
         <Property name="horizontalAlignment" type="int" value="0"/>
         <Property name="text" type="java.lang.String" value="Condensate"/>
-        <Property name="toolTipText" type="java.lang.String" value="Steam Supply for Main Ejectors from Turbine Tap"/>
+        <Property name="toolTipText" type="java.lang.String" value="Condensate Pump Minimum Flow Valve"/>
         <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
           <Dimension value="[52, 14]"/>
         </Property>
@@ -1832,7 +1832,7 @@
         </Property>
         <Property name="horizontalAlignment" type="int" value="0"/>
         <Property name="text" type="java.lang.String" value="Recirc"/>
-        <Property name="toolTipText" type="java.lang.String" value="Steam Supply for Main Ejectors from Turbine Tap"/>
+        <Property name="toolTipText" type="java.lang.String" value="Condensate Pump Minimum Flow Valve"/>
       </Properties>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1849,7 +1849,7 @@
         </Property>
         <Property name="horizontalAlignment" type="int" value="0"/>
         <Property name="text" type="java.lang.String" value="Boost Pumps"/>
-        <Property name="toolTipText" type="java.lang.String" value="Main Ejector Bypass"/>
+        <Property name="toolTipText" type="java.lang.String" value="Bypasses the booster pumps for startup"/>
         <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
           <Dimension value="[52, 14]"/>
         </Property>
@@ -1862,7 +1862,7 @@
       </Properties>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-          <AbsoluteConstraints x="316" y="284" width="62" height="14"/>
+          <AbsoluteConstraints x="308" y="284" width="78" height="14"/>
         </Constraint>
       </Constraints>
     </Component>
