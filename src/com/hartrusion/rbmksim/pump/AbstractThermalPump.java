@@ -20,41 +20,49 @@ import com.hartrusion.alarm.AlarmManager;
 import com.hartrusion.alarm.AlarmState;
 import com.hartrusion.alarm.AlarmUpdater;
 import com.hartrusion.alarm.ValueAlarmMonitor;
-import com.hartrusion.modeling.heatfluid.HeatNoMassWallExchanger;
-import com.hartrusion.modeling.heatfluid.HeatNode;
+import com.hartrusion.modeling.assemblies.PumpHousing;
+import com.hartrusion.modeling.heatfluid.HeatEffortSourceThermalExchanger;
 
 /**
- * Holds the thermal model of a pump assembly, which gives the pump housing a
- * temperature of its own. The housing is heated by a constant waste heat of
- * the motor while the pump is running, cools down to the ambient and transfers
- * its heat to the pumped water. While no water flows, the heat accumulates in
- * the housing, and it is released into the water as soon as the water flows
- * again.
+ * Holds the pump element and the thermal model of a pump assembly, which
+ * gives the water inside the pump a mass and the pump housing a temperature of
+ * its own. The housing is heated by a constant waste heat of the motor while
+ * the pump is running, cools down to the ambient and transfers its heat to the
+ * water inside the pump. While no water flows, the heat accumulates in the
+ * housing and the trapped water, and it is carried away as soon as the water
+ * flows again.
  * <p>
- * The thermal model is a HeatNoMassWallExchanger of PhxNetMod, which the
- * derived pump assemblies place between their pump effort source and their
- * discharge valve by using pumpOutNode. The water inside the pump has no mass.
- * The small thermal network of the housing is coupled to the wall exchanger,
- * so that the solver of the thermal layout finds it together with the heat
- * fluid network and solves it in the same cycle. The housing temperature is
- * therefore saved with the state of that solver under the name of the wall
- * mass, and the thermal layout needs neither an additional solver call nor
- * code to restore it.
+ * The pump element is a HeatEffortSourceThermalExchanger of PhxNetMod, which
+ * the derived pump assemblies connect between their valves in the same way as
+ * the effort source of HeatFluidPump. Its water mass gives its stored
+ * temperature to the outflow, so that a flow that circulates through the pump,
+ * for example through a bypass or backwards through a parallel pump that
+ * stands still, always has a known temperature. The housing is a PumpHousing
+ * of PhxNetMod, which connects the temperature of the water mass with a
+ * conductance to the heat capacity of the housing, so that both form a heat
+ * exchanger between two masses. The thermal network is coupled to the pump
+ * element, so that the solver of the thermal layout finds it together with
+ * the heat fluid network and solves it in the same cycle. The temperatures of
+ * the water and the housing are therefore saved with the state of that solver
+ * under the names of the pump element and the wall mass of the housing.
  * <p>
  * The thermal parameters are derived from the characteristic of the pump, so
  * that the derived classes call initThermalCharacteristic from their
  * initCharacteristic. The rules are chosen for a simulator that runs faster
- * than reality, so that a pump without flow reaches about 60 °C within 30 s,
- * while the water heats up only slowly, for example the deaerator by a
- * recirculating feedwater pump within about half an hour.
+ * than reality, so that a pump without flow heats up by about 35 K within
+ * 30 s, because the trapped water and the losses to the ambient slow down the
+ * 40 K of the housing alone, while the water that flows through the pump
+ * heats up only slowly, for example the deaerator by a recirculating
+ * feedwater pump within about half an hour.
  * <p>
  * The pump temperature is monitored by an alarm with three limits, and the
  * same upper limit trips the pump. The derived classes use temperatureTripped
  * like a missing safe-off signal in their state machines, which keeps the pump
  * from being ready until it has cooled down below the lowest limit.
  * <p>
- * This class only contains the thermal part, because the state machines of the
- * two derived pump assemblies differ, while the thermal part is identical.
+ * This class only contains the pump element and the thermal part, because the
+ * state machines of the two derived pump assemblies differ, while the thermal
+ * part is identical.
  * <p>
  * LLM code generated with Claude Opus 5.5.
  *
@@ -75,9 +83,15 @@ public abstract class AbstractThermalPump {
     private static final double WATER_DENSITY = 1000.0;
 
     /**
+     * Specific heat capacity of water in J/kg/K, which is the value that the
+     * heat handler of the pump element uses.
+     */
+    private static final double WATER_HEAT_CAPACITY = 4200.0;
+
+    /**
      * Time in s that a pump runs without flow to reach a temperature increase
      * of DEAD_HEAD_TEMPERATURE_RISE, which defines the heat capacity of the
-     * housing.
+     * housing alone.
      */
     private static final double DEAD_HEAD_TIME = 30.0;
 
@@ -94,26 +108,39 @@ public abstract class AbstractThermalPump {
     private static final double FLUID_TEMPERATURE_DIFFERENCE = 5.0;
 
     /**
+     * Time constant in s of the heat transfer from the housing into the water
+     * inside the pump while no water flows, which defines the mass of the
+     * water. The solver calculates this heat transfer with the temperatures of
+     * the previous step of 0.1 s, so that the time constant has to be larger
+     * than the step, and the chosen value keeps the water mass small enough
+     * that it only slightly delays the heatup of a pump without flow.
+     */
+    private static final double FLUID_TIME_CONSTANT = 0.5;
+
+    /**
      * Time constant in s of the cooldown of a stopped pump towards the ambient
      * temperature.
      */
     private static final double COOLDOWN_TIME_CONSTANT = 600.0;
 
     /**
-     * Temperature of the ambient in K and initial temperature of the housing.
+     * Temperature of the ambient in K and initial temperature of the housing
+     * and the water inside the pump.
      */
     private static final double AMBIENT_TEMPERATURE = 293.15;
 
     /**
-     * Thermal model of the pump housing in the flow path of the pump.
+     * Pump element with the mass of the water inside the pump, which the
+     * derived classes connect between their valves.
      */
-    protected final HeatNoMassWallExchanger wallExchanger
-            = new HeatNoMassWallExchanger();
+    protected final HeatEffortSourceThermalExchanger pump
+            = new HeatEffortSourceThermalExchanger();
 
     /**
-     * Node between the pump effort source and the wall exchanger.
+     * Thermal model of the pump housing, which exchanges heat with the water
+     * mass of the pump element.
      */
-    protected final HeatNode pumpOutNode = new HeatNode();
+    private final PumpHousing housing = new PumpHousing(pump);
 
     /**
      * Name of the pump assembly, set by initName of the derived classes. All
@@ -141,26 +168,27 @@ public abstract class AbstractThermalPump {
     private double temperatureMax;
 
     protected AbstractThermalPump() {
-        wallExchanger.setAmbientTemperature(AMBIENT_TEMPERATURE);
-        wallExchanger.setInitialWallTemperature(AMBIENT_TEMPERATURE);
-        wallExchanger.setHeatSourcePower(0.0);
+        housing.setAmbientTemperature(AMBIENT_TEMPERATURE);
+        housing.setInitialWallTemperature(AMBIENT_TEMPERATURE);
+        housing.setHeatSourcePower(0.0);
+        pump.setInitialTemperature(AMBIENT_TEMPERATURE);
     }
 
     /**
      * Gives the elements of the thermal model names that start with the name
      * of the pump assembly. Called from initName of the derived classes after
-     * the name was set.
+     * the name was set, while the derived classes name the pump element
+     * itself.
      */
     protected void initThermalName() {
-        wallExchanger.setName(name + "WallExchanger");
-        pumpOutNode.setName(name + "PumpOutNode");
+        housing.initName(name + "Housing");
     }
 
     /**
      * Derives the waste heat of the motor and all thermal parameters of the
-     * housing from the working point of the pump. Called from
-     * initCharacteristic of the derived classes, which already checked that
-     * both values are positive.
+     * housing and the water mass from the working point of the pump. Called
+     * from initCharacteristic of the derived classes, which already checked
+     * that both values are positive.
      *
      * @param workingPressure Pressure added by the pump in its working point
      * in Pa
@@ -172,11 +200,14 @@ public abstract class AbstractThermalPump {
                 * workingFlow / WATER_DENSITY;
         double heatCapacity = wasteHeatPower * DEAD_HEAD_TIME
                 / DEAD_HEAD_TEMPERATURE_RISE;
-        wallExchanger.setWallHeatCapacity(heatCapacity);
-        wallExchanger.setWallToFluidConductance(
-                wasteHeatPower / FLUID_TEMPERATURE_DIFFERENCE);
-        wallExchanger.setWallToAmbientConductance(
+        double fluidConductance = wasteHeatPower
+                / FLUID_TEMPERATURE_DIFFERENCE;
+        housing.setWallHeatCapacity(heatCapacity);
+        housing.setWallToFluidConductance(fluidConductance);
+        housing.setWallToAmbientConductance(
                 heatCapacity / COOLDOWN_TIME_CONSTANT);
+        pump.setMass(fluidConductance * FLUID_TIME_CONSTANT
+                / WATER_HEAT_CAPACITY);
     }
 
     /**
@@ -188,9 +219,9 @@ public abstract class AbstractThermalPump {
      */
     protected void updateMotorWasteHeat(boolean motorRunning) {
         if (motorRunning) {
-            wallExchanger.setHeatSourcePower(wasteHeatPower);
+            housing.setHeatSourcePower(wasteHeatPower);
         } else {
-            wallExchanger.setHeatSourcePower(0.0);
+            housing.setHeatSourcePower(0.0);
         }
     }
 
@@ -269,6 +300,6 @@ public abstract class AbstractThermalPump {
      * @return Temperature in K
      */
     public double getPumpTemperature() {
-        return wallExchanger.getWallTemperature();
+        return housing.getWallTemperature();
     }
 }

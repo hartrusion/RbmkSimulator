@@ -20,7 +20,7 @@ import com.hartrusion.control.SetpointIntegrator;
 import com.hartrusion.control.ValveActuatorMonitor;
 import com.hartrusion.modeling.automated.PropertyChangeProvider;
 import com.hartrusion.modeling.automated.PumpState;
-import com.hartrusion.modeling.heatfluid.HeatEffortSource;
+import com.hartrusion.modeling.heatfluid.HeatEffortSourceThermalExchanger;
 import com.hartrusion.modeling.heatfluid.HeatLinearValve;
 import com.hartrusion.modeling.heatfluid.HeatNode;
 import com.hartrusion.modeling.initial.AbstractAC;
@@ -41,13 +41,13 @@ import java.util.function.BooleanSupplier;
  * <p>
  * The class replaces HeatFluidPumpSimple of PhxNetMod in the simulator and
  * keeps its elements, element names, state machine and saved states, so that
- * the GUI, the events and older save games still match. It could not be
- * derived from HeatFluidPumpSimple, because the constructor of that class
- * connects its private valve and node, while the thermal model of
- * AbstractThermalPump has to be placed into this flow path. The flow path is
- * therefore: pump effort source, pumpOutNode, wall exchanger, dischargeNode
- * and discharge valve, while the other side of the pump effort source is
- * connected outside of this class.
+ * the GUI and the events still match. It is not derived from
+ * HeatFluidPumpSimple, because its state machine also handles the temperature
+ * trip and its thermal parameters are derived from the working point by
+ * AbstractThermalPump, which also holds the pump element with the water mass.
+ * The flow path is the same as in HeatFluidPumpSimple: pump element,
+ * dischargeNode and discharge valve, while the other side of the pump element
+ * is connected outside of this class.
  * <p>
  * It has some methods to allow controlling it and can process events itself.
  * <p>
@@ -65,7 +65,6 @@ public class ThermalHeatFluidPumpSimple extends AbstractThermalPump implements
         Runnable, PropertyChangeProvider, AutomatedConditions {
 
     private final HeatLinearValve dischargeValve = new HeatLinearValve(false);
-    protected final HeatEffortSource pump = new HeatEffortSource();
     private final HeatNode dischargeNode = new HeatNode();
 
     protected final SetpointIntegrator dischargeControl
@@ -94,11 +93,10 @@ public class ThermalHeatFluidPumpSimple extends AbstractThermalPump implements
     private int state;
 
     public ThermalHeatFluidPumpSimple() {
-        // Node 0 of the pump effort source is towards the discharge side, the
-        // same way as in HeatFluidPumpSimple, so the sign of the total head
-        // stays negative.
-        pump.connectToVia(wallExchanger, pumpOutNode);
-        dischargeValve.connectToVia(wallExchanger, dischargeNode);
+        // Node 0 of the pump element is towards the discharge side, the same
+        // way as in HeatFluidPumpSimple, so the sign of the total head stays
+        // negative.
+        dischargeValve.connectToVia(pump, dischargeNode);
 
         dischargeControl.setMaxRate(15);
         dischargeControl.setUpperLimit(100);
@@ -325,7 +323,7 @@ public class ThermalHeatFluidPumpSimple extends AbstractThermalPump implements
         pump.setEffort(0.0);
     }
 
-    public HeatEffortSource getPumpEffortSource() {
+    public HeatEffortSourceThermalExchanger getPumpEffortSource() {
         return pump;
     }
 

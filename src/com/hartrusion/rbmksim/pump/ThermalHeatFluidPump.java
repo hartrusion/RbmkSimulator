@@ -20,7 +20,6 @@ import com.hartrusion.control.SetpointIntegrator;
 import com.hartrusion.control.ValveActuatorMonitor;
 import com.hartrusion.modeling.automated.PropertyChangeProvider;
 import com.hartrusion.modeling.automated.PumpState;
-import com.hartrusion.modeling.heatfluid.HeatEffortSource;
 import com.hartrusion.modeling.heatfluid.HeatLinearValve;
 import com.hartrusion.modeling.heatfluid.HeatNode;
 import com.hartrusion.modeling.initial.AbstractAC;
@@ -40,13 +39,13 @@ import java.util.function.BooleanSupplier;
  * linear characteristic by those values.
  * <p>
  * The class replaces HeatFluidPump of PhxNetMod in the simulator and keeps its
- * elements, element names, state machine and saved states, so that the GUI,
- * the events and older save games still match. It could not be derived from
- * HeatFluidPump, because the constructor of HeatFluidPump connects its private
- * valves and nodes, while the thermal model of AbstractThermalPump has to be
- * placed into this flow path. The flow path is therefore:
- * suction valve, suctionNode, pump effort source, pumpOutNode, wall exchanger,
- * dischargeNode and discharge valve.
+ * elements, element names, state machine and saved states, so that the GUI
+ * and the events still match. It is not derived from HeatFluidPump, because
+ * its state machine also handles the temperature trip and its thermal
+ * parameters are derived from the working point by AbstractThermalPump, which
+ * also holds the pump element with the water mass. The flow path is the same
+ * as in HeatFluidPump: suction valve, suctionNode, pump element, dischargeNode
+ * and discharge valve.
  * <p>
  * It has some methods to allow controlling it and can process events itself.
  * <p>
@@ -65,7 +64,6 @@ public class ThermalHeatFluidPump extends AbstractThermalPump implements
 
     private final HeatLinearValve suctionValve = new HeatLinearValve(false);
     private final HeatLinearValve dischargeValve = new HeatLinearValve(false);
-    protected final HeatEffortSource pump = new HeatEffortSource();
     private final HeatNode suctionNode = new HeatNode();
     private final HeatNode dischargeNode = new HeatNode();
 
@@ -100,8 +98,7 @@ public class ThermalHeatFluidPump extends AbstractThermalPump implements
 
     public ThermalHeatFluidPump() {
         suctionValve.connectToVia(pump, suctionNode);
-        pump.connectToVia(wallExchanger, pumpOutNode);
-        dischargeValve.connectToVia(wallExchanger, dischargeNode);
+        dischargeValve.connectToVia(pump, dischargeNode);
 
         suctionControl.setMaxRate(15);
         suctionControl.setUpperLimit(100);
