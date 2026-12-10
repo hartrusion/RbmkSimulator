@@ -51,7 +51,7 @@ The condensate polishing does not exist in the model yet, and the following poin
 2. A class for one polishing line owns its inlet valve, its mass element of 20 t with a resistance of 250 Pa·s/kg and its outlet valve, connects them between the new collector and the suction of the booster pumps, and runs the states in service, isolated, regenerating, rinsing and ready. Two instances and a bypass valve of 350 Pa·s/kg form the polishing.
 3. The ejector inlet and outlet valves have to be changed from 500 to 150 Pa·s/kg, so that the hydraulics of the full load state stay unchanged with one line in service. This has to be confirmed in the running model, because the dimensioning spreadsheet of the condensation still contains the old values.
 4. The class calculates the efficiency from the flow of the line and its load, sets the virtual sink flows of `ions` and `fission`, sums the load and the activity of the resin, and saves its state.
-5. The GUI only shows one polisher symbol and its bypass valve on the condensate mnemonic, so that two lines with four valves, the states of the regeneration and an outlet conductivity per line have to be added, together with a panel to operate the regeneration.
+5. The condensate polishing has no mnemonic of its own yet, because the condensate mnemonic only reserves its place with a plain rectangle and a bypass valve. A new mnemonic has to be created that shows both lines with their four valves, the bypass, the states of the regeneration and the outlet conductivity of each line, and the rectangle on the condensate mnemonic remains the overview of the polishing. A panel to operate the lines and the regeneration is needed as well.
 
 ### 2.2 Deaerators and Hotwell
 

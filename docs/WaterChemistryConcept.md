@@ -108,7 +108,7 @@ The hotwell has a conductivity of 0.12 µS/cm in normal operation, which rises t
 
 ### 4.2 Condensate Polishing
 
-The condensate polishing is placed between the main ejectors and the booster pumps, where the mnemonic already shows a polisher symbol and its bypass valve. It consists of two polishing lines, of which one is normally in service and the other one is regenerated or ready, and of a bypass around both lines.
+The condensate polishing is placed between the main ejectors and the booster pumps, where the condensate mnemonic only reserves its place with a plain rectangle and a bypass valve. The details of the polishing will be shown on a mnemonic of its own, which does not exist yet. It consists of two polishing lines, of which one is normally in service and the other one is regenerated or ready, and of a bypass around both lines.
 
 #### 4.2.1 Hydraulic Representation
 
