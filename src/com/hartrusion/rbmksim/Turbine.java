@@ -1003,15 +1003,6 @@ public class Turbine extends Subsystem implements Runnable {
         }
     }
     
-    /**
-     * Called from reactor core on explosion, after the explosion the thermal
-     * layout will no longer be updated so this is used to make certain set
-     * operations.
-     */
-    public void reactorExplosion() {
-        shaftPower = 0.0;
-    }
-
     @Override
     public void saveTo(SaveGame save) {
         // Generate a new object that contains all values for current state.

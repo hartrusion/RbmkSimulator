@@ -263,13 +263,6 @@ public class ReactorCore extends Subsystem implements Runnable {
      */
     private Instant excursionStartTime;
 
-    // Reference to the turbine class that holds the network elements and 
-    // controls for the turbine that are not part of the reactor core. So far
-    // only used for accident sequence
-    private Turbine turbine;
-
-    private ThermalLayout process;
-
     ReactorCore() {
         setpointTargetNeutronFlux = new Setpoint();
         setpointTargetNeutronFlux.initName("Reactor#TargetNeutronFlux");
@@ -613,9 +606,6 @@ public class ReactorCore extends Subsystem implements Runnable {
                 reactorExplosion();
                 exploded = true;
                 controller.propertyChange("Explosion", null);
-                // Events from turbine and thermal model
-                turbine.reactorExplosion();
-                process.reactorExplosion();
             }
         } else {
             excursionStartTime = now;
@@ -823,7 +813,11 @@ public class ReactorCore extends Subsystem implements Runnable {
 
     /**
      * Called from run() on explosion event once. It's a separate method to keep
-     * the method that is already way too long a bit shorter.
+     * the method that is already way too long a bit shorter. As MainLoop stops
+     * calling the core after the explosion, the values written here stay
+     * displayed, together with the last rod positions, which can no longer be
+     * moved. The fission power of the fuel and the flow through the reactor
+     * are written as zero because the fuel does not exist anymore.
      */
     private void reactorExplosion() {
         outputValues.setParameterValue("Reactor#NeutronFlux", 0.0);
@@ -835,6 +829,13 @@ public class ReactorCore extends Subsystem implements Runnable {
         outputValues.setParameterValue("Reactor#Reactivity", 0.0);
         outputValues.setParameterValue("Reactor#Graphite", 0.0);
         outputValues.setParameterValue("Reactor#CoreTemperature", 273.15);
+        for (FuelElement f : fuelElements) {
+            f.writeNoFissionPower();
+        }
+        outputValues.setParameterValue("Reactor#MinimumFuelThermalPower", 0.0);
+        outputValues.setParameterValue("Reactor#MaximumFuelThermalPower", 0.0);
+        outputValues.setParameterValue("Loop1#ReactorOutFlow", 0.0);
+        outputValues.setParameterValue("Loop2#ReactorOutFlow", 0.0);
     }
 
     /**
@@ -1556,14 +1557,6 @@ public class ReactorCore extends Subsystem implements Runnable {
 
     public NeutronFluxModel getNeutronModel() {
         return neutronFluxModel;
-    }
-
-    public void registerTurbine(Turbine turbine) {
-        this.turbine = turbine;
-    }
-
-    public void registerThermalLayout(ThermalLayout process) {
-        this.process = process;
     }
 
     @Override

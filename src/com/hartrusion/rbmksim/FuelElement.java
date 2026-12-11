@@ -440,6 +440,17 @@ public class FuelElement extends ReactorElement {
     }
 
     /**
+     * Writes zero as the fission power of this element. Called once by the
+     * reactor core on the explosion, after which this element is no longer
+     * calculated and the last written value stays displayed.
+     * <p>
+     * LLM code generated with Claude Opus 5.5.
+     */
+    public void writeNoFissionPower() {
+        outputValues.setParameterValue(propertyFissionPower, 0.0);
+    }
+
+    /**
      * This is called on each fuel rod after the thermal layout has finished its
      * calculations and the temperature and flow data is available. All elements
      * are updated now.

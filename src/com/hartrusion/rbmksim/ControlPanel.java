@@ -195,6 +195,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jSeparator5 = new javax.swing.JPopupMenu.Separator();
         jMenuItemPause = new javax.swing.JMenuItem();
         jMenuItemRepair = new javax.swing.JMenuItem();
+        jMenuItemDeaeratorHandValves = new javax.swing.JMenuItem();
         jSeparator2 = new javax.swing.JPopupMenu.Separator();
         jMenuLoad = new javax.swing.JMenuItem();
         jMenuSave = new javax.swing.JMenuItem();
@@ -311,6 +312,11 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemRepair.setText("Repair Ruptured Channels");
         jMenuItemRepair.addActionListener(this::jMenuItemRepairActionPerformed);
         jMenuFile.add(jMenuItemRepair);
+
+        jMenuItemDeaeratorHandValves.setText("Open Deaerator Hand Valves");
+        jMenuItemDeaeratorHandValves.setEnabled(false);
+        jMenuItemDeaeratorHandValves.addActionListener(this::jMenuItemDeaeratorHandValvesActionPerformed);
+        jMenuFile.add(jMenuItemDeaeratorHandValves);
         jMenuFile.add(jSeparator2);
 
         jMenuLoad.setText("Load");
@@ -1762,6 +1768,14 @@ public class ControlPanel extends javax.swing.JFrame implements
         controller.userAction(new ActionCommand("RepairAllChannels", null));
     }//GEN-LAST:event_jMenuItemRepairActionPerformed
 
+    private void jMenuItemDeaeratorHandValvesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemDeaeratorHandValvesActionPerformed
+        // Only available after the explosion, the post explosion model then
+        // opens the hand valves and keeps the deaerator levels with its
+        // two-point control.
+        controller.userAction(new ActionCommand(
+                "PostExplosion#DeaeratorHandValves", true));
+    }//GEN-LAST:event_jMenuItemDeaeratorHandValvesActionPerformed
+
     /**
      * Opens and arranges the windows which are needed to control the drum
      * pressure during startup. The drum pressure and the startup pressure
@@ -1985,6 +1999,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemCoreControl;
     private javax.swing.JMenuItem jMenuItemDA1Steam;
     private javax.swing.JMenuItem jMenuItemDA2Steam;
+    private javax.swing.JMenuItem jMenuItemDeaeratorHandValves;
     private javax.swing.JMenuItem jMenuItemDeaerators;
     private javax.swing.JMenuItem jMenuItemDebugDiagramPreheaters;
     private javax.swing.JMenuItem jMenuItemDebugFlow;
@@ -2156,6 +2171,10 @@ public class ControlPanel extends javax.swing.JFrame implements
         if (propertyName.equals("Explosion")) {
             // Silence alarms, the lights are off and so are the alarms.
             AlarmSound.setSoundEnabled(false);
+            // The explosion ends the game, so its state cannot be saved,
+            // while the hand valves are the last thing left to try.
+            jMenuSave.setEnabled(false);
+            jMenuItemDeaeratorHandValves.setEnabled(true);
             // Show a simple popup and leave everything else to imagination.
             JOptionPane pane = new JOptionPane(
                     "Out of nowhere, you hear a terrifying, shattering "
@@ -2171,6 +2190,15 @@ public class ControlPanel extends javax.swing.JFrame implements
             dialog.setModal(false);
             dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
             dialog.setVisible(true);
+        }
+
+        if (propertyName.equals("PostExplosionModelEnded")) {
+            // A save game was loaded after the explosion. Saving stays
+            // disabled on clients, which are recognized by their disabled
+            // load menu item.
+            AlarmSound.setSoundEnabled(true);
+            jMenuSave.setEnabled(jMenuLoad.isEnabled());
+            jMenuItemDeaeratorHandValves.setEnabled(false);
         }
     }
 
