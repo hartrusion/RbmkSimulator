@@ -122,7 +122,7 @@ public class ReactorCore extends Subsystem implements Runnable {
      * rodAbsorption.
      */
     private double reactivity;
-    
+
     private boolean choked;
 
     /**
@@ -150,15 +150,15 @@ public class ReactorCore extends Subsystem implements Runnable {
     private double voidingReactivity = 0;
 
     private double thermalPowerDisplay;
-    
+
     /**
-     * Total delayed power generation (in %N) from all fuel elements. Given in 
+     * Total delayed power generation (in %N) from all fuel elements. Given in
      * same unit as neutron flux.
      */
     private double delayedPowerN;
-    
+
     /**
-     * Sum of all netron flux from all fuel elements that generate the heat. 
+     * Sum of all netron flux from all fuel elements that generate the heat.
      * Given in 0..100%N value. This is a sum of currently active neutron flux
      * and the delayed power generation.
      */
@@ -262,7 +262,7 @@ public class ReactorCore extends Subsystem implements Runnable {
      * excess triggers the prompt excursion at 10 %. The test of the accident
      * sequence uses this value as well.
      */
-    public static final double MAX_EXCESS_REACTIVITY = 3.0;
+    public static final double MAX_EXCESS_REACTIVITY = 6.0;
 
     /**
      * Will be true after the prompt neutron excursion and defines the end of
@@ -605,8 +605,8 @@ public class ReactorCore extends Subsystem implements Runnable {
         if (thermalPowerCorrectionEnabled) {
             // Calculate the expeced delayed heat value and the actual one, 
             // this is the missing power that will be used for correction.
-            thermalPowerCorrection = 
-                    (neutronFluxModel.getYNeutronFlux() * FuelElement.P_DECAY
+            thermalPowerCorrection
+                    = (neutronFluxModel.getYNeutronFlux() * FuelElement.P_DECAY
                     - delayedPowerN) * 1.065; // whatever correction is this?
         } else {
             thermalPowerCorrection = 0.0;
@@ -830,10 +830,9 @@ public class ReactorCore extends Subsystem implements Runnable {
      * the method that is already way too long a bit shorter. As MainLoop stops
      * calling the core after the explosion, the values written here stay
      * displayed, together with the last rod positions, which can no longer be
-     * moved. The fission power of the fuel and the flow through the reactor
-     * are written as zero because the fuel does not exist anymore. All rods
-     * are deselected, so that none of them looks as if it was still
-     * available.
+     * moved. The fission power of the fuel and the flow through the reactor are
+     * written as zero because the fuel does not exist anymore. All rods are
+     * deselected, so that none of them looks as if it was still available.
      */
     private void reactorExplosion() {
         outputValues.setParameterValue("Reactor#NeutronFlux", 0.0);
