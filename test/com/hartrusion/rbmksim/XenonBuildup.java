@@ -73,7 +73,7 @@ public class XenonBuildup {
                 neutronFlux = 100;
             }
             uFlux[idx] = neutronFlux;
-            xenonModel.setInputs(neutronFlux);
+            xenonModel.setInputs(neutronFlux, false);
             xenonModel.run();
             yIodine[idx] = xenonModel.getYIodine();
             yXenon[idx] = xenonModel.getYXenon();

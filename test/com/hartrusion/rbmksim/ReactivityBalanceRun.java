@@ -548,7 +548,7 @@ public class ReactivityBalanceRun {
                 temperaturePoints, neutronFlux) - coreTemperature)
                 / T_CORE_TEMPERATURE * STEP_TIME;
 
-        xenonModel.setInputs(neutronFlux);
+        xenonModel.setInputs(neutronFlux, choked);
         xenonModel.run();
         graphiteModel.setInputs(neutronFlux, rodAbsorption);
         graphiteModel.run();

@@ -565,7 +565,7 @@ public class ReactorCore extends Subsystem implements Runnable {
         // Pass neutron flux to xenon model and generate xenon poisoning value.
         // but ony if the reactor is intact.
         if (neutronFluxModel.isReactorIntact()) {
-            xenonModel.setInputs(neutronFluxModel.getYNeutronFlux());
+            xenonModel.setInputs(neutronFluxModel.getYNeutronFlux(), choked);
             xenonModel.run();
             graphiteModel.setInputs(neutronFluxModel.getYNeutronFlux(),
                     plainRodAbsorption);
@@ -1662,7 +1662,8 @@ public class ReactorCore extends Subsystem implements Runnable {
             graphiteModel.setStateSpaceVariable(idx, rs.getxGraphiteModel(idx));
         }
         // The first run after loading does not update choked, because it
-        // uses the loaded inputs of the neutron flux model.
+        // uses the loaded inputs of the neutron flux model, and the xenon
+        // model gets choked as its input in that run as well.
         choked = graphiteModel.isChoked();
         rps = rs.getRps();
         rpsActive = rs.isRpsActive();

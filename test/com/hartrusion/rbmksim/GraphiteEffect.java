@@ -64,7 +64,7 @@ public class GraphiteEffect {
             }
 
             uFlux[idx] = neutronFlux;
-            xenonModel.setInputs(neutronFlux);
+            xenonModel.setInputs(neutronFlux, false);
             xenonModel.run();
             graphiteModel.setInputs(neutronFlux, ROD_ABSORPTION);
             graphiteModel.run();
@@ -127,7 +127,7 @@ public class GraphiteEffect {
             }
 
             uFlux[idx] = neutronFlux;
-            xenonModel.setInputs(neutronFlux);
+            xenonModel.setInputs(neutronFlux, false);
             xenonModel.run();
             graphiteModel.setInputs(neutronFlux, ROD_ABSORPTION);
             graphiteModel.run();
@@ -186,7 +186,7 @@ public class GraphiteEffect {
             }
 
             uFlux[idx] = neutronFlux;
-            xenonModel.setInputs(neutronFlux);
+            xenonModel.setInputs(neutronFlux, false);
             xenonModel.run();
             graphiteModel.setInputs(neutronFlux, ROD_ABSORPTION);
             graphiteModel.run();
@@ -245,7 +245,7 @@ public class GraphiteEffect {
             }
 
             uFlux[idx] = neutronFlux;
-            xenonModel.setInputs(neutronFlux);
+            xenonModel.setInputs(neutronFlux, false);
             xenonModel.run();
             graphiteModel.setInputs(neutronFlux, ROD_ABSORPTION);
             graphiteModel.run();

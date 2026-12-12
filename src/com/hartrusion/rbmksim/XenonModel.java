@@ -44,7 +44,24 @@ public class XenonModel implements Runnable {
      */
     private static final double T_BURN = T_XENON * 0.2;
 
+    /**
+     * Factor on the derivative of the xenon while the reactor is choked and
+     * the xenon decreases. The choked state is meant to be held for 10 to 20
+     * minutes of simulation time, so that the operator can work on other
+     * parts of the plant, but the falling xenon would release so much
+     * reactivity within this time that rods would have to be inserted all the
+     * time. This factor has no physical meaning and only serves this game
+     * play.
+     */
+    private static final double CHOKED_XENON_DECAY_FACTOR = 0.1;
+
     private double uNeutronFlux;
+
+    /**
+     * Choked state of the graphite effect, which slows down the decrease of
+     * the xenon by {@link #CHOKED_XENON_DECAY_FACTOR}.
+     */
+    private boolean uChoked;
 
     private double xIodine135 = 0;
     private double xXenon135 = 0;
@@ -58,8 +75,15 @@ public class XenonModel implements Runnable {
         this.xXenon135 = xXenon135;
     }
 
-    public void setInputs(double uNeutronFlux) {
+    /**
+     * Sets the inputs for the next call of {@link #run()}.
+     *
+     * @param uNeutronFlux Neutron flux in %N
+     * @param uChoked Choked state of the graphite effect
+     */
+    public void setInputs(double uNeutronFlux, boolean uChoked) {
         this.uNeutronFlux = uNeutronFlux;
+        this.uChoked = uChoked;
     }
 
     @Override
@@ -74,6 +98,12 @@ public class XenonModel implements Runnable {
         dXXenon135 = xIodine135 * (1 / T_XENON + 1 / T_BURN)
                 - xXenon135 / T_XENON
                 - xXenon135 / T_BURN * uNeutronFlux / 100; // weighted fast burn
+
+        // Only the decrease is slowed down, so that the xenon can still build
+        // up as usual in the choked state.
+        if (uChoked && dXXenon135 < 0.0) {
+            dXXenon135 = dXXenon135 * CHOKED_XENON_DECAY_FACTOR;
+        }
 
         // Forward euler
         xIodine135 += dXIodine135 * stepTime;
