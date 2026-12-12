@@ -50,7 +50,7 @@ public class AccidentSequence {
                 new double[]{908.15});
         run.addPhase(100, 0.2, 5 * 60);
         run.addPhase(50, 0.2, 20 * 60);
-        run.addPhase(22, 0.2, 10 * 60);
+        run.addPhase(22, 0.05, 20 * 60);
         run.run("Accident sequence");
     }
 }

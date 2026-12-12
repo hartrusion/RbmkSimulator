@@ -71,12 +71,12 @@ public class GraphiteEffectModel implements Runnable {
 
         // Forward euler
         xHidden += dXHidden * stepTime;
-        if (xHidden >= 100.0) { // Limit to 100 %
-            xHidden = 100.0;
+        if (xHidden >= 150.0) { // Limit to 150 %
+            xHidden = 150.0;
         }
         xGraphite += dXGraphite * stepTime;
 
-        // Update Output variables
+        
     }
 
     public void setStepTime(double stepTime) {
@@ -121,7 +121,7 @@ public class GraphiteEffectModel implements Runnable {
      */
     private double feedbackWeighting(double flux) {
         if (flux <= 0.1) {
-            return 1.0; // full decay
+            return 2.0; // 1.0: full decay, values higher than 1: fast decay
         } else if (flux > 0.1 && flux <= 20) {
             return 0.0; // no decay
         } else if (flux > 20 && flux < 40) {
