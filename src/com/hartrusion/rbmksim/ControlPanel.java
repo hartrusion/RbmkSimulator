@@ -195,7 +195,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jSeparator5 = new javax.swing.JPopupMenu.Separator();
         jMenuItemPause = new javax.swing.JMenuItem();
         jMenuItemRepair = new javax.swing.JMenuItem();
-        jMenuItemDeaeratorHandValves = new javax.swing.JMenuItem();
+        jMenuItemECCSHandValves = new javax.swing.JMenuItem();
         jSeparator2 = new javax.swing.JPopupMenu.Separator();
         jMenuLoad = new javax.swing.JMenuItem();
         jMenuSave = new javax.swing.JMenuItem();
@@ -313,10 +313,11 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemRepair.addActionListener(this::jMenuItemRepairActionPerformed);
         jMenuFile.add(jMenuItemRepair);
 
-        jMenuItemDeaeratorHandValves.setText("Open Deaerator Hand Valves");
-        jMenuItemDeaeratorHandValves.setEnabled(false);
-        jMenuItemDeaeratorHandValves.addActionListener(this::jMenuItemDeaeratorHandValvesActionPerformed);
-        jMenuFile.add(jMenuItemDeaeratorHandValves);
+        jMenuItemECCSHandValves.setText("Open ECCS hand valves");
+        jMenuItemECCSHandValves.setToolTipText("Send someone down to the reactor to open the ECCS valves from Feed Pump 3 to the core");
+        jMenuItemECCSHandValves.setEnabled(false);
+        jMenuItemECCSHandValves.addActionListener(this::jMenuItemECCSHandValvesActionPerformed);
+        jMenuFile.add(jMenuItemECCSHandValves);
         jMenuFile.add(jSeparator2);
 
         jMenuLoad.setText("Load");
@@ -1768,13 +1769,13 @@ public class ControlPanel extends javax.swing.JFrame implements
         controller.userAction(new ActionCommand("RepairAllChannels", null));
     }//GEN-LAST:event_jMenuItemRepairActionPerformed
 
-    private void jMenuItemDeaeratorHandValvesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemDeaeratorHandValvesActionPerformed
+    private void jMenuItemECCSHandValvesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemECCSHandValvesActionPerformed
         // Only available after the explosion, the post explosion model then
-        // opens the hand valves and keeps the deaerator levels with its
-        // two-point control.
+        // opens the valves from feed pump 3 to the ECCS, hoping to somehow be 
+        // able to cool the core.
         controller.userAction(new ActionCommand(
-                "PostExplosion#DeaeratorHandValves", true));
-    }//GEN-LAST:event_jMenuItemDeaeratorHandValvesActionPerformed
+                "PostExplosion#ECCSHandValves", true));
+    }//GEN-LAST:event_jMenuItemECCSHandValvesActionPerformed
 
     /**
      * Opens and arranges the windows which are needed to control the drum
@@ -1999,7 +2000,6 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemCoreControl;
     private javax.swing.JMenuItem jMenuItemDA1Steam;
     private javax.swing.JMenuItem jMenuItemDA2Steam;
-    private javax.swing.JMenuItem jMenuItemDeaeratorHandValves;
     private javax.swing.JMenuItem jMenuItemDeaerators;
     private javax.swing.JMenuItem jMenuItemDebugDiagramPreheaters;
     private javax.swing.JMenuItem jMenuItemDebugFlow;
@@ -2009,6 +2009,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemDebugThermalPower;
     private javax.swing.JMenuItem jMenuItemDebugTurbineHPTemp;
     private javax.swing.JMenuItem jMenuItemDebugTurbineLPTemp;
+    private javax.swing.JMenuItem jMenuItemECCSHandValves;
     private javax.swing.JMenuItem jMenuItemExit;
     private javax.swing.JMenuItem jMenuItemFeedwater;
     private javax.swing.JMenuItem jMenuItemGenerator;
@@ -2174,7 +2175,7 @@ public class ControlPanel extends javax.swing.JFrame implements
             // The explosion ends the game, so its state cannot be saved,
             // while the hand valves are the last thing left to try.
             jMenuSave.setEnabled(false);
-            jMenuItemDeaeratorHandValves.setEnabled(true);
+            jMenuItemECCSHandValves.setEnabled(true);
             // Show a simple popup and leave everything else to imagination.
             JOptionPane pane = new JOptionPane(
                     "Out of nowhere, you hear a terrifying, shattering "
@@ -2198,7 +2199,7 @@ public class ControlPanel extends javax.swing.JFrame implements
             // load menu item.
             AlarmSound.setSoundEnabled(true);
             jMenuSave.setEnabled(jMenuLoad.isEnabled());
-            jMenuItemDeaeratorHandValves.setEnabled(false);
+            jMenuItemECCSHandValves.setEnabled(false);
         }
     }
 
