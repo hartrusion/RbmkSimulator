@@ -254,6 +254,17 @@ public class ReactorCore extends Subsystem implements Runnable {
     public static final double REACTIVITY_VOIDING = 0.094;
 
     /**
+     * Highest excess of the reactivity over the rod absorption, in the same
+     * dimension as both, that the global control of the automatic rods will
+     * build up. The limit matters when the neutron flux can not follow its
+     * setpoint, which happens in the choked state of the graphite effect,
+     * because the controller would otherwise keep withdrawing rods until the
+     * excess triggers the prompt excursion at 10 %. The test of the accident
+     * sequence uses this value as well.
+     */
+    public static final double MAX_EXCESS_REACTIVITY = 3.0;
+
+    /**
      * Will be true after the prompt neutron excursion and defines the end of
      * the simulation.
      */
@@ -1213,7 +1224,9 @@ public class ReactorCore extends Subsystem implements Runnable {
         // is negative, inserting rods means positive output values, removing is
         // negtive.
         // Use a limitation for positive or negative neutron flux rate on the
-        // controller input value to prevent scram or shutoff.
+        // controller input value to prevent scram or shutoff. The excess
+        // reactivity is limited the same way, so that the rods are not
+        // withdrawn further when the flux does not rise anymore.
         for (ControlRod cRod : controlRods) {
             if (cRod.getRodType() == ChannelType.AUTOMATIC_CONTROLROD) {
                 cRod.getController().addInputProvider(new DoubleSupplier() {
@@ -1232,9 +1245,14 @@ public class ReactorCore extends Subsystem implements Runnable {
                                         Math.min(-11 * (neutronFluxModel
                                                 .getYNeutronRateFiltered()
                                                 - 4.5),
-                                                (setpointNeutronFlux.getOutput()
-                                                - neutronFluxModel
-                                                        .getYNeutronFlux())));
+                                                // Limit excess reactivity
+                                                Math.min(-11 * (reactivity
+                                                        - rodAbsorption
+                                                        - MAX_EXCESS_REACTIVITY),
+                                                        (setpointNeutronFlux
+                                                                .getOutput()
+                                                        - neutronFluxModel
+                                                                .getYNeutronFlux()))));
                     }
                 });
                 cRod.getController().setMaxOutput(7.4);

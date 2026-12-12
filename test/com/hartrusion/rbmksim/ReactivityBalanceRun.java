@@ -51,7 +51,12 @@ import java.util.List;
  * neutron flux from the remaining reactivity difference. As soon as the manual rods
  * are back in their range, the control is assumed to bring the neutron flux
  * back to its setpoint with the power gradient, which is a simplification for
- * a reactor that may have been nearly shut down.
+ * a reactor that may have been nearly shut down. The exception is the choked
+ * state of the graphite effect model, in which the flux can not be raised
+ * above 6 %N. If the setpoint lies above the flux in this state, the rods are
+ * withdrawn until the excess reactivity reaches the limit of the global
+ * control in ReactorCore, and the NeutronFluxModel calculates the flux with
+ * this excess.
  * <p>
  * The thermal hydraulics are not simulated either. The voiding and the core
  * temperature follow static characteristics over the neutron flux with a
@@ -226,7 +231,11 @@ public class ReactivityBalanceRun {
      * Reactivity in 0..100 %, which has the same dimension as rodAbsorption.
      */
     private double reactivity;
-    
+
+    /**
+     * Choked state of the graphite effect model, which keeps the neutron flux
+     * below 6 %N after the reactor fell to zero power with a graphite effect.
+     */
     private boolean choked;
 
     private double orm;
@@ -480,9 +489,21 @@ public class ReactivityBalanceRun {
                 + getVoidingReactivity() * ReactorCore.REACTIVITY_VOIDING;
         choked = graphiteModel.isChoked();
 
+        // In the choked state the flux can not follow a setpoint above it, so
+        // the global control withdraws the rods until it reaches the limit of
+        // the excess reactivity, and the flux model has to show where the flux
+        // ends up with this excess.
+        boolean excessLimitActive = choked
+                && neutronFluxSetpoint > neutronFlux;
+        double excessReactivity = 0.0;
+        if (excessLimitActive) {
+            excessReactivity = ReactorCore.MAX_EXCESS_REACTIVITY;
+        }
+
         // The manual rods take the part of the required absorption that the
         // automatic and short rods do not provide in their normal positions.
-        double requiredAbsorption = reactivity / 100 * MAX_ABSORPTION;
+        double requiredAbsorption = (reactivity - excessReactivity) / 100
+                * MAX_ABSORPTION;
         double controlRodsAbsorption = AUTOMATIC_RODS * AUTO_ROD_POSITION
                 / ROD_LENGTH + SHORT_RODS_ABSORPTION;
         setManualRodPositions(requiredAbsorption - controlRodsAbsorption);
@@ -507,7 +528,8 @@ public class ReactivityBalanceRun {
         orm = (manualOrmAbsorption + controlRodsAbsorption)
                 / MAX_ABSORPTION * 37;
 
-        if (allRodsWithdrawnLimit || manualRodsInsertedLimit) {
+        if (allRodsWithdrawnLimit || manualRodsInsertedLimit
+                || excessLimitActive) {
             neutronFluxModel.setInputs(rodAbsorption, reactivity, choked);
             neutronFluxModel.run();
             neutronFlux = neutronFluxModel.getYNeutronFlux();
