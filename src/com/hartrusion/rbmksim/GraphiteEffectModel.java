@@ -52,6 +52,23 @@ public class GraphiteEffectModel implements Runnable {
     private double uNeutronFlux;
     private double xHidden;
     private double xGraphite;
+    
+    /**
+     * The reactor is in a so called choke state. It can't be powered up 
+     * further than 6 % of neutron flux.
+     */
+    private boolean choked;
+
+    /**
+     * The reactor is in a so called "choked" state. Positive reactivity will 
+     * not result in any increase in neutron flux above 6 %. The choke effect 
+     * will start from 5 % and will be fully present at 6 %.
+     * 
+     * @return 
+     */
+    public boolean isChoked() {
+        return choked;
+    }
 
     public void setInputs(double uNeutronFlux) {
         this.uNeutronFlux = uNeutronFlux;
@@ -76,7 +93,12 @@ public class GraphiteEffectModel implements Runnable {
         }
         xGraphite += dXGraphite * stepTime;
 
-        
+        // Set the choke either to present if the reactor goes to 0 Neutrons 
+        // with graphite effect in place or reset it if the graphite effect 
+        // is vanished (or was not present at all).
+        if (uNeutronFlux < 0.1) {
+            choked = xGraphite >= 10;
+        }
     }
 
     public void setStepTime(double stepTime) {
