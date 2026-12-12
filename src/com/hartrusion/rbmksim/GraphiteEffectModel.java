@@ -47,7 +47,7 @@ public class GraphiteEffectModel implements Runnable {
     /**
      * The output value will get a T1 behavior with this time constant applied.
      */
-    private static final double T_OUT = 40;
+    private static final double T_OUT = 60;
 
     private double uNeutronFlux;
     private double xHidden;
@@ -71,6 +71,9 @@ public class GraphiteEffectModel implements Runnable {
 
         // Forward euler
         xHidden += dXHidden * stepTime;
+        if (xHidden >= 100.0) { // Limit to 100 %
+            xHidden = 100.0;
+        }
         xGraphite += dXGraphite * stepTime;
 
         // Update Output variables
