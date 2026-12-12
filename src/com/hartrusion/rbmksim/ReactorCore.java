@@ -245,11 +245,11 @@ public class ReactorCore extends Subsystem implements Runnable {
      */
     private boolean useLoadedValues = false;
 
-    private static final double REACTIVITY_BASE = 82.7;
-    private static final double REACTIVITY_XENON = 0.50;
-    private static final double REACTIVITY_GRAPHITE = 0.41; // reduced
-    private static final double REACTIVITY_TEMPERATURE = 0.0841;
-    private static final double REACTIVITY_VOIDING = 0.094;
+    public static final double REACTIVITY_BASE = 82.7;
+    public static final double REACTIVITY_XENON = 0.50;
+    public static final double REACTIVITY_GRAPHITE = 0.41; // reduced
+    public static final double REACTIVITY_TEMPERATURE = 0.0841;
+    public static final double REACTIVITY_VOIDING = 0.094;
 
     /**
      * Will be true after the prompt neutron excursion and defines the end of

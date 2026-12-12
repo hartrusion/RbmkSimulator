@@ -104,12 +104,6 @@ public class AccidentSequence {
     private static final double SIMULATION_TIME = PHASE_START_TIMES[2]
             + (50 - 22) / 0.2 + 10 * 60;
 
-    private static final double REACTIVITY_BASE = 82.7;
-    private static final double REACTIVITY_XENON = 0.50;
-    private static final double REACTIVITY_GRAPHITE = 0.41;
-    private static final double REACTIVITY_TEMPERATURE = 0.0841;
-    private static final double REACTIVITY_VOIDING = 0.094;
-
     private static final int MANUAL_RODS = 28;
     private static final int AUTOMATIC_RODS = 5;
 
@@ -355,11 +349,11 @@ public class AccidentSequence {
      * and graphite effect models.
      */
     private void runStep() {
-        reactivity = REACTIVITY_BASE
-                - xenonModel.getYXenonContribution() * REACTIVITY_XENON
-                - graphiteModel.getYGraphie() * REACTIVITY_GRAPHITE
-                - getTemperatureReactivity() * REACTIVITY_TEMPERATURE
-                + getVoidingReactivity() * REACTIVITY_VOIDING;
+        reactivity = ReactorCore.REACTIVITY_BASE
+                - xenonModel.getYXenonContribution() * ReactorCore.REACTIVITY_XENON
+                - graphiteModel.getYGraphie() * ReactorCore.REACTIVITY_GRAPHITE
+                - getTemperatureReactivity() * ReactorCore.REACTIVITY_TEMPERATURE
+                + getVoidingReactivity() * ReactorCore.REACTIVITY_VOIDING;
 
         // The manual rods take the part of the required absorption that the
         // automatic and short rods do not provide.
