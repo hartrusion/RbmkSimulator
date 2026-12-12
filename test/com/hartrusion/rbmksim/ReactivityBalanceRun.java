@@ -41,10 +41,14 @@ import java.util.List;
  * range, and the operator balances the reactivity with the manual rods alone,
  * so that the neutron flux follows its setpoint. Because the operator may
  * move any number of manual rods at the same time, the manual rods are set
- * immediately to the absorption that is required. Only when all manual rods
- * are fully withdrawn or fully inserted, the rod absorption can no longer
- * follow the reactivity, and the NeutronFluxModel then calculates the neutron
- * flux from the remaining reactivity difference. As soon as the manual rods
+ * immediately to the absorption that is required. When all manual rods are
+ * fully withdrawn and the reactivity still falls, the global control and the
+ * local control are assumed to counteract with all their rods, so that the
+ * automatic rods are withdrawn from above and the short rods from below
+ * until both have no absorption left. Only when all rods are fully withdrawn,
+ * or when all manual rods are fully inserted, the rod absorption can no
+ * longer follow the reactivity, and the NeutronFluxModel then calculates the
+ * neutron flux from the remaining reactivity difference. As soon as the manual rods
  * are back in their range, the control is assumed to bring the neutron flux
  * back to its setpoint with the power gradient, which is a simplification for
  * a reactor that may have been nearly shut down.
@@ -100,7 +104,8 @@ public class ReactivityBalanceRun {
 
     /**
      * Insertion depth in meters of the automatic rods, which are assumed to
-     * stay in the middle of their range.
+     * stay in the middle of their range as long as the manual rods can
+     * balance the reactivity.
      */
     private static final double AUTO_ROD_POSITION = ROD_LENGTH / 2;
 
@@ -118,7 +123,8 @@ public class ReactivityBalanceRun {
 
     /**
      * Sum of the absorption of the four short rods at full load, where they
-     * are inserted between 4.7 m and 6.0 m from below.
+     * are inserted between 4.7 m and 6.0 m from below. The short rods keep
+     * this absorption as long as the manual rods can balance the reactivity.
      */
     private static final double SHORT_RODS_ABSORPTION = 1.2106;
 
@@ -225,10 +231,18 @@ public class ReactivityBalanceRun {
 
     /**
      * Is true while all manual rods are fully withdrawn and the rod
-     * absorption is still higher than the reactivity, so that the neutron
-     * flux falls below its setpoint.
+     * absorption is still higher than the reactivity, so that the automatic
+     * and the short rods are withdrawn from their normal positions to balance
+     * the reactivity.
      */
     private boolean manualRodsWithdrawnLimit;
+
+    /**
+     * Is true while all manual, automatic and short rods are fully withdrawn
+     * and the rod absorption is still higher than the reactivity, so that
+     * the neutron flux falls below its setpoint.
+     */
+    private boolean allRodsWithdrawnLimit;
 
     /**
      * Is true while all manual rods are fully inserted and the rod absorption
@@ -357,6 +371,7 @@ public class ReactivityBalanceRun {
         double maxOrm = -Double.MAX_VALUE;
         double maxOrmTime = 0.0;
         double withdrawnLimitTime = -1.0;
+        double allWithdrawnLimitTime = -1.0;
         double insertedLimitTime = -1.0;
         double promptExcursionTime = -1.0;
 
@@ -377,6 +392,9 @@ public class ReactivityBalanceRun {
             }
             if (manualRodsWithdrawnLimit && withdrawnLimitTime < 0) {
                 withdrawnLimitTime = time;
+            }
+            if (allRodsWithdrawnLimit && allWithdrawnLimitTime < 0) {
+                allWithdrawnLimitTime = time;
             }
             if (manualRodsInsertedLimit && insertedLimitTime < 0) {
                 insertedLimitTime = time;
@@ -408,6 +426,10 @@ public class ReactivityBalanceRun {
         if (withdrawnLimitTime >= 0) {
             System.out.printf("Manual rods fully withdrawn first at "
                     + "%.1f min%n", withdrawnLimitTime / 60);
+        }
+        if (allWithdrawnLimitTime >= 0) {
+            System.out.printf("Automatic and short rods fully withdrawn "
+                    + "first at %.1f min%n", allWithdrawnLimitTime / 60);
         }
         if (insertedLimitTime >= 0) {
             System.out.printf("Manual rods fully inserted first at "
@@ -456,12 +478,11 @@ public class ReactivityBalanceRun {
                 + getVoidingReactivity() * ReactorCore.REACTIVITY_VOIDING;
 
         // The manual rods take the part of the required absorption that the
-        // automatic and short rods do not provide.
+        // automatic and short rods do not provide in their normal positions.
         double requiredAbsorption = reactivity / 100 * MAX_ABSORPTION;
-        double autoRodsAbsorption = AUTOMATIC_RODS * AUTO_ROD_POSITION
-                / ROD_LENGTH;
-        setManualRodPositions(requiredAbsorption - autoRodsAbsorption
-                - SHORT_RODS_ABSORPTION);
+        double controlRodsAbsorption = AUTOMATIC_RODS * AUTO_ROD_POSITION
+                / ROD_LENGTH + SHORT_RODS_ABSORPTION;
+        setManualRodPositions(requiredAbsorption - controlRodsAbsorption);
         double manualAbsorption = 0.0;
         double manualOrmAbsorption = 0.0;
         for (double position : manualRodPositions) {
@@ -469,12 +490,21 @@ public class ReactivityBalanceRun {
             manualOrmAbsorption += getManualRodOrmAbsorption(position);
         }
 
-        rodAbsorption = (manualAbsorption + SHORT_RODS_ABSORPTION
-                + autoRodsAbsorption) / MAX_ABSORPTION * 100;
-        orm = (manualOrmAbsorption + SHORT_RODS_ABSORPTION
-                + autoRodsAbsorption) / MAX_ABSORPTION * 37;
+        // With all manual rods withdrawn, the global and the local control
+        // withdraw the automatic and the short rods as far as needed. Both
+        // absorb linearly over their stroke, so only their sum matters.
+        if (manualRodsWithdrawnLimit) {
+            controlRodsAbsorption = requiredAbsorption - manualAbsorption;
+        }
+        allRodsWithdrawnLimit = controlRodsAbsorption < 0.0;
+        controlRodsAbsorption = Math.max(0.0, controlRodsAbsorption);
 
-        if (manualRodsWithdrawnLimit || manualRodsInsertedLimit) {
+        rodAbsorption = (manualAbsorption + controlRodsAbsorption)
+                / MAX_ABSORPTION * 100;
+        orm = (manualOrmAbsorption + controlRodsAbsorption)
+                / MAX_ABSORPTION * 37;
+
+        if (allRodsWithdrawnLimit || manualRodsInsertedLimit) {
             neutronFluxModel.setInputs(rodAbsorption, reactivity);
             neutronFluxModel.run();
             neutronFlux = neutronFluxModel.getYNeutronFlux();
