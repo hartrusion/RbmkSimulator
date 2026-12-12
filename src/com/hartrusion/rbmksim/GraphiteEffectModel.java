@@ -83,6 +83,13 @@ public class GraphiteEffectModel implements Runnable {
         dXHidden = (fluxFilter(uNeutronFlux)
                 - feedbackWeighting(uNeutronFlux) * xHidden)
                 / T_GRAPHITE;
+        
+        // Modify hidden variable to go down faster than it goes up, otherwise 
+        // we need to wait way too long.
+        if (dXHidden < 0.0) {
+            dXHidden = dXHidden * 3.0;
+        }
+        
         dXGraphite = (outputWeighting(uNeutronFlux) * xHidden
                 - xGraphite) / T_OUT;
 
