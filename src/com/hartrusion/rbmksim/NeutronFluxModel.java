@@ -159,7 +159,12 @@ public class NeutronFluxModel implements Runnable {
      * value like -0.02 or so.
      */
     private double uSkew = 0.0;
-    
+
+    /**
+     * Choked state from the graphite effect model. While it is set, a positive
+     * criticality can raise the neutron flux only up to 5 %N without limit and
+     * not at all above 6 %N.
+     */
     private boolean uChoked;
 
     /**
@@ -252,8 +257,10 @@ public class NeutronFluxModel implements Runnable {
         }
         
         // Generate the choke factor for preventing further rise of neutron 
-        // flux in pre-accident condition.
-        if (uChoked && critFunctionResult > 0.0) {
+        // flux in pre-accident condition. The prompt excursion is excluded
+        // because the choked state is exactly the state in which AZ-5 has to
+        // trigger it, so the choke must not hold the flux back afterwards.
+        if (uChoked && !promptExcursion && critFunctionResult > 0.0) {
             if (xNeutronFlux <= 5.0) {
                 chokeFactor = 1.0;
             } else if (xNeutronFlux >= 6.0) {
@@ -359,6 +366,7 @@ public class NeutronFluxModel implements Runnable {
      * value of 0..100%
      * @param uReactivity Positive reactivity present in the reactor, has to be
      * calculated accordingly as fuel - xenon + voids.
+     * @param uChoked Choked state of the graphite effect model.
      */
     public void setInputs(double uAbsorberRods, double uReactivity, boolean uChoked) {
         this.uAbsorberRods = uAbsorberRods;
