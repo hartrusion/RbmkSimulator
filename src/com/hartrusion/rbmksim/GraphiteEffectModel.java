@@ -86,6 +86,33 @@ public class GraphiteEffectModel implements Runnable {
      */
     private static final double DECAY_FACTOR_SLOW = 0.2;
 
+    /**
+     * Factor on the decrease of the graphite effect output while the reactor
+     * is choked and the neutron flux is at least
+     * {@link #CHOKED_DECAY_FLUX_FULL}. The choked state is meant to be held
+     * for 10 to 20 minutes of simulation time, so that the operator can work
+     * on other parts of the plant, but the falling output would release its
+     * reactivity within a few minutes. This factor has no physical meaning and
+     * only serves this game play.
+     */
+    private static final double CHOKED_GRAPHITE_DECAY_FACTOR = 0.02;
+
+    /**
+     * Neutron flux in %N up to which the output decreases at its normal
+     * speed in the choked state. Below this flux, the reactor is still shut
+     * down, so the graphite effect has to vanish to let it become critical.
+     */
+    private static final double CHOKED_DECAY_FLUX_START = 0.1;
+
+    /**
+     * Neutron flux in %N from which the output decreases with
+     * {@link #CHOKED_GRAPHITE_DECAY_FACTOR} in the choked state. Between
+     * {@link #CHOKED_DECAY_FLUX_START} and this flux, the factor falls
+     * linearly from 1.0, so that it does not change in a step when the
+     * reactor becomes critical again.
+     */
+    private static final double CHOKED_DECAY_FLUX_FULL = 1.0;
+
     private double uNeutronFlux;
 
     /**
@@ -147,6 +174,12 @@ public class GraphiteEffectModel implements Runnable {
 
         dXGraphite = (outputWeighting(uNeutronFlux) * xHidden
                 - xGraphite) / T_OUT;
+
+        // Once the choked reactor runs again, its graphite effect shall stay
+        // nearly constant, so only the decrease is slowed down.
+        if (choked && dXGraphite < 0.0) {
+            dXGraphite = dXGraphite * chokedOutputDecayWeighting(uNeutronFlux);
+        }
 
         // Forward euler
         xHidden += dXHidden * stepTime;
@@ -251,6 +284,26 @@ public class GraphiteEffectModel implements Runnable {
         return DECAY_FACTOR_FAST + (DECAY_FACTOR_SLOW - DECAY_FACTOR_FAST)
                 / (DECAY_ROD_ABSORPTION_SLOW - DECAY_ROD_ABSORPTION_FAST)
                 * (rodAbsorption - DECAY_ROD_ABSORPTION_FAST);
+    }
+
+    /**
+     * Returns the factor on the decrease of the output in the choked state.
+     * It is 1.0 up to {@link #CHOKED_DECAY_FLUX_START},
+     * {@link #CHOKED_GRAPHITE_DECAY_FACTOR} from
+     * {@link #CHOKED_DECAY_FLUX_FULL} on and linearly interpolated in between.
+     *
+     * @param flux Neutron flux in %N
+     * @return Factor between CHOKED_GRAPHITE_DECAY_FACTOR and 1.0
+     */
+    private double chokedOutputDecayWeighting(double flux) {
+        if (flux <= CHOKED_DECAY_FLUX_START) {
+            return 1.0;
+        } else if (flux >= CHOKED_DECAY_FLUX_FULL) {
+            return CHOKED_GRAPHITE_DECAY_FACTOR;
+        }
+        return 1.0 + (CHOKED_GRAPHITE_DECAY_FACTOR - 1.0)
+                / (CHOKED_DECAY_FLUX_FULL - CHOKED_DECAY_FLUX_START)
+                * (flux - CHOKED_DECAY_FLUX_START);
     }
 
     public void setStateSpaceVariable(int idx, double x) {
