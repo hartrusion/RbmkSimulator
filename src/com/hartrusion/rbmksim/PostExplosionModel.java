@@ -16,7 +16,10 @@
  */
 package com.hartrusion.rbmksim;
 
+import com.hartrusion.alarm.AlarmAction;
+import com.hartrusion.alarm.AlarmState;
 import com.hartrusion.alarm.AlarmUpdater;
+import com.hartrusion.alarm.ValueAlarmMonitor;
 import com.hartrusion.control.AutomationRunner;
 import com.hartrusion.control.ControlCommand;
 import com.hartrusion.control.Integrator;
@@ -348,6 +351,32 @@ public class PostExplosionModel extends Subsystem implements Runnable {
      * because the ejectors get no more steam.
      */
     private final Integrator condenserPressure = new Integrator();
+
+    /**
+     * Cavitation state of each booster pump as in ThermalLayout, which rises
+     * with a constant rate from a start value while the pump is in operation
+     * and the absolute pressure at its suction node is negative.
+     */
+    private final Integrator[] boosterCavitationState = new Integrator[3];
+
+    /**
+     * Value to which the cavitation state of a booster pump jumps when the
+     * cavitation begins, as in ThermalLayout.
+     */
+    private static final double BOOSTER_CAVITATION_START_VALUE = 5.0;
+
+    /**
+     * Rise of the cavitation state of a booster pump per second while the
+     * pump cavitates, which reaches the MAX1 alarm at 40 after 20 s.
+     */
+    private static final double BOOSTER_CAVITATION_RISE
+            = (40.0 - BOOSTER_CAVITATION_START_VALUE) / 20.0;
+
+    /**
+     * Decrease of the cavitation state of a booster pump per second without
+     * cavitation.
+     */
+    private static final double BOOSTER_CAVITATION_DECREASE = 20.0;
 
     private Turbine turbine;
 
@@ -857,6 +886,15 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         condenserPressure.setInput(1e5 / 60.0); // 1 bar in 60 seconds
         condenserPressure.forceOutputValue(
                 explosionState.getCondenserVacuum());
+        // With Ti = 1 s, the input of the booster cavitation states is their
+        // change per second.
+        for (int idx = 0; idx < 3; idx++) {
+            boosterCavitationState[idx] = new Integrator();
+            boosterCavitationState[idx].setMaxOutput(100);
+            boosterCavitationState[idx].setMinOutput(0);
+            boosterCavitationState[idx].setTi(1.0);
+        }
+        explosionState.writeBoosterCavitationState(boosterCavitationState);
         // </editor-fold>
 
         // All remaining elements are connected with each other through the
@@ -981,6 +1019,31 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         // ThermalLayout.
         feedwaterPump3.setTemperatureAlarmLimits(195.0, 210.0, 225.0);
         feedwaterPump3.registerAlarm(alarmManager, alarmUpdater);
+
+        // Booster pump cavitation with the same alarms and trip as in
+        // ThermalLayout.
+        for (int idx = 0; idx < 3; idx++) {
+            final int pumpIndex = idx;
+            ValueAlarmMonitor am = new ValueAlarmMonitor();
+            am.setName("Condensation" + (idx + 1)
+                    + "#CondensatePumpCavitation");
+            am.addInputProvider(()
+                    -> boosterCavitationState[pumpIndex].getOutput());
+            am.defineAlarm(40.0, AlarmState.MAX1);
+            am.defineAlarm(25.0, AlarmState.HIGH2);
+            am.defineAlarm(10.0, AlarmState.HIGH1);
+            am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
+                @Override
+                public void run() {
+                    boosterCavitationState[pumpIndex].forceOutputValue(100);
+                    condensationCondensatePump[pumpIndex].operateStopPump();
+                    condensationCondensatePump[pumpIndex]
+                            .operateCloseDischargeValve();
+                }
+            });
+            am.registerAlarmManager(alarmManager);
+            alarmUpdater.submit(am);
+        }
 
         // The limits of the level alarms of ThermalLayout are used directly,
         // as this model has no alarms for the levels: 0.1 m and 10 m for the
@@ -1227,6 +1290,14 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         solver.prepareCalculation();
         solver.doCalculation();
 
+        // The efforts of this network do not contain the gas pressure above
+        // the hotwell, which is added to get the absolute suction pressure.
+        for (int idx = 0; idx < 3; idx++) {
+            updateBoosterCavitationState(idx,
+                    condensationBoosterPumpIn.getEffort()
+                    + condenserPressure.getOutput());
+        }
+
         alarmUpdater.invokeAll();
 
         // <editor-fold defaultstate="collapsed" desc="Output values">
@@ -1320,6 +1391,31 @@ public class PostExplosionModel extends Subsystem implements Runnable {
 
         writeTurbineTemperatures();
         // </editor-fold>
+    }
+
+    /**
+     * Runs the cavitation state of one booster pump for one cycle in the same
+     * way as ThermalLayout. While the pump is in operation and the absolute
+     * suction pressure is negative, the state starts at least at its start
+     * value and rises with a constant rate, without depending on the amount
+     * of the pressure. Otherwise it falls back to zero.
+     *
+     * @param idx Index of the booster pump
+     * @param suctionPressure Absolute pressure at the suction node in Pa
+     */
+    private void updateBoosterCavitationState(int idx,
+            double suctionPressure) {
+        if (condensationCondensatePump[idx].isPumpInOperation()
+                && suctionPressure < 0.0) {
+            boosterCavitationState[idx].forceOutputValue(Math.max(
+                    BOOSTER_CAVITATION_START_VALUE,
+                    boosterCavitationState[idx].getOutput()));
+            boosterCavitationState[idx].setInput(BOOSTER_CAVITATION_RISE);
+        } else {
+            boosterCavitationState[idx].setInput(
+                    -BOOSTER_CAVITATION_DECREASE);
+        }
+        boosterCavitationState[idx].run();
     }
 
     /**

@@ -573,6 +573,35 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final Integrator[][] mcpCavitaionState = new Integrator[2][4];
     private final double[] mcpCavitaionTemperatureDiff = new double[2];
 
+    /**
+     * Cavitation state of each booster pump, which only rises while the pump
+     * is in operation and the absolute pressure at its suction node is
+     * negative. In contrast to the MCPs, the state does not depend on the
+     * amount of the pressure, but rises with a constant rate from a start
+     * value, so that the HIGH1 alarm comes after about 3 s and the pump is
+     * tripped by the MAX1 alarm after 20 s.
+     */
+    private final Integrator[] boosterCavitationState = new Integrator[3];
+
+    /**
+     * Value to which the cavitation state of a booster pump jumps when the
+     * cavitation begins.
+     */
+    private static final double BOOSTER_CAVITATION_START_VALUE = 5.0;
+
+    /**
+     * Rise of the cavitation state of a booster pump per second while the
+     * pump cavitates, which reaches the MAX1 alarm at 40 after 20 s.
+     */
+    private static final double BOOSTER_CAVITATION_RISE
+            = (40.0 - BOOSTER_CAVITATION_START_VALUE) / 20.0;
+
+    /**
+     * Decrease of the cavitation state of a booster pump per second without
+     * cavitation.
+     */
+    private static final double BOOSTER_CAVITATION_DECREASE = 20.0;
+
     ThermalLayout() {
         // calculate linear factor for pressure setpoint y=m(x-x1)+y1
         // with m = (y2-y1)/(x2-x1) with x power and y pressure
@@ -1444,6 +1473,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
             for (int jdx = 0; jdx < 4; jdx++) {
                 mcpCavitaionState[idx][jdx] = new Integrator();
             }
+        }
+        for (int idx = 0; idx < 3; idx++) {
+            boosterCavitationState[idx] = new Integrator();
         }
     }
 
@@ -4280,6 +4312,33 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.registerAlarmManager(alarmManager);
         alarmUpdater.submit(am);
 
+        // Booster pump cavitation, which uses the artificial state of
+        // boosterCavitationState. The trip works like the one of the MCPs.
+        for (int idx = 0; idx < 3; idx++) {
+            final int pumpIndex = idx;
+            am = new ValueAlarmMonitor();
+            am.setName("Condensation" + (idx + 1)
+                    + "#CondensatePumpCavitation");
+            am.addInputProvider(()
+                    -> boosterCavitationState[pumpIndex].getOutput());
+            am.defineAlarm(40.0, AlarmState.MAX1);
+            am.defineAlarm(25.0, AlarmState.HIGH2);
+            am.defineAlarm(10.0, AlarmState.HIGH1);
+            am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
+                @Override
+                public void run() {
+                    // set the output to max so the MAX1 error will stay for
+                    // some more seconds.
+                    boosterCavitationState[pumpIndex].forceOutputValue(100);
+                    condensationCondensatePump[pumpIndex].operateStopPump();
+                    condensationCondensatePump[pumpIndex]
+                            .operateCloseDischargeValve();
+                }
+            });
+            am.registerAlarmManager(alarmManager);
+            alarmUpdater.submit(am);
+        }
+
         // This does not fire of any safety stuff but requires the operator to
         // correctly set the valves, for example, when taking water from the
         // MCP pressure header, no additional pump should be in place.
@@ -5343,6 +5402,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 mcpCavitaionState[idx][jdx].setTi(8.0);
             }
         }
+        // With Ti = 1 s, the input of the booster cavitation states is their
+        // change per second.
+        for (int idx = 0; idx < 3; idx++) {
+            boosterCavitationState[idx].setMaxOutput(100);
+            boosterCavitationState[idx].setMinOutput(0);
+            boosterCavitationState[idx].setTi(1.0);
+        }
     }
 
     @Override
@@ -5568,6 +5634,15 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
                 mcpCavitaionState[idx][jdx].run();
             }
+        }
+
+        // Booster pump cavitation: The booster pumps cavitate when the
+        // absolute pressure at their common suction node is negative, which
+        // happens when they run without the hotwell pumps pressing the
+        // condensate to them through the ejectors or the ejector bypass.
+        for (int idx = 0; idx < 3; idx++) {
+            updateBoosterCavitationState(idx,
+                    condensationBoosterPumpIn.getEffort());
         }
 
         // Get the temperature on the steam reheater out - problem is, that this
@@ -6511,6 +6586,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 runner.getCurrentAutomationCondition());
         save.setCondenserVacuum(condenserVacuum.getOutput());
         save.saveCavitationState(mcpCavitaionState);
+        save.saveBoosterCavitationState(boosterCavitationState);
         save.setBlowdownBalanceActive(
                 !blowdownBalanceControlLoop.isManualMode());
         save.setTurbineHPOutSatTemp(turbineHPOutSatTemp);
@@ -6525,6 +6601,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 save.getRunnerState("thermalLayout"));
         condenserVacuum.forceOutputValue(save.getCondenserVacuum());
         save.writeCavitationState(mcpCavitaionState);
+        save.writeBoosterCavitationState(boosterCavitationState);
         blowdownBalanceControlLoop.setManualMode(
                 !save.isBlowdownBalanceActive());
         oldBalanceControlState = null; // reset to refire property change
@@ -6607,6 +6684,33 @@ public class ThermalLayout extends Subsystem implements Runnable {
             return opening > otherOpening;
         }
         return pressureDifference > 0.0;
+    }
+
+    /**
+     * Runs the cavitation state of one booster pump for one cycle. While the
+     * pump is in operation and the absolute suction pressure is negative, the
+     * state starts at least at its start value and rises with a constant
+     * rate, without depending on the amount of the pressure. Otherwise it
+     * falls back to zero.
+     * <p>
+     * LLM code generated with Claude Opus 5.5
+     *
+     * @param idx Index of the booster pump
+     * @param suctionPressure Absolute pressure at the suction node in Pa
+     */
+    private void updateBoosterCavitationState(int idx,
+            double suctionPressure) {
+        if (condensationCondensatePump[idx].isPumpInOperation()
+                && suctionPressure < 0.0) {
+            boosterCavitationState[idx].forceOutputValue(Math.max(
+                    BOOSTER_CAVITATION_START_VALUE,
+                    boosterCavitationState[idx].getOutput()));
+            boosterCavitationState[idx].setInput(BOOSTER_CAVITATION_RISE);
+        } else {
+            boosterCavitationState[idx].setInput(
+                    -BOOSTER_CAVITATION_DECREASE);
+        }
+        boosterCavitationState[idx].run();
     }
 
     public void registerReactor(ReactorCore core) {
