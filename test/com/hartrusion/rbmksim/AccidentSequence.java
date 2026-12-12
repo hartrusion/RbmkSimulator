@@ -31,16 +31,18 @@ import java.awt.Color;
  * <p>
  * Unlike GraphiteEffect, which only feeds a neutron flux curve into the
  * models, this test also closes the reactivity balance of ReactorCore. The
- * global power control is not simulated, but it is assumed that the five
- * automatic rods always set the rod absorption to exactly the reactivity, so
- * that the neutron flux follows its setpoint. The automatic rods have only a
- * limited range, so the test also emulates the operator, who withdraws or
- * inserts one manual rod at a time to bring the automatic rods back into the
- * middle of their range, just like it is required during a load reduction
- * with the xenon effect. Only when the automatic rods are fully withdrawn and
- * no manual rod is left to withdraw, the rod absorption can no longer follow
- * the reactivity, and the neutron flux is then calculated by the
- * NeutronFluxModel from the remaining reactivity difference.
+ * global power control is not simulated. Instead, the five automatic rods are
+ * assumed to stay in the middle of their range, and the operator balances the
+ * reactivity with the manual rods alone, so that the neutron flux follows its
+ * setpoint. Because the operator may move any number of manual rods at the
+ * same time, the test sets the manual rods immediately to the absorption that
+ * is required. Only when all manual rods are fully withdrawn or fully
+ * inserted, the rod absorption can no longer follow the reactivity, and the
+ * NeutronFluxModel then calculates the neutron flux from the remaining
+ * reactivity difference. As soon as the manual rods are back in their range,
+ * the control is assumed to bring the neutron flux back to its setpoint with
+ * the power gradient, which is a simplification for a reactor that may have
+ * been nearly shut down.
  * <p>
  * The thermal hydraulics are not simulated either. The voiding follows a
  * static characteristic over the neutron flux with a first order delay, and
@@ -74,26 +76,33 @@ public class AccidentSequence {
     /**
      * Start times of the sequence phases in seconds. At the start of each
      * phase, the neutron flux target is set to the value of PHASE_TARGETS and
-     * the power gradient to the value of PHASE_GRADIENTS.
+     * the power gradient to the value of PHASE_GRADIENTS. The sequence holds
+     * full load for 5 minutes, reduces to 50 %N, which takes 250 s with
+     * 0.2 %N/s, holds half load for 20 minutes and then reduces to 22 %N,
+     * which takes 140 s with 0.2 %N/s.
      */
-    private static final double[] PHASE_START_TIMES = {0, 300};
+    private static final double[] PHASE_START_TIMES = {0, 300,
+        300 + 250 + 20 * 60};
 
     /**
      * Neutron flux target in %N for each phase of PHASE_START_TIMES.
      */
-    private static final double[] PHASE_TARGETS = {100, 50};
+    private static final double[] PHASE_TARGETS = {100, 50, 22};
 
     /**
      * Power gradient in %N/s for each phase of PHASE_START_TIMES, which is the
      * value that the operator sets on the reactor control panel.
      */
-    private static final double[] PHASE_GRADIENTS = {0.2, 0.2};
+    private static final double[] PHASE_GRADIENTS = {0.2, 0.2, 0.2};
 
     /**
-     * Total simulation time in seconds. The last phase lasts 20 minutes after
-     * the ramp from 100 %N to 50 %N, which takes 250 s with 0.2 %N/s.
+     * Total simulation time in seconds, which ends 10 minutes after the ramp
+     * of the last phase would have reached its target. If the automatic rods
+     * manual rods reach their limit, the neutron flux does not reach the
+     * target in time, but the hold time stays the same.
      */
-    private static final double SIMULATION_TIME = 300 + 250 + 20 * 60;
+    private static final double SIMULATION_TIME = PHASE_START_TIMES[2]
+            + (50 - 22) / 0.2 + 10 * 60;
 
     private static final double REACTIVITY_BASE = 82.7;
     private static final double REACTIVITY_XENON = 0.50;
@@ -123,29 +132,22 @@ public class AccidentSequence {
     private static final double ROD_FULL_INSERT = 7.4;
 
     /**
-     * Speed of a manual rod in m/s with the default rod speed setting.
+     * Insertion depth in meters of the automatic rods, which are assumed to
+     * stay in the middle of their range.
      */
-    private static final double MANUAL_ROD_SPEED = 0.2;
+    private static final double AUTO_ROD_POSITION = ROD_LENGTH / 2;
 
     /**
-     * Average insertion depth of the automatic rods in meters below which the
-     * operator withdraws a manual rod. A fully withdrawn manual rod moves the
-     * automatic rods about 1.46 m deeper into the core, so they return close
-     * to their full load position.
+     * Absorption of a fully withdrawn manual rod, which is caused by the rod
+     * tip effect.
      */
-    private static final double AUTO_RODS_LOW_LIMIT = 1.8;
+    private static final double ROD_TIP_ABSORPTION = 0.03;
 
     /**
-     * Average insertion depth of the automatic rods in meters above which the
-     * operator inserts a manual rod.
+     * Insertion depth in meters up to which the rod tip effect lets the
+     * absorption of a manual rod fall from ROD_TIP_ABSORPTION to zero.
      */
-    private static final double AUTO_RODS_HIGH_LIMIT = 4.8;
-
-    /**
-     * Number of manual rods that are fully inserted at full load. The other
-     * manual rods are fully withdrawn.
-     */
-    private static final int FULL_LOAD_INSERTED_MANUAL_RODS = 16;
+    private static final double ROD_TIP_LENGTH = 0.4;
 
     /**
      * Sum of the absorption of the four short rods at full load, where they
@@ -192,23 +194,6 @@ public class AccidentSequence {
      */
     private final double[] manualRodPositions = new double[MANUAL_RODS];
 
-    /**
-     * Index in manualRodPositions of the rod that the operator currently
-     * moves, or -1 if no rod is moving.
-     */
-    private int movingManualRod = -1;
-
-    /**
-     * Insertion depth in meters that the currently moving manual rod is
-     * driven to.
-     */
-    private double movingManualRodTarget;
-
-    /**
-     * Average insertion depth of the automatic rods in meters.
-     */
-    private double autoRodPosition;
-
     private double voiding;
     private double neutronFlux;
 
@@ -238,15 +223,23 @@ public class AccidentSequence {
     private double orm;
 
     /**
-     * Is true while the automatic rods and the manual rods cannot reduce the
-     * rod absorption any further, so that the neutron flux cannot follow its
-     * setpoint.
+     * Is true while all manual rods are fully withdrawn and the rod
+     * absorption is still higher than the reactivity, so that the neutron
+     * flux falls below its setpoint.
      */
-    private boolean ormExhausted;
+    private boolean manualRodsWithdrawnLimit;
 
     /**
-     * Sets all models and rods to the balanced full load state, in which the
-     * rod absorption equals the reactivity.
+     * Is true while all manual rods are fully inserted and the rod absorption
+     * is still lower than the reactivity, so that the neutron flux rises
+     * above its setpoint.
+     */
+    private boolean manualRodsInsertedLimit;
+
+    /**
+     * Sets all models to the full load state. The manual rods need no
+     * initial position, because the first step sets them to the absorption
+     * that balances the reactivity.
      */
     private void initFullLoad() {
         xenonModel.setStepTime(STEP_TIME);
@@ -255,13 +248,6 @@ public class AccidentSequence {
         graphiteModel.setStepTime(STEP_TIME);
         graphiteModel.setStateSpaceVariable(0, FULL_LOAD_GRAPHITE_HIDDEN);
         neutronFluxModel.setStepTime(STEP_TIME);
-        for (int idx = 0; idx < MANUAL_RODS; idx++) {
-            if (idx < FULL_LOAD_INSERTED_MANUAL_RODS) {
-                manualRodPositions[idx] = ROD_FULL_INSERT;
-            } else {
-                manualRodPositions[idx] = 0.0;
-            }
-        }
         neutronFlux = 100.0;
         neutronFluxSetpoint = 100.0;
         voiding = VOIDING_POINTS[VOIDING_POINTS.length - 1];
@@ -285,7 +271,9 @@ public class AccidentSequence {
 
         double minOrm = Double.MAX_VALUE;
         double minOrmTime = 0.0;
-        double exhaustedTime = -1.0;
+        double withdrawnLimitTime = -1.0;
+        double insertedLimitTime = -1.0;
+        double promptExcursionTime = -1.0;
 
         initFullLoad();
 
@@ -298,8 +286,15 @@ public class AccidentSequence {
                 minOrm = orm;
                 minOrmTime = time;
             }
-            if (ormExhausted && exhaustedTime < 0) {
-                exhaustedTime = time;
+            if (manualRodsWithdrawnLimit && withdrawnLimitTime < 0) {
+                withdrawnLimitTime = time;
+            }
+            if (manualRodsInsertedLimit && insertedLimitTime < 0) {
+                insertedLimitTime = time;
+            }
+            if (neutronFluxModel.isPromptExcursion()
+                    && promptExcursionTime < 0) {
+                promptExcursionTime = time;
             }
 
             if (idx % RECORD_INTERVAL == 0 && idx / RECORD_INTERVAL < records) {
@@ -317,11 +312,18 @@ public class AccidentSequence {
 
         System.out.printf("Minimum ORM: %.2f rods at %.1f min%n",
                 minOrm, minOrmTime / 60);
-        System.out.printf("Final ORM: %.2f rods, auto rods at %.2f m%n",
-                orm, autoRodPosition);
-        if (exhaustedTime >= 0) {
-            System.out.printf("ORM exhausted at %.1f min%n",
-                    exhaustedTime / 60);
+        System.out.printf("Final ORM: %.2f rods%n", orm);
+        if (withdrawnLimitTime >= 0) {
+            System.out.printf("Manual rods fully withdrawn first at "
+                    + "%.1f min%n", withdrawnLimitTime / 60);
+        }
+        if (insertedLimitTime >= 0) {
+            System.out.printf("Manual rods fully inserted first at "
+                    + "%.1f min%n", insertedLimitTime / 60);
+        }
+        if (promptExcursionTime >= 0) {
+            System.out.printf("Prompt excursion at %.1f min%n",
+                    promptExcursionTime / 60);
         }
 
         showPlot(xTime, yOrm, yTarget, yFlux, yGraphite, yHidden, yXenon,
@@ -350,9 +352,7 @@ public class AccidentSequence {
      * Calculates one simulation step in the same order as ReactorCore: the
      * reactivity is formed from the outputs of the previous step, the rods
      * are positioned, the neutron flux is determined and fed into the xenon
-     * and graphite effect models. The operator decides after the rods were
-     * positioned, so that the decision is based on the current position of
-     * the automatic rods and takes effect with the next step.
+     * and graphite effect models.
      */
     private void runStep() {
         reactivity = REACTIVITY_BASE
@@ -361,34 +361,26 @@ public class AccidentSequence {
                 - getTemperatureReactivity() * REACTIVITY_TEMPERATURE
                 + getVoidingReactivity() * REACTIVITY_VOIDING;
 
-        moveManualRod();
-
-        // The automatic rods take the part of the required absorption that
-        // the manual and short rods do not provide.
+        // The manual rods take the part of the required absorption that the
+        // automatic and short rods do not provide.
         double requiredAbsorption = reactivity / 100 * MAX_ABSORPTION;
+        double autoRodsAbsorption = AUTOMATIC_RODS * AUTO_ROD_POSITION
+                / ROD_LENGTH;
+        setManualRodPositions(requiredAbsorption - autoRodsAbsorption
+                - SHORT_RODS_ABSORPTION);
         double manualAbsorption = 0.0;
         double manualOrmAbsorption = 0.0;
         for (double position : manualRodPositions) {
             manualAbsorption += getManualRodAbsorption(position);
             manualOrmAbsorption += getManualRodOrmAbsorption(position);
         }
-        double autoAbsorption = requiredAbsorption - manualAbsorption
-                - SHORT_RODS_ABSORPTION;
-        autoRodPosition = autoAbsorption / AUTOMATIC_RODS * ROD_LENGTH;
-        ormExhausted = autoRodPosition < 0.0;
-        autoRodPosition = Math.max(0.0, Math.min(ROD_FULL_INSERT,
-                autoRodPosition));
-        double autoRodsAbsorption = AUTOMATIC_RODS
-                * Math.min(1.0, autoRodPosition / ROD_LENGTH);
 
         rodAbsorption = (manualAbsorption + SHORT_RODS_ABSORPTION
                 + autoRodsAbsorption) / MAX_ABSORPTION * 100;
         orm = (manualOrmAbsorption + SHORT_RODS_ABSORPTION
                 + autoRodsAbsorption) / MAX_ABSORPTION * 37;
 
-        runOperator();
-
-        if (ormExhausted) {
+        if (manualRodsWithdrawnLimit || manualRodsInsertedLimit) {
             neutronFluxModel.setInputs(rodAbsorption, reactivity);
             neutronFluxModel.run();
             neutronFlux = neutronFluxModel.getYNeutronFlux();
@@ -411,44 +403,40 @@ public class AccidentSequence {
     }
 
     /**
-     * Emulates the operator, who selects a manual rod and drives it fully out
-     * or fully in when the automatic rods leave the band between
-     * AUTO_RODS_LOW_LIMIT and AUTO_RODS_HIGH_LIMIT. The operator moves only
-     * one manual rod at a time and waits until it has reached its end
-     * position.
+     * Emulates the operator, who distributes the given absorption over the
+     * manual rods. Because the operator may move any number of rods at the
+     * same time, the rods are set immediately: as many rods as needed are
+     * fully inserted, one rod is partially inserted and all others are fully
+     * withdrawn. A fully withdrawn rod still absorbs ROD_TIP_ABSORPTION, so
+     * that each fully inserted rod adds 1 - ROD_TIP_ABSORPTION to the
+     * absorption of the withdrawn rods. If the manual rods cannot provide the
+     * absorption, they stay at their end position and the corresponding limit
+     * flag is set.
+     *
+     * @param absorption Required sum of the absorption of all manual rods
      */
-    private void runOperator() {
-        if (movingManualRod >= 0) {
-            return;
-        }
-        if (autoRodPosition < AUTO_RODS_LOW_LIMIT) {
-            for (int idx = 0; idx < MANUAL_RODS; idx++) {
-                if (manualRodPositions[idx] > 0.0) {
-                    movingManualRod = idx;
-                    movingManualRodTarget = 0.0;
-                    return;
-                }
-            }
-        } else if (autoRodPosition > AUTO_RODS_HIGH_LIMIT) {
-            for (int idx = 0; idx < MANUAL_RODS; idx++) {
-                if (manualRodPositions[idx] < ROD_FULL_INSERT) {
-                    movingManualRod = idx;
-                    movingManualRodTarget = ROD_FULL_INSERT;
-                    return;
-                }
-            }
-        }
-    }
+    private void setManualRodPositions(double absorption) {
+        double absorptionPerRod = 1.0 - ROD_TIP_ABSORPTION;
+        double maxAdditional = MANUAL_RODS * absorptionPerRod;
+        double additional = absorption - MANUAL_RODS * ROD_TIP_ABSORPTION;
+        manualRodsWithdrawnLimit = additional < 0.0;
+        manualRodsInsertedLimit = additional > maxAdditional;
+        additional = Math.max(0.0, Math.min(maxAdditional, additional));
 
-    private void moveManualRod() {
-        if (movingManualRod < 0) {
-            return;
-        }
-        manualRodPositions[movingManualRod] = moveTowards(
-                manualRodPositions[movingManualRod], movingManualRodTarget,
-                MANUAL_ROD_SPEED * STEP_TIME);
-        if (manualRodPositions[movingManualRod] == movingManualRodTarget) {
-            movingManualRod = -1;
+        int insertedRods = (int) (additional / absorptionPerRod);
+        double partialAdditional = additional
+                - insertedRods * absorptionPerRod;
+        for (int idx = 0; idx < MANUAL_RODS; idx++) {
+            if (idx < insertedRods) {
+                manualRodPositions[idx] = ROD_FULL_INSERT;
+            } else if (idx == insertedRods && partialAdditional > 0.0) {
+                // Inverse of the linear part of getManualRodAbsorption
+                manualRodPositions[idx] = ROD_TIP_LENGTH
+                        + (ROD_LENGTH - ROD_TIP_LENGTH)
+                        * (ROD_TIP_ABSORPTION + partialAdditional);
+            } else {
+                manualRodPositions[idx] = 0.0;
+            }
         }
     }
 
@@ -461,12 +449,14 @@ public class AccidentSequence {
      * @return Absorption between 0.0 and 1.0
      */
     private static double getManualRodAbsorption(double position) {
-        if (position <= 0.4) {
-            return 0.03 - position * (0.03 / 0.4);
+        if (position <= ROD_TIP_LENGTH) {
+            return ROD_TIP_ABSORPTION
+                    - position * (ROD_TIP_ABSORPTION / ROD_TIP_LENGTH);
         } else if (position >= ROD_LENGTH) {
             return 1.0;
         }
-        return 1.0 / (ROD_LENGTH - 0.4) * (position - 0.4);
+        return 1.0 / (ROD_LENGTH - ROD_TIP_LENGTH)
+                * (position - ROD_TIP_LENGTH);
     }
 
     /**
@@ -571,7 +561,7 @@ public class AccidentSequence {
         ax.yLim(1, 0, 110);
         ax.yLim(2, 0, 40);
         ax.yLim(3, 0, 150);
-        ax.yLim(4, 15, 25);
+        ax.yLim(4, 5, 25);
         ax.autoX();
 
         ax.ylabel(1, "Neutron Flux (%N)");
