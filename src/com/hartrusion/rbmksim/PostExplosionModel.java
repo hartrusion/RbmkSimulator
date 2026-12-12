@@ -81,9 +81,11 @@ import java.util.Set;
  * Feed pump 3 can still pump the water of the deaerators into the ECCS lines
  * in an attempt to cool the core, but as the core does not exist anymore, the
  * ECCS hand valves at the end of these lines lead the water directly into the
- * pool. As there is no more steam, the ejectors and the
- * preheaters are replaced by flow resistances with masses and the condenser
- * vacuum is lost within one minute. The rotor and stator temperatures of the
+ * pool. As there is no more steam, the main ejectors keep only their
+ * condensate side with the valves into and out of each ejector and the ejector
+ * bypass, while the heat exchangers are replaced by flow resistances with
+ * masses. The preheaters are replaced by a flow resistance with mass as well,
+ * and the condenser vacuum is lost within one minute. The rotor and stator temperatures of the
  * turbine cool down towards the environment with a copy of the thermal model
  * of the turbine, because the original thermal model is part of the network of
  * ThermalLayout which is no longer solved. The turbine itself with its rotor
@@ -219,12 +221,18 @@ public class PostExplosionModel extends Subsystem implements Runnable {
     private final HeatNode condensationPumpOut;
     private final HeatValve condensationMinFlowValve;
 
-    /**
-     * Replaces the main ejectors with their valves and the ejector bypass in
-     * the condensate path, which only have a resistance and a water mass
-     * without steam.
-     */
-    private final HeatVolumizedFlowResistance ejectorReplacement;
+    // Condensate side of the three main ejectors, which the condensate can
+    // pass between the hotwell pumps and the booster pumps, or the ejector
+    // bypass. The ejectors get no more steam, so each heat exchanger is
+    // replaced by the flow resistance with mass that follows it in
+    // ThermalLayout, which keeps its name there.
+    private final HeatValve[] ejectorMainFlowIn = new HeatValve[3];
+    private final HeatNode[] ejectorMainCondensateIn = new HeatNode[3];
+    private final HeatVolumizedFlowResistance[] ejectorMainFlowResistance
+            = new HeatVolumizedFlowResistance[3];
+    private final HeatNode[] ejectorMainFlowResistanceNode = new HeatNode[3];
+    private final HeatValve[] ejectorMainFlowOut = new HeatValve[3];
+    private final HeatValve ejectorMainBypass;
     private final HeatNode condensationBoosterPumpIn;
     private final ThermalHeatFluidPump[] condensationCondensatePump
             = new ThermalHeatFluidPump[3];
@@ -429,8 +437,25 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         condensationPumpOut.setName("PostExplosion#CondensationPumpOut");
         condensationMinFlowValve = new HeatValve();
         condensationMinFlowValve.initName("Condensation#MinFlowValve");
-        ejectorReplacement = new HeatVolumizedFlowResistance();
-        ejectorReplacement.setName("PostExplosion#EjectorReplacement");
+        for (int idx = 0; idx < 3; idx++) {
+            ejectorMainFlowIn[idx] = new HeatValve();
+            ejectorMainFlowIn[idx].initName(
+                    "EjectorMain" + (idx + 1) + "#FlowIn");
+            ejectorMainCondensateIn[idx] = new HeatNode();
+            ejectorMainCondensateIn[idx].setName(
+                    "PostExplosion#EjectorMain" + (idx + 1) + "CondensateIn");
+            ejectorMainFlowResistance[idx] = new HeatVolumizedFlowResistance();
+            ejectorMainFlowResistance[idx].setName(
+                    "EjectorMain" + (idx + 1) + "#FlowResistance");
+            ejectorMainFlowResistanceNode[idx] = new HeatNode();
+            ejectorMainFlowResistanceNode[idx].setName(
+                    "EjectorMain" + (idx + 1) + "#FlowResistanceNode");
+            ejectorMainFlowOut[idx] = new HeatValve();
+            ejectorMainFlowOut[idx].initName(
+                    "EjectorMain" + (idx + 1) + "#FlowOut");
+        }
+        ejectorMainBypass = new HeatValve();
+        ejectorMainBypass.initName("EjectorMain#Bypass");
         condensationBoosterPumpIn = new HeatNode();
         condensationBoosterPumpIn.setName("PostExplosion#BoosterPumpIn");
         condensationBoosterBypass = new HeatValve();
@@ -651,8 +676,18 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         }
         condensationMinFlowValve.getValveElement().connectBetween(
                 condensationPumpOut, hotwellNode);
-        ejectorReplacement.connectBetween(condensationPumpOut,
-                condensationBoosterPumpIn);
+        for (int idx = 0; idx < 3; idx++) {
+            ejectorMainFlowIn[idx].getValveElement().connectBetween(
+                    condensationPumpOut, ejectorMainCondensateIn[idx]);
+            ejectorMainFlowResistance[idx].connectBetween(
+                    ejectorMainCondensateIn[idx],
+                    ejectorMainFlowResistanceNode[idx]);
+            ejectorMainFlowOut[idx].getValveElement().connectBetween(
+                    ejectorMainFlowResistanceNode[idx],
+                    condensationBoosterPumpIn);
+        }
+        ejectorMainBypass.getValveElement().connectBetween(
+                condensationPumpOut, condensationBoosterPumpIn);
         condensationBoosterBypass.getValveElement().connectBetween(
                 condensationBoosterPumpIn, preheaterCondensateIn);
         preheaterReplacement.connectBetween(preheaterCondensateIn,
@@ -736,10 +771,16 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             condensationCondensatePump[idx].initCharacteristic(22e5, 9e5, 600);
         }
         condensationMinFlowValve.initCharacteristicSimple(10700);
-        // Two of the three main ejectors with their in and out valves and a
-        // mass of 300 kg each, together with the bypass.
-        ejectorReplacement.setResistanceParameter(50);
-        ejectorReplacement.setMass(600);
+        // The flow resistance of each ejector gets the 95 Pa s/kg and the
+        // 300 kg of ThermalLayout together with the default resistance of
+        // 10 Pa s/kg of the secondary side of the heat exchanger that it
+        // replaces. The valves into and out of the ejectors keep the default
+        // resistance of 500 Pa s/kg as in ThermalLayout.
+        for (int idx = 0; idx < 3; idx++) {
+            ejectorMainFlowResistance[idx].setResistanceParameter(105);
+            ejectorMainFlowResistance[idx].setMass(300);
+        }
+        ejectorMainBypass.initCharacteristicSimple(200);
         condensationBoosterBypass.initCharacteristicSimple(200);
         // Three preheaters in series with 133 and 600 kg each.
         preheaterReplacement.setResistanceParameter(400);
@@ -801,9 +842,6 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         debrisHeater.getHeatHandler().setInitialTemperature(273.15 + 22.0);
         condenserCoolantPath.getHeatHandler()
                 .setInitialTemperature(273.15 + 22.0);
-        ejectorReplacement.getHeatHandler().setInitialTemperature(
-                273.15 + outputValues.getParameterDouble(
-                        "Condensation#HotwellPumpsOutTemp"));
         preheaterReplacement.getHeatHandler().setInitialTemperature(
                 273.15 + outputValues.getParameterDouble(
                         "Condensate#TemperatureAfterBoosterPumps"));
@@ -843,6 +881,11 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             runner.submit(condensationCondensatePump[idx]);
         }
         runner.submit(feedwaterPump3);
+        for (int idx = 0; idx < 3; idx++) {
+            runner.submit(ejectorMainFlowIn[idx]);
+            runner.submit(ejectorMainFlowOut[idx]);
+        }
+        runner.submit(ejectorMainBypass);
         runner.submit(condensationMinFlowValve);
         runner.submit(condensationBoosterBypass);
         for (int idx = 0; idx < 2; idx++) {
@@ -1166,8 +1209,6 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         outputValues.setParameterValue("Turbine#ReheaterSteamInFlow", 0.0);
         outputValues.setParameterValue("EjectorMain#SteamPressure", 0.0);
         outputValues.setParameterValue("EjectorMain#SteamFlow", 0.0);
-        outputValues.setParameterValue("EjectorMain#FeedwaterPressure", 0.0);
-        outputValues.setParameterValue("EjectorMain#FeedwaterFlow", 0.0);
         outputValues.setParameterValue("MainEjectors#SteamFlow", 0.0);
         outputValues.setParameterValue("Coolant#AuxPumpFlow", 0.0);
         outputValues.setParameterValue("Coolant#MainToAuxFlow", 0.0);
@@ -1235,6 +1276,16 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                 + condenserPressure.getOutput()) / 100000 - 1.0);
         outputValues.setParameterValue("Condensation#HotwellPumpsOutTemp",
                 condensationPumpOut.getTemperature() - 273.15);
+        outputValues.setParameterValue("EjectorMain#FeedwaterTemperature",
+                condensationBoosterPumpIn.getTemperature() - 273.15);
+        outputValues.setParameterValue("EjectorMain#FeedwaterPressure",
+                (condensationBoosterPumpIn.getEffort()
+                + condenserPressure.getOutput()) / 100000 - 1.0);
+        outputValues.setParameterValue("EjectorMain#FeedwaterFlow",
+                ejectorMainBypass.getValveElement().getFlow()
+                + ejectorMainFlowOut[0].getValveElement().getFlow()
+                + ejectorMainFlowOut[1].getValveElement().getFlow()
+                + ejectorMainFlowOut[2].getValveElement().getFlow());
         outputValues.setParameterValue(
                 "Condensate#TemperatureAfterBoosterPumps",
                 preheaterCondensateIn.getTemperature() - 273.15);
@@ -1430,7 +1481,9 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         }
         for (int idx = 0; idx < 3; idx++) {
             if (condensationHotwellPump[idx].handleAction(ac)
-                    || condensationCondensatePump[idx].handleAction(ac)) {
+                    || condensationCondensatePump[idx].handleAction(ac)
+                    || ejectorMainFlowIn[idx].handleAction(ac)
+                    || ejectorMainFlowOut[idx].handleAction(ac)) {
                 return;
             }
         }
@@ -1445,7 +1498,8 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                 return;
             }
         }
-        if (condensationMinFlowValve.handleAction(ac)
+        if (ejectorMainBypass.handleAction(ac)
+                || condensationMinFlowValve.handleAction(ac)
                 || condensationBoosterBypass.handleAction(ac)
                 || makeupFillValve.handleAction(ac)
                 || makeupDrainValve.handleAction(ac)

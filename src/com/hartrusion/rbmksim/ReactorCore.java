@@ -817,7 +817,9 @@ public class ReactorCore extends Subsystem implements Runnable {
      * calling the core after the explosion, the values written here stay
      * displayed, together with the last rod positions, which can no longer be
      * moved. The fission power of the fuel and the flow through the reactor
-     * are written as zero because the fuel does not exist anymore.
+     * are written as zero because the fuel does not exist anymore. All rods
+     * are deselected, so that none of them looks as if it was still
+     * available.
      */
     private void reactorExplosion() {
         outputValues.setParameterValue("Reactor#NeutronFlux", 0.0);
@@ -836,6 +838,9 @@ public class ReactorCore extends Subsystem implements Runnable {
         outputValues.setParameterValue("Reactor#MaximumFuelThermalPower", 0.0);
         outputValues.setParameterValue("Loop1#ReactorOutFlow", 0.0);
         outputValues.setParameterValue("Loop2#ReactorOutFlow", 0.0);
+        for (ControlRod cRod : controlRods) {
+            cRod.deselectImmediately();
+        }
     }
 
     /**

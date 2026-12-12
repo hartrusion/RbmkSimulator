@@ -395,6 +395,22 @@ public class ControlRod extends ReactorElement implements Runnable {
     }
 
     /**
+     * Deselects the rod and shows this on the GUI at once, without waiting
+     * for the next call of run(). Called from ReactorCore at the explosion,
+     * after which the rods are no longer calculated, so that no rod stays
+     * highlighted as if it could still be moved.
+     * <p>
+     * LLM code generated with Claude Opus 5.5
+     */
+    public void deselectImmediately() {
+        selected = false;
+        if (oldSelected) {
+            pcs.firePropertyChange(selectedProperty, true, false);
+            oldSelected = false;
+        }
+    }
+
+    /**
      * Get the state of the control mode which is used with this rod (this value
      * is saved in the rods).
      *
