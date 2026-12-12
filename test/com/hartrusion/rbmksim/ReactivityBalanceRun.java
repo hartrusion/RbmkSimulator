@@ -226,6 +226,8 @@ public class ReactivityBalanceRun {
      * Reactivity in 0..100 %, which has the same dimension as rodAbsorption.
      */
     private double reactivity;
+    
+    private boolean choked;
 
     private double orm;
 
@@ -476,6 +478,7 @@ public class ReactivityBalanceRun {
                 - getTemperatureReactivity()
                 * ReactorCore.REACTIVITY_TEMPERATURE
                 + getVoidingReactivity() * ReactorCore.REACTIVITY_VOIDING;
+        choked = graphiteModel.isChoked();
 
         // The manual rods take the part of the required absorption that the
         // automatic and short rods do not provide in their normal positions.
@@ -505,7 +508,7 @@ public class ReactivityBalanceRun {
                 / MAX_ABSORPTION * 37;
 
         if (allRodsWithdrawnLimit || manualRodsInsertedLimit) {
-            neutronFluxModel.setInputs(rodAbsorption, reactivity);
+            neutronFluxModel.setInputs(rodAbsorption, reactivity, choked);
             neutronFluxModel.run();
             neutronFlux = neutronFluxModel.getYNeutronFlux();
         } else {

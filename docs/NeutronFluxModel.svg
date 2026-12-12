@@ -24,9 +24,9 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="px"
      showgrid="true"
-     inkscape:zoom="1.4142137"
-     inkscape:cx="562.14983"
-     inkscape:cy="272.58964"
+     inkscape:zoom="2.0000002"
+     inkscape:cx="485.99995"
+     inkscape:cy="251.74998"
      inkscape:window-width="1761"
      inkscape:window-height="1008"
      inkscape:window-x="0"
@@ -327,6 +327,120 @@
          style="fill:context-stroke;fill-rule:evenodd;stroke:none"
          id="path26-3-3-0-9-3" />
     </marker>
+    <marker
+       style="overflow:visible"
+       id="marker26-91"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Concave triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path26-27" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker26-92"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Concave triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path26-28" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker26-3"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Concave triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path26-6" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker26-60-8-8-0"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Concave triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path26-3-3-0-6" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker26-91-3"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Concave triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path26-27-7" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker26-91-3-3"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Concave triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path26-27-7-0" />
+    </marker>
   </defs>
   <g
      inkscape:label="Ebene 1"
@@ -338,7 +452,7 @@
        width="8.4666662"
        height="8.4666662"
        x="176.74167"
-       y="46.566662" />
+       y="48.683327" />
     <rect
        style="fill:#e2e2e2;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
        id="rect1-8"
@@ -362,7 +476,7 @@
        y="8.4666672" />
     <path
        style="fill:#e2e2e2;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
-       d="m 151.34167,46.566665 1e-5,8.466667 8.46666,-4.233333 z"
+       d="m 161.925,48.683326 10e-6,8.466667 8.46666,-4.233333 z"
        id="path1"
        sodipodi:nodetypes="cccc" />
     <path
@@ -464,6 +578,31 @@
          y="15.345835">0,0</tspan></text>
     <rect
        style="fill:#e2e2e2;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="rect26-1-2"
+       width="8.4666662"
+       height="4.2333331"
+       x="155.57501"
+       y="62.441658" />
+    <rect
+       style="fill:#e2e2e2;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="rect26-0-1-0"
+       width="7.4083347"
+       height="3.1750011"
+       x="156.1042"
+       y="62.970825" />
+    <text
+       xml:space="preserve"
+       style="font-size:2.11667px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       x="158.22087"
+       y="65.087494"
+       id="text30-5-2"><tspan
+         sodipodi:role="line"
+         id="tspan30-2-3"
+         style="stroke-width:0.264583"
+         x="158.22087"
+         y="65.087494">1,0</tspan></text>
+    <rect
+       style="fill:#e2e2e2;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
        id="rect26-8"
        width="8.4666662"
        height="4.2333331"
@@ -487,9 +626,25 @@
          style="stroke-width:0.264583"
          x="101.86457"
          y="26.193748">min</tspan></text>
+    <rect
+       style="fill:#e2e2e2;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="rect26-8-6"
+       width="8.4666662"
+       height="4.2333331"
+       x="-70.908325"
+       y="147.10834"
+       transform="rotate(-90)" />
+    <rect
+       style="fill:#e2e2e2;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="rect26-0-82-2"
+       width="7.4083347"
+       height="3.1750011"
+       x="-70.37915"
+       y="147.6375"
+       transform="rotate(-90)" />
     <path
        style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-       d="m 182.03334,47.889582 c -1.32292,0 -1.32088,0.810095 -1.05834,2.910417 0.26458,2.116666 0,2.910417 -1.05833,2.910417"
+       d="m 182.03334,50.006247 c -1.32292,0 -1.32088,0.810095 -1.05834,2.910417 0.26458,2.116666 0,2.910417 -1.05833,2.910417"
        id="path33"
        sodipodi:nodetypes="csc" />
     <path
@@ -551,6 +706,28 @@
        d="m 159.80834,32.543746 c -7.9375,2.381243 -8.20208,3.175 -9.525,6.349999"
        id="path37-2"
        sodipodi:nodetypes="cc" />
+    <rect
+       style="fill:#e2e2e2;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="rect1-8-5-6-5"
+       width="12.699999"
+       height="12.700001"
+       x="169.33334"
+       y="62.441658" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-dasharray:none;stroke-opacity:1"
+       d="m 171.45001,74.083323 0,-10.583332"
+       id="path1-3"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-dasharray:none;stroke-opacity:1"
+       d="m 170.39167,73.02499 10.58334,0"
+       id="path2-5-7"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:none;stroke:#007301;stroke-width:0.264583;stroke-dasharray:none;stroke-opacity:1"
+       d="m 171.44999,64.558325 h 2.11668 l 1.57283,8.466665 5.83551,0"
+       id="path3-6"
+       sodipodi:nodetypes="cccc" />
   </g>
   <g
      inkscape:groupmode="layer"
@@ -598,23 +775,53 @@
        sodipodi:nodetypes="cc" />
     <path
        style="fill:#666666;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26)"
-       d="m 142.87501,50.799999 h 6.87916"
+       d="m 142.87501,50.799999 4.76249,-6e-6"
        id="path11"
        sodipodi:nodetypes="cc" />
     <path
+       style="fill:#666666;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26-3)"
+       d="m 155.575,64.558325 -2.50253,1e-5"
+       id="path11-06"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26-92)"
+       d="m 147.10834,66.674992 -2.11667,-10e-7 V 53.974993 l 2.64583,0"
+       id="path11-7"
+       sodipodi:nodetypes="cccc" />
+    <path
+       style="fill:#666666;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26-91)"
+       d="m 157.69167,52.916657 2.64583,-6e-6"
+       id="path11-9"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:#666666;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26-91-3)"
+       d="m 169.33334,68.791657 -16.13959,0"
+       id="path11-9-5"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26-91-3-3)"
+       d="m 193.67501,52.91666 v 15.874997 l -10.05417,0"
+       id="path11-9-5-8"
+       sodipodi:nodetypes="ccc" />
+    <path
        style="fill:#666666;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26-60)"
-       d="m 185.20832,50.799996 h 19.05"
+       d="m 185.20832,52.916661 h 19.05"
        id="path11-0"
        sodipodi:nodetypes="cc" />
     <path
        style="fill:#666666;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26-60-2)"
-       d="m 159.80834,50.799999 15.34582,-2e-6"
+       d="m 170.39167,52.91666 4.49791,-3e-6"
        id="path11-0-1"
        sodipodi:nodetypes="cc" />
     <path
        style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26-60-8-8)"
-       d="M 167.21667,50.799999 V 40.216667 h 4.23334"
+       d="M 172.50834,52.91666 V 42.333328 h 4.23334"
        id="path11-0-8-8"
+       sodipodi:nodetypes="ccc" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26-60-8-8-0)"
+       d="m 144.99167,75.141657 4.23333,0 v -2.645833"
+       id="path11-0-8-8-5"
        sodipodi:nodetypes="ccc" />
     <path
        style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26-60-8-8-8)"
@@ -623,7 +830,7 @@
        sodipodi:nodetypes="cccc" />
     <path
        style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#marker26-60-8-8-8-9)"
-       d="M 193.67501,50.799999 V 33.866667 h -29.10417"
+       d="m 193.67501,52.91666 0,-19.049993 h -29.10417"
        id="path11-0-8-8-3-9"
        sodipodi:nodetypes="ccc" />
     <path
@@ -730,7 +937,7 @@
        style="fill:#000000;fill-opacity:1;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
        id="path14-7"
        cx="193.675"
-       cy="50.799995"
+       cy="52.91666"
        r="0.52916664" />
     <circle
        style="fill:#000000;fill-opacity:1;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
@@ -765,8 +972,8 @@
     <circle
        style="fill:#000000;fill-opacity:1;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
        id="path14-7-7"
-       cx="167.21667"
-       cy="50.799995"
+       cx="172.50835"
+       cy="52.916653"
        r="0.52916664" />
     <rect
        style="fill:#e2e2e2;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
@@ -788,6 +995,23 @@
        cx="138.64168"
        cy="50.799995"
        r="0.52916664" />
+    <path
+       style="fill:none;stroke-width:0.26458332;stroke-linejoin:round;stroke:#000000;stroke-opacity:1;stroke-dasharray:none"
+       d="m 150.8125,64.558325 c -0.26458,0 -0.79375,0 -0.79375,0"
+       id="path14" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="m 150.8125,68.791657 c -0.26458,0 -0.79375,0 -0.79375,0"
+       id="path14-2" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="m 150.01875,64.558325 -1.5875,2.116666"
+       id="path14-2-4"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="m 148.43125,66.674991 c -0.26458,0 -0.79375,0 -0.79375,0"
+       id="path14-9" />
   </g>
   <g
      inkscape:groupmode="layer"
@@ -846,34 +1070,45 @@
        xml:space="preserve"
        style="font-size:2.11667px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;display:inline;fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round"
        x="195.79167"
-       y="48.683327"
+       y="50.799992"
        id="text26-5-1-2-3"><tspan
          sodipodi:role="line"
          style="font-size:2.11667px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
          x="195.79167"
-         y="48.683327"
+         y="50.799992"
          id="tspan27-9-8-5-7">yNeutronFlux</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:2.11667px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;display:inline;fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round"
        x="174.09584"
-       y="45.772915"
+       y="47.88958"
        id="text26-5-1-2-3-12-0"><tspan
          sodipodi:role="line"
          style="font-size:2.11667px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
          x="174.09584"
-         y="45.772915"
+         y="47.88958"
          id="tspan27-9-8-5-7-7-2">xNeutronFlux</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:2.11667px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;display:inline;fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round"
-       x="173.29999"
-       y="40.934216"
+       x="137.05417"
+       y="75.93541"
+       id="text26-5-1-2-3-12-0-6"><tspan
+         sodipodi:role="line"
+         style="font-size:2.11667px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
+         x="137.05417"
+         y="75.93541"
+         id="tspan27-9-8-5-7-7-2-5">choked</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:2.11667px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;display:inline;fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round"
+       x="178.59166"
+       y="43.050873"
        id="text26-5-1-2-3-1"><tspan
          sodipodi:role="line"
          style="font-size:2.11667px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
-         x="173.29999"
-         y="40.934216"
+         x="178.59166"
+         y="43.050873"
          id="tspan27-9-8-5-7-9">yNeutronRate</tspan></text>
     <text
        xml:space="preserve"
@@ -949,13 +1184,13 @@
     <text
        xml:space="preserve"
        style="font-size:2.11667px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round"
-       x="149.01968"
-       y="56.824032"
+       x="157.69167"
+       y="59.266659"
        id="text26-5-1-36"><tspan
          sodipodi:role="line"
          style="font-size:2.11667px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
-         x="149.01968"
-         y="56.824032"
+         x="157.69167"
+         y="59.266659"
          id="tspan27-9-8-15">K_INTEGRAL</tspan></text>
     <text
        xml:space="preserve"
@@ -972,13 +1207,13 @@
        xml:space="preserve"
        style="font-size:1.41111px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
        x="185.47292"
-       y="50.535408"
+       y="52.652073"
        id="text1"><tspan
          sodipodi:role="line"
          id="tspan1"
          style="font-size:1.41111px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292"
          x="185.47292"
-         y="50.535408">0.001..100 %</tspan></text>
+         y="52.652073">0.001..100 %</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:1.41111px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
@@ -1006,6 +1241,39 @@
          x="149.09943"
          y="35.454166"
          id="tspan2-2">1</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:1.41111px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
+       x="170.12709"
+       y="65.087494"
+       id="text1-8-9-4"><tspan
+         sodipodi:role="line"
+         style="font-size:1.41111px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292"
+         x="170.12709"
+         y="65.087494"
+         id="tspan2-2-3">1</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:1.41111px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
+       x="173.30209"
+       y="74.347908"
+       id="text1-8-9-2"><tspan
+         sodipodi:role="line"
+         style="font-size:1.41111px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292"
+         x="173.30209"
+         y="74.347908"
+         id="tspan2-2-0">5</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:1.41111px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
+       x="174.88959"
+       y="74.347908"
+       id="text1-8-9-2-2"><tspan
+         sodipodi:role="line"
+         style="font-size:1.41111px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292"
+         x="174.88959"
+         y="74.347908"
+         id="tspan2-2-0-6">6</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:1.41111px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
@@ -1084,19 +1352,19 @@
        transform="translate(-1.0580687,-6.3499988)"><tspan
          x="141.81665"
          y="27.516663"
-         id="tspan3">Keep the change for positive feedback high on </tspan><tspan
+         id="tspan42">Keep the change for positive feedback high on </tspan><tspan
          x="141.81665"
          y="28.716106"
-         id="tspan8">low flux and have a constant positive feedback </tspan><tspan
+         id="tspan43">low flux and have a constant positive feedback </tspan><tspan
          x="141.81665"
          y="29.915549"
-         id="tspan9">afterwards with a combination of 1-e^(-a*x) for </tspan><tspan
+         id="tspan44">afterwards with a combination of 1-e^(-a*x) for </tspan><tspan
          x="141.81665"
          y="31.114993"
-         id="tspan10">the suppression towards 0 and b*x for the </tspan><tspan
+         id="tspan45">the suppression towards 0 and b*x for the </tspan><tspan
          x="141.81665"
          y="32.314437"
-         id="tspan11">general present positive feedback,</tspan></text>
+         id="tspan46">general present positive feedback,</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:1.41111px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;white-space:pre;inline-size:25.4;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
@@ -1106,25 +1374,53 @@
        transform="translate(-11.697709,-8.2747312)"><tspan
          x="117.475"
          y="67.73333"
-         id="tspan12">If Keff exceeded beta, this function </tspan><tspan
+         id="tspan47">If Keff exceeded beta, this function </tspan><tspan
          x="117.475"
          y="68.932773"
-         id="tspan13">switches to a fixed, high value and the </tspan><tspan
+         id="tspan48">switches to a fixed, high value and the </tspan><tspan
          x="117.475"
          y="70.132213"
-         id="tspan14">integrator will run to its upper limit, </tspan><tspan
+         id="tspan49">integrator will run to its upper limit, </tspan><tspan
          x="117.475"
          y="71.331653"
-         id="tspan15">providing the prompt neutron </tspan><tspan
+         id="tspan50">providing the prompt neutron </tspan><tspan
          x="117.475"
          y="72.531093"
-         id="tspan16">excursion experience. This will be </tspan><tspan
+         id="tspan51">excursion experience. This will be </tspan><tspan
          x="117.475"
          y="73.730533"
-         id="tspan17">irreversible and marks the end of the </tspan><tspan
+         id="tspan52">irreversible and marks the end of the </tspan><tspan
          x="117.475"
          y="74.929973"
-         id="tspan18">simulation.</tspan></text>
+         id="tspan53">simulation.</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:1.41111px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;white-space:pre;inline-size:25.4;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
+       x="117.475"
+       y="67.73333"
+       id="text4-5-5"
+       transform="translate(66.675396,5.2916604)"><tspan
+         x="117.475"
+         y="67.73333"
+         id="tspan54">This choke path makes sure the </tspan><tspan
+         x="117.475"
+         y="68.932773"
+         id="tspan55">neutron flux will not rise if the </tspan><tspan
+         x="117.475"
+         y="70.132213"
+         id="tspan56">graphite model switches to choke </tspan><tspan
+         x="117.475"
+         y="71.331653"
+         id="tspan57">state, it will simply choke of the </tspan><tspan
+         x="117.475"
+         y="72.531093"
+         id="tspan58">reactivity towards the flux integrator. </tspan><tspan
+         x="117.475"
+         y="73.730533"
+         id="tspan59">This allows the sim to spend long </tspan><tspan
+         x="117.475"
+         y="74.929973"
+         id="tspan60">periods in this state.</tspan></text>
     <text
        xml:space="preserve"
        transform="matrix(0.26458332,0,0,0.26458332,-27.51666,-7.3517131)"
@@ -1132,16 +1428,16 @@
        style="font-size:5.33333px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect7);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round"><tspan
          x="408"
          y="307.786"
-         id="tspan19">P_INSTANT (0..1) part of </tspan><tspan
+         id="tspan61">P_INSTANT (0..1) part of </tspan><tspan
          x="408"
          y="312.31932"
-         id="tspan20">reactivity change that </tspan><tspan
+         id="tspan62">reactivity change that </tspan><tspan
          x="408"
          y="316.85265"
-         id="tspan21">immediately increases the </tspan><tspan
+         id="tspan63">immediately increases the </tspan><tspan
          x="408"
          y="321.38597"
-         id="tspan22">neutron flux</tspan></text>
+         id="tspan64">neutron flux</tspan></text>
     <text
        xml:space="preserve"
        transform="matrix(0.26458332,0,0,0.26458332,-19.049985,-8.4100423)"
@@ -1149,28 +1445,28 @@
        style="font-size:5.33333px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect8);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round"><tspan
          x="252"
          y="107.786"
-         id="tspan23">This DT1-Behaviour will </tspan><tspan
+         id="tspan65">This DT1-Behaviour will </tspan><tspan
          x="252"
          y="112.31933"
-         id="tspan24">increase the reactivty </tspan><tspan
+         id="tspan66">increase the reactivty </tspan><tspan
          x="252"
          y="116.85266"
-         id="tspan25">when doing a rod pull with </tspan><tspan
+         id="tspan67">when doing a rod pull with </tspan><tspan
          x="252"
          y="121.386"
-         id="tspan30">the pull speed. This has no </tspan><tspan
+         id="tspan68">the pull speed. This has no </tspan><tspan
          x="252"
          y="125.91933"
-         id="tspan32">scientific background, I </tspan><tspan
+         id="tspan69">scientific background, I </tspan><tspan
          x="252"
          y="130.45266"
-         id="tspan33">completely made this up </tspan><tspan
+         id="tspan70">completely made this up </tspan><tspan
          x="252"
          y="134.986"
-         id="tspan35">to make the system more </tspan><tspan
+         id="tspan71">to make the system more </tspan><tspan
          x="252"
          y="139.51932"
-         id="tspan36">hard to control.</tspan></text>
+         id="tspan72">hard to control.</tspan></text>
     <text
        xml:space="preserve"
        transform="matrix(0.26458332,0,0,0.26458332,-64.558318,37.098287)"
@@ -1178,19 +1474,19 @@
        style="font-size:5.33333px;line-height:0.85;text-align:start;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect8-7);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round"><tspan
          x="252"
          y="107.786"
-         id="tspan37">The uReactivity input is set </tspan><tspan
+         id="tspan73">The uReactivity input is set </tspan><tspan
          x="252"
          y="112.31933"
-         id="tspan38">externally and consideres </tspan><tspan
+         id="tspan74">externally and consideres </tspan><tspan
          x="252"
          y="116.85266"
-         id="tspan39">core temperature from the </tspan><tspan
+         id="tspan75">core temperature from the </tspan><tspan
          x="252"
          y="121.386"
-         id="tspan40">thermal model as well as </tspan><tspan
+         id="tspan76">thermal model as well as </tspan><tspan
          x="252"
          y="125.91933"
-         id="tspan41">steam voiding.</tspan></text>
+         id="tspan77">steam voiding.</tspan></text>
     <text
        xml:space="preserve"
        transform="scale(0.26458333)"
@@ -1218,5 +1514,25 @@
          x="75.141678"
          y="47.624996"
          id="tspan27-9-8-5-7-2-8-0-2-5">xDelayedCriticality</tspan></text>
+    <rect
+       style="fill:#e2e2e2;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="rect1-8-1-1-5"
+       width="8.4666662"
+       height="8.4666662"
+       x="149.22501"
+       y="48.683327" />
+    <rect
+       style="fill:#e2e2e2;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="rect26-0-8-6-2-3"
+       width="7.4083362"
+       height="7.4083343"
+       x="149.75418"
+       y="49.212494" />
+    <circle
+       style="fill:#000000;fill-opacity:1;stroke-width:0.132292;stroke-linecap:round;stroke-linejoin:round"
+       id="path14-70-5"
+       cx="153.45833"
+       cy="52.916656"
+       r="0.52916664" />
   </g>
 </svg>

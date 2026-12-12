@@ -122,6 +122,8 @@ public class ReactorCore extends Subsystem implements Runnable {
      * rodAbsorption.
      */
     private double reactivity;
+    
+    private boolean choked;
 
     /**
      * Current voiding in the core as a percentage between 0 and 100 %, this is
@@ -532,6 +534,7 @@ public class ReactorCore extends Subsystem implements Runnable {
                     - graphiteModel.getYGraphie() * REACTIVITY_GRAPHITE
                     - temperatureReactivity * REACTIVITY_TEMPERATURE
                     + voidingReactivity * REACTIVITY_VOIDING;
+            choked = graphiteModel.isChoked();
         }
 
         // For testing the accident conditions and trigger, set reactivity to
@@ -539,7 +542,7 @@ public class ReactorCore extends Subsystem implements Runnable {
         // time!). use auto rods for getting k=1 and press AZ5
         // pass reactivity to and get the neutron flux from state space model.
         if (!useLoadedValues) {
-            neutronFluxModel.setInputs(rodAbsorption, reactivity);
+            neutronFluxModel.setInputs(rodAbsorption, reactivity, choked);
         }
         neutronFluxModel.run();
 

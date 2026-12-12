@@ -159,6 +159,8 @@ public class NeutronFluxModel implements Runnable {
      * value like -0.02 or so.
      */
     private double uSkew = 0.0;
+    
+    private boolean uChoked;
 
     /**
      * State space variable. This is the neutron flux, designed to be a
@@ -215,7 +217,7 @@ public class NeutronFluxModel implements Runnable {
         double dXDeltaRods;
         double dXNeutronRateDelay;
         double reactivity, dynamisedReactivity, critFunctionResult,
-                posFeedbackMultiplier;
+                posFeedbackMultiplier, chokeFactor;
         boolean zeroPower = false;
         // Now, first, we will have some values valvulated from the current
         // state variables and the inputs.
@@ -248,9 +250,24 @@ public class NeutronFluxModel implements Runnable {
             // immediately
             posFeedbackMultiplier = 1.0;
         }
+        
+        // Generate the choke factor for preventing further rise of neutron 
+        // flux in pre-accident condition.
+        if (uChoked && critFunctionResult > 0.0) {
+            if (xNeutronFlux <= 5.0) {
+                chokeFactor = 1.0;
+            } else if (xNeutronFlux >= 6.0) {
+                chokeFactor = 0.0;
+            } else { // linear interp.
+                chokeFactor = -xNeutronFlux + 6;
+            }
+        } else {
+            chokeFactor = 1.0;
+        }
 
         // Generate the diff inputs for the integral blocks
-        dXNeutronFlux = K_INTEGRAL * posFeedbackMultiplier * critFunctionResult;
+        dXNeutronFlux = K_INTEGRAL * posFeedbackMultiplier * critFunctionResult
+                * chokeFactor;
 
         dXDelayedCriticality = reactivity
                 * (1 - P_INSTANT) / T_DELAYED_REACTIVITY
@@ -343,9 +360,10 @@ public class NeutronFluxModel implements Runnable {
      * @param uReactivity Positive reactivity present in the reactor, has to be
      * calculated accordingly as fuel - xenon + voids.
      */
-    public void setInputs(double uAbsorberRods, double uReactivity) {
+    public void setInputs(double uAbsorberRods, double uReactivity, boolean uChoked) {
         this.uAbsorberRods = uAbsorberRods;
         this.uReactivity = uReactivity;
+        this.uChoked = uChoked;
     }
 
     public double getYNeutronFlux() {
