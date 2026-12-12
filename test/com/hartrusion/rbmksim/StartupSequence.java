@@ -53,7 +53,7 @@ public class StartupSequence {
         run.addPhase(11, 0.2, 5 * 60);
         run.addPhase(13, 0.2, 5 * 60);
         run.addPhase(15, 0.2, 5 * 60);
-        run.addPhase(100, 0.2, 20 * 60);
+        run.addPhase(100, 0.05, 20 * 60);
         run.run("Startup sequence");
     }
 }

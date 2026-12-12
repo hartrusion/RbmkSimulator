@@ -247,7 +247,7 @@ public class ReactorCore extends Subsystem implements Runnable {
 
     public static final double REACTIVITY_BASE = 82.7;
     public static final double REACTIVITY_XENON = 0.50;
-    public static final double REACTIVITY_GRAPHITE = 0.41; // reduced
+    public static final double REACTIVITY_GRAPHITE = 0.65;
     public static final double REACTIVITY_TEMPERATURE = 0.0841;
     public static final double REACTIVITY_VOIDING = 0.094;
 
