@@ -36,7 +36,7 @@ From the hold at half load, the power is planned to be reduced to about 22 %N, w
 
 The planned sequence is not yet reached by the model. The following points are known to be open:
 
-- A reduction below 30 %N is still possible at the moment, so that the graphite effect does not yet consume enough reactivity in this range. The test plot of section 3 shows that the reduction to 22 %N leaves an ORM of at least 5.6 rods.
+- A reduction below 30 %N is still possible at the moment, so that the graphite effect does not yet consume enough reactivity in this range. The test plot of section 3 shows that the reduction to 22 %N leaves an ORM of at least 6.7 rods.
 - The displacer boost is only active below 10 %N, whereas the planned power level of the reduction is about 22 %N. Either the neutron flux has to drop below 10 %N after the operator has run out of rods, or the flux limitation of the displacer boost has to be adapted.
 - The coefficients and functions in Reactivity.md do not match the code any more. ReactorCore uses 0.50 for xenon and 0.41 for the graphite effect instead of 0.55 and 0.65, and the voiding contribution is calculated as 0.541 * (v - 8)^2 instead of 1.2 * (v - 12.5)^2.
 
@@ -46,17 +46,17 @@ The test class AccidentSequence in the test folder runs the planned sequence on 
 
 ### 3.1 Model of the Test
 
-Unlike the test curves in GraphiteEffect, which only feed a neutron flux curve into the models, the test plot also closes the reactivity balance of ReactorCore. It forms the reactivity with the same coefficients as ReactorCore, whereas the global control loop is not simulated. Instead, the five automatic rods are assumed to stay in the middle of their range at 3.65 m insertion, and the operator balances the reactivity with the manual rods alone, so that the neutron flux follows its setpoint. Because it is the task of the operator to move as many manual rods at the same time as necessary, the test sets the manual rods immediately to the required absorption. It inserts as many manual rods fully as needed, inserts one rod partially and withdraws all others fully, where a fully withdrawn rod still absorbs 0.03 because of the rod tip effect.
+The reactivity balance is calculated by the class ReactivityBalanceRun in the test folder, which is shared with the startup test of section 4, so that AccidentSequence and StartupSequence only set the initial state, the characteristics and the phases of their sequence. Each phase moves the neutron flux setpoint to its target with its power gradient and holds the target for its hold time. Unlike the test curves in GraphiteEffect, which only feed a neutron flux curve into the models, ReactivityBalanceRun also closes the reactivity balance of ReactorCore. It forms the reactivity with the coefficients of ReactorCore, whereas the global control loop is not simulated. Instead, the five automatic rods are assumed to stay in the middle of their range at 3.65 m insertion, and the operator balances the reactivity with the manual rods alone, so that the neutron flux follows its setpoint. Because it is the task of the operator to move as many manual rods at the same time as necessary, the test sets the manual rods immediately to the required absorption. It inserts as many manual rods fully as needed, inserts one rod partially and withdraws all others fully, where a fully withdrawn rod still absorbs 0.03 because of the rod tip effect.
 
-Only when all manual rods are fully withdrawn and the rod absorption is still higher than the reactivity, or when all are fully inserted and the absorption is still lower, the rod absorption can no longer follow the reactivity. The test then calculates the neutron flux with the NeutronFluxModel from the remaining reactivity difference, so that it shows whether a reduction is still possible, and reports the first time of each limit and of a prompt excursion on the console. As soon as the manual rods are back in their range, the control is assumed to bring the neutron flux back to its setpoint with the power gradient. The ORM is calculated like in ReactorCore as the absorption without the rod tip effect, scaled to the 37 rods of the core. Because the automatic and the short rods do not move, the ORM cannot fall below 3.9 rods, which is their share at full withdrawal of all manual rods.
+Only when all manual rods are fully withdrawn and the rod absorption is still higher than the reactivity, or when all are fully inserted and the absorption is still lower, the rod absorption can no longer follow the reactivity. The test then calculates the neutron flux with the NeutronFluxModel from the remaining reactivity difference, so that it shows whether the chain reaction collapses, and reports the first time of each limit and of a prompt excursion on the console together with the minimum and maximum ORM. As soon as the manual rods are back in their range, the control is assumed to bring the neutron flux back to its setpoint with the power gradient. The ORM is calculated like in ReactorCore as the absorption without the rod tip effect, scaled to the 37 rods of the core. Because the automatic and the short rods do not move, the ORM can only vary between 3.9 rods with all manual rods withdrawn and 33.1 rods with all manual rods inserted.
 
-The thermal hydraulics are not simulated, so that the test makes the following simplifications:
+The thermal hydraulics are not simulated, so that the test makes the following simplifications for the load reduction:
 
 - The voiding follows a static characteristic over the neutron flux with a first order delay of 10 s. The characteristic interpolates linearly between 21.68 %V at 100 %N, which is the voiding at full load with three main circulation pumps per loop, and 19.3 %V at 25 %N, which was observed at about 800 MWth. Below 25 %N, it falls to 8 %V at 0 %N, which is an assumption without reference.
 - The core temperature keeps its full load value of 908 K, because its reactivity contribution changes by less than 0.2 % above 50 % load.
 - The four short rods keep their full load positions, because the local control mainly redistributes the power within the core.
 
-The reactivity coefficients and the absorption characteristics of the rods are private in ReactorCore and ControlRod and are therefore repeated in the test, so they have to be kept in line with those classes.
+The functions that turn the voiding and the core temperature into reactivity contributions and the absorption characteristics of the rods are private in ReactorCore and ControlRod and are therefore repeated in ReactivityBalanceRun, so they have to be kept in line with those classes.
 
 ### 3.2 Initial State
 
@@ -79,9 +79,9 @@ The test starts from a balanced full load state of the simulator, in which the r
 
 ### 3.3 Results of the Phases
 
-The test currently covers two phases. The first phase consists of 5 minutes at full load, the reduction to 50 %N with 0.2 %N/s and a hold of 20 minutes at 50 %N. The second phase reduces the power from 50 %N to 22 %N with 0.2 %N/s, which takes 140 s, and holds 22 %N for 10 minutes, so that the simulation ends after 41.5 minutes. Table 3.3.1 lists the values at characteristic points of both phases, where the inserted manual rods include the partially inserted rod.
+The test currently covers two phases. The first phase consists of 5 minutes at full load, the reduction to 50 %N with 0.2 %N/s and a hold of 20 minutes at 50 %N. The second phase reduces the power from 50 %N to 22 %N with 0.2 %N/s, which takes 140 s, and holds 22 %N for 10 minutes, so that the simulation ends after 41.5 minutes. Table 3.3.1 lists the values at characteristic points of both phases with the graphite effect time constant T_OUT of 60 s and the hidden value limited to 100 %, where the inserted manual rods include the partially inserted rod.
 
-**Table 3.3.1**: Values of the sequence at characteristic points
+**Table 3.3.1**: Values of the accident sequence at characteristic points
 
 | Time | Point of the sequence | Neutron flux | ORM | Inserted manual rods | Xenon | Graphite effect | Hidden value | Voiding |
 |---|---|---|---|---|---|---|---|---|
@@ -91,12 +91,41 @@ The test currently covers two phases. The first phase consists of 5 minutes at f
 | 10 min | Xenon peak, minimum ORM at half load | 50 %N | 14.7 rods | 11 | 129 % | 0 % | 27 % | 20.09 %V |
 | 20 min | Hold at half load | 50 %N | 21.0 rods | 17 | 92 % | 0 % | 84 % | 20.09 %V |
 | 29.2 min | Start of the second reduction | 50 %N | 22.0 rods | 18 | 86 % | 0 % | 96 % | 20.09 %V |
-| 31.5 min | 22 %N reached | 22 %N | 11.0 rods | 7 | 100 % | 51 % | 103 % | 18.65 %V |
-| 33.7 min | Minimum ORM | 22 %N | 5.6 rods | 2 | 104 % | 79 % | 106 % | 17.94 %V |
-| 41.5 min | End of the hold at 22 %N | 22 %N | 9.4 rods | 6 | 75 % | 88 % | 116 % | 17.94 %V |
+| 31.5 min | 22 %N reached | 22 %N | 12.6 rods | 9 | 100 % | 41 % | 100 % | 18.65 %V |
+| 33.9 min | Minimum ORM | 22 %N | 6.7 rods | 3 | 104 % | 73 % | 100 % | 17.94 %V |
+| 41.5 min | End of the hold at 22 %N | 22 %N | 11.1 rods | 7 | 75 % | 76 % | 100 % | 17.94 %V |
 
 ### 3.4 Discussion of the Results
 
 The reduction to half load is possible without any problem, because the ORM does not fall below 14.7 rods, which the operator reaches by withdrawing five of the 16 inserted manual rods until the xenon peak. While the xenon returns to its equilibrium at half load, the operator inserts the manual rods again, so that the ORM rises above its full load value, because the xenon equilibrium at half load is lower than at full load. The graphite effect output stays at zero during the first phase, because the neutron flux never falls below 44 %N, whereas the hidden value approaches 100 % within 20 minutes at half load.
 
-The second reduction is still possible as well, although the graphite effect develops below 44 %N and rises to 79 % within about four minutes, so that the operator has to withdraw 16 of the 18 inserted manual rods. The ORM reaches its minimum of 5.6 rods at 33.7 min, which is only 1.7 rods above the limit of 3.9 rods, and then rises again, because the xenon decays faster at 22 %N than the graphite effect still grows. The hidden value keeps rising at 22 %N, because the flux filter still returns 20 there while the feedback weighting is only 0.1, so that its equilibrium at this neutron flux would be 200 %. To make a reduction below 30 %N impossible, the graphite effect has to consume about two more rods of reactivity in the range of the minimum ORM, or it has to develop faster than the xenon decays.
+The second reduction is still possible as well, although the graphite effect develops below 44 %N and rises to 73 % within about five minutes, so that the operator has to withdraw 15 of the 18 inserted manual rods. The ORM reaches its minimum of 6.7 rods at 33.9 min, which is 2.8 rods above the limit of 3.9 rods, and then rises again, because the xenon decays faster at 22 %N than the graphite effect still grows. To make a reduction below 30 %N impossible, the graphite effect has to consume about three more rods of reactivity in the range of the minimum ORM, which is about 8 % of reactivity, or it has to develop faster than the xenon decays.
+
+## 4 Test Plot StartupSequence
+
+The test class StartupSequence uses the same ReactivityBalanceRun as the accident sequence to check whether the reactivity coefficients allow a startup to full load without running out of manual rods, and whether the graphite effect stays out of the way during the startup, as section 1.1 requires. The coefficients are not adapted to the result, because the test shall show the behavior of the reactor with the chosen coefficients.
+
+### 4.1 Sequence and Assumptions
+
+The startup begins in the start state at 5 %N without xenon, without iodine and without a hidden value of the graphite effect. The reactor holds 5, 7, 9, 11, 13 and 15 %N for 5 minutes each, then rises to 100 %N and holds full load for 20 minutes, so that the xenon builds up, all with the power gradient of 0.2 %N/s. The ramp from 15 %N to 100 %N takes 425 s, and the simulation ends after 57.9 minutes. Because the thermal hydraulics of a startup differ from those of a load reduction, the test uses the following characteristics:
+
+- The voiding stays at 0 %V up to 5 %N and rises linearly to 19.3 %V at 25 %N and to 21.68 %V at 100 %N, which are the same values as for the load reduction. Below 8 %V, the voiding does not contribute to the reactivity.
+- The core temperature rises linearly from 490.5 K at 5 %N, which is the temperature at the start of the turbine warmup, to 908 K at 100 %N with a delay of 30 s. This is an assumption, because the temperature depends on the heatup of the plant and not only on the neutron flux, but the whole temperature contribution changes the reactivity by only 1.4 % between these points.
+- The automatic rods and the short rods keep the positions of the load reduction.
+
+### 4.2 Results of the Startup
+
+The startup does not reach any limit of the manual rods, so the neutron flux follows its setpoint during the whole sequence. Table 4.2.1 lists the values at characteristic points of the startup.
+
+**Table 4.2.1**: Values of the startup sequence at characteristic points
+
+| Time | Point of the sequence | Neutron flux | ORM | Inserted manual rods | Xenon | Graphite effect | Hidden value | Voiding | Core temperature |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 min | Start state | 5 %N | 27.9 rods | 23 | 0 % | 0 % | 0 % | 0 %V | 491 K |
+| 30.8 min | End of the hold at 15 %N | 15 %N | 25.9 rods | 22 | 46 % | 0 % | 0 % | 9.65 %V | 535 K |
+| 33.0 min | Maximum of the graphite effect | 41 %N | 28.3 rods | 24 | 43 % | 2 % | 19 % | 19.74 %V | 623 K |
+| 34.8 min | Maximum ORM | 63 %N | 28.7 rods | 24 | 44 % | 0.4 % | 37 % | 20.43 %V | 718 K |
+| 37.9 min | 100 %N reached | 100 %N | 27.8 rods | 23 | 56 % | 0 % | 26 % | 21.61 %V | 882 K |
+| 57.9 min | End of the hold at full load | 100 %N | 20.4 rods | 16 | 100 % | 0 % | 1 % | 21.68 %V | 908 K |
+
+At 5 %N without xenon, the operator needs 23 inserted manual rods, which gives an ORM of 27.9 rods. During the holds up to 15 %N, the ORM falls slowly to 25.9 rods, because the xenon builds up to 46 % and the rising core temperature removes reactivity, whereas the voiding stays below 8 %V up to about 13 %N and adds only little reactivity at 15 %N. During the ramp to full load, the voiding rises quickly to about 20 %V and adds reactivity, so that the operator has to insert manual rods, and the ORM reaches its maximum of 28.7 rods at 63 %N, which is 4.4 rods below the limit of 33.1 rods with all manual rods inserted. The hidden value of the graphite effect rises to 37 % while the neutron flux passes the range of the flux filter, but the graphite effect itself reaches only 2 % at 41 %N, because its output weighting is zero above 44 %N, and the hidden value decays again at full load. While the xenon builds up to its full load equilibrium, the ORM falls to 20.4 rods, which matches the balanced full load state of section 3.2.
