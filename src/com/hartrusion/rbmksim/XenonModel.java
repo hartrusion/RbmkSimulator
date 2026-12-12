@@ -53,7 +53,7 @@ public class XenonModel implements Runnable {
      * time. This factor has no physical meaning and only serves this game
      * play.
      */
-    private static final double CHOKED_XENON_DECAY_FACTOR = 0.1;
+    private static final double CHOKED_XENON_DECAY_FACTOR = 0.04;
 
     private double uNeutronFlux;
 
