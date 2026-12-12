@@ -1642,6 +1642,14 @@ public class ReactorCore extends Subsystem implements Runnable {
         for (int idx = 0; idx < 8; idx++) {
             neutronFluxModel.setStateSpaceVariable(idx, rs.getxNeutronFluxModel(idx));
         }
+        // The global control reads the excess reactivity from these fields
+        // before the first cycle after loading calculates them, and the
+        // reactivity is not calculated at all in that cycle. Without restoring
+        // them from the loaded inputs of the neutron flux model, the control
+        // would see the values from before loading and move the automatic
+        // rods at full speed.
+        rodAbsorption = rs.getxNeutronFluxModel(4);
+        reactivity = rs.getxNeutronFluxModel(5);
         neutronFluxModel.setPromptExcursion(false);
         for (int idx = 0; idx < 3; idx++) {
             xenonModel.setStateSpaceVariable(idx, rs.getxXenonModel(idx));
