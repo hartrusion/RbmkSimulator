@@ -483,8 +483,11 @@ public class ReactorCore extends Subsystem implements Runnable {
         // Total position is the total sum of control rod pull lengts. 
         avgRodPosition = totalPosition / (double) controlRods.size();
 
-        // Generate a 0..100 % value from total rod absorption first
+        // Generate a 0..100 % value from total rod absorption first. The
+        // graphite effect gets this value before the displacer boost is
+        // subtracted, because it depends on the rod positions only.
         rodAbsorption = absorption / maxAbsorption * 100;
+        double plainRodAbsorption = rodAbsorption;
 
         // Make a ORM value out of this percentage value before the displacer
         // boost is added. Scale with the number of control rods (37)
@@ -564,7 +567,8 @@ public class ReactorCore extends Subsystem implements Runnable {
         if (neutronFluxModel.isReactorIntact()) {
             xenonModel.setInputs(neutronFluxModel.getYNeutronFlux());
             xenonModel.run();
-            graphiteModel.setInputs(neutronFluxModel.getYNeutronFlux());
+            graphiteModel.setInputs(neutronFluxModel.getYNeutronFlux(),
+                    plainRodAbsorption);
             graphiteModel.run();
         }
 

@@ -24,6 +24,14 @@ import static com.hartrusion.plot.VisualizeData.*;
  */
 public class GraphiteEffect {
 
+    /**
+     * Total rod absorption in percent that is passed to the graphite effect.
+     * These tests only prescribe the neutron flux and have no rods, so they
+     * use the absorption at which the decay of the hidden value is neither
+     * accelerated nor slowed down.
+     */
+    private static final double ROD_ABSORPTION = 17.83;
+
     public void testDoubleDrop() {
         XenonModel xenonModel = new XenonModel();
         GraphiteEffectModel graphiteModel = new GraphiteEffectModel();
@@ -58,7 +66,7 @@ public class GraphiteEffect {
             uFlux[idx] = neutronFlux;
             xenonModel.setInputs(neutronFlux);
             xenonModel.run();
-            graphiteModel.setInputs(neutronFlux);
+            graphiteModel.setInputs(neutronFlux, ROD_ABSORPTION);
             graphiteModel.run();
             yIodine[idx] = xenonModel.getYIodine();
             yXenon[idx] = xenonModel.getYXenon();
@@ -121,7 +129,7 @@ public class GraphiteEffect {
             uFlux[idx] = neutronFlux;
             xenonModel.setInputs(neutronFlux);
             xenonModel.run();
-            graphiteModel.setInputs(neutronFlux);
+            graphiteModel.setInputs(neutronFlux, ROD_ABSORPTION);
             graphiteModel.run();
             yIodine[idx] = xenonModel.getYIodine();
             yXenon[idx] = xenonModel.getYXenon();
@@ -180,7 +188,7 @@ public class GraphiteEffect {
             uFlux[idx] = neutronFlux;
             xenonModel.setInputs(neutronFlux);
             xenonModel.run();
-            graphiteModel.setInputs(neutronFlux);
+            graphiteModel.setInputs(neutronFlux, ROD_ABSORPTION);
             graphiteModel.run();
             yIodine[idx] = xenonModel.getYIodine();
             yXenon[idx] = xenonModel.getYXenon();
@@ -239,7 +247,7 @@ public class GraphiteEffect {
             uFlux[idx] = neutronFlux;
             xenonModel.setInputs(neutronFlux);
             xenonModel.run();
-            graphiteModel.setInputs(neutronFlux);
+            graphiteModel.setInputs(neutronFlux, ROD_ABSORPTION);
             graphiteModel.run();
             yIodine[idx] = xenonModel.getYIodine();
             yXenon[idx] = xenonModel.getYXenon();

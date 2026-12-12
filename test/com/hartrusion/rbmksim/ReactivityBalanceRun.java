@@ -550,7 +550,7 @@ public class ReactivityBalanceRun {
 
         xenonModel.setInputs(neutronFlux);
         xenonModel.run();
-        graphiteModel.setInputs(neutronFlux);
+        graphiteModel.setInputs(neutronFlux, rodAbsorption);
         graphiteModel.run();
     }
 

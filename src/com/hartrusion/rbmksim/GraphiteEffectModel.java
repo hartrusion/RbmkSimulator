@@ -49,7 +49,52 @@ public class GraphiteEffectModel implements Runnable {
      */
     private static final double T_OUT = 80;
 
+    /**
+     * Total rod absorption in percent at which the hidden value decays with
+     * {@link #DECAY_FACTOR_FAST}. It is the absorption of the rods when all
+     * manual rods are withdrawn, the automatic rods are withdrawn by 70 % and
+     * the short rods are inserted halfway: 28 manual rods at their tip
+     * absorption of 0.03, 5 automatic rods at 0.3 and 4 short rods at 0.3 make
+     * 3.54 of the maximum absorption of 35.4.
+     */
+    private static final double DECAY_ROD_ABSORPTION_FAST = 10.0;
+
+    /**
+     * Factor on the decay of the hidden value while the rod absorption is at
+     * or below {@link #DECAY_ROD_ABSORPTION_FAST}. The few rods that are still
+     * inserted then can no longer hold the reactor, so the graphite effect
+     * has to vanish fast enough to make the reactor critical with the rods
+     * that are left.
+     */
+    private static final double DECAY_FACTOR_FAST = 3.0;
+
+    /**
+     * Total rod absorption in percent at which the hidden value decays with
+     * {@link #DECAY_FACTOR_SLOW}. It is the rod position of
+     * {@link #DECAY_ROD_ABSORPTION_FAST} with 4 manual rods fully inserted in
+     * addition, which adds 4 times 0.97 to make 7.42 of the maximum absorption
+     * of 35.4.
+     */
+    private static final double DECAY_ROD_ABSORPTION_SLOW = 20.96;
+
+    /**
+     * Factor on the decay of the hidden value while the rod absorption is at
+     * or above {@link #DECAY_ROD_ABSORPTION_SLOW}. Because the reactor still
+     * has enough rods inserted to be controlled, the graphite effect decays
+     * slowly here, so that it does not release its reactivity faster than the
+     * operator can follow when the reactivity crosses zero.
+     */
+    private static final double DECAY_FACTOR_SLOW = 0.2;
+
     private double uNeutronFlux;
+
+    /**
+     * Total absorption of all control rods in percent of the absorption with
+     * all rods inserted, without the displacer boost. It sets how fast the
+     * hidden value decays.
+     */
+    private double uRodAbsorption;
+
     private double xHidden;
     private double xGraphite;
     
@@ -70,8 +115,16 @@ public class GraphiteEffectModel implements Runnable {
         return choked;
     }
 
-    public void setInputs(double uNeutronFlux) {
+    /**
+     * Sets the inputs for the next call of {@link #run()}.
+     *
+     * @param uNeutronFlux Neutron flux in %N
+     * @param uRodAbsorption Total rod absorption in percent, without the
+     * displacer boost
+     */
+    public void setInputs(double uNeutronFlux, double uRodAbsorption) {
         this.uNeutronFlux = uNeutronFlux;
+        this.uRodAbsorption = uRodAbsorption;
     }
 
     @Override
@@ -83,13 +136,15 @@ public class GraphiteEffectModel implements Runnable {
         dXHidden = (fluxFilter(uNeutronFlux)
                 - feedbackWeighting(uNeutronFlux) * xHidden)
                 / T_GRAPHITE;
-        
-        // Modify hidden variable to go down faster than it goes up, otherwise 
-        // we need to wait way too long.
+
+        // A constant decay speed is either too slow to ever make the reactor
+        // critical again after the rods are withdrawn, or so fast that the
+        // reactor can not be controlled when the reactivity crosses zero. The
+        // decay therefore depends on how many rods are still inserted.
         if (dXHidden < 0.0) {
-            dXHidden = dXHidden * 3.0;
+            dXHidden = dXHidden * decayWeighting(uRodAbsorption);
         }
-        
+
         dXGraphite = (outputWeighting(uNeutronFlux) * xHidden
                 - xGraphite) / T_OUT;
 
@@ -178,6 +233,26 @@ public class GraphiteEffectModel implements Runnable {
         return 0;
     }
     
+    /**
+     * Returns the factor on the decay of the hidden value. It is
+     * {@link #DECAY_FACTOR_FAST} up to {@link #DECAY_ROD_ABSORPTION_FAST},
+     * {@link #DECAY_FACTOR_SLOW} from {@link #DECAY_ROD_ABSORPTION_SLOW} on and
+     * linearly interpolated in between.
+     *
+     * @param rodAbsorption Total rod absorption in percent
+     * @return Factor between DECAY_FACTOR_SLOW and DECAY_FACTOR_FAST
+     */
+    private double decayWeighting(double rodAbsorption) {
+        if (rodAbsorption <= DECAY_ROD_ABSORPTION_FAST) {
+            return DECAY_FACTOR_FAST;
+        } else if (rodAbsorption >= DECAY_ROD_ABSORPTION_SLOW) {
+            return DECAY_FACTOR_SLOW;
+        }
+        return DECAY_FACTOR_FAST + (DECAY_FACTOR_SLOW - DECAY_FACTOR_FAST)
+                / (DECAY_ROD_ABSORPTION_SLOW - DECAY_ROD_ABSORPTION_FAST)
+                * (rodAbsorption - DECAY_ROD_ABSORPTION_FAST);
+    }
+
     public void setStateSpaceVariable(int idx, double x) {
         switch (idx) {
             case 0 ->
