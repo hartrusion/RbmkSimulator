@@ -179,6 +179,8 @@ public class GraphiteEffectModel implements Runnable {
                 xGraphite = x;
             case 2 ->
                 uNeutronFlux = x;
+            case 3 ->
+                choked = x >= 0.5;
         }
     }
 
@@ -190,6 +192,13 @@ public class GraphiteEffectModel implements Runnable {
                 return xGraphite;
             case 2:
                 return uNeutronFlux;
+            case 3:
+                // The choked state is a latch, so it is saved as 1.0 or 0.0
+                // together with the other state variables.
+                if (choked) {
+                    return 1.0;
+                }
+                return 0.0;
         }
         throw new IllegalArgumentException("Provided index not exsisting.");
     }

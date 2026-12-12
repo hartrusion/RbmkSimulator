@@ -34,7 +34,12 @@ public class ReactorState implements java.io.Serializable {
     // state space variables saved in arrays
     private final double[] xNeutronFluxModel = new double[9];
     private final double[] xXenonModel = new double[3];
-    private final double[] xGraphiteModel = new double[3];
+    /**
+     * State variables of the graphite effect model, of which index 3 holds
+     * the choked state. Saves from before the choked state was added contain
+     * only three values, so getxGraphiteModel reads the missing values as 0.
+     */
+    private final double[] xGraphiteModel = new double[4];
     
     private ControlCommand rps;
     private boolean rpsActive;
@@ -69,6 +74,9 @@ public class ReactorState implements java.io.Serializable {
     }
 
     public double getxGraphiteModel(int idx) {
+        if (idx >= xGraphiteModel.length) {
+            return 0.0;
+        }
         return xGraphiteModel[idx];
     }
 

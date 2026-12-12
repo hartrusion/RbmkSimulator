@@ -1588,7 +1588,7 @@ public class ReactorCore extends Subsystem implements Runnable {
     public void saveTo(SaveGame save) {
         // Generate a save object containint the reactor state
         ReactorState s = new ReactorState();
-        for (int idx = 0; idx < 7; idx++) {
+        for (int idx = 0; idx < 8; idx++) {
             s.setxNeutronFluxModel(
                     neutronFluxModel.getStateSpaceVariable(idx), idx);
         }
@@ -1596,7 +1596,7 @@ public class ReactorCore extends Subsystem implements Runnable {
             s.setxXenonModel(
                     xenonModel.getStateSpaceVariable(idx), idx);
         }
-        for (int idx = 0; idx < 3; idx++) {
+        for (int idx = 0; idx < 4; idx++) {
             s.setxGraphiteModel(
                     graphiteModel.getStateSpaceVariable(idx), idx);
         }
@@ -1639,16 +1639,19 @@ public class ReactorCore extends Subsystem implements Runnable {
 
         ReactorState rs = save.getReactorState();
 
-        for (int idx = 0; idx < 7; idx++) {
+        for (int idx = 0; idx < 8; idx++) {
             neutronFluxModel.setStateSpaceVariable(idx, rs.getxNeutronFluxModel(idx));
         }
         neutronFluxModel.setPromptExcursion(false);
         for (int idx = 0; idx < 3; idx++) {
             xenonModel.setStateSpaceVariable(idx, rs.getxXenonModel(idx));
         }
-        for (int idx = 0; idx < 3; idx++) {
+        for (int idx = 0; idx < 4; idx++) {
             graphiteModel.setStateSpaceVariable(idx, rs.getxGraphiteModel(idx));
         }
+        // The first run after loading does not update choked, because it
+        // uses the loaded inputs of the neutron flux model.
+        choked = graphiteModel.isChoked();
         rps = rs.getRps();
         rpsActive = rs.isRpsActive();
         globalControlEnabled = rs.isGlobalControlEnabled();

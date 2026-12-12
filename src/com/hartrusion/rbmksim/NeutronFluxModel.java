@@ -434,6 +434,8 @@ public class NeutronFluxModel implements Runnable {
                 uReactivity = x;
             case 6 ->
                 uSkew = x;
+            case 7 ->
+                uChoked = x >= 0.5;
         }
     }
 
@@ -453,6 +455,13 @@ public class NeutronFluxModel implements Runnable {
                 return uReactivity;
             case 6:
                 return uSkew;
+            case 7:
+                // The choked input is saved as 1.0 or 0.0, because the first
+                // step after loading runs without setting the inputs.
+                if (uChoked) {
+                    return 1.0;
+                }
+                return 0.0;
         }
         throw new IllegalArgumentException("Provided index not exsisting.");
     }
