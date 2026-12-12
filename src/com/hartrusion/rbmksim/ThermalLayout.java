@@ -4971,11 +4971,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     -> !alarmManager.isAlarmActive(
                             "DA2Level", AlarmState.MIN2));
         }
-        // Do not allow direct connections between hotwell with spare pump
+        // Both suction valves of the spare pump connect the two deaerators
+        // with each other, which pushes water from one deaerator into the
+        // other if their pressures differ.
         feedwaterSparePumpInValve[0].addSafeClosedProvider(()
-                -> feedwaterSparePumpInValve[1].getOpening() <= 1.0);
+                -> isSparePumpInValveSafeToOpen(0));
         feedwaterSparePumpInValve[1].addSafeClosedProvider(()
-                -> feedwaterSparePumpInValve[0].getOpening() <= 1.0);
+                -> isSparePumpInValveSafeToOpen(1));
 
         // Prevent backflow to feedwater pumps on SCRAM if pressure builds up,
         // this is very uncommon but for simulation of catastrophic events we 
@@ -6564,6 +6566,47 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     - 273.15;
         }
         return coolantOriginNode.getTemperature() - 273.15;
+    }
+
+    /**
+     * Decides whether a suction valve of the spare feedwater pump may be open.
+     * Both suction valves together connect the two deaerators, so that a
+     * pressure difference between them pushes water from one deaerator into
+     * the other. Both valves may only be open at the same time while this
+     * cross flow would stay below 20 kg/s. Each valve has a resistance of
+     * 200 Pa s/kg when it is fully open, so the cross flow through both is the
+     * pressure difference divided by 400, which limits the difference to
+     * 8000 Pa.
+     * <p>
+     * As a missing safety signal keeps closing the valve, only one of both
+     * valves gets it when the pressure difference is too large, which is the
+     * valve that is less open and was therefore opened last. If both are
+     * equally open, the valve of the deaerator with the lower pressure, which
+     * receives the cross flow, is closed. Called from the safe closed providers
+     * of both suction valves.
+     * <p>
+     * LLM code generated with Claude Opus 5.5
+     *
+     * @param idx Index of the suction valve and of its deaerator
+     * @return true if the valve may be opened or stay open
+     */
+    private boolean isSparePumpInValveSafeToOpen(int idx) {
+        int otherIdx = 1 - idx;
+        double otherOpening = feedwaterSparePumpInValve[otherIdx].getOpening();
+        if (otherOpening <= 1.0) {
+            return true;
+        }
+        double pressureDifference
+                = deaeratorFeedwaterOutHeatNode[idx].getEffort()
+                - deaeratorFeedwaterOutHeatNode[otherIdx].getEffort();
+        if (Math.abs(pressureDifference) / 400.0 <= 20.0) {
+            return true;
+        }
+        double opening = feedwaterSparePumpInValve[idx].getOpening();
+        if (opening != otherOpening) {
+            return opening > otherOpening;
+        }
+        return pressureDifference > 0.0;
     }
 
     public void registerReactor(ReactorCore core) {

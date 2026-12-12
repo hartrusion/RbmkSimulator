@@ -16,6 +16,7 @@
  */
 package com.hartrusion.rbmksim.gui.mnemonic;
 
+import com.hartrusion.control.ValveState;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -180,6 +181,22 @@ public class Valve extends javax.swing.JComponent {
             this.active = active;
             repaint();
         }
+    }
+
+    /**
+     * Shows the valve active while it is open or in an intermediate position.
+     * A closed valve is shown dark, and so is a valve that is offline,
+     * because a valve that does not exist anymore must not look as if it
+     * could still let water pass. The state is the one that the valves of the
+     * model send with their position events.
+     * <p>
+     * LLM code generated with Claude Opus 5.5
+     *
+     * @param valveState Object that can be casted to ValveState
+     */
+    public void showValveState(Object valveState) {
+        setActive(valveState == ValveState.OPEN
+                || valveState == ValveState.INTERMEDIATE);
     }
 
     public boolean isControlIndicator() {

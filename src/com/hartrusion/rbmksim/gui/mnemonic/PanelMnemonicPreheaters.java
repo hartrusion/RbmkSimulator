@@ -17,7 +17,6 @@
 package com.hartrusion.rbmksim.gui.mnemonic;
 
 import com.hartrusion.control.ControlCommand;
-import com.hartrusion.control.ValveState;
 import com.hartrusion.mvc.UpdateReceiver;
 import java.beans.PropertyChangeEvent;
 
@@ -313,7 +312,7 @@ public class PanelMnemonicPreheaters extends com.hartrusion.util.JPanelScaleable
     public void updateComponent(PropertyChangeEvent evt) {
         switch (evt.getPropertyName()) {
             case "Preheater1#CondensateValve_Pos" ->
-                valveCondensate1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensate1.showValveState(evt.getNewValue());
             case "Preheater1#CondensateValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveCondensate1.setControlIndicatorActive(true);
@@ -322,7 +321,7 @@ public class PanelMnemonicPreheaters extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Preheater2#CondensateValve_Pos" ->
-                valveCondensate2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensate2.showValveState(evt.getNewValue());
             case "Preheater2#CondensateValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveCondensate2.setControlIndicatorActive(true);
@@ -331,7 +330,7 @@ public class PanelMnemonicPreheaters extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Preheater3#CondensateValve_Pos" ->
-                valveCondensate3.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensate3.showValveState(evt.getNewValue());
             case "Preheater3#CondensateValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveCondensate3.setControlIndicatorActive(true);
@@ -340,11 +339,11 @@ public class PanelMnemonicPreheaters extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Turbine3#LowPressureTapValve_Pos" ->
-                valveSteam1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveSteam1.showValveState(evt.getNewValue());
             case "Turbine2#LowPressureTapValve_Pos" ->
-                valveSteam2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveSteam2.showValveState(evt.getNewValue());
             case "Turbine1#LowPressureTapValve_Pos" ->
-                valveSteam3.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveSteam3.showValveState(evt.getNewValue());
         }
     }
 

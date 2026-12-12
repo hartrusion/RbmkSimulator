@@ -17,7 +17,6 @@
 package com.hartrusion.rbmksim.gui.mnemonic;
 
 import com.hartrusion.control.ControlCommand;
-import com.hartrusion.control.ValveState;
 import com.hartrusion.modeling.automated.PumpState;
 import static com.hartrusion.modeling.automated.PumpState.OFFLINE;
 import static com.hartrusion.modeling.automated.PumpState.READY;
@@ -338,7 +337,7 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
     public void updateComponent(PropertyChangeEvent evt) {
         switch (evt.getPropertyName()) {
             case "Condensation1#CondensatePumpSuctionValve_Pos" ->
-                valveCondensatePump1Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump1Suction.showValveState(evt.getNewValue());
             case "Condensation1#CondensatePumpPump_State" -> {
                 switch ((PumpState) evt.getNewValue()) {
                     case OFFLINE ->
@@ -352,9 +351,9 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Condensation1#CondensatePumpDischargeValve_Pos" ->
-                valveCondensatePump1Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump1Discharge.showValveState(evt.getNewValue());
             case "Condensation2#CondensatePumpSuctionValve_Pos" ->
-                valveCondensatePump2Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump2Suction.showValveState(evt.getNewValue());
             case "Condensation2#CondensatePumpPump_State" -> {
                 switch ((PumpState) evt.getNewValue()) {
                     case OFFLINE ->
@@ -368,9 +367,9 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Condensation2#CondensatePumpDischargeValve_Pos" ->
-                valveCondensatePump2Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump2Discharge.showValveState(evt.getNewValue());
             case "Condensation3#CondensatePumpSuctionValve_Pos" ->
-                valveCondensatePump3Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump3Suction.showValveState(evt.getNewValue());
             case "Condensation3#CondensatePumpPump_State" -> {
                 switch ((PumpState) evt.getNewValue()) {
                     case OFFLINE ->
@@ -384,12 +383,12 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Condensation3#CondensatePumpDischargeValve_Pos" ->
-                valveCondensatePump3Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump3Discharge.showValveState(evt.getNewValue());
 
             case "EjectorMain1#SteamValve_Pos" ->
-                valveEjector1Steam.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector1Steam.showValveState(evt.getNewValue());
             case "EjectorMain1#CondensateValve_Pos" ->
-                valveEjector1Condensate.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector1Condensate.showValveState(evt.getNewValue());
             case "EjectorMain1#CondensateValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveEjector1Condensate.setControlIndicatorActive(true);
@@ -398,14 +397,14 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "EjectorMain1#FlowIn_Pos" ->
-                valveEjector1In.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector1In.showValveState(evt.getNewValue());
             case "EjectorMain1#FlowOut_Pos" ->
-                valveEjector1Out.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector1Out.showValveState(evt.getNewValue());
 
             case "EjectorMain2#SteamValve_Pos" ->
-                valveEjector2Steam.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector2Steam.showValveState(evt.getNewValue());
             case "EjectorMain2#CondensateValve_Pos" ->
-                valveEjector2Condensate.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector2Condensate.showValveState(evt.getNewValue());
             case "EjectorMain2#CondensateValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveEjector2Condensate.setControlIndicatorActive(true);
@@ -414,14 +413,14 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "EjectorMain2#FlowIn_Pos" ->
-                valveEjector2In.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector2In.showValveState(evt.getNewValue());
             case "EjectorMain2#FlowOut_Pos" ->
-                valveEjector2Out.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector2Out.showValveState(evt.getNewValue());
 
             case "EjectorMain3#SteamValve_Pos" ->
-                valveEjector3Steam.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector3Steam.showValveState(evt.getNewValue());
             case "EjectorMain3#CondensateValve_Pos" ->
-                valveEjector3Condensate.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector3Condensate.showValveState(evt.getNewValue());
             case "EjectorMain3#CondensateValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveEjector3Condensate.setControlIndicatorActive(true);
@@ -430,20 +429,20 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "EjectorMain3#FlowIn_Pos" ->
-                valveEjector3In.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector3In.showValveState(evt.getNewValue());
             case "EjectorMain3#FlowOut_Pos" ->
-                valveEjector3Out.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector3Out.showValveState(evt.getNewValue());
 
             case "EjectorMain#Bypass_Pos" ->
-                valveEjectorBypass.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjectorBypass.showValveState(evt.getNewValue());
             case "Condensation#BoosterBypass_Pos" ->
-                valveBoosterBypass.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveBoosterBypass.showValveState(evt.getNewValue());
             case "EjectorMain1#SuctionValve_Pos" ->
-                valveEjector1Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector1Suction.showValveState(evt.getNewValue());
             case "EjectorMain2#SuctionValve_Pos" ->
-                valveEjector2Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector2Suction.showValveState(evt.getNewValue());
             case "EjectorMain3#SuctionValve_Pos" ->
-                valveEjector3Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveEjector3Suction.showValveState(evt.getNewValue());
         }
     }
 

@@ -16,7 +16,6 @@
  */
 package com.hartrusion.rbmksim.gui.mnemonic;
 
-import com.hartrusion.control.ValveState;
 import com.hartrusion.modeling.automated.PumpState;
 import com.hartrusion.mvc.UpdateReceiver;
 import java.beans.PropertyChangeEvent;
@@ -240,7 +239,7 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
         }
         switch (evt.getPropertyName()) {
             case "Feedwater1#Pump1SuctionValve_Pos" ->
-                valve11Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve11Suction.showValveState(evt.getNewValue());
             case "Feedwater1#Pump1Pump_State" -> {
                 switch ((PumpState) evt.getNewValue()) {
                     case OFFLINE -> pump11.setStatus(0);
@@ -250,9 +249,9 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
                 }
             }
             case "Feedwater1#Pump1DischargeValve_Pos" ->
-                valve11Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve11Discharge.showValveState(evt.getNewValue());
             case "Feedwater1#Pump2SuctionValve_Pos" ->
-                valve12Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve12Suction.showValveState(evt.getNewValue());
             case "Feedwater1#Pump2Pump_State" -> {
                 switch ((PumpState) evt.getNewValue()) {
                     case OFFLINE -> pump12.setStatus(0);
@@ -262,9 +261,9 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
                 }
             }
             case "Feedwater1#Pump2DischargeValve_Pos" ->
-                valve12Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve12Discharge.showValveState(evt.getNewValue());
             case "Feedwater2#Pump1SuctionValve_Pos" ->
-                valve21Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve21Suction.showValveState(evt.getNewValue());
             case "Feedwater2#Pump1Pump_State" -> {
                 switch ((PumpState) evt.getNewValue()) {
                     case OFFLINE -> pump21.setStatus(0);
@@ -274,9 +273,9 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
                 }
             }
             case "Feedwater2#Pump1DischargeValve_Pos" ->
-                valve21Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve21Discharge.showValveState(evt.getNewValue());
             case "Feedwater2#Pump2SuctionValve_Pos" ->
-                valve22Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve22Suction.showValveState(evt.getNewValue());
             case "Feedwater2#Pump2Pump_State" -> {
                 switch ((PumpState) evt.getNewValue()) {
                     case OFFLINE -> pump22.setStatus(0);
@@ -286,9 +285,9 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
                 }
             }
             case "Feedwater2#Pump2DischargeValve_Pos" ->
-                valve22Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve22Discharge.showValveState(evt.getNewValue());
             case "Feedwater#Pump3SuctionValve_Pos" ->
-                valve3Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve3Suction.showValveState(evt.getNewValue());
             case "Feedwater#Pump3Pump_State" -> {
                 switch ((PumpState) evt.getNewValue()) {
                     case OFFLINE -> pump3.setStatus(0);
@@ -298,19 +297,19 @@ public class PanelMnemonicFeedwater extends com.hartrusion.util.JPanelScaleable 
                 }
             }
             case "Feedwater#Pump3DischargeValve_Pos" ->
-                valve3Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve3Discharge.showValveState(evt.getNewValue());
             case "Feedwater1#SparePumpInValve_Pos" ->
-                valve3In1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve3In1.showValveState(evt.getNewValue());
             case "Feedwater1#MinFlowValve_Pos" ->
-                valveReturn1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveReturn1.showValveState(evt.getNewValue());
             case "Feedwater2#MinFlowValve_Pos" ->
-                valveReturn2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveReturn2.showValveState(evt.getNewValue());
             case "Feedwater2#SparePumpInValve_Pos" ->
-                valve3in2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve3in2.showValveState(evt.getNewValue());
             case "Feedwater1#SparePumpOutValve_Pos" ->
-                valve3out1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve3out1.showValveState(evt.getNewValue());
             case "Feedwater2#SparePumpOutValve_Pos" ->
-                valve3out2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valve3out2.showValveState(evt.getNewValue());
         }
     }
 

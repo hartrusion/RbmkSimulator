@@ -18,7 +18,6 @@ package com.hartrusion.rbmksim.gui.mnemonic;
 
 import com.hartrusion.control.ControlCommand;
 import java.beans.PropertyChangeEvent;
-import com.hartrusion.control.ValveState;
 import com.hartrusion.modeling.automated.PumpState;
 import com.hartrusion.mvc.UpdateReceiver;
 
@@ -494,35 +493,28 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
             command = evt.getPropertyName().substring(11);
             switch (command) {
                 case "StartupReductionValve_Pos" ->
-                    valveStartupRed.setActive(
-                            evt.getNewValue() != ValveState.CLOSED);
+                    valveStartupRed.showValveState(evt.getNewValue());
                 case "FlowRegulationValve1_Pos" ->
-                    valveFeed0FlowReg.setActive(
-                            evt.getNewValue() != ValveState.CLOSED);
+                    valveFeed0FlowReg.showValveState(evt.getNewValue());
                 case "FlowRegulationValve1ControlState" ->
                     valveFeed0FlowReg.setControlIndicatorActive(
                             evt.getNewValue() == ControlCommand.AUTOMATIC);
                 case "FlowRegulationValve2_Pos" ->
-                    valveFeed1FlowReg.setActive(
-                            evt.getNewValue() != ValveState.CLOSED);
+                    valveFeed1FlowReg.showValveState(evt.getNewValue());
                 case "FlowRegulationValve2ControlState" ->
                     valveFeed1FlowReg.setControlIndicatorActive(
                             evt.getNewValue() == ControlCommand.AUTOMATIC);
                 case "FlowRegulationValve3_Pos" ->
-                    valveFeed2FlowReg.setActive(
-                            evt.getNewValue() != ValveState.CLOSED);
+                    valveFeed2FlowReg.showValveState(evt.getNewValue());
                 case "FlowRegulationValve3ControlState" ->
                     valveFeed2FlowReg.setControlIndicatorActive(
                             evt.getNewValue() == ControlCommand.AUTOMATIC);
                 case "ShutoffValve1_Pos" ->
-                    valveFeed0Gate.setActive(
-                            evt.getNewValue() != ValveState.CLOSED);
+                    valveFeed0Gate.showValveState(evt.getNewValue());
                 case "ShutoffValve2_Pos" ->
-                    valveFeed1Gate.setActive(
-                            evt.getNewValue() != ValveState.CLOSED);
+                    valveFeed1Gate.showValveState(evt.getNewValue());
                 case "ShutoffValve3_Pos" ->
-                    valveFeed2Gate.setActive(
-                            evt.getNewValue() != ValveState.CLOSED);
+                    valveFeed2Gate.showValveState(evt.getNewValue());
             }
             return;
         }
@@ -532,31 +524,25 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
             if (loop == 1) {
                 switch (evt.getPropertyName()) {
                     case "Blowdown#ValveFromDrum1_Pos":
-                        valveBlowdownFromDrum.setActive(
-                                evt.getNewValue() != ValveState.CLOSED);
+                        valveBlowdownFromDrum.showValveState(evt.getNewValue());
                         break;
                     case "Blowdown#ReturnValve1_Pos":
-                        valveBlowdownOut.setActive(
-                                evt.getNewValue() != ValveState.CLOSED);
+                        valveBlowdownOut.showValveState(evt.getNewValue());
                         break;
                     case "Blowdown#ValveFromLoop1_Pos":
-                        valveBlowdownFromDistributor.setActive(
-                                evt.getNewValue() != ValveState.CLOSED);
+                        valveBlowdownFromDistributor.showValveState(evt.getNewValue());
                         break;
                 }
             } else if (loop == 2) {
                 switch (evt.getPropertyName()) {
                     case "Blowdown#ValveFromDrum2_Pos":
-                        valveBlowdownFromDrum.setActive(
-                                evt.getNewValue() != ValveState.CLOSED);
+                        valveBlowdownFromDrum.showValveState(evt.getNewValue());
                         break;
                     case "Blowdown#ReturnValve2_Pos":
-                        valveBlowdownOut.setActive(
-                                evt.getNewValue() != ValveState.CLOSED);
+                        valveBlowdownOut.showValveState(evt.getNewValue());
                         break;
                     case "Blowdown#ValveFromLoop2_Pos":
-                        valveBlowdownFromDistributor.setActive(
-                                evt.getNewValue() != ValveState.CLOSED);
+                        valveBlowdownFromDistributor.showValveState(evt.getNewValue());
                         break;
                 }
             }
@@ -589,33 +575,25 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
                 case "DischargeValve_Pos" -> {
                     switch (nr) {
                         case 1 ->
-                            valveMcpDischarge1.setActive(
-                                    evt.getNewValue() != ValveState.CLOSED);
+                            valveMcpDischarge1.showValveState(evt.getNewValue());
                         case 2 ->
-                            valveMcpDischarge2.setActive(
-                                    evt.getNewValue() != ValveState.CLOSED);
+                            valveMcpDischarge2.showValveState(evt.getNewValue());
                         case 3 ->
-                            valveMcpDischarge3.setActive(
-                                    evt.getNewValue() != ValveState.CLOSED);
+                            valveMcpDischarge3.showValveState(evt.getNewValue());
                         case 4 ->
-                            valveMcpDischarge4.setActive(
-                                    evt.getNewValue() != ValveState.CLOSED);
+                            valveMcpDischarge4.showValveState(evt.getNewValue());
                     }
                 }
                 case "SuctionValve_Pos" -> {
                     switch (nr) {
                         case 1 ->
-                            valveMcpSuction1.setActive(
-                                    evt.getNewValue() != ValveState.CLOSED);
+                            valveMcpSuction1.showValveState(evt.getNewValue());
                         case 2 ->
-                            valveMcpSuction2.setActive(
-                                    evt.getNewValue() != ValveState.CLOSED);
+                            valveMcpSuction2.showValveState(evt.getNewValue());
                         case 3 ->
-                            valveMcpSuction3.setActive(
-                                    evt.getNewValue() != ValveState.CLOSED);
+                            valveMcpSuction3.showValveState(evt.getNewValue());
                         case 4 ->
-                            valveMcpSuction4.setActive(
-                                    evt.getNewValue() != ValveState.CLOSED);
+                            valveMcpSuction4.showValveState(evt.getNewValue());
                     }
                 }
                 case "Pump_State" -> {
@@ -669,7 +647,7 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
             return;
         }
         if (evt.getPropertyName().substring(6, 16).equals("Bypass_Pos")) {
-            valveMcpBypass.setActive(evt.getNewValue() != ValveState.CLOSED);
+            valveMcpBypass.showValveState(evt.getNewValue());
             return;
         }
     }

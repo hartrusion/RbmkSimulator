@@ -17,7 +17,6 @@
 package com.hartrusion.rbmksim.gui.mnemonic;
 
 import com.hartrusion.control.ControlCommand;
-import com.hartrusion.control.ValveState;
 import com.hartrusion.mvc.UpdateReceiver;
 import java.beans.PropertyChangeEvent;
 
@@ -465,9 +464,9 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
     public void updateComponent(PropertyChangeEvent evt) {
         switch (evt.getPropertyName()) {
             case "Condensation1#ValveToDA_Pos" ->
-                valveCondIn1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondIn1.showValveState(evt.getNewValue());
             case "Condensation2#ValveToDA_Pos" ->
-                valveCondIn2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondIn2.showValveState(evt.getNewValue());
             case "Condensation1#ValveToDAControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveCondIn1.setControlIndicatorActive(true);
@@ -483,9 +482,9 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Deaerator1#SteamInRegValve_Pos" ->
-                valveSteamIn1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveSteamIn1.showValveState(evt.getNewValue());
             case "Deaerator2#SteamInRegValve_Pos" ->
-                valveSteamIn2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveSteamIn2.showValveState(evt.getNewValue());
             case "Deaerator1#SteamInRegValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveSteamIn1.setControlIndicatorActive(true);
@@ -501,22 +500,22 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Deaerator1#SteamFromMain_Pos" ->
-                valveSteamFromMain1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveSteamFromMain1.showValveState(evt.getNewValue());
             case "Deaerator2#SteamFromMain_Pos" ->
-                valveSteamFromMain2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveSteamFromMain2.showValveState(evt.getNewValue());
             case "Deaerator1#Drain_Pos" ->
-                valveDrain1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveDrain1.showValveState(evt.getNewValue());
             case "Deaerator2#Drain_Pos" ->
-                valveDrain2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveDrain2.showValveState(evt.getNewValue());
             case "Deaerator1#Vent_Pos" ->
-                valveVent1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveVent1.showValveState(evt.getNewValue());
             case "Deaerator2#Vent_Pos" ->
-                valveVent2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveVent2.showValveState(evt.getNewValue());
             case "Turbine#HighPressureTapValve_Pos" ->
-                valveTurbineTap.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveTurbineTap.showValveState(evt.getNewValue());
                 
             case "Turbine1#ReheaterCondensateValve_Pos" ->
-                valveReheaterCondensate1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveReheaterCondensate1.showValveState(evt.getNewValue());
             case "Turbine1#ReheaterCondensateValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveReheaterCondensate1.setControlIndicatorActive(true);
@@ -525,7 +524,7 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Turbine2#ReheaterCondensateValve_Pos" ->
-                valveReheaterCondensate2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveReheaterCondensate2.showValveState(evt.getNewValue());
             case "Turbine2#ReheaterCondensateValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveReheaterCondensate2.setControlIndicatorActive(true);

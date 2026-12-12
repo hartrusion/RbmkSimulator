@@ -260,6 +260,7 @@ public class IntegralSwitch extends javax.swing.JPanel
                     indicatorOpenActive = false;
                     break;
                 case INTERMEDIATE:
+                case OFFLINE:
                     indicatorClosedActive = false;
                     indicatorOpenActive = false;
                     break;

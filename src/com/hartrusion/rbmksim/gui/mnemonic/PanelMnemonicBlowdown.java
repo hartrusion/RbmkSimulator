@@ -18,7 +18,6 @@ package com.hartrusion.rbmksim.gui.mnemonic;
 
 import com.hartrusion.control.ControlCommand;
 import java.beans.PropertyChangeEvent;
-import com.hartrusion.control.ValveState;
 import com.hartrusion.modeling.automated.PumpState;
 import com.hartrusion.mvc.UpdateReceiver;
 
@@ -396,13 +395,13 @@ public class PanelMnemonicBlowdown extends com.hartrusion.util.JPanelScaleable i
         }
         switch (evt.getPropertyName()) {
             case "Blowdown#ValveFromLoop1_Pos":
-                valveFromDistributor1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveFromDistributor1.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#ValveFromLoop2_Pos":
-                valveFromDistributor2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveFromDistributor2.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#CooldownPump1SuctionValve_Pos":
-                valvePump1Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valvePump1Suction.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#CooldownPump1Pump_State":
                 switch ((PumpState) evt.getNewValue()) {
@@ -417,10 +416,10 @@ public class PanelMnemonicBlowdown extends com.hartrusion.util.JPanelScaleable i
                 }
                 break;
             case "Blowdown#CooldownPump1DischargeValve_Pos":
-                valvePump1Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valvePump1Discharge.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#CooldownPump2SuctionValve_Pos":
-                valvePump2Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valvePump2Suction.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#CooldownPump2Pump_State":
                 switch ((PumpState) evt.getNewValue()) {
@@ -435,34 +434,34 @@ public class PanelMnemonicBlowdown extends com.hartrusion.util.JPanelScaleable i
                 }
                 break;
             case "Blowdown#CooldownPump2DischargeValve_Pos":
-                valvePump2Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valvePump2Discharge.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#ValvePassiveFlow_Pos":
-                valvePassiveFlow.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valvePassiveFlow.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#ValvePumpsToRegenerator_Pos":
-                valvePumpsToRegenerator.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valvePumpsToRegenerator.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#ValvePumpsToCooler_Pos":
-                valvePumpsToCooler.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valvePumpsToCooler.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#ValveRegeneratorToCooler_Pos":
-                valveRegeneratorToCooler.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveRegeneratorToCooler.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#ValveTreatmentBypass_Pos":
-                valveTreatmentBypass.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveTreatmentBypass.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#ValveRegeneratedToDrums_Pos":
-                valveTreatedToDrums.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveTreatedToDrums.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#ReturnValve1_Pos":
-                valveOut1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveOut1.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#ReturnValve2_Pos":
-                valveOut2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveOut2.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#ValveDrain_Pos":
-                valveDrain.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveDrain.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#BalanceControlControlState":
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
@@ -473,11 +472,17 @@ public class PanelMnemonicBlowdown extends com.hartrusion.util.JPanelScaleable i
                     valveOut2.setControlIndicatorActive(false);
                 }
                 break;
+            case "Blowdown#ValveCoolant_Pos":
+                // The valve shows its position and not the flow, because
+                // after the explosion cooling water leaks through the
+                // destroyed cooler while the valve is offline.
+                valveCoolantIn.showValveState(evt.getNewValue());
+                break;
             case "Blowdown#ValveFromDrum1_Pos":
-                valveFromDrum1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveFromDrum1.showValveState(evt.getNewValue());
                 break;
             case "Blowdown#ValveFromDrum2_Pos":
-                valveFromDrum2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveFromDrum2.showValveState(evt.getNewValue());
                 break;
         }
     }
@@ -541,11 +546,9 @@ public class PanelMnemonicBlowdown extends com.hartrusion.util.JPanelScaleable i
                 jLabelReadingRegenSecondaryOutTemp.setText(
                         String.format("%.1f", newValue)
                                 .replaceAll("(\\.\\d+?)0*$", "$1") + " °C");
-            case "Blowdown#CoolantOutFlow" -> {
+            case "Blowdown#CoolantOutFlow" ->
                 jLabelCoolerSecondaryFlow.setText(
                         String.format("%.0f", newValue) + " kg/s");
-                valveCoolantIn.setActive(newValue >= 10);
-            }
             case "Blowdown#CoolantOutTemp" ->
                 jLabelCoolerSecondaryOutTemp.setText(
                         String.format("%.1f", newValue)

@@ -17,7 +17,6 @@
 package com.hartrusion.rbmksim.gui.mnemonic;
 
 import com.hartrusion.control.ControlCommand;
-import com.hartrusion.control.ValveState;
 import com.hartrusion.modeling.automated.PumpState;
 import com.hartrusion.mvc.UpdateReceiver;
 import java.beans.PropertyChangeEvent;
@@ -719,9 +718,9 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
     public void updateComponent(PropertyChangeEvent evt) {
         switch (evt.getPropertyName()) {
             case "Condensation#MinFlowValve_Pos" ->
-                valveCondPumpFlowback.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondPumpFlowback.showValveState(evt.getNewValue());
             case "Hotwell#FillValve_Pos" ->
-                valveHotwellFill.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveHotwellFill.showValveState(evt.getNewValue());
             case "Hotwell#FillValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveHotwellFill.setControlIndicatorActive(true);
@@ -730,7 +729,7 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Hotwell#DrainValve_Pos" ->
-                valveHotwellDrain.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveHotwellDrain.showValveState(evt.getNewValue());
             case "Hotwell#DrainValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveHotwellDrain.setControlIndicatorActive(true);
@@ -739,7 +738,7 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Condensation1#HotwellPumpSuctionValve_Pos" ->
-                valveCondensatePump1Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump1Suction.showValveState(evt.getNewValue());
             case "Condensation1#HotwellPumpPump_State" -> {
                 switch ((PumpState) evt.getNewValue()) {
                     case OFFLINE ->
@@ -753,9 +752,9 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Condensation1#HotwellPumpDischargeValve_Pos" ->
-                valveCondensatePump1Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump1Discharge.showValveState(evt.getNewValue());
             case "Condensation2#HotwellPumpSuctionValve_Pos" ->
-                valveCondensatePump2Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump2Suction.showValveState(evt.getNewValue());
             case "Condensation2#HotwellPumpPump_State" -> {
                 switch ((PumpState) evt.getNewValue()) {
                     case OFFLINE ->
@@ -769,9 +768,9 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Condensation2#HotwellPumpDischargeValve_Pos" ->
-                valveCondensatePump2Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump2Discharge.showValveState(evt.getNewValue());
             case "Condensation3#HotwellPumpSuctionValve_Pos" ->
-                valveCondensatePump3Suction.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump3Suction.showValveState(evt.getNewValue());
             case "Condensation3#HotwellPumpPump_State" -> {
                 switch ((PumpState) evt.getNewValue()) {
                     case OFFLINE ->
@@ -785,10 +784,10 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Condensation3#HotwellPumpDischargeValve_Pos" ->
-                valveCondensatePump3Discharge.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveCondensatePump3Discharge.showValveState(evt.getNewValue());
             // Turbine in
             case "Turbine1#MainSteamValve_Pos" ->
-                valveMainReg1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveMainReg1.showValveState(evt.getNewValue());
             case "Turbine1#MainSteamValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveMainReg1.setControlIndicatorActive(true);
@@ -797,7 +796,7 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Turbine2#MainSteamValve_Pos" ->
-                valveMainReg2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveMainReg2.showValveState(evt.getNewValue());
             case "Turbine2#MainSteamValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveMainReg2.setControlIndicatorActive(true);
@@ -806,7 +805,7 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Turbine1#StartupSteamValve_Pos" ->
-                valveStartup1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveStartup1.showValveState(evt.getNewValue());
             case "Turbine1#StartupSteamValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveStartup1.setControlIndicatorActive(true);
@@ -815,7 +814,7 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Turbine2#StartupSteamValve_Pos" ->
-                valveStartup2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveStartup2.showValveState(evt.getNewValue());
             case "Turbine2#StartupSteamValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveStartup2.setControlIndicatorActive(true);
@@ -824,7 +823,7 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Turbine1#ReheaterSteamValve_Pos" ->
-                valveSteamReheater1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveSteamReheater1.showValveState(evt.getNewValue());
             case "Turbine1#ReheaterSteamValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveSteamReheater1.setControlIndicatorActive(true);
@@ -833,7 +832,7 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Turbine2#ReheaterSteamValve_Pos" ->
-                valveSteamReheater2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveSteamReheater2.showValveState(evt.getNewValue());
             case "Turbine2#ReheaterSteamValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveSteamReheater2.setControlIndicatorActive(true);
@@ -842,17 +841,17 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Turbine1#TripValve_Pos" ->
-                valveTrip1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveTrip1.showValveState(evt.getNewValue());
             case "Turbine2#TripValve_Pos" ->
-                valveTrip2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveTrip2.showValveState(evt.getNewValue());
             case "Turbine#LowPressureTripValve_Pos" ->
-                valveLowPressure.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveLowPressure.showValveState(evt.getNewValue());
             case "Turbine#ReheaterTripValve_Pos" ->
-                valveReheaterIn.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveReheaterIn.showValveState(evt.getNewValue());
             case "Turbine#ReheaterTrimValve_Pos" ->
-                valveReheaterInReg.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveReheaterInReg.showValveState(evt.getNewValue());
             case "Turbine1#ReheaterCondensateValve_Pos" ->
-                valveReheaterCondensate1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveReheaterCondensate1.showValveState(evt.getNewValue());
             case "Turbine1#ReheaterCondensateValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveReheaterCondensate1.setControlIndicatorActive(true);
@@ -861,7 +860,7 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Turbine2#ReheaterCondensateValve_Pos" ->
-                valveReheaterCondensate2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveReheaterCondensate2.showValveState(evt.getNewValue());
             case "Turbine2#ReheaterCondensateValveControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveReheaterCondensate2.setControlIndicatorActive(true);
@@ -870,7 +869,7 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
                 }
             }
             case "Turbine#ReheaterCondensateDrain_Pos" ->
-                valveReheaterDrain.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveReheaterDrain.showValveState(evt.getNewValue());
             case "Turbine#ReheaterCondensateDrainControlState" -> {
                 if (evt.getNewValue() == ControlCommand.AUTOMATIC) {
                     valveReheaterDrain.setControlIndicatorActive(true);
@@ -880,9 +879,9 @@ public class PanelMnemonicTurbine extends com.hartrusion.util.JPanelScaleable
             }
             
             case "EjectorStartup1_Pos" ->
-                valveStartupEjector1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveStartupEjector1.showValveState(evt.getNewValue());
             case "EjectorStartup2_Pos" ->
-                valveStartupEjector2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valveStartupEjector2.showValveState(evt.getNewValue());
         }
     }
 

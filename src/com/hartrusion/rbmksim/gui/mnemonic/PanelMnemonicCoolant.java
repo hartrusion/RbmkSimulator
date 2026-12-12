@@ -16,7 +16,6 @@
  */
 package com.hartrusion.rbmksim.gui.mnemonic;
 
-import com.hartrusion.control.ValveState;
 import com.hartrusion.modeling.automated.PumpState;
 import com.hartrusion.mvc.UpdateReceiver;
 import java.beans.PropertyChangeEvent;
@@ -539,50 +538,37 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
             case "Coolant4#MainPumpPump_State" ->
                 setPumpStatus(pumpMain4, evt.getNewValue());
             case "Coolant#AuxPumpDischargeValve_Pos" ->
-                valveAuxPumpDischarge.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveAuxPumpDischarge.showValveState(evt.getNewValue());
             case "Coolant1#MainPumpDischargeValve_Pos" ->
-                valveMainPump1Discharge.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveMainPump1Discharge.showValveState(evt.getNewValue());
             case "Coolant2#MainPumpDischargeValve_Pos" ->
-                valveMainPump2Discharge.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveMainPump2Discharge.showValveState(evt.getNewValue());
             case "Coolant3#MainPumpDischargeValve_Pos" ->
-                valveMainPump3Discharge.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveMainPump3Discharge.showValveState(evt.getNewValue());
             case "Coolant4#MainPumpDischargeValve_Pos" ->
-                valveMainPump4Discharge.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveMainPump4Discharge.showValveState(evt.getNewValue());
             case "Coolant#MainToAuxValve_Pos" ->
-                valveMainToAux.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveMainToAux.showValveState(evt.getNewValue());
             case "Blowdown#ValveCoolant_Pos" ->
-                valveAftercooler.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveAftercooler.showValveState(evt.getNewValue());
             case "AuxCond1#CoolantValve_Pos" ->
-                valveAuxCond1.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveAuxCond1.showValveState(evt.getNewValue());
             case "AuxCond2#CoolantValve_Pos" ->
-                valveAuxCond2.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveAuxCond2.showValveState(evt.getNewValue());
             case "ECCS1#PspCoolantValve_Pos" ->
-                valvePsp1.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valvePsp1.showValveState(evt.getNewValue());
             case "ECCS2#PspCoolantValve_Pos" ->
-                valvePsp2.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valvePsp2.showValveState(evt.getNewValue());
             case "ECCS3#PspCoolantValve_Pos" ->
-                valvePsp3.setActive(evt.getNewValue() != ValveState.CLOSED);
+                valvePsp3.showValveState(evt.getNewValue());
             case "Bubbler1#SprinklerCoolerValve_Pos" ->
-                valveSprinkler1.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveSprinkler1.showValveState(evt.getNewValue());
             case "Bubbler2#SprinklerCoolerValve_Pos" ->
-                valveSprinkler2.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveSprinkler2.showValveState(evt.getNewValue());
             case "ECCS1#DrainCoolerValve_Pos" ->
-                valveDrumDrain1.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveDrumDrain1.showValveState(evt.getNewValue());
             case "ECCS2#DrainCoolerValve_Pos" ->
-                valveDrumDrain2.setActive(
-                        evt.getNewValue() != ValveState.CLOSED);
+                valveDrumDrain2.showValveState(evt.getNewValue());
         }
     }
 

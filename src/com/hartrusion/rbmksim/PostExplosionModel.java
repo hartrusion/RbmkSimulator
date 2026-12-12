@@ -22,6 +22,7 @@ import com.hartrusion.control.ControlCommand;
 import com.hartrusion.control.Integrator;
 import com.hartrusion.control.PIControl;
 import com.hartrusion.control.Setpoint;
+import com.hartrusion.control.TwoPointControl;
 import com.hartrusion.control.ValveState;
 import com.hartrusion.modeling.PhysicalDomain;
 import com.hartrusion.modeling.automated.DummyValve;
@@ -33,7 +34,6 @@ import com.hartrusion.modeling.general.GeneralNode;
 import com.hartrusion.modeling.general.LinearDissipator;
 import com.hartrusion.modeling.general.OpenOrigin;
 import com.hartrusion.modeling.general.SelfCapacitance;
-import com.hartrusion.modeling.heatfluid.HeatEffortSource;
 import com.hartrusion.modeling.heatfluid.HeatFlowSource;
 import com.hartrusion.modeling.heatfluid.HeatFluidTank;
 import com.hartrusion.modeling.heatfluid.HeatNode;
@@ -73,11 +73,15 @@ import java.util.Set;
  * leaking cooling water of the blowdown aftercooler, the hotwell with the
  * hotwell and booster pumps, the condensate path into the two deaerator tanks,
  * the cold condensate storage with its pumps and the hotwell fill and drain
- * valves, and the pressure suppression pool. The leaking cooling water and the
- * water that can be drained from the deaerators with hand valves flow over the
- * hot debris of the destroyed reactor before they reach the pool, which is
- * modeled by a heat exchanger that is connected to a temperature of 500 °C
- * through a thermal resistance. As there is no more steam, the ejectors and the
+ * valves, the pressure suppression pool, and the spare feedwater pump 3 with
+ * its suction valves from both deaerators and its two valves into the ECCS
+ * lines. The leaking cooling water flows over the hot debris of the destroyed
+ * reactor before it reaches the pool, which is modeled by a heat exchanger
+ * that is connected to a temperature of 500 °C through a thermal resistance.
+ * Feed pump 3 can still pump the water of the deaerators into the ECCS lines
+ * in an attempt to cool the core, but as the core does not exist anymore, the
+ * ECCS hand valves at the end of these lines lead the water directly into the
+ * pool. As there is no more steam, the ejectors and the
  * preheaters are replaced by flow resistances with masses and the condenser
  * vacuum is lost within one minute. The rotor and stator temperatures of the
  * turbine cool down towards the environment with a copy of the thermal model
@@ -162,16 +166,25 @@ public class PostExplosionModel extends Subsystem implements Runnable {
     private static final double DEBRIS_TEMPERATURE = 273.15 + 500.0;
 
     /**
-     * Level of a deaerator in cm below which the two-point control closes its
-     * hand valve, so that the deaerator is not drained completely.
+     * Level in cm of the deaerator from which feed pump 3 takes its suction,
+     * below which the two-point control closes the valves from feed pump 3 to
+     * the ECCS lines, so that the deaerator is not drained completely.
      */
-    private static final double HAND_VALVE_CLOSE_LEVEL = 30.0;
+    private static final double FP_FILL_VALVE_CLOSE_LEVEL = 30.0;
 
     /**
-     * Level of a deaerator in cm above which the two-point control opens its
-     * hand valve again.
+     * Level in cm of the deaerator from which feed pump 3 takes its suction,
+     * above which the two-point control opens the valves from feed pump 3 to
+     * the ECCS lines again.
      */
-    private static final double HAND_VALVE_OPEN_LEVEL = 80.0;
+    private static final double FP_FILL_VALVE_OPEN_LEVEL = 80.0;
+
+    /**
+     * Level in cm of the deaerator from which feed pump 3 takes its suction,
+     * below which the pump is switched off, which is the MIN2 alarm limit of
+     * the deaerator levels in ThermalLayout.
+     */
+    private static final double FEED_PUMP_3_OFF_LEVEL = 10.0;
 
     // <editor-fold defaultstate="collapsed" desc="Model elements declaration">
     private final HeatOrigin coolantOrigin;
@@ -230,19 +243,34 @@ public class PostExplosionModel extends Subsystem implements Runnable {
     private final HeatNode[] deaeratorNode = new HeatNode[2];
 
     /**
-     * Pressure difference of the height of the deaerators above the pressure
-     * suppression pool, which drives the flow through the hand valves.
+     * Vents of the deaerators, which lead into the main condenser in
+     * ThermalLayout. Neither the deaerators nor the hotwell have any steam or
+     * gas pressure left in this model, so a vent would carry no flow, and the
+     * vents are valves without a network element which can still be operated.
      */
-    private final HeatEffortSource[] deaeratorHeight = new HeatEffortSource[2];
-    private final HeatNode[] deaeratorHandValveIn = new HeatNode[2];
+    private final DummyValve[] deaeratorVent = new DummyValve[2];
+
+    // Feed pump 3 takes its suction from one or both deaerators and is the
+    // only pump of the feedwater system that is left. Its valves into the
+    // feedwater collectors no longer exist, but its valves into the third
+    // line of each ECCS side still work.
+    private final HeatValve[] feedwaterSparePumpInValve = new HeatValve[2];
+    private final HeatNode feedwaterSparePumpIn;
+    private final ThermalHeatFluidPump feedwaterPump3;
+    private final HeatNode feedwaterSparePumpOut;
+    private final HeatValveControlled[] eccsFPFillValve
+            = new HeatValveControlled[2];
+    private final HeatNode[] eccsHandValveIn = new HeatNode[2];
 
     /**
-     * Hand valves which can be opened with a menu entry to drain the water of
-     * the deaerators in an attempt to feed it to the reactor. As the reactor
-     * does not exist anymore, the water flows over the debris into the
-     * pressure suppression pool.
+     * Hand valves at the end of the ECCS lines, which replace the feed valves
+     * of the ECCS into the core. They can be opened with a menu entry, which
+     * represents someone who opens them by hand in the reactor building. As
+     * the core does not exist anymore, the water flows from there directly
+     * into the pressure suppression pool. The feedwater is warm already, so
+     * it does not pass the debris heater.
      */
-    private final HeatValve[] deaeratorHandValve = new HeatValve[2];
+    private final HeatValve[] eccsHandValve = new HeatValve[2];
 
     private final HeatFluidTank makeupStorage;
     private final HeatNode makeupStorageNode;
@@ -314,13 +342,6 @@ public class PostExplosionModel extends Subsystem implements Runnable {
     private final Integrator condenserPressure = new Integrator();
 
     private Turbine turbine;
-
-    /**
-     * Set by the user action from the menu that opens the hand valves of the
-     * deaerators. From then on, the two-point control of each hand valve keeps
-     * the level of its deaerator between the close and the open level.
-     */
-    private boolean handValvesReleased;
 
     /**
      * Holds, for each GUI state that this model sent, the state that the GUI
@@ -430,16 +451,26 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             deaeratorNode[idx] = new HeatNode();
             deaeratorNode[idx].setName(
                     "PostExplosion#Deaerator" + (idx + 1) + "Node");
-            deaeratorHeight[idx] = new HeatEffortSource();
-            deaeratorHeight[idx].setName(
-                    "PostExplosion#Deaerator" + (idx + 1) + "Height");
-            deaeratorHandValveIn[idx] = new HeatNode();
-            deaeratorHandValveIn[idx].setName(
-                    "PostExplosion#Deaerator" + (idx + 1) + "HandValveIn");
-            deaeratorHandValve[idx] = new HeatValve();
-            deaeratorHandValve[idx].initName(
-                    "Deaerator" + (idx + 1) + "#HandValve");
+            deaeratorVent[idx] = new DummyValve();
+            deaeratorVent[idx].initName("Deaerator" + (idx + 1) + "#Vent");
+            feedwaterSparePumpInValve[idx] = new HeatValve();
+            feedwaterSparePumpInValve[idx].initName(
+                    "Feedwater" + (idx + 1) + "#SparePumpInValve");
+            eccsFPFillValve[idx] = new HeatValveControlled();
+            eccsFPFillValve[idx].registerController(new TwoPointControl());
+            eccsFPFillValve[idx].initName("ECCS" + (idx + 1) + "#FPFillValve");
+            eccsHandValveIn[idx] = new HeatNode();
+            eccsHandValveIn[idx].setName(
+                    "PostExplosion#ECCS" + (idx + 1) + "HandValveIn");
+            eccsHandValve[idx] = new HeatValve();
+            eccsHandValve[idx].initName("ECCS" + (idx + 1) + "#HandValve");
         }
+        feedwaterSparePumpIn = new HeatNode();
+        feedwaterSparePumpIn.setName("Feedwater#SparePumpIn");
+        feedwaterPump3 = new ThermalHeatFluidPump();
+        feedwaterPump3.initName("Feedwater#Pump3");
+        feedwaterSparePumpOut = new HeatNode();
+        feedwaterSparePumpOut.setName("Feedwater#SparePumpOut");
 
         // The makeup storage keeps the name of ThermalLayout because it is a
         // HeatFluidTank there as well, so its mass and temperature are taken
@@ -595,7 +626,7 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         coolantSink.connectTo(coolantSinkNode);
 
         // Leak through the destroyed aftercooler over the debris into the
-        // pool. The drained deaerator water joins in front of the debris.
+        // pool.
         aftercoolerLeak.connectBetween(coolantMainNode, debrisHeaterInNode);
         debrisHeater.connectBetween(debrisHeaterInNode, poolInNode);
         pool.connectTo(poolInNode);
@@ -630,13 +661,15 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             condensationValveToDA[idx].getValveElement().connectBetween(
                     preheaterCondensateOut, deaeratorNode[idx]);
             deaerator[idx].connectTo(deaeratorNode[idx]);
-            // The effort of the second node is higher by the height
-            // difference, which pushes the water through the hand valve.
-            deaeratorHeight[idx].connectBetween(deaeratorNode[idx],
-                    deaeratorHandValveIn[idx]);
-            deaeratorHandValve[idx].getValveElement().connectBetween(
-                    deaeratorHandValveIn[idx], debrisHeaterInNode);
+            feedwaterSparePumpInValve[idx].getValveElement().connectBetween(
+                    deaeratorNode[idx], feedwaterSparePumpIn);
+            eccsFPFillValve[idx].getValveElement().connectBetween(
+                    feedwaterSparePumpOut, eccsHandValveIn[idx]);
+            eccsHandValve[idx].getValveElement().connectBetween(
+                    eccsHandValveIn[idx], poolInNode);
         }
+        feedwaterPump3.getSuctionValve().connectTo(feedwaterSparePumpIn);
+        feedwaterPump3.getDischargeValve().connectTo(feedwaterSparePumpOut);
 
         makeupStorage.connectTo(makeupStorageNode);
         makeupOrigin.connectTo(makeupOriginNode);
@@ -716,12 +749,18 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                     620, 2e6, 2500);
             deaerator[idx].setTimeConstant(DEAERATOR_BASE_AREA / 9.81);
             deaerator[idx].setStaticMass(400);
-            // About 20 m of height between the deaerators and the pool, the
-            // resistance lets about 50 kg/s flow through a fully open hand
-            // valve.
-            deaeratorHeight[idx].setEffort(2e5);
-            deaeratorHandValve[idx].initCharacteristicSimple(4e3);
+            feedwaterSparePumpInValve[idx].initCharacteristicSimple(200);
+            eccsFPFillValve[idx].initCharacteristicSimple(5000);
+            // In ThermalLayout, the ECCS lines end in the core against the
+            // drum pressure. Without that counter pressure, the hand valves
+            // limit the flow, so that feed pump 3 delivers its design flow of
+            // 388 kg/s at 65 bar with both lines open. Both lines in parallel
+            // then need (5000 + R) / 2 = 65e5 / 388, which gives R = 28500.
+            // With one line open, the pump delivers
+            // 95e5 / (7732 + 5000 + 28500) = 230 kg/s.
+            eccsHandValve[idx].initCharacteristicSimple(28500);
         }
+        feedwaterPump3.initCharacteristic(95e5, 65e5, 388);
 
         makeupStorage.setTimeConstant(MAKEUP_STORAGE_BASE_AREA / 9.81);
         makeupStorage.setStaticMass(1000);
@@ -783,7 +822,8 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         // </editor-fold>
 
         // All remaining elements are connected with each other through the
-        // hand valves, only the four turbine thermal models are separate.
+        // pool, into which both the leak and the ECCS hand valves lead, only
+        // the four turbine thermal models are separate.
         solver.setString("PostExplosionSolver");
         solver.addNetwork(coolantMainNode);
         for (int idx = 0; idx < 4; idx++) {
@@ -802,11 +842,15 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             runner.submit(condensationHotwellPump[idx]);
             runner.submit(condensationCondensatePump[idx]);
         }
+        runner.submit(feedwaterPump3);
         runner.submit(condensationMinFlowValve);
         runner.submit(condensationBoosterBypass);
         for (int idx = 0; idx < 2; idx++) {
             runner.submit(condensationValveToDA[idx]);
-            runner.submit(deaeratorHandValve[idx]);
+            runner.submit(deaeratorVent[idx]);
+            runner.submit(feedwaterSparePumpInValve[idx]);
+            runner.submit(eccsFPFillValve[idx]);
+            runner.submit(eccsHandValve[idx]);
             runner.submit(makeupPumps[idx]);
             runner.submit(setpointDALevel[idx]);
             runner.submit(ejectorStartup[idx]);
@@ -834,6 +878,21 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                     .setParameterK(10);
             ((PIControl) condensationValveToDA[idx].getController())
                     .setParameterTN(20);
+        }
+
+        // The valves from feed pump 3 into the ECCS lines have a two-point
+        // controller in ThermalLayout without any input. Here it closes the
+        // valves before the deaerator runs empty and opens them again when
+        // the condensate pumps have refilled it, so that the input is the
+        // level above the middle between both switching levels.
+        for (int idx = 0; idx < 2; idx++) {
+            eccsFPFillValve[idx].getController().addInputProvider(()
+                    -> getFeedPump3SuctionLevel()
+                    - 0.5 * (FP_FILL_VALVE_CLOSE_LEVEL
+                    + FP_FILL_VALVE_OPEN_LEVEL));
+            ((TwoPointControl) eccsFPFillValve[idx].getController())
+                    .setHysteresis(FP_FILL_VALVE_OPEN_LEVEL
+                            - FP_FILL_VALVE_CLOSE_LEVEL);
         }
 
         setpointHotwellUpperLevel.setMaxRate(8.0);
@@ -875,6 +934,11 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             pump.registerAlarm(alarmManager, alarmUpdater);
         }
 
+        // Same temperature limits as the feedwater pump group of
+        // ThermalLayout.
+        feedwaterPump3.setTemperatureAlarmLimits(195.0, 210.0, 225.0);
+        feedwaterPump3.registerAlarm(alarmManager, alarmUpdater);
+
         // The limits of the level alarms of ThermalLayout are used directly,
         // as this model has no alarms for the levels: 0.1 m and 10 m for the
         // makeup storage and 5 cm for the hotwell.
@@ -894,6 +958,15 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             condensationCondensatePump[idx].addSafeOffProvider(()
                     -> getHotwellLevel() > 5.0);
         }
+        feedwaterPump3.addSafeOffProvider(()
+                -> getFeedPump3SuctionLevel() > FEED_PUMP_3_OFF_LEVEL);
+        // Both suction valves of feed pump 3 connect the two deaerators with
+        // each other, which pushes water from one deaerator into the other
+        // if their levels differ.
+        feedwaterSparePumpInValve[0].addSafeClosedProvider(()
+                -> isSparePumpInValveSafeToOpen(0));
+        feedwaterSparePumpInValve[1].addSafeClosedProvider(()
+                -> isSparePumpInValveSafeToOpen(1));
         // </editor-fold>
 
         // Take over the states of pumps, valves and setpoints. The steam
@@ -903,13 +976,14 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                 = explosionState.getRunnerState(THERMAL_LAYOUT_RUNNER);
         runner.setRunnablesAutomationCondition(thermalLayoutStates);
 
-        // The pumps of the condensate system lose their power supply, but
-        // their valves stay where they were, as if the pumps were switched
-        // off by hand.
+        // The pumps of the condensate system and feed pump 3 lose their
+        // power supply, but their valves stay where they were, as if the
+        // pumps were switched off by hand.
         for (int idx = 0; idx < 3; idx++) {
             condensationHotwellPump[idx].operateStopPump();
             condensationCondensatePump[idx].operateStopPump();
         }
+        feedwaterPump3.operateStopPump();
         // Turbine trip: The trip valves are closed immediately, all other
         // steam valves of the turbine move to closed with their own speed.
         for (DummyValve valve : turbineClosingValves) {
@@ -973,7 +1047,8 @@ public class PostExplosionModel extends Subsystem implements Runnable {
 
     /**
      * Shows all pumps and valves of ThermalLayout which do not exist in this
-     * model as switched off and closed. The names are taken from the
+     * model as offline, so that the panels show neither an open nor a closed
+     * valve and the mnemonics show them dark. The names are taken from the
      * automation conditions of ThermalLayout, from which all elements with
      * the same name as an element of this model are excluded. Setpoints keep
      * their last value.
@@ -992,11 +1067,12 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             }
             if (ac instanceof PumpAssembly) {
                 sendDisplayState(name + "Pump_State", PumpState.OFFLINE);
-                sendDisplayState(name + "SuctionValve_Pos", ValveState.CLOSED);
+                sendDisplayState(name + "SuctionValve_Pos",
+                        ValveState.OFFLINE);
                 sendDisplayState(name + "DischargeValve_Pos",
-                        ValveState.CLOSED);
+                        ValveState.OFFLINE);
             } else if (ac instanceof ValveManual) {
-                sendDisplayState(name + "_Pos", ValveState.CLOSED);
+                sendDisplayState(name + "_Pos", ValveState.OFFLINE);
                 outputValues.setParameterValue(name, 0.0);
                 if (ac instanceof ValveControlled) {
                     sendDisplayState(name + "ControlState",
@@ -1045,8 +1121,6 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                     "Feedwater" + (idx + 1) + "#Pressure", 0.0);
             outputValues.setParameterValue(
                     "Deaerator" + (idx + 1) + "#Pressure", 0.0);
-            outputValues.setParameterValue(
-                    "Deaerator" + (idx + 1) + "#FeedFlow", 0.0);
             outputValues.setParameterValue(
                     "Deaerator" + (idx + 1) + "#SteamFlow", 0.0);
             outputValues.setParameterValue(
@@ -1106,16 +1180,6 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         makeupFillDrainSource.setFlow(
                 makeupFillValve.getOpening() * 5.0
                 - makeupDrainValve.getOpening() * 3.0);
-
-        if (handValvesReleased) {
-            for (int idx = 0; idx < 2; idx++) {
-                if (getDeaeratorLevel(idx) < HAND_VALVE_CLOSE_LEVEL) {
-                    deaeratorHandValve[idx].operateCloseValve();
-                } else if (getDeaeratorLevel(idx) > HAND_VALVE_OPEN_LEVEL) {
-                    deaeratorHandValve[idx].operateOpenValve();
-                }
-            }
-        }
 
         condenserPressure.run();
 
@@ -1185,6 +1249,12 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                     "Deaerator" + (idx + 1) + "#Temperature",
                     deaerator[idx].getHeatHandler().getTemperature()
                     - 273.15);
+            // Only feed pump 3 takes water from the deaerators, which is
+            // shown on the feedwater mnemonic.
+            outputValues.setParameterValue(
+                    "Deaerator" + (idx + 1) + "#FeedFlow",
+                    deaeratorNode[idx].getFlow(
+                            feedwaterSparePumpInValve[idx].getValveElement()));
         }
 
         outputValues.setParameterValue("BubblerPool#Level",
@@ -1270,6 +1340,67 @@ public class PostExplosionModel extends Subsystem implements Runnable {
     }
 
     /**
+     * Returns the level of the deaerator from which feed pump 3 takes its
+     * suction, which is the input of the two-point control of the valves into
+     * the ECCS lines and of the protection of the pump. If the pump takes its
+     * suction from both deaerators, the lower level is returned, because that
+     * deaerator runs empty first. With both suction valves closed, the pump
+     * cannot take any water, and the lower level of both deaerators is
+     * returned as well.
+     *
+     * @return Level in cm
+     */
+    private double getFeedPump3SuctionLevel() {
+        double level = Double.MAX_VALUE;
+        for (int idx = 0; idx < 2; idx++) {
+            if (feedwaterSparePumpInValve[idx].getOpening() > 1.0) {
+                level = Math.min(level, getDeaeratorLevel(idx));
+            }
+        }
+        if (level == Double.MAX_VALUE) {
+            level = Math.min(getDeaeratorLevel(0), getDeaeratorLevel(1));
+        }
+        return level;
+    }
+
+    /**
+     * Decides whether a suction valve of feed pump 3 may be open, with the
+     * same rule as in ThermalLayout. Both suction valves together connect the
+     * two deaerators, so that both may only be open at the same time while
+     * the cross flow between the deaerators would stay below 20 kg/s. Each
+     * valve has a resistance of 200 Pa s/kg when it is fully open, so the
+     * cross flow through both is the pressure difference divided by 400. In
+     * this model, the deaerators have no gas pressure, so that the pressure
+     * difference only comes from their levels and 20 kg/s are reached at a
+     * level difference of about 82 cm.
+     * <p>
+     * As a missing safety signal keeps closing the valve, only the valve that
+     * is less open and was therefore opened last gets it. If both are equally
+     * open, the valve of the deaerator with the lower pressure, which
+     * receives the cross flow, is closed.
+     *
+     * @param idx Index of the suction valve and of its deaerator
+     * @return true if the valve may be opened or stay open
+     */
+    private boolean isSparePumpInValveSafeToOpen(int idx) {
+        int otherIdx = 1 - idx;
+        double otherOpening = feedwaterSparePumpInValve[otherIdx].getOpening();
+        if (otherOpening <= 1.0) {
+            return true;
+        }
+        double pressureDifference = deaeratorNode[idx].getEffort()
+                - deaeratorNode[otherIdx].getEffort();
+        if (Math.abs(pressureDifference) / 400.0 <= 20.0) {
+            return true;
+        }
+        double opening = feedwaterSparePumpInValve[idx].getOpening();
+        if (opening != otherOpening) {
+            return opening > otherOpening;
+        }
+        return pressureDifference > 0.0;
+    }
+
+    /**
      * @return Level of the makeup storage in m
      */
     private double getMakeupStorageLevel() {
@@ -1283,15 +1414,13 @@ public class PostExplosionModel extends Subsystem implements Runnable {
      */
     @Override
     public void handleAction(ActionCommand ac) {
-        if (ac.getPropertyName().equals("PostExplosion#DeaeratorHandValves")) {
-            // Opening the hand valves happens once, from then on the
-            // two-point control in run() takes over.
-            handValvesReleased = true;
+        if (ac.getPropertyName().equals("PostExplosion#ECCSHandValves")) {
             for (int idx = 0; idx < 2; idx++) {
-                if (getDeaeratorLevel(idx) > HAND_VALVE_CLOSE_LEVEL) {
-                    deaeratorHandValve[idx].operateOpenValve();
-                }
+                eccsHandValve[idx].operateOpenValve();
             }
+            return;
+        }
+        if (feedwaterPump3.handleAction(ac)) {
             return;
         }
         for (ThermalHeatFluidPumpSimple pump : coolantMainPumps) {
@@ -1309,7 +1438,10 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             if (makeupPumps[idx].handleAction(ac)
                     || condensationValveToDA[idx].handleAction(ac)
                     || setpointDALevel[idx].handleAction(ac)
-                    || ejectorStartup[idx].handleAction(ac)) {
+                    || ejectorStartup[idx].handleAction(ac)
+                    || deaeratorVent[idx].handleAction(ac)
+                    || feedwaterSparePumpInValve[idx].handleAction(ac)
+                    || eccsFPFillValve[idx].handleAction(ac)) {
                 return;
             }
         }

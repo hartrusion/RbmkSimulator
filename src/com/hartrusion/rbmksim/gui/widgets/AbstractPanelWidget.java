@@ -70,6 +70,9 @@ public abstract class AbstractPanelWidget extends javax.swing.JPanel
                     setRedButtonColor(buttonOpen, true);
                     break;
                 case INTERMEDIATE:
+                case OFFLINE:
+                    // A valve that does not exist anymore must not look
+                    // closed, so it shows neither of both states.
                     setGreenButtonColor(buttonClose, false);
                     setRedButtonColor(buttonOpen, false);
                     break;
@@ -101,6 +104,9 @@ public abstract class AbstractPanelWidget extends javax.swing.JPanel
                     setRedButtonColor(buttonOpen, true);
                     break;
                 case INTERMEDIATE:
+                case OFFLINE:
+                    // A valve that does not exist anymore must not look
+                    // closed, so it shows neither of both states.
                     setGrayButtonColor(buttonClose, false);
                     setRedButtonColor(buttonOpen, false);
                     break;
