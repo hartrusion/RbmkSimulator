@@ -75,7 +75,13 @@ public class ThermalHeatFluidPumpSimple extends AbstractThermalPump implements
 
     protected final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
-    protected PumpState pumpState;
+    /**
+     * State of the pump as it is shown to the operator. It starts as OFFLINE,
+     * which matches state 0 of the state machine, and must never become null,
+     * because every change is fired as a property change event and receivers
+     * like the MVC controller store the new value in a map that rejects null.
+     */
+    protected PumpState pumpState = PumpState.OFFLINE;
     protected PumpState oldPumpState = null;
 
     private double totalHead;
@@ -385,19 +391,23 @@ public class ThermalHeatFluidPumpSimple extends AbstractThermalPump implements
         dischargeControl.setInput(pa.getDischargeValveTarget());
         dischargeControl.forceOutputValue(pa.getDischargeValveTarget());
         pumpState = pa.getPumpState();
-        if (pumpState != null) {
-            if (pumpState.equals(PumpState.RUNNING)) {
-                pump.setEffort(-totalHead);
-                state = 5;
+        if (pumpState == null) {
+            // Pumps that were never operated had no state before it was
+            // initialized with OFFLINE, so older save games contain null
+            // for them, which has the meaning of OFFLINE.
+            pumpState = PumpState.OFFLINE;
+        }
+        if (pumpState.equals(PumpState.RUNNING)) {
+            pump.setEffort(-totalHead);
+            state = 5;
+        } else {
+            pump.setEffort(0.0);
+            if (pumpState.equals(PumpState.STARTUP)) {
+                state = 4;
+            } else if (pumpState.equals(PumpState.READY)) {
+                state = 2;
             } else {
-                pump.setEffort(0.0);
-                if (pumpState.equals(PumpState.STARTUP)) {
-                    state = 4;
-                } else if (pumpState.equals(PumpState.READY)) {
-                    state = 2;
-                } else {
-                    state = 0;
-                }
+                state = 0;
             }
         }
         // apply diff times, if times are available
@@ -406,6 +416,10 @@ public class ThermalHeatFluidPumpSimple extends AbstractThermalPump implements
         }
         if (pa.getSwitchOnTime() != null) {
             switchOnTime = Instant.now().minus(pa.getSwitchOnTime());
+        } else {
+            // The pump was not switched on in the loaded state, so no
+            // restart lock of a previously loaded state may remain.
+            switchOnTime = null;
         }
     }
 }
