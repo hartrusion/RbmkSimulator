@@ -384,13 +384,13 @@ public class PanelMnemonicPreheaters extends com.hartrusion.util.JPanelScaleable
                         String.format("%4.2f", newValue) + " bar");
             case "Preheater1#SteamFlow" ->
                 jLabelReadingReheater1SteamFlow.setText(
-                        String.format("%4.2f", newValue) + " kg/s");
+                        String.format("%4.1f", newValue) + " kg/s");
             case "Preheater2#SteamFlow" ->
                 jLabelReadingReheater2SteamFlow.setText(
-                        String.format("%4.2f", newValue) + " kg/s");
+                        String.format("%4.1f", newValue) + " kg/s");
             case "Preheater3#SteamFlow" ->
                 jLabelReadingReheater3SteamFlow.setText(
-                        String.format("%4.2f", newValue) + " kg/s");
+                        String.format("%4.1f", newValue) + " kg/s");
             case "Preheater1#FeedOutTemp" ->
                 jLabelReadingTemp12.setText(
                         String.format("%4.1f", newValue) + " °C");
