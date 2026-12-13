@@ -1,8 +1,15 @@
 # RBMK Simulator
-This is a simulator app for the Chornobyl RBMK Reactor. Heavily inspired by the 
+Operating power plants requires a detailed understanding on how different 
+systems of the plant interact with each other, how water and steam are used to 
+transfer energy and the limitation of control loops. This simulator allows you 
+to try to start up and operate the Chernobyl RBMK reactor, sync it to the grid 
+and  experience the complexity of power plant operation.
+It is heavily inspired by the 
 [Simgenics rxmodel simulator](https://github.com/gdzx/chernobyl-simulator) 
 from about 30 years ago but with a lot more detailed systems and a more accurate 
 representation of the chernobyl plant.
+
+![Example](docs/images/screenshot-preview6.png)
 
 This simulation focuses on the thermo-hydraulic systems and the general 
 operation of power plants. It has no accurate neutron simulation and has many 
@@ -11,7 +18,16 @@ approach is to show the connection between various systems, not an exact replica
 of the plant itself. This is about generating steam, condensing it and doing a 
 turbine warmup with sync and ramp up to full power.
 
-![Example](docs/images/screenshot-preview6.png)
+**Features**
+
+* Two steam drum separators (instead of 4)
+* Simplified reactor with 5 automatic, 28 manual and 4 short control rods 
+  (instead of 170).
+* One turbogenerator with steam reheater
+* Mnemonic displays inspired by the actual control room
+* Convenient line plots to monitor measurement time series
+* Accident sequence (prompt neutron excursion) possible.
+* Network support for connecting additional clients to the simulation
 
 For details on the usage and some rudimentary documentation, refer to the 
 [Project Page](https://hartrusion.com/en/rbmk-simulator/) for more details. The 
