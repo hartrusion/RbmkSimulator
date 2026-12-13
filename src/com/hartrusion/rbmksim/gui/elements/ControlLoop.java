@@ -24,6 +24,7 @@ import com.hartrusion.rbmksim.gui.GuiThemeManager;
 import com.hartrusion.rbmksim.gui.RbmkElementColors;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -43,9 +44,18 @@ import javax.swing.ToolTipManager;
  * and output setting for the up and down buttons and two buttons to trigger
  * manual or automatic mode.
  * <p>
+ * A click on the upper display opens the SetpointInputDialog, whose value is
+ * sent as a Double to the Setpoint object of the model, which then sets it
+ * immediately. This causes an intended setpoint step in the same way as the
+ * click on the reading of SetpointControl, because moving the setpoint with
+ * the up and down buttons over a large range takes very long.
+ * <p>
  * All colors of the module and its displays are taken from the
  * RbmkElementColors of the active GUI theme, so that the light theme shows the
  * yellowed plastic module while the dark theme shows a dark metallic blue one.
+ * <p>
+ * LLM code generated with Claude Opus 5.5 (theme colors and setpoint input
+ * dialog)
  *
  * @author Viktor Alexander Hartung
  */
@@ -53,6 +63,20 @@ public class ControlLoop extends javax.swing.JPanel
         implements UpdateReceiver {
 
     protected ActionReceiver controller;
+
+    /**
+     * Area of the upper display with setpoint and current value, which is
+     * used for drawing the display and as click area for the setpoint input
+     * dialog, so that both always match.
+     */
+    private static final Rectangle UPPER_DISPLAY_BOUNDS
+            = new Rectangle(29, 3, 60, 15);
+
+    /**
+     * Format of the setpoint value that is offered as initial text in the
+     * setpoint input dialog, which matches the format of the tooltip.
+     */
+    private static final String SETPOINT_INPUT_FORMAT = "%.1f";
 
     private final int[] outMajorTickX = {34, 44, 54, 64, 74, 84};
     private final int[] outMajorTickY
@@ -91,6 +115,14 @@ public class ControlLoop extends javax.swing.JPanel
     private javax.swing.JToolTip activeToolTip;
 
     private boolean setpointSelected;
+
+    /**
+     * Last setpoint value that was received from the model, which is offered
+     * as initial text in the setpoint input dialog. Unlike the field setpoint,
+     * it is not limited to the scale of the display. It is NaN until the
+     * first value was received.
+     */
+    private double receivedSetpointValue = Double.NaN;
 
     /**
      * Colors of the active GUI theme, which are read once when the module is
@@ -207,6 +239,15 @@ public class ControlLoop extends javax.swing.JPanel
         jButtonHand.addMouseListener(tooltipMouseAdapter);
         jButtonUp.addMouseListener(tooltipMouseAdapter);
         jButtonDown.addMouseListener(tooltipMouseAdapter);
+
+        this.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (UPPER_DISPLAY_BOUNDS.contains(e.getPoint())) {
+                    askForSetpointValue();
+                }
+            }
+        });
 
         updateTooltipText();
     }
@@ -378,6 +419,26 @@ public class ControlLoop extends javax.swing.JPanel
         }
     }//GEN-LAST:event_jButtonDownMouseReleased
 
+    /**
+     * Asks the user for a new setpoint value with the SetpointInputDialog and
+     * sends it as a Double to the Setpoint object of the model, which sets it
+     * immediately. Nothing is sent if the dialog was cancelled or the text was
+     * not a valid number.
+     * <p>
+     * Called from the mouse listener of the constructor when the upper display
+     * is clicked.
+     * <p>
+     * LLM code generated with Claude Opus 5.5
+     */
+    private void askForSetpointValue() {
+        Double newValue = SetpointInputDialog.askForSetpointValue(this,
+                receivedSetpointValue, SETPOINT_INPUT_FORMAT);
+        if (newValue != null) {
+            controller.userAction(new ActionCommand(setpointComponent,
+                    newValue));
+        }
+    }
+
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -390,9 +451,9 @@ public class ControlLoop extends javax.swing.JPanel
         // Upper display
         // A rectangle with a frame
         g2.setColor(elementColors.getControlLoopDisplayBackground());
-        g2.fillRect(29, 3, 60, 15);
+        g2.fill(UPPER_DISPLAY_BOUNDS);
         g2.setColor(elementColors.getControlLoopDisplayScale());
-        g2.drawRect(29, 3, 60, 15);
+        g2.draw(UPPER_DISPLAY_BOUNDS);
 
         // inner scale
         for (int xPos = 36; xPos < 83; xPos = xPos + 2) {
@@ -658,6 +719,7 @@ public class ControlLoop extends javax.swing.JPanel
         } else if (propertyName.equals(feedback)) {
             setValue(newValue);
         } else if (propertyName.equals(setpointComponent)) {
+            receivedSetpointValue = newValue;
             setSetpoint(newValue);
         }
     }

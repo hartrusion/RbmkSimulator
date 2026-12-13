@@ -24,7 +24,6 @@ import com.hartrusion.rbmksim.gui.GuiThemeManager;
 import com.hartrusion.rbmksim.gui.RbmkElementColors;
 import java.beans.BeanProperty;
 import java.beans.PropertyChangeEvent;
-import javax.swing.JOptionPane;
 
 /**
  * A small module to change a setpoint of the model, which consists of a
@@ -215,42 +214,21 @@ public class SetpointControl extends javax.swing.JPanel
 
 
     /**
-     * Asks the user for a new setpoint value with an input dialog and sends it
-     * as a Double to the Setpoint object of the model, which sets it
-     * immediately. Both a comma and a point are accepted as decimal separator,
-     * because the reading is formatted with the default locale. Nothing is
-     * sent if the dialog is cancelled, and an error message is shown if the
-     * text is not a finite number.
+     * Asks the user for a new setpoint value with the SetpointInputDialog and
+     * sends it as a Double to the Setpoint object of the model, which sets it
+     * immediately. Nothing is sent if the dialog was cancelled or the text was
+     * not a valid number.
      * <p>
      * Called from the mouse click handler of the reading.
      * <p>
      * LLM code generated with Claude Opus 5.5
      */
     private void askForSetpointValue() {
-        String initialText = "";
-        if (!Double.isNaN(receivedSetpointValue)) {
-            initialText = String.format(displayFormat, receivedSetpointValue);
+        Double newValue = SetpointInputDialog.askForSetpointValue(this,
+                receivedSetpointValue, displayFormat);
+        if (newValue != null) {
+            controller.userAction(new ActionCommand(component, newValue));
         }
-        Object input = JOptionPane.showInputDialog(this,
-                "Enter new Setpoint Value", "Setpoint",
-                JOptionPane.QUESTION_MESSAGE, null, null, initialText);
-        if (input == null) {
-            return;
-        }
-        String text = input.toString().trim().replace(',', '.');
-        double newValue;
-        try {
-            newValue = Double.parseDouble(text);
-        } catch (NumberFormatException ex) {
-            newValue = Double.NaN;
-        }
-        if (Double.isNaN(newValue) || Double.isInfinite(newValue)) {
-            JOptionPane.showMessageDialog(this,
-                    "\"" + input + "\" is not a valid setpoint value.",
-                    "Setpoint", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        controller.userAction(new ActionCommand(component, newValue));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
