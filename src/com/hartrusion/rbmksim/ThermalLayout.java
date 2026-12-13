@@ -3322,7 +3322,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         setpointDrumPressure.setLowerLimit(1.0);
         setpointDrumPressure.setUpperLimit(72.0);
         setpointDrumPressure.setMaxRate(0.3);
-        setpointDrumPressureOffset.setLowerLimit(-5.0);
+        setpointDrumPressureOffset.setLowerLimit(-60.0);
         setpointDrumPressureOffset.setUpperLimit(15.0);
         setpointDrumPressureOffset.setMaxRate(5.0);
 
