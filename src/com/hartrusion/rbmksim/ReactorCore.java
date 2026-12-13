@@ -387,7 +387,7 @@ public class ReactorCore extends Subsystem implements Runnable {
         if (!localControlEnabled) {
             localControlActive = false;
         }
-
+        
         setpointNeutronFlux.run();
         setpointPowerGradient.run();
 
@@ -692,6 +692,12 @@ public class ReactorCore extends Subsystem implements Runnable {
         } else {
             excursionStartTime = now;
         }
+        
+        // Disable control loops on low flux
+        if (neutronFluxModel.getYNeutronFlux() <= 1.0) {
+            globalControlEnabled = false;
+            localControlEnabled = false;
+        }
 
         alarmUpdater.invokeAll();
 
@@ -984,7 +990,17 @@ public class ReactorCore extends Subsystem implements Runnable {
         }
         if (ac.getPropertyName().equals("Reactor#GlobalControlEnabled")) {
             if (!rpsActive) {
-                globalControlEnabled = (boolean) ac.getValue();
+                if ((boolean) ac.getValue()) {
+                    // Request of turning it on
+                    if (neutronFluxModel.getYNeutronFlux() <= 1.0) {
+                        LOGGER.log(Level.INFO, "Command refused, global " + 
+                                "control needs at least 1 %N.");
+                    } else {
+                        globalControlEnabled = true;
+                    }
+                } else {
+                    globalControlEnabled = false;
+                }
                 if (!globalControlEnabled) { // also switch off TPC
                     thermalPowerCorrectionEnabled = false;
                 }
