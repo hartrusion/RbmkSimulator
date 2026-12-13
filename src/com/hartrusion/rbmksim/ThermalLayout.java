@@ -3733,6 +3733,35 @@ public class ThermalLayout extends Subsystem implements Runnable {
                         - reheaterOutTemperature;
             }
         });
+        // Reheater valves also get an adaption so they will try to run towards 
+        // the same opening value. The main valves do not have this, they will
+        // regulate the pressure primarily. A slow adaption gain will ensure 
+        // this does not do that much of work but with both reheater valves in 
+        // same positions, the pressure control of the main valve will also 
+        // tend to go in same positions if power generation is the same on 
+        // both sides.
+        ((PIControl) turbineReheaterSteamValve[0].getController())
+                .addIntegralAdaptionProvider(
+                        new DoubleSupplier() {
+                    @Override
+                    public double getAsDouble() {
+                        return 7.0 * getPosDiffForBalance(
+                                turbineReheaterSteamValve[0],
+                                turbineReheaterSteamValve[1]);
+                    }
+                });
+        ((PIControl) turbineReheaterSteamValve[1].getController())
+                .addIntegralAdaptionProvider(
+                        new DoubleSupplier() {
+                    @Override
+                    public double getAsDouble() {
+                        return 7.0 * getPosDiffForBalance(
+                                turbineReheaterSteamValve[1],
+                                turbineReheaterSteamValve[0]);
+                    }
+                });
+
+        
         for (int idx = 0; idx < 2; idx++) {
             ((PIControl) turbineReheaterSteamValve[idx].getController())
                     .setParameterK(0.2); // 0.05 is stable but too slow
