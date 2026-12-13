@@ -3735,9 +3735,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
         });
         for (int idx = 0; idx < 2; idx++) {
             ((PIControl) turbineReheaterSteamValve[idx].getController())
-                    .setParameterK(0.05);
+                    .setParameterK(0.2); // 0.05 is stable but too slow
             ((PIControl) turbineReheaterSteamValve[idx].getController())
-                    .setParameterTN(5);
+                    .setParameterTN(3);
         }
 
         turbineReheaterCondensateDrain.getController().addInputProvider(
