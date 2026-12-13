@@ -627,6 +627,7 @@
                 <MenuItem class="javax.swing.JMenuItem" name="jMenuItemTriggerDisaster">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Trigger Disaster"/>
+                    <Property name="toolTipText" type="java.lang.String" value="Triggers the prompt neutron experience (used for testing only)"/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemTriggerDisasterActionPerformed"/>
@@ -635,6 +636,7 @@
                 <MenuItem class="javax.swing.JMenuItem" name="jMenuItemEnableOperator">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Enable Operator"/>
+                    <Property name="toolTipText" type="java.lang.String" value="Lets a simulated operator control the manual control rods."/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemEnableOperatorActionPerformed"/>

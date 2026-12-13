@@ -610,10 +610,12 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuSecret.setToolTipText("Features that should be hidden from end user");
 
         jMenuItemTriggerDisaster.setText("Trigger Disaster");
+        jMenuItemTriggerDisaster.setToolTipText("Triggers the prompt neutron experience (used for testing only)");
         jMenuItemTriggerDisaster.addActionListener(this::jMenuItemTriggerDisasterActionPerformed);
         jMenuSecret.add(jMenuItemTriggerDisaster);
 
         jMenuItemEnableOperator.setText("Enable Operator");
+        jMenuItemEnableOperator.setToolTipText("Lets a simulated operator control the manual control rods.");
         jMenuItemEnableOperator.addActionListener(this::jMenuItemEnableOperatorActionPerformed);
         jMenuSecret.add(jMenuItemEnableOperator);
 
