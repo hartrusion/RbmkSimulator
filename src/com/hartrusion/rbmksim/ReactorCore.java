@@ -23,7 +23,10 @@ import com.hartrusion.control.AutomationRunner;
 import com.hartrusion.control.ControlCommand;
 import java.beans.PropertyChangeEvent;
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import com.hartrusion.values.ValueHandler;
 import com.hartrusion.control.SerialRunner;
 import com.hartrusion.control.Setpoint;
@@ -247,6 +250,65 @@ public class ReactorCore extends Subsystem implements Runnable {
      */
     private boolean useLoadedValues = false;
 
+    /**
+     * The operator is a hidden test aid that withdraws or inserts the manual
+     * control rods in place of a human operator, so that the automatic rods
+     * of the global control stay within their control range. It is switched
+     * on with a hidden menu entry and is switched off together with the
+     * global control. It is not part of the save game.
+     */
+    private boolean operatorEnabled = false;
+
+    /**
+     * Number of cycles that have passed since the operator moved its last
+     * manual rod. It starts at the action interval, so that the operator may
+     * act in the first cycle after it was enabled.
+     */
+    private int operatorCyclesSinceAction = OPERATOR_ACTION_INTERVAL_CYCLES;
+
+    /**
+     * Average position of the active automatic rods in the previous cycle,
+     * which the operator compares with the current one to see whether the
+     * automatic rods are already moving back into their control range.
+     */
+    private double operatorPreviousAvgPosition = Double.NaN;
+
+    /**
+     * Holds the manual rods that the operator has selected as a marker on the
+     * GUI, together with the number of cycles until the operator deselects
+     * them again. Rods that were already selected by the user are not entered
+     * here, so that the operator does not remove a selection of the user.
+     */
+    private final Map<ControlRod, Integer> operatorSelectedRods
+            = new LinkedHashMap<>();
+
+    /**
+     * Minimum number of cycles between two rod movements of the operator,
+     * which are 2 seconds with the cycle time of 100 ms.
+     */
+    private static final int OPERATOR_ACTION_INTERVAL_CYCLES = 20;
+
+    /**
+     * Number of cycles for which a rod that the operator moves stays selected,
+     * which are 5 seconds with the cycle time of 100 ms. The selection has no
+     * function for the operator and only shows the intervention on the GUI.
+     */
+    private static final int OPERATOR_SELECTION_CYCLES = 50;
+
+    /**
+     * Average position of the active automatic rods in meters below which the
+     * operator withdraws a manual rod, because the automatic rods are about
+     * to run out of their range for withdrawing.
+     */
+    private static final double OPERATOR_WITHDRAW_BELOW = 1.5;
+
+    /**
+     * Average position of the active automatic rods in meters above which the
+     * operator inserts a manual rod, because the automatic rods are about to
+     * run out of their range for inserting.
+     */
+    private static final double OPERATOR_INSERT_ABOVE = 5.7;
+
     public static final double REACTIVITY_BASE = 82.7;
     public static final double REACTIVITY_XENON = 0.50;
     public static final double REACTIVITY_GRAPHITE = 0.68;
@@ -379,6 +441,8 @@ public class ReactorCore extends Subsystem implements Runnable {
             alarmManager.fireAlarm("ReactorAutoRodsPosition",
                     autoRodsPositionAlarmState, false);
         }
+
+        runOperator(avgPositionActiveAutomatic);
 
         // Position lights on GUI:
         // Todo - replace this somehow with a different thing.
@@ -954,6 +1018,16 @@ public class ReactorCore extends Subsystem implements Runnable {
             }
             return;
         }
+        if (ac.getPropertyName().equals("Reactor#OperatorEnable")) {
+            if (globalControlEnabled) {
+                operatorEnabled = true;
+                LOGGER.log(Level.INFO, "Operator enabled.");
+            } else {
+                LOGGER.log(Level.INFO, "Command refused, the operator "
+                        + "requires enabled global control.");
+            }
+            return;
+        }
         if (ac.getPropertyName().equals("Reactor#LocalControlEnabled")) {
             if (!rpsActive) {
                 localControlEnabled = (boolean) ac.getValue();
@@ -1494,6 +1568,183 @@ public class ReactorCore extends Subsystem implements Runnable {
             } else {
                 c.getSwi().setInputMax(); // fully insert
             }
+        }
+    }
+
+    /**
+     * Runs the operator, which is a hidden test aid that takes over the task
+     * of a human operator to keep the automatic rods of the global control
+     * within their control range by moving the manual rods. As the automatic
+     * rods compensate any reactivity change, their average position shows how
+     * much control range is left. When it falls below OPERATOR_WITHDRAW_BELOW,
+     * the operator withdraws one manual rod completely, and when it rises
+     * above OPERATOR_INSERT_ABOVE, the operator inserts one manual rod
+     * completely, so that the automatic rods move back into their range while
+     * the manual rod travels. If they are still outside of the range after
+     * OPERATOR_ACTION_INTERVAL_CYCLES and do not move back yet, the operator
+     * moves the next rod.
+     * <p>
+     * The operator withdraws a rod in the quadrant with the lowest affection
+     * sum and inserts a rod in the quadrant with the highest one, using the
+     * same quadrants as the local control. Within the quadrant, it takes the
+     * rod whose neighborhood has the lowest or highest affection, which keeps
+     * the withdrawn rods spread over the core and the power distribution
+     * balanced. A moved rod is selected for
+     * OPERATOR_SELECTION_CYCLES as a marker on the GUI, which also means that
+     * a manual rod command of the user moves this rod as well during this
+     * time.
+     * <p>
+     * The operator is switched off as soon as the global control is disabled,
+     * which also happens on a shutdown of the reactor. It only acts while the
+     * global control is active, because the automatic rods do not move
+     * otherwise.
+     * <p>
+     * LLM code generated with Claude Opus 5.5
+     *
+     * @param avgPositionActiveAutomatic average position of the automatic
+     * rods that are in automatic mode in meters, NaN if there is none
+     */
+    private void runOperator(double avgPositionActiveAutomatic) {
+        // The markers are counted down independently of the operator state,
+        // so that no rod stays selected after the operator was switched off.
+        Iterator<Map.Entry<ControlRod, Integer>> selectionIterator
+                = operatorSelectedRods.entrySet().iterator();
+        while (selectionIterator.hasNext()) {
+            Map.Entry<ControlRod, Integer> selection = selectionIterator.next();
+            int remainingCycles = selection.getValue() - 1;
+            if (remainingCycles <= 0) {
+                selection.getKey().setSelected(false);
+                selectionIterator.remove();
+            } else {
+                selection.setValue(remainingCycles);
+            }
+        }
+
+        if (operatorEnabled && !globalControlEnabled) {
+            operatorEnabled = false;
+            LOGGER.log(Level.INFO, "Operator disabled together with global "
+                    + "control.");
+        }
+        if (!operatorEnabled) {
+            return;
+        }
+
+        double previousAvgPosition = operatorPreviousAvgPosition;
+        operatorPreviousAvgPosition = avgPositionActiveAutomatic;
+        if (operatorCyclesSinceAction < OPERATOR_ACTION_INTERVAL_CYCLES) {
+            operatorCyclesSinceAction++;
+        }
+        if (operatorCyclesSinceAction < OPERATOR_ACTION_INTERVAL_CYCLES
+                || !globalControlActive || selectedAutoRods < 1) {
+            return;
+        }
+
+        // A manual rod takes more than 30 seconds for its full travel, so
+        // the automatic rods are usually still outside of their range when
+        // the action interval has passed. The operator therefore only moves
+        // the next rod while the automatic rods are not yet moving back,
+        // because further rods would otherwise add up to an overshoot which
+        // can end in a shutdown by the neutron rate.
+        boolean withdraw;
+        if (avgPositionActiveAutomatic < OPERATOR_WITHDRAW_BELOW) {
+            if (avgPositionActiveAutomatic > previousAvgPosition) {
+                return;
+            }
+            withdraw = true;
+        } else if (avgPositionActiveAutomatic > OPERATOR_INSERT_ABOVE) {
+            if (avgPositionActiveAutomatic < previousAvgPosition) {
+                return;
+            }
+            withdraw = false;
+        } else {
+            return;
+        }
+
+        // The rod is chosen from the quadrant whose affection sum deviates
+        // most in the direction that the action corrects, and within this
+        // quadrant by the affection of its neighborhood. Rods on the center
+        // lines belong to two or four quadrants and get their average. Rods
+        // whose target is already the end stop in the desired direction are
+        // excluded, which also excludes the rods that are still travelling
+        // after a previous action.
+        ControlRod chosenRod = null;
+        double chosenQuadrantRank = 0.0;
+        double chosenSurroundingRank = 0.0;
+        for (ControlRod rod : controlRods) {
+            if (rod.getRodType() != ChannelType.MANUAL_CONTROLROD) {
+                continue;
+            }
+            double targetPosition = rod.getSwi().getInput();
+            if (withdraw
+                    && targetPosition <= ControlRod.POSITION_UPPER_END_STOP) {
+                continue;
+            }
+            if (!withdraw
+                    && targetPosition >= ControlRod.POSITION_LOWER_END_STOP) {
+                continue;
+            }
+            double quadrantSum = 0.0;
+            int quadrantCount = 0;
+            if (rod.getX() <= ChannelData.CENTER
+                    && rod.getY() <= ChannelData.CENTER) {
+                quadrantSum += localAffections[0];
+                quadrantCount++;
+            }
+            if (rod.getX() >= ChannelData.CENTER
+                    && rod.getY() <= ChannelData.CENTER) {
+                quadrantSum += localAffections[1];
+                quadrantCount++;
+            }
+            if (rod.getX() <= ChannelData.CENTER
+                    && rod.getY() >= ChannelData.CENTER) {
+                quadrantSum += localAffections[2];
+                quadrantCount++;
+            }
+            if (rod.getX() >= ChannelData.CENTER
+                    && rod.getY() >= ChannelData.CENTER) {
+                quadrantSum += localAffections[3];
+                quadrantCount++;
+            }
+            double quadrantAffection = quadrantSum / quadrantCount;
+            double surroundingAffection = rod.getSurroundingAffection();
+            // For a withdrawal, the lowest values are preferred, for an
+            // insertion the highest, so the values are compared negated.
+            double quadrantRank = quadrantAffection;
+            double surroundingRank = surroundingAffection;
+            if (!withdraw) {
+                quadrantRank = -quadrantAffection;
+                surroundingRank = -surroundingAffection;
+            }
+            if (chosenRod == null
+                    || quadrantRank < chosenQuadrantRank
+                    || (quadrantRank == chosenQuadrantRank
+                    && surroundingRank < chosenSurroundingRank)) {
+                chosenRod = rod;
+                chosenQuadrantRank = quadrantRank;
+                chosenSurroundingRank = surroundingRank;
+            }
+        }
+        if (chosenRod == null) {
+            return; // all manual rods already move towards this end stop
+        }
+
+        if (withdraw) {
+            chosenRod.getSwi().setInputMin();
+        } else {
+            chosenRod.getSwi().setInputMax();
+        }
+        operatorCyclesSinceAction = 0;
+        if (!chosenRod.isSelected()
+                || operatorSelectedRods.containsKey(chosenRod)) {
+            chosenRod.setSelected(true);
+            operatorSelectedRods.put(chosenRod, OPERATOR_SELECTION_CYCLES);
+        }
+        if (withdraw) {
+            LOGGER.log(Level.INFO, "Operator withdraws manual rod "
+                    + (100 * chosenRod.getX() + chosenRod.getY()));
+        } else {
+            LOGGER.log(Level.INFO, "Operator inserts manual rod "
+                    + (100 * chosenRod.getX() + chosenRod.getY()));
         }
     }
 

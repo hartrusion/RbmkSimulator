@@ -275,6 +275,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jSeparator11 = new javax.swing.JPopupMenu.Separator();
         jMenuSecret = new javax.swing.JMenu();
         jMenuItemTriggerDisaster = new javax.swing.JMenuItem();
+        jMenuItemEnableOperator = new javax.swing.JMenuItem();
         jMenuItemDebugDiagramPreheaters = new javax.swing.JMenuItem();
         jMenuItemDebugTurbineHPTemp = new javax.swing.JMenuItem();
         jMenuItemDebugTurbineLPTemp = new javax.swing.JMenuItem();
@@ -611,6 +612,10 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemTriggerDisaster.setText("Trigger Disaster");
         jMenuItemTriggerDisaster.addActionListener(this::jMenuItemTriggerDisasterActionPerformed);
         jMenuSecret.add(jMenuItemTriggerDisaster);
+
+        jMenuItemEnableOperator.setText("Enable Operator");
+        jMenuItemEnableOperator.addActionListener(this::jMenuItemEnableOperatorActionPerformed);
+        jMenuSecret.add(jMenuItemEnableOperator);
 
         jMenuItemDebugDiagramPreheaters.setText("Preheater Raw Temperatures");
         jMenuItemDebugDiagramPreheaters.addActionListener(this::jMenuItemDebugDiagramPreheatersActionPerformed);
@@ -1340,6 +1345,10 @@ public class ControlPanel extends javax.swing.JFrame implements
         controller.userAction(new ActionCommand("Reactor#TriggerPromptExcursion", null));
     }//GEN-LAST:event_jMenuItemTriggerDisasterActionPerformed
 
+    private void jMenuItemEnableOperatorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEnableOperatorActionPerformed
+        controller.userAction(new ActionCommand("Reactor#OperatorEnable", null));
+    }//GEN-LAST:event_jMenuItemEnableOperatorActionPerformed
+
     private void jMenuItemPRV2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemPRV2ActionPerformed
         // Check if there is already an active frame using the desired class
         for (InternalFrameDiagram df : diagrams) {
@@ -2010,6 +2019,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemDebugTurbineHPTemp;
     private javax.swing.JMenuItem jMenuItemDebugTurbineLPTemp;
     private javax.swing.JMenuItem jMenuItemECCSHandValves;
+    private javax.swing.JMenuItem jMenuItemEnableOperator;
     private javax.swing.JMenuItem jMenuItemExit;
     private javax.swing.JMenuItem jMenuItemFeedwater;
     private javax.swing.JMenuItem jMenuItemGenerator;
