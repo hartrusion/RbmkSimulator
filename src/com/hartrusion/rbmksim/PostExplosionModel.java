@@ -1240,6 +1240,14 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             outputValues.setParameterValue(
                     "ECCS" + (idx + 1) + "#PVPressure", 0.0);
             outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#PVOutFlow", 0.0);
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#DrainFlow", 0.0);
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#SteamToPoolFlow", 0.0);
+            outputValues.setParameterValue(
+                    loop + "#EccsFeedFlow", 0.0);
+            outputValues.setParameterValue(
                     "PRV" + (idx + 1) + "#ToPoolFlow", 0.0);
             outputValues.setParameterValue(
                     "PRV" + (idx + 1) + "#ToEnvironmentFlow", 0.0);
@@ -1256,8 +1264,20 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             outputValues.setParameterValue(
                     "ECCS" + (idx + 1) + "#PspCoolantFlow", 0.0);
             outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#PspPumpFlow", 0.0);
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#CcsPumpFlow", 0.0);
+            outputValues.setParameterValue(
                     "Preheater" + (idx + 1) + "#SteamFlow", 0.0);
         }
+        // The temperatures of these collecting lines are only measured while
+        // water flows through them, so they are written as missing values.
+        outputValues.setParameterValue("ECCS#PspPumpsInFlow", 0.0);
+        outputValues.setParameterValue("ECCS#PspPumpsInTemp", Double.NaN);
+        outputValues.setParameterValue("ECCS#CcsPumpsInFlow", 0.0);
+        outputValues.setParameterValue("ECCS#CcsPumpsInTemp", Double.NaN);
+        outputValues.setParameterValue("Bubbler#SprinklerOutFlow", 0.0);
+        outputValues.setParameterValue("Bubbler#SprinklerOutTemp", Double.NaN);
         for (int idx = 0; idx < 4; idx++) {
             outputValues.setParameterValue(
                     "Turbine" + (idx + 1) + "#LowPressurePressure", 0.0);

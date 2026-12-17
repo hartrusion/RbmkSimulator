@@ -39,10 +39,17 @@ import java.util.Arrays;
  * <p>
  * The display shows the states of valves and pumps and, inside the circle
  * of each steam drum, the level, pressure and temperature of this drum, as
- * the loop mnemonic does. The four main circulation pumps (MCP) of each
- * loop are drawn as one pump symbol, which shows the highest state of these
- * four pumps, so that the symbol is shown running as soon as one of the
- * pumps runs.
+ * the loop mnemonic does. Further readings next to the lines show the flows
+ * of the pumps, vessels, drains and relief valves, the levels and
+ * temperatures of the cold condensate storage and of the pool, and the
+ * outlet temperatures of the cooling water of the coolers. The flows of
+ * lines that collect several branches, such as the ECCS feed into the
+ * pressure header of a loop, are sums that the model calculates. A
+ * temperature of such a line is only measured while water flows through it
+ * and is shown as "---" otherwise. The four main circulation pumps (MCP) of
+ * each loop are drawn as one pump symbol, which shows the highest state of
+ * these four pumps, so that the symbol is shown running as soon as one of
+ * the pumps runs.
  *
  * <p>
  * The background with the lines and vessels is drawn by
@@ -165,6 +172,39 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDrum2Level = new javax.swing.JLabel();
         jLabelReadingDrum2Pressure = new javax.swing.JLabel();
         jLabelReadingDrum2Temp = new javax.swing.JLabel();
+        jLabelReadingVessel1Pressure = new javax.swing.JLabel();
+        jLabelReadingVessel1Temp = new javax.swing.JLabel();
+        jLabelReadingVessel2Pressure = new javax.swing.JLabel();
+        jLabelReadingVessel2Temp = new javax.swing.JLabel();
+        jLabelReadingVessel1OutFlow = new javax.swing.JLabel();
+        jLabelReadingVessel2OutFlow = new javax.swing.JLabel();
+        jLabelReadingPspPump1Flow = new javax.swing.JLabel();
+        jLabelReadingPspPump2Flow = new javax.swing.JLabel();
+        jLabelReadingPspPump3Flow = new javax.swing.JLabel();
+        jLabelReadingPspPumpsInFlow = new javax.swing.JLabel();
+        jLabelReadingPspPumpsInTemp = new javax.swing.JLabel();
+        jLabelReadingPsp1CoolantTemp = new javax.swing.JLabel();
+        jLabelReadingPsp2CoolantTemp = new javax.swing.JLabel();
+        jLabelReadingPsp3CoolantTemp = new javax.swing.JLabel();
+        jLabelReadingCcsPump1Flow = new javax.swing.JLabel();
+        jLabelReadingCcsPump2Flow = new javax.swing.JLabel();
+        jLabelReadingCcsPump3Flow = new javax.swing.JLabel();
+        jLabelReadingCcsPumpsInFlow = new javax.swing.JLabel();
+        jLabelReadingCcsPumpsInTemp = new javax.swing.JLabel();
+        jLabelReadingDrum1DrainFlow = new javax.swing.JLabel();
+        jLabelReadingDrum2DrainFlow = new javax.swing.JLabel();
+        jLabelReadingCcsLevel = new javax.swing.JLabel();
+        jLabelReadingCcsTemp = new javax.swing.JLabel();
+        jLabelReadingPspLevel = new javax.swing.JLabel();
+        jLabelReadingPspTemp = new javax.swing.JLabel();
+        jLabelReadingDrum1SteamToPoolFlow = new javax.swing.JLabel();
+        jLabelReadingDrum2SteamToPoolFlow = new javax.swing.JLabel();
+        jLabelReadingLoop1EccsFeedFlow = new javax.swing.JLabel();
+        jLabelReadingLoop2EccsFeedFlow = new javax.swing.JLabel();
+        jLabelReadingSprinklerOutFlow = new javax.swing.JLabel();
+        jLabelReadingSprinklerOutTemp = new javax.swing.JLabel();
+        jLabelReadingSprinkler1CoolantTemp = new javax.swing.JLabel();
+        jLabelReadingSprinkler2CoolantTemp = new javax.swing.JLabel();
         mnemonicBackground = new com.hartrusion.rbmksim.gui.mnemonic.MnemonicECCSBackground();
 
         setMaximumSize(new java.awt.Dimension(1200, 728));
@@ -435,17 +475,314 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDrum2Temp.setText("___ °C");
         jLabelReadingDrum2Temp.setOpaque(true);
         add(jLabelReadingDrum2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(1068, 112, 56, 16));
+
+        jLabelReadingVessel1Pressure.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingVessel1Pressure.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingVessel1Pressure.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingVessel1Pressure.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingVessel1Pressure.setText("___ bar");
+        jLabelReadingVessel1Pressure.setOpaque(true);
+        add(jLabelReadingVessel1Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(76, 42, 56, 16));
+
+        jLabelReadingVessel1Temp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingVessel1Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingVessel1Temp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingVessel1Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingVessel1Temp.setText("___ °C");
+        jLabelReadingVessel1Temp.setOpaque(true);
+        add(jLabelReadingVessel1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(76, 62, 56, 16));
+
+        jLabelReadingVessel2Pressure.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingVessel2Pressure.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingVessel2Pressure.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingVessel2Pressure.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingVessel2Pressure.setText("___ bar");
+        jLabelReadingVessel2Pressure.setOpaque(true);
+        add(jLabelReadingVessel2Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 42, 56, 16));
+
+        jLabelReadingVessel2Temp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingVessel2Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingVessel2Temp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingVessel2Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingVessel2Temp.setText("___ °C");
+        jLabelReadingVessel2Temp.setOpaque(true);
+        add(jLabelReadingVessel2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 62, 56, 16));
+
+        jLabelReadingVessel1OutFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingVessel1OutFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingVessel1OutFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingVessel1OutFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingVessel1OutFlow.setText("___ kg/s");
+        jLabelReadingVessel1OutFlow.setOpaque(true);
+        add(jLabelReadingVessel1OutFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(109, 128, 60, 16));
+
+        jLabelReadingVessel2OutFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingVessel2OutFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingVessel2OutFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingVessel2OutFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingVessel2OutFlow.setText("___ kg/s");
+        jLabelReadingVessel2OutFlow.setOpaque(true);
+        add(jLabelReadingVessel2OutFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(221, 128, 60, 16));
+
+        jLabelReadingPspPump1Flow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingPspPump1Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingPspPump1Flow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingPspPump1Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingPspPump1Flow.setText("___ kg/s");
+        jLabelReadingPspPump1Flow.setOpaque(true);
+        add(jLabelReadingPspPump1Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(136, 508, 60, 16));
+
+        jLabelReadingPspPump2Flow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingPspPump2Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingPspPump2Flow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingPspPump2Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingPspPump2Flow.setText("___ kg/s");
+        jLabelReadingPspPump2Flow.setOpaque(true);
+        add(jLabelReadingPspPump2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(248, 508, 60, 16));
+
+        jLabelReadingPspPump3Flow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingPspPump3Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingPspPump3Flow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingPspPump3Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingPspPump3Flow.setText("___ kg/s");
+        jLabelReadingPspPump3Flow.setOpaque(true);
+        add(jLabelReadingPspPump3Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 508, 60, 16));
+
+        jLabelReadingPspPumpsInFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingPspPumpsInFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingPspPumpsInFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingPspPumpsInFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingPspPumpsInFlow.setText("___ kg/s");
+        jLabelReadingPspPumpsInFlow.setOpaque(true);
+        add(jLabelReadingPspPumpsInFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(424, 660, 60, 16));
+
+        jLabelReadingPspPumpsInTemp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingPspPumpsInTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingPspPumpsInTemp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingPspPumpsInTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingPspPumpsInTemp.setText("___ °C");
+        jLabelReadingPspPumpsInTemp.setOpaque(true);
+        add(jLabelReadingPspPumpsInTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(424, 680, 60, 16));
+
+        jLabelReadingPsp1CoolantTemp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingPsp1CoolantTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingPsp1CoolantTemp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingPsp1CoolantTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingPsp1CoolantTemp.setText("___ °C");
+        jLabelReadingPsp1CoolantTemp.setOpaque(true);
+        add(jLabelReadingPsp1CoolantTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 683, 56, 16));
+
+        jLabelReadingPsp2CoolantTemp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingPsp2CoolantTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingPsp2CoolantTemp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingPsp2CoolantTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingPsp2CoolantTemp.setText("___ °C");
+        jLabelReadingPsp2CoolantTemp.setOpaque(true);
+        add(jLabelReadingPsp2CoolantTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(154, 683, 56, 16));
+
+        jLabelReadingPsp3CoolantTemp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingPsp3CoolantTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingPsp3CoolantTemp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingPsp3CoolantTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingPsp3CoolantTemp.setText("___ °C");
+        jLabelReadingPsp3CoolantTemp.setOpaque(true);
+        add(jLabelReadingPsp3CoolantTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(266, 683, 56, 16));
+
+        jLabelReadingCcsPump1Flow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingCcsPump1Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingCcsPump1Flow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingCcsPump1Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingCcsPump1Flow.setText("___ kg/s");
+        jLabelReadingCcsPump1Flow.setOpaque(true);
+        add(jLabelReadingCcsPump1Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 508, 60, 16));
+
+        jLabelReadingCcsPump2Flow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingCcsPump2Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingCcsPump2Flow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingCcsPump2Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingCcsPump2Flow.setText("___ kg/s");
+        jLabelReadingCcsPump2Flow.setOpaque(true);
+        add(jLabelReadingCcsPump2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(616, 508, 60, 16));
+
+        jLabelReadingCcsPump3Flow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingCcsPump3Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingCcsPump3Flow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingCcsPump3Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingCcsPump3Flow.setText("___ kg/s");
+        jLabelReadingCcsPump3Flow.setOpaque(true);
+        add(jLabelReadingCcsPump3Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(728, 508, 60, 16));
+
+        jLabelReadingCcsPumpsInFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingCcsPumpsInFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingCcsPumpsInFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingCcsPumpsInFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingCcsPumpsInFlow.setText("___ kg/s");
+        jLabelReadingCcsPumpsInFlow.setOpaque(true);
+        add(jLabelReadingCcsPumpsInFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 640, 60, 16));
+
+        jLabelReadingCcsPumpsInTemp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingCcsPumpsInTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingCcsPumpsInTemp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingCcsPumpsInTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingCcsPumpsInTemp.setText("___ °C");
+        jLabelReadingCcsPumpsInTemp.setOpaque(true);
+        add(jLabelReadingCcsPumpsInTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 660, 60, 16));
+
+        jLabelReadingDrum1DrainFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDrum1DrainFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDrum1DrainFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDrum1DrainFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDrum1DrainFlow.setText("___ kg/s");
+        jLabelReadingDrum1DrainFlow.setOpaque(true);
+        add(jLabelReadingDrum1DrainFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 516, 60, 16));
+
+        jLabelReadingDrum2DrainFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDrum2DrainFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDrum2DrainFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDrum2DrainFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDrum2DrainFlow.setText("___ kg/s");
+        jLabelReadingDrum2DrainFlow.setOpaque(true);
+        add(jLabelReadingDrum2DrainFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(1108, 495, 60, 16));
+
+        jLabelReadingCcsLevel.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingCcsLevel.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingCcsLevel.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingCcsLevel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingCcsLevel.setText("___ m");
+        jLabelReadingCcsLevel.setOpaque(true);
+        add(jLabelReadingCcsLevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(924, 588, 56, 16));
+
+        jLabelReadingCcsTemp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingCcsTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingCcsTemp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingCcsTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingCcsTemp.setText("___ °C");
+        jLabelReadingCcsTemp.setOpaque(true);
+        add(jLabelReadingCcsTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(924, 608, 56, 16));
+
+        jLabelReadingPspLevel.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingPspLevel.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingPspLevel.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingPspLevel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingPspLevel.setText("___ m");
+        jLabelReadingPspLevel.setOpaque(true);
+        add(jLabelReadingPspLevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(916, 427, 56, 16));
+
+        jLabelReadingPspTemp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingPspTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingPspTemp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingPspTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingPspTemp.setText("___ °C");
+        jLabelReadingPspTemp.setOpaque(true);
+        add(jLabelReadingPspTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(916, 447, 56, 16));
+
+        jLabelReadingDrum1SteamToPoolFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDrum1SteamToPoolFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDrum1SteamToPoolFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDrum1SteamToPoolFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDrum1SteamToPoolFlow.setText("___ kg/s");
+        jLabelReadingDrum1SteamToPoolFlow.setOpaque(true);
+        add(jLabelReadingDrum1SteamToPoolFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(879, 318, 60, 16));
+
+        jLabelReadingDrum2SteamToPoolFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDrum2SteamToPoolFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDrum2SteamToPoolFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDrum2SteamToPoolFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDrum2SteamToPoolFlow.setText("___ kg/s");
+        jLabelReadingDrum2SteamToPoolFlow.setOpaque(true);
+        add(jLabelReadingDrum2SteamToPoolFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 318, 60, 16));
+
+        jLabelReadingLoop1EccsFeedFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingLoop1EccsFeedFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingLoop1EccsFeedFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingLoop1EccsFeedFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingLoop1EccsFeedFlow.setText("___ kg/s");
+        jLabelReadingLoop1EccsFeedFlow.setOpaque(true);
+        add(jLabelReadingLoop1EccsFeedFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 244, 60, 16));
+
+        jLabelReadingLoop2EccsFeedFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingLoop2EccsFeedFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingLoop2EccsFeedFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingLoop2EccsFeedFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingLoop2EccsFeedFlow.setText("___ kg/s");
+        jLabelReadingLoop2EccsFeedFlow.setOpaque(true);
+        add(jLabelReadingLoop2EccsFeedFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(1064, 244, 60, 16));
+
+        jLabelReadingSprinklerOutFlow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingSprinklerOutFlow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingSprinklerOutFlow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingSprinklerOutFlow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingSprinklerOutFlow.setText("___ kg/s");
+        jLabelReadingSprinklerOutFlow.setOpaque(true);
+        add(jLabelReadingSprinklerOutFlow, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 22, 60, 16));
+
+        jLabelReadingSprinklerOutTemp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingSprinklerOutTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingSprinklerOutTemp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingSprinklerOutTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingSprinklerOutTemp.setText("___ °C");
+        jLabelReadingSprinklerOutTemp.setOpaque(true);
+        add(jLabelReadingSprinklerOutTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 42, 60, 16));
+
+        jLabelReadingSprinkler1CoolantTemp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingSprinkler1CoolantTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingSprinkler1CoolantTemp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingSprinkler1CoolantTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingSprinkler1CoolantTemp.setText("___ °C");
+        jLabelReadingSprinkler1CoolantTemp.setOpaque(true);
+        add(jLabelReadingSprinkler1CoolantTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(468, 213, 56, 16));
+
+        jLabelReadingSprinkler2CoolantTemp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingSprinkler2CoolantTemp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingSprinkler2CoolantTemp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingSprinkler2CoolantTemp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingSprinkler2CoolantTemp.setText("___ °C");
+        jLabelReadingSprinkler2CoolantTemp.setOpaque(true);
+        add(jLabelReadingSprinkler2CoolantTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 213, 56, 16));
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel jLabelReadingCcsLevel;
+    private javax.swing.JLabel jLabelReadingCcsPump1Flow;
+    private javax.swing.JLabel jLabelReadingCcsPump2Flow;
+    private javax.swing.JLabel jLabelReadingCcsPump3Flow;
+    private javax.swing.JLabel jLabelReadingCcsPumpsInFlow;
+    private javax.swing.JLabel jLabelReadingCcsPumpsInTemp;
+    private javax.swing.JLabel jLabelReadingCcsTemp;
+    private javax.swing.JLabel jLabelReadingDrum1DrainFlow;
     private javax.swing.JLabel jLabelReadingDrum1Level;
     private javax.swing.JLabel jLabelReadingDrum1Pressure;
+    private javax.swing.JLabel jLabelReadingDrum1SteamToPoolFlow;
     private javax.swing.JLabel jLabelReadingDrum1Temp;
+    private javax.swing.JLabel jLabelReadingDrum2DrainFlow;
     private javax.swing.JLabel jLabelReadingDrum2Level;
     private javax.swing.JLabel jLabelReadingDrum2Pressure;
+    private javax.swing.JLabel jLabelReadingDrum2SteamToPoolFlow;
     private javax.swing.JLabel jLabelReadingDrum2Temp;
+    private javax.swing.JLabel jLabelReadingLoop1EccsFeedFlow;
+    private javax.swing.JLabel jLabelReadingLoop2EccsFeedFlow;
+    private javax.swing.JLabel jLabelReadingPsp1CoolantTemp;
+    private javax.swing.JLabel jLabelReadingPsp2CoolantTemp;
+    private javax.swing.JLabel jLabelReadingPsp3CoolantTemp;
+    private javax.swing.JLabel jLabelReadingPspLevel;
+    private javax.swing.JLabel jLabelReadingPspPump1Flow;
+    private javax.swing.JLabel jLabelReadingPspPump2Flow;
+    private javax.swing.JLabel jLabelReadingPspPump3Flow;
+    private javax.swing.JLabel jLabelReadingPspPumpsInFlow;
+    private javax.swing.JLabel jLabelReadingPspPumpsInTemp;
+    private javax.swing.JLabel jLabelReadingPspTemp;
+    private javax.swing.JLabel jLabelReadingSprinkler1CoolantTemp;
+    private javax.swing.JLabel jLabelReadingSprinkler2CoolantTemp;
+    private javax.swing.JLabel jLabelReadingSprinklerOutFlow;
+    private javax.swing.JLabel jLabelReadingSprinklerOutTemp;
+    private javax.swing.JLabel jLabelReadingVessel1OutFlow;
+    private javax.swing.JLabel jLabelReadingVessel1Pressure;
+    private javax.swing.JLabel jLabelReadingVessel1Temp;
+    private javax.swing.JLabel jLabelReadingVessel2OutFlow;
+    private javax.swing.JLabel jLabelReadingVessel2Pressure;
+    private javax.swing.JLabel jLabelReadingVessel2Temp;
     private com.hartrusion.rbmksim.gui.mnemonic.MnemonicECCSBackground mnemonicBackground;
     private com.hartrusion.rbmksim.gui.mnemonic.Pump pumpCcs1;
     private com.hartrusion.rbmksim.gui.mnemonic.Pump pumpCcs2;
@@ -746,6 +1083,106 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
             case "Loop2#DrumTemperature" ->
                 jLabelReadingDrum2Temp.setText(
                         String.format("%.1f", newValue) + " °C");
+            case "ECCS1#PVPressure" ->
+                jLabelReadingVessel1Pressure.setText(
+                        String.format("%.1f", newValue) + " bar");
+            case "ECCS1#PVTemperature" ->
+                showTemperature(jLabelReadingVessel1Temp, newValue);
+            case "ECCS2#PVPressure" ->
+                jLabelReadingVessel2Pressure.setText(
+                        String.format("%.1f", newValue) + " bar");
+            case "ECCS2#PVTemperature" ->
+                showTemperature(jLabelReadingVessel2Temp, newValue);
+            case "ECCS1#PVOutFlow" ->
+                showFlow(jLabelReadingVessel1OutFlow, newValue);
+            case "ECCS2#PVOutFlow" ->
+                showFlow(jLabelReadingVessel2OutFlow, newValue);
+            case "ECCS1#PspPumpFlow" ->
+                showFlow(jLabelReadingPspPump1Flow, newValue);
+            case "ECCS2#PspPumpFlow" ->
+                showFlow(jLabelReadingPspPump2Flow, newValue);
+            case "ECCS3#PspPumpFlow" ->
+                showFlow(jLabelReadingPspPump3Flow, newValue);
+            case "ECCS#PspPumpsInFlow" ->
+                showFlow(jLabelReadingPspPumpsInFlow, newValue);
+            case "ECCS#PspPumpsInTemp" ->
+                showTemperature(jLabelReadingPspPumpsInTemp, newValue);
+            case "ECCS1#PspCoolantOutTemp" ->
+                showTemperature(jLabelReadingPsp1CoolantTemp, newValue);
+            case "ECCS2#PspCoolantOutTemp" ->
+                showTemperature(jLabelReadingPsp2CoolantTemp, newValue);
+            case "ECCS3#PspCoolantOutTemp" ->
+                showTemperature(jLabelReadingPsp3CoolantTemp, newValue);
+            case "ECCS1#CcsPumpFlow" ->
+                showFlow(jLabelReadingCcsPump1Flow, newValue);
+            case "ECCS2#CcsPumpFlow" ->
+                showFlow(jLabelReadingCcsPump2Flow, newValue);
+            case "ECCS3#CcsPumpFlow" ->
+                showFlow(jLabelReadingCcsPump3Flow, newValue);
+            case "ECCS#CcsPumpsInFlow" ->
+                showFlow(jLabelReadingCcsPumpsInFlow, newValue);
+            case "ECCS#CcsPumpsInTemp" ->
+                showTemperature(jLabelReadingCcsPumpsInTemp, newValue);
+            case "ECCS1#DrainFlow" ->
+                showFlow(jLabelReadingDrum1DrainFlow, newValue);
+            case "ECCS2#DrainFlow" ->
+                showFlow(jLabelReadingDrum2DrainFlow, newValue);
+            case "MakeupStorage#Level" ->
+                jLabelReadingCcsLevel.setText(
+                        String.format("%.2f", newValue) + " m");
+            case "MakeupStorage#Temperature" ->
+                showTemperature(jLabelReadingCcsTemp, newValue);
+            case "BubblerPool#Level" ->
+                jLabelReadingPspLevel.setText(
+                        String.format("%.2f", newValue) + " m");
+            case "BubblerPool#Temperature" ->
+                showTemperature(jLabelReadingPspTemp, newValue);
+            case "ECCS1#SteamToPoolFlow" ->
+                showFlow(jLabelReadingDrum1SteamToPoolFlow, newValue);
+            case "ECCS2#SteamToPoolFlow" ->
+                showFlow(jLabelReadingDrum2SteamToPoolFlow, newValue);
+            case "Loop1#EccsFeedFlow" ->
+                showFlow(jLabelReadingLoop1EccsFeedFlow, newValue);
+            case "Loop2#EccsFeedFlow" ->
+                showFlow(jLabelReadingLoop2EccsFeedFlow, newValue);
+            case "Bubbler#SprinklerOutFlow" ->
+                showFlow(jLabelReadingSprinklerOutFlow, newValue);
+            case "Bubbler#SprinklerOutTemp" ->
+                showTemperature(jLabelReadingSprinklerOutTemp, newValue);
+            case "Bubbler1#SprinklerCoolantOutTemp" ->
+                showTemperature(jLabelReadingSprinkler1CoolantTemp, newValue);
+            case "Bubbler2#SprinklerCoolantOutTemp" ->
+                showTemperature(jLabelReadingSprinkler2CoolantTemp, newValue);
+        }
+    }
+
+    /**
+     * Shows a flow in whole kg/s on a reading label. The flow is rounded to
+     * a whole number before it is formatted, because a format with no
+     * decimals would show a small negative flow as "-0".
+     *
+     * @param label Reading label of the flow
+     * @param flow Flow in kg/s
+     */
+    private void showFlow(javax.swing.JLabel label, double flow) {
+        label.setText(Math.round(flow) + " kg/s");
+    }
+
+    /**
+     * Shows a temperature with one decimal on a reading label. The model
+     * sends NaN for the temperature of a line in which no water flows,
+     * because such a temperature is not measured, and this is shown as a
+     * missing value.
+     *
+     * @param label Reading label of the temperature
+     * @param temperature Temperature in °C or NaN
+     */
+    private void showTemperature(javax.swing.JLabel label,
+            double temperature) {
+        if (Double.isNaN(temperature)) {
+            label.setText("--- °C");
+        } else {
+            label.setText(String.format("%.1f", temperature) + " °C");
         }
     }
 

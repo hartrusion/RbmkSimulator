@@ -6163,6 +6163,69 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     "ECCS" + (idx + 1) + "#PVPressure",
                     eccsPressureVessel[idx].getEffort() / 100000 + 1.0);
         }
+
+        // Readings of the ECCS mnemonic. The flow out of a pressure vessel is
+        // negative while the vessel is filled. The sums over several valves
+        // give the flow in a common line of the mnemonic, which has no
+        // element of its own in the model.
+        for (int idx = 0; idx < 2; idx++) {
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#PVTemperature",
+                    eccsPressureVessel[idx].getHeatHandler().getTemperature()
+                    - 273.15);
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#PVOutFlow",
+                    -eccsPvNode[idx].getFlow(eccsPressureVessel[idx]));
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#DrainFlow",
+                    eccsDrainValve[idx].getValveElement().getFlow());
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#SteamToPoolFlow",
+                    pressureReliefValveToPool[idx].getValveElement().getFlow()
+                    + eccsPRValve[idx].getValveElement().getFlow());
+            outputValues.setParameterValue(
+                    "Loop" + (idx + 1) + "#EccsFeedFlow",
+                    eccsFeedValve[idx][0].getValveElement().getFlow()
+                    + eccsFeedValve[idx][1].getValveElement().getFlow()
+                    + eccsFeedValve[idx][2].getValveElement().getFlow());
+        }
+        for (int idx = 0; idx < 3; idx++) {
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#PspPumpFlow",
+                    eccsPspPump[idx].getDischargeValve().getFlow());
+            outputValues.setParameterValue(
+                    "ECCS" + (idx + 1) + "#CcsPumpFlow",
+                    eccsCcsPump[idx].getDischargeValve().getFlow());
+        }
+        HeatNode[] pspPumpsInNodes = {bubblerPoolHeatOut[2],
+            bubblerPoolHeatOut[3], bubblerPoolHeatOut[4]};
+        AbstractElement[] pspPumpsInElements = {
+            eccsPspCooler[0].getPrimarySide(),
+            eccsPspCooler[1].getPrimarySide(),
+            eccsPspCooler[2].getPrimarySide()};
+        outputValues.setParameterValue("ECCS#PspPumpsInFlow",
+                getOutflow(pspPumpsInNodes, pspPumpsInElements));
+        outputValues.setParameterValue("ECCS#PspPumpsInTemp",
+                getOutflowTemperature(pspPumpsInNodes, pspPumpsInElements));
+        HeatNode[] ccsPumpsInNodes = {makeupStorageOut, makeupStorageOut,
+            makeupStorageOut};
+        AbstractElement[] ccsPumpsInElements = {
+            eccsCcsPump[0].getSuctionValve(),
+            eccsCcsPump[1].getSuctionValve(),
+            eccsCcsPump[2].getSuctionValve()};
+        outputValues.setParameterValue("ECCS#CcsPumpsInFlow",
+                getOutflow(ccsPumpsInNodes, ccsPumpsInElements));
+        outputValues.setParameterValue("ECCS#CcsPumpsInTemp",
+                getOutflowTemperature(ccsPumpsInNodes, ccsPumpsInElements));
+        HeatNode[] sprinklerOutNodes = {bubblerSprinklerPumpOut[0],
+            bubblerSprinklerPumpOut[1]};
+        AbstractElement[] sprinklerOutElements = {
+            bubblerSprinklerCooler[0].getPrimarySide(),
+            bubblerSprinklerCooler[1].getPrimarySide()};
+        outputValues.setParameterValue("Bubbler#SprinklerOutFlow",
+                getOutflow(sprinklerOutNodes, sprinklerOutElements));
+        outputValues.setParameterValue("Bubbler#SprinklerOutTemp",
+                getOutflowTemperature(sprinklerOutNodes, sprinklerOutElements));
         // </editor-fold>
     }
 
@@ -6672,6 +6735,61 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     - 273.15;
         }
         return coolantOriginNode.getTemperature() - 273.15;
+    }
+
+    /**
+     * Sums up the flows from nodes into elements, which together form one
+     * collecting line of a mnemonic display without an element of their own
+     * in the model. Nodes and elements are paired by their index, so that a
+     * node appears several times when several elements take water from it.
+     * Flows from an element into its node count as negative. Used together
+     * with getOutflowTemperature for the readings of the ECCS mnemonic.
+     * <p>
+     * LLM code generated with Claude Opus 5.5
+     *
+     * @param nodes Nodes from which the water flows
+     * @param elements Elements that take the water, one for each node
+     * @return Sum of the flows in kg/s
+     */
+    private double getOutflow(HeatNode[] nodes, AbstractElement[] elements) {
+        double flow = 0.0;
+        for (int idx = 0; idx < nodes.length; idx++) {
+            flow += nodes[idx].getFlow(elements[idx]);
+        }
+        return flow;
+    }
+
+    /**
+     * Calculates the temperature that a sensor in a collecting line would
+     * measure, which is the temperature of the water that flows from the
+     * nodes into the elements, weighted with the flow into each element. The
+     * pairs of nodes and elements are the same as for getOutflow. Flows from
+     * an element back into its node are not part of the measured line and are
+     * ignored. As the temperature of standing water in a line is not measured,
+     * NaN is returned while less than 0.1 kg/s flows, which the mnemonic
+     * displays as a missing value.
+     * <p>
+     * LLM code generated with Claude Opus 5.5
+     *
+     * @param nodes Nodes from which the water flows
+     * @param elements Elements that take the water, one for each node
+     * @return Temperature in °C or NaN without flow
+     */
+    private double getOutflowTemperature(HeatNode[] nodes,
+            AbstractElement[] elements) {
+        double weightedTemperatureSum = 0.0;
+        double flowSum = 0.0;
+        for (int idx = 0; idx < nodes.length; idx++) {
+            double flow = nodes[idx].getFlow(elements[idx]);
+            if (flow > 0.0) {
+                weightedTemperatureSum += flow * nodes[idx].getTemperature();
+                flowSum += flow;
+            }
+        }
+        if (flowSum < 0.1) {
+            return Double.NaN;
+        }
+        return weightedTemperatureSum / flowSum - 273.15;
     }
 
     /**
