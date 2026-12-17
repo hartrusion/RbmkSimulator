@@ -247,7 +247,6 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
 
         valvePspPump3Discharge.setVertical(true);
         add(valvePspPump3Discharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(335, 504, -1, -1));
-
         add(valvePsp1Coolant, new org.netbeans.lib.awtextra.AbsoluteConstraints(75, 648, -1, -1));
         add(valvePsp2Coolant, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 648, -1, -1));
         add(valvePsp3Coolant, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 648, -1, -1));
@@ -272,7 +271,6 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
 
         valvePvFillPumpDischarge.setVertical(true);
         add(valvePvFillPumpDischarge, new org.netbeans.lib.awtextra.AbsoluteConstraints(11, 192, -1, -1));
-
         add(valveVessel1Fill, new org.netbeans.lib.awtextra.AbsoluteConstraints(48, 127, -1, -1));
         add(valveVessel2Fill, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 151, -1, -1));
         add(valveDeaerator1ToFeedPump3, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 29, -1, -1));
@@ -289,7 +287,6 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
 
         valveSprinklerPump2Discharge.setVertical(true);
         add(valveSprinklerPump2Discharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(633, 70, -1, -1));
-
         add(valveSprinkler1Coolant, new org.netbeans.lib.awtextra.AbsoluteConstraints(485, 181, -1, -1));
         add(valveSprinkler2Coolant, new org.netbeans.lib.awtextra.AbsoluteConstraints(597, 181, -1, -1));
 
@@ -298,7 +295,6 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
 
         valveDrum2Drain.setVertical(true);
         add(valveDrum2Drain, new org.netbeans.lib.awtextra.AbsoluteConstraints(1151, 541, -1, -1));
-
         add(valveDrain1Coolant, new org.netbeans.lib.awtextra.AbsoluteConstraints(1008, 671, -1, -1));
         add(valveDrain2Coolant, new org.netbeans.lib.awtextra.AbsoluteConstraints(1101, 671, -1, -1));
 
@@ -313,7 +309,6 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
 
         valvePrv2ToPool.setVertical(true);
         add(valvePrv2ToPool, new org.netbeans.lib.awtextra.AbsoluteConstraints(1008, 40, -1, -1));
-
         add(valvePrv1ToEnvironment, new org.netbeans.lib.awtextra.AbsoluteConstraints(748, 4, -1, -1));
         add(valvePrv2ToEnvironment, new org.netbeans.lib.awtextra.AbsoluteConstraints(1100, 4, -1, -1));
 
@@ -383,7 +378,7 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDrum1Level.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDrum1Level.setText("____ cm");
         jLabelReadingDrum1Level.setOpaque(true);
-        add(jLabelReadingDrum1Level, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 56, 56, 16));
+        add(jLabelReadingDrum1Level, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 72, 56, 16));
 
         jLabelReadingDrum1Pressure.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingDrum1Pressure.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -391,7 +386,7 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDrum1Pressure.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDrum1Pressure.setText("___ bar");
         jLabelReadingDrum1Pressure.setOpaque(true);
-        add(jLabelReadingDrum1Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 76, 56, 16));
+        add(jLabelReadingDrum1Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 92, 56, 16));
 
         jLabelReadingDrum1Temp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingDrum1Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -399,7 +394,7 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDrum1Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDrum1Temp.setText("___ °C");
         jLabelReadingDrum1Temp.setOpaque(true);
-        add(jLabelReadingDrum1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 96, 56, 16));
+        add(jLabelReadingDrum1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 112, 56, 16));
 
         jLabelReadingDrum2Level.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingDrum2Level.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -407,7 +402,7 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDrum2Level.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDrum2Level.setText("____ cm");
         jLabelReadingDrum2Level.setOpaque(true);
-        add(jLabelReadingDrum2Level, new org.netbeans.lib.awtextra.AbsoluteConstraints(1068, 56, 56, 16));
+        add(jLabelReadingDrum2Level, new org.netbeans.lib.awtextra.AbsoluteConstraints(1068, 72, 56, 16));
 
         jLabelReadingDrum2Pressure.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingDrum2Pressure.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -415,7 +410,7 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDrum2Pressure.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDrum2Pressure.setText("___ bar");
         jLabelReadingDrum2Pressure.setOpaque(true);
-        add(jLabelReadingDrum2Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(1068, 76, 56, 16));
+        add(jLabelReadingDrum2Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(1068, 92, 56, 16));
 
         jLabelReadingDrum2Temp.setBackground(new java.awt.Color(77, 69, 27));
         jLabelReadingDrum2Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
@@ -423,8 +418,7 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         jLabelReadingDrum2Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelReadingDrum2Temp.setText("___ °C");
         jLabelReadingDrum2Temp.setOpaque(true);
-        add(jLabelReadingDrum2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(1068, 96, 56, 16));
-
+        add(jLabelReadingDrum2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(1068, 112, 56, 16));
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
