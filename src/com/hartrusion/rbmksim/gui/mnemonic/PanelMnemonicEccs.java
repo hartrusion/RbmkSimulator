@@ -37,10 +37,12 @@ import java.util.Arrays;
  * condensate storage, which is the makeup storage of the model.
  *
  * <p>
- * The display only shows the states of valves and pumps. The four main
- * circulation pumps (MCP) of each loop are drawn as one pump symbol, which
- * shows the highest state of these four pumps, so that the symbol is shown
- * running as soon as one of the pumps runs.
+ * The display shows the states of valves and pumps and, inside the circle
+ * of each steam drum, the level, pressure and temperature of this drum, as
+ * the loop mnemonic does. The four main circulation pumps (MCP) of each
+ * loop are drawn as one pump symbol, which shows the highest state of these
+ * four pumps, so that the symbol is shown running as soon as one of the
+ * pumps runs.
  *
  * <p>
  * The background with the lines and vessels is drawn by
@@ -157,6 +159,12 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         pumpSprinkler2 = new com.hartrusion.rbmksim.gui.mnemonic.Pump();
         pumpMcp1 = new com.hartrusion.rbmksim.gui.mnemonic.Pump();
         pumpMcp2 = new com.hartrusion.rbmksim.gui.mnemonic.Pump();
+        jLabelReadingDrum1Level = new javax.swing.JLabel();
+        jLabelReadingDrum1Pressure = new javax.swing.JLabel();
+        jLabelReadingDrum1Temp = new javax.swing.JLabel();
+        jLabelReadingDrum2Level = new javax.swing.JLabel();
+        jLabelReadingDrum2Pressure = new javax.swing.JLabel();
+        jLabelReadingDrum2Temp = new javax.swing.JLabel();
         mnemonicBackground = new com.hartrusion.rbmksim.gui.mnemonic.MnemonicECCSBackground();
 
         setMaximumSize(new java.awt.Dimension(1200, 728));
@@ -369,11 +377,65 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         pumpMcp2.setPreferredSize(new java.awt.Dimension(36, 41));
         add(pumpMcp2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1113, 187, -1, -1));
 
+        jLabelReadingDrum1Level.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDrum1Level.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDrum1Level.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDrum1Level.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDrum1Level.setText("____ cm");
+        jLabelReadingDrum1Level.setOpaque(true);
+        add(jLabelReadingDrum1Level, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 56, 56, 16));
+
+        jLabelReadingDrum1Pressure.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDrum1Pressure.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDrum1Pressure.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDrum1Pressure.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDrum1Pressure.setText("___ bar");
+        jLabelReadingDrum1Pressure.setOpaque(true);
+        add(jLabelReadingDrum1Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 76, 56, 16));
+
+        jLabelReadingDrum1Temp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDrum1Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDrum1Temp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDrum1Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDrum1Temp.setText("___ °C");
+        jLabelReadingDrum1Temp.setOpaque(true);
+        add(jLabelReadingDrum1Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 96, 56, 16));
+
+        jLabelReadingDrum2Level.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDrum2Level.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDrum2Level.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDrum2Level.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDrum2Level.setText("____ cm");
+        jLabelReadingDrum2Level.setOpaque(true);
+        add(jLabelReadingDrum2Level, new org.netbeans.lib.awtextra.AbsoluteConstraints(1068, 56, 56, 16));
+
+        jLabelReadingDrum2Pressure.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDrum2Pressure.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDrum2Pressure.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDrum2Pressure.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDrum2Pressure.setText("___ bar");
+        jLabelReadingDrum2Pressure.setOpaque(true);
+        add(jLabelReadingDrum2Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(1068, 76, 56, 16));
+
+        jLabelReadingDrum2Temp.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingDrum2Temp.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingDrum2Temp.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingDrum2Temp.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingDrum2Temp.setText("___ °C");
+        jLabelReadingDrum2Temp.setOpaque(true);
+        add(jLabelReadingDrum2Temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(1068, 96, 56, 16));
+
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel jLabelReadingDrum1Level;
+    private javax.swing.JLabel jLabelReadingDrum1Pressure;
+    private javax.swing.JLabel jLabelReadingDrum1Temp;
+    private javax.swing.JLabel jLabelReadingDrum2Level;
+    private javax.swing.JLabel jLabelReadingDrum2Pressure;
+    private javax.swing.JLabel jLabelReadingDrum2Temp;
     private com.hartrusion.rbmksim.gui.mnemonic.MnemonicECCSBackground mnemonicBackground;
     private com.hartrusion.rbmksim.gui.mnemonic.Pump pumpCcs1;
     private com.hartrusion.rbmksim.gui.mnemonic.Pump pumpCcs2;
@@ -655,7 +717,26 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
 
     @Override
     public void updateComponent(String propertyName, double newValue) {
-
+        switch (propertyName) {
+            case "Loop1#DrumLevel" ->
+                jLabelReadingDrum1Level.setText(
+                        String.format("%.1f", newValue) + " cm");
+            case "Loop1#DrumPressure" ->
+                jLabelReadingDrum1Pressure.setText(
+                        String.format("%.1f", newValue) + " bar");
+            case "Loop1#DrumTemperature" ->
+                jLabelReadingDrum1Temp.setText(
+                        String.format("%.1f", newValue) + " °C");
+            case "Loop2#DrumLevel" ->
+                jLabelReadingDrum2Level.setText(
+                        String.format("%.1f", newValue) + " cm");
+            case "Loop2#DrumPressure" ->
+                jLabelReadingDrum2Pressure.setText(
+                        String.format("%.1f", newValue) + " bar");
+            case "Loop2#DrumTemperature" ->
+                jLabelReadingDrum2Temp.setText(
+                        String.format("%.1f", newValue) + " °C");
+        }
     }
 
     @Override
