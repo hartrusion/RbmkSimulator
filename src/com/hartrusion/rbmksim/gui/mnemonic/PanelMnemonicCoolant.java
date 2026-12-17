@@ -16,7 +16,6 @@
  */
 package com.hartrusion.rbmksim.gui.mnemonic;
 
-import com.hartrusion.modeling.automated.PumpState;
 import com.hartrusion.mvc.UpdateReceiver;
 import java.beans.PropertyChangeEvent;
 
@@ -504,39 +503,19 @@ public class PanelMnemonicCoolant extends com.hartrusion.util.JPanelScaleable
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveSprinkler2;
     // End of variables declaration//GEN-END:variables
 
-    /**
-     * Shows the state of a pump in the same way as the other mnemonic
-     * displays do, which only distinguish the four pump states.
-     *
-     * @param pump mnemonic pump symbol
-     * @param state the PumpState that the event carries as new value
-     */
-    private void setPumpStatus(Pump pump, Object state) {
-        switch ((PumpState) state) {
-            case OFFLINE ->
-                pump.setStatus(Pump.OFF);
-            case READY ->
-                pump.setStatus(Pump.WIRED);
-            case STARTUP ->
-                pump.setStatus(Pump.HOT_RESERVE);
-            case RUNNING ->
-                pump.setStatus(Pump.ACTIVE);
-        }
-    }
-
     @Override
     public void updateComponent(PropertyChangeEvent evt) {
         switch (evt.getPropertyName()) {
             case "Coolant#AuxPumpPump_State" ->
-                setPumpStatus(pumpAux, evt.getNewValue());
+                pumpAux.showPumpState(evt.getNewValue());
             case "Coolant1#MainPumpPump_State" ->
-                setPumpStatus(pumpMain1, evt.getNewValue());
+                pumpMain1.showPumpState(evt.getNewValue());
             case "Coolant2#MainPumpPump_State" ->
-                setPumpStatus(pumpMain2, evt.getNewValue());
+                pumpMain2.showPumpState(evt.getNewValue());
             case "Coolant3#MainPumpPump_State" ->
-                setPumpStatus(pumpMain3, evt.getNewValue());
+                pumpMain3.showPumpState(evt.getNewValue());
             case "Coolant4#MainPumpPump_State" ->
-                setPumpStatus(pumpMain4, evt.getNewValue());
+                pumpMain4.showPumpState(evt.getNewValue());
             case "Coolant#AuxPumpDischargeValve_Pos" ->
                 valveAuxPumpDischarge.showValveState(evt.getNewValue());
             case "Coolant1#MainPumpDischargeValve_Pos" ->

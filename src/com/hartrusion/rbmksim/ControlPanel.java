@@ -240,6 +240,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemMnemonicCondensation = new javax.swing.JMenuItem();
         jMenuItemMnemonicPreheaters = new javax.swing.JMenuItem();
         jMenuItemMnemonicCoolant = new javax.swing.JMenuItem();
+        jMenuItemMnemonicEccs = new javax.swing.JMenuItem();
         jMenuDiagrams = new javax.swing.JMenu();
         jMenuNeutronFlux = new javax.swing.JMenuItem();
         jMenuGlobalControl = new javax.swing.JMenuItem();
@@ -481,6 +482,10 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemMnemonicCoolant.setText("Coolant");
         jMenuItemMnemonicCoolant.addActionListener(this::jMenuItemMnemonicCoolantActionPerformed);
         jMenuMnemonics.add(jMenuItemMnemonicCoolant);
+
+        jMenuItemMnemonicEccs.setText("ECCS");
+        jMenuItemMnemonicEccs.addActionListener(this::jMenuItemMnemonicEccsActionPerformed);
+        jMenuMnemonics.add(jMenuItemMnemonicEccs);
 
         jMenuBar1.add(jMenuMnemonics);
 
@@ -999,6 +1004,17 @@ public class ControlPanel extends javax.swing.JFrame implements
         // if theres no active frame, generate it and make it known here.
         initializeMnemonic(new PanelMnemonicCoolant(), "Coolant");
     }//GEN-LAST:event_jMenuItemMnemonicCoolantActionPerformed
+
+    private void jMenuItemMnemonicEccsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMnemonicEccsActionPerformed
+        // Check if there is already an active frame using the slected class
+        for (InternalFrameMnemonic mf : mnemonics) {
+            if (mf.getPanelName().equals("ECCS")) {
+                return;
+            }
+        }
+        // if theres no active frame, generate it and make it known here.
+        initializeMnemonic(new PanelMnemonicEccs(), "ECCS");
+    }//GEN-LAST:event_jMenuItemMnemonicEccsActionPerformed
 
     private void jMenuNeutronFluxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuNeutronFluxActionPerformed
         // Check if there is already an active frame using the desired class
@@ -2033,6 +2049,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemMnemonicCondensation;
     private javax.swing.JMenuItem jMenuItemMnemonicCoolant;
     private javax.swing.JMenuItem jMenuItemMnemonicDeaerators;
+    private javax.swing.JMenuItem jMenuItemMnemonicEccs;
     private javax.swing.JMenuItem jMenuItemMnemonicFeedwater;
     private javax.swing.JMenuItem jMenuItemMnemonicLoop1;
     private javax.swing.JMenuItem jMenuItemMnemonicLoop2;

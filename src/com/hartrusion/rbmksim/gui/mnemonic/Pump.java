@@ -16,6 +16,7 @@
  */
 package com.hartrusion.rbmksim.gui.mnemonic;
 
+import com.hartrusion.modeling.automated.PumpState;
 import com.hartrusion.rbmksim.gui.mnemonic.MnemonicColors;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -272,5 +273,28 @@ public class Pump extends JComponent implements SwingConstants {
 
         firePropertyChange("status", oldStatus, status);
         repaint();
+    }
+
+    /**
+     * Shows the state that a pump assembly of the model sends with its
+     * property {@code <name>Pump_State}, where each of the four pump states
+     * has its own display status. The mnemonic panels call this method for
+     * every such event, so that all of them show the pump states alike.
+     * <p>
+     * LLM code generated with Claude Opus 5.5
+     *
+     * @param pumpState Object that can be casted to PumpState
+     */
+    public void showPumpState(Object pumpState) {
+        switch ((PumpState) pumpState) {
+            case OFFLINE ->
+                setStatus(OFF);
+            case READY ->
+                setStatus(WIRED);
+            case STARTUP ->
+                setStatus(HOT_RESERVE);
+            case RUNNING ->
+                setStatus(ACTIVE);
+        }
     }
 }
