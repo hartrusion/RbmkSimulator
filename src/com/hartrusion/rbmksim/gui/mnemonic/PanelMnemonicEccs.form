@@ -91,6 +91,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valvePsp1To11">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -105,6 +106,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valvePsp1To21">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -119,6 +121,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valvePsp2To12">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -133,6 +136,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valvePsp2To22">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -147,6 +151,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valvePsp3To13">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -161,6 +166,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valvePsp3To23">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -175,6 +181,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valveCcs1To11">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -189,6 +196,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valveCcs1To21">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -203,6 +211,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valveCcs2To12">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -217,6 +226,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valveCcs2To22">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -231,6 +241,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valveCcs3To13">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -245,6 +256,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valveCcs3To23">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -259,6 +271,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valveVessel1To11">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -273,6 +286,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valveVessel1To21">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -287,6 +301,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valveVessel2To12">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>
@@ -301,6 +316,7 @@
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valveVessel2To22">
       <Properties>
+        <Property name="controlIndicator" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>

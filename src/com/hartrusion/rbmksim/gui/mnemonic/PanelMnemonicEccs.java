@@ -176,51 +176,67 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         add(valveFeed22, new org.netbeans.lib.awtextra.AbsoluteConstraints(1084, 351, -1, -1));
         add(valveFeed23, new org.netbeans.lib.awtextra.AbsoluteConstraints(1084, 303, -1, -1));
 
+        valvePsp1To11.setControlIndicator(true);
         valvePsp1To11.setVertical(true);
         add(valvePsp1To11, new org.netbeans.lib.awtextra.AbsoluteConstraints(95, 440, -1, -1));
 
+        valvePsp1To21.setControlIndicator(true);
         valvePsp1To21.setVertical(true);
         add(valvePsp1To21, new org.netbeans.lib.awtextra.AbsoluteConstraints(127, 440, -1, -1));
 
+        valvePsp2To12.setControlIndicator(true);
         valvePsp2To12.setVertical(true);
         add(valvePsp2To12, new org.netbeans.lib.awtextra.AbsoluteConstraints(207, 440, -1, -1));
 
+        valvePsp2To22.setControlIndicator(true);
         valvePsp2To22.setVertical(true);
         add(valvePsp2To22, new org.netbeans.lib.awtextra.AbsoluteConstraints(239, 440, -1, -1));
 
+        valvePsp3To13.setControlIndicator(true);
         valvePsp3To13.setVertical(true);
         add(valvePsp3To13, new org.netbeans.lib.awtextra.AbsoluteConstraints(319, 440, -1, -1));
 
+        valvePsp3To23.setControlIndicator(true);
         valvePsp3To23.setVertical(true);
         add(valvePsp3To23, new org.netbeans.lib.awtextra.AbsoluteConstraints(351, 440, -1, -1));
 
+        valveCcs1To11.setControlIndicator(true);
         valveCcs1To11.setVertical(true);
         add(valveCcs1To11, new org.netbeans.lib.awtextra.AbsoluteConstraints(463, 440, -1, -1));
 
+        valveCcs1To21.setControlIndicator(true);
         valveCcs1To21.setVertical(true);
         add(valveCcs1To21, new org.netbeans.lib.awtextra.AbsoluteConstraints(495, 440, -1, -1));
 
+        valveCcs2To12.setControlIndicator(true);
         valveCcs2To12.setVertical(true);
         add(valveCcs2To12, new org.netbeans.lib.awtextra.AbsoluteConstraints(575, 440, -1, -1));
 
+        valveCcs2To22.setControlIndicator(true);
         valveCcs2To22.setVertical(true);
         add(valveCcs2To22, new org.netbeans.lib.awtextra.AbsoluteConstraints(607, 440, -1, -1));
 
+        valveCcs3To13.setControlIndicator(true);
         valveCcs3To13.setVertical(true);
         add(valveCcs3To13, new org.netbeans.lib.awtextra.AbsoluteConstraints(687, 440, -1, -1));
 
+        valveCcs3To23.setControlIndicator(true);
         valveCcs3To23.setVertical(true);
         add(valveCcs3To23, new org.netbeans.lib.awtextra.AbsoluteConstraints(719, 440, -1, -1));
 
+        valveVessel1To11.setControlIndicator(true);
         valveVessel1To11.setVertical(true);
         add(valveVessel1To11, new org.netbeans.lib.awtextra.AbsoluteConstraints(94, 192, -1, -1));
 
+        valveVessel1To21.setControlIndicator(true);
         valveVessel1To21.setVertical(true);
         add(valveVessel1To21, new org.netbeans.lib.awtextra.AbsoluteConstraints(127, 192, -1, -1));
 
+        valveVessel2To12.setControlIndicator(true);
         valveVessel2To12.setVertical(true);
         add(valveVessel2To12, new org.netbeans.lib.awtextra.AbsoluteConstraints(207, 192, -1, -1));
 
+        valveVessel2To22.setControlIndicator(true);
         valveVessel2To22.setVertical(true);
         add(valveVessel2To22, new org.netbeans.lib.awtextra.AbsoluteConstraints(239, 192, -1, -1));
 
