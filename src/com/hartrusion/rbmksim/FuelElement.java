@@ -78,6 +78,19 @@ public class FuelElement extends ReactorElement {
     protected final double LOCAL_IDLE_POWER;
 
     /**
+     * Additional thermal power in Megawatts that every fuel element produces
+     * on top of its fission power, so that the thermal model can be tested
+     * with more heat than the neutron flux currently delivers. It is zero in
+     * normal operation and is only set by a hidden test entry of the GUI,
+     * which states the power for the whole core and lets the reactor core
+     * divide it by the number of fuel elements. As the value is the same for
+     * all elements, it is static.
+     * <p>
+     * LLM code generated with Claude Opus 5.5.
+     */
+    private static double testPower = 0.0;
+
+    /**
      * Fraction of the neutron flux that is distributed among the fuel elements
      * using their affection value. The remaining fraction (1 -
      * DISTRIBUTED_FLUX) is applied directly as fission power, independent of
@@ -361,6 +374,19 @@ public class FuelElement extends ReactorElement {
     }
 
     /**
+     * Sets the additional test power that each fuel element adds to its fission
+     * power. Called from the reactor core, which receives the power for the
+     * whole core and divides it by the number of fuel elements.
+     * <p>
+     * LLM code generated with Claude Opus 5.5.
+     *
+     * @param powerPerElement Additional thermal power per fuel element in MW
+     */
+    public static void applyTestPower(double powerPerElement) {
+        testPower = powerPerElement;
+    }
+
+    /**
      * Sets the average affection over all fuel elements. This is needed to
      * normalize the affection based distribution of the fission power so the
      * affection only redistributes the power without changing the total amount.
@@ -533,7 +559,9 @@ public class FuelElement extends ReactorElement {
         // Fission power consideres the idle power but does not display it,
         // it is added as an invisible energy not shown on the power display.
         // It's the value that will be set towards the thermal steam model.
-        fissionPower = rodHeatGeneration * FLUX_TO_POWER + LOCAL_IDLE_POWER;
+        // The test power is zero unless it was set for testing the model.
+        fissionPower = rodHeatGeneration * FLUX_TO_POWER + LOCAL_IDLE_POWER
+                + testPower;
 
         if (fuelTemperature > 7000) {
             // Limit the possible fuel temperature and do not add any more heat

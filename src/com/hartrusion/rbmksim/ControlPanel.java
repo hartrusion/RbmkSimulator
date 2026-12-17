@@ -277,6 +277,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuSecret = new javax.swing.JMenu();
         jMenuItemTriggerDisaster = new javax.swing.JMenuItem();
         jMenuItemEnableOperator = new javax.swing.JMenuItem();
+        jMenuItemSetTestPower = new javax.swing.JMenuItem();
         jMenuItemDebugDiagramPreheaters = new javax.swing.JMenuItem();
         jMenuItemDebugTurbineHPTemp = new javax.swing.JMenuItem();
         jMenuItemDebugTurbineLPTemp = new javax.swing.JMenuItem();
@@ -623,6 +624,11 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemEnableOperator.setToolTipText("Lets a simulated operator control the manual control rods.");
         jMenuItemEnableOperator.addActionListener(this::jMenuItemEnableOperatorActionPerformed);
         jMenuSecret.add(jMenuItemEnableOperator);
+
+        jMenuItemSetTestPower.setText("Set additional test power");
+        jMenuItemSetTestPower.setToolTipText("Adds a thermal power in MW to the whole core, distributed over all fuel elements (used for testing only)");
+        jMenuItemSetTestPower.addActionListener(this::jMenuItemSetTestPowerActionPerformed);
+        jMenuSecret.add(jMenuItemSetTestPower);
 
         jMenuItemDebugDiagramPreheaters.setText("Preheater Raw Temperatures");
         jMenuItemDebugDiagramPreheaters.addActionListener(this::jMenuItemDebugDiagramPreheatersActionPerformed);
@@ -1367,6 +1373,25 @@ public class ControlPanel extends javax.swing.JFrame implements
         controller.userAction(new ActionCommand("Reactor#OperatorEnable", null));
     }//GEN-LAST:event_jMenuItemEnableOperatorActionPerformed
 
+    private void jMenuItemSetTestPowerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemSetTestPowerActionPerformed
+        String input = JOptionPane.showInputDialog(this,
+                "Additional test power for the whole core in MW:",
+                "Set additional test power", JOptionPane.QUESTION_MESSAGE);
+        if (input == null) {
+            return; // dialog was cancelled
+        }
+        double testPower;
+        try {
+            testPower = Double.parseDouble(input.trim().replace(',', '.'));
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this,
+                    "\"" + input + "\" is not a valid number.",
+                    "Set additional test power", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        controller.userAction(new ActionCommand("Reactor#TestPower", testPower));
+    }//GEN-LAST:event_jMenuItemSetTestPowerActionPerformed
+
     private void jMenuItemPRV2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemPRV2ActionPerformed
         // Check if there is already an active frame using the desired class
         for (InternalFrameDiagram df : diagrams) {
@@ -2070,6 +2095,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemPressureSetpoint;
     private javax.swing.JMenuItem jMenuItemRecirculation;
     private javax.swing.JMenuItem jMenuItemRepair;
+    private javax.swing.JMenuItem jMenuItemSetTestPower;
     private javax.swing.JMenuItem jMenuItemShowCoreInfo;
     private javax.swing.JMenuItem jMenuItemStartServer;
     private javax.swing.JMenuItem jMenuItemStartupPressureSetpoint;

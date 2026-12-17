@@ -961,6 +961,15 @@ public class ReactorCore extends Subsystem implements Runnable {
             neutronFluxModel.setPromptExcursion(true);
             return;
         }
+        if (ac.getPropertyName().equals("Reactor#TestPower")) {
+            // The GUI states the test power for the whole core in MW, while
+            // each fuel element adds its share to its own fission power.
+            double totalTestPower = (double) ac.getValue();
+            FuelElement.applyTestPower(totalTestPower / fuelElements.size());
+            LOGGER.log(Level.INFO, "Additional test power set to "
+                    + totalTestPower + " MW for the whole core.");
+            return;
+        }
         if (ac.getPropertyName().equals("Reactor#RPS")) {
             // translate boolean on/off into ControlCommand state
             if ((boolean) ac.getValue()) {

@@ -650,6 +650,15 @@
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemEnableOperatorActionPerformed"/>
                   </Events>
                 </MenuItem>
+                <MenuItem class="javax.swing.JMenuItem" name="jMenuItemSetTestPower">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Set additional test power"/>
+                    <Property name="toolTipText" type="java.lang.String" value="Adds a thermal power in MW to the whole core, distributed over all fuel elements (used for testing only)"/>
+                  </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemSetTestPowerActionPerformed"/>
+                  </Events>
+                </MenuItem>
                 <MenuItem class="javax.swing.JMenuItem" name="jMenuItemDebugDiagramPreheaters">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Preheater Raw Temperatures"/>
