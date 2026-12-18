@@ -4447,7 +4447,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.setName("AftercoolerTemperature");
         am.addInputProvider(()
                 -> ((HeatNode) blowdownCooldown.getSecondarySide()
-                        .getNode(0)).getTemperature() - 273.5);
+                        .getNode(0)).getTemperature() - 273.15);
         am.defineAlarm(95.0, AlarmState.MAX1);
         am.defineAlarm(82.5, AlarmState.HIGH2);
         am.defineAlarm(75.0, AlarmState.HIGH1);
@@ -5958,32 +5958,32 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
         // Blowdown and Cooldown system
         outputValues.setParameterValue("Blowdown#InTemperature",
-                blowdownInCollectorNode.getTemperature() - 273.5);
+                blowdownInCollectorNode.getTemperature() - 273.15);
         outputValues.setParameterValue("Blowdown#PassiveFlow",
                 blowdownInCollectorNode.getFlow(
                         blowdownValvePassiveFlow.getValveElement()));
         outputValues.setParameterValue("Blowdown#RegeneratorPrimaryOutTemp",
                 ((HeatNode) blowdownRegenerator.getPrimarySide()
-                        .getNode(1)).getTemperature() - 273.5);
+                        .getNode(1)).getTemperature() - 273.15);
         outputValues.setParameterValue("Blowdown#CoolerPrimaryInTemp",
                 ((HeatNode) blowdownCooldown.getPrimarySide()
-                        .getNode(0)).getTemperature() - 273.5);
+                        .getNode(0)).getTemperature() - 273.15);
         outputValues.setParameterValue("Blowdown#CoolerPrimaryFlow",
                 blowdownCooldown.getPrimarySide().getNode(0)
                         .getFlow(blowdownCooldown.getPrimarySide()));
         outputValues.setParameterValue("Blowdown#CoolerPrimaryOutTemp",
                 ((HeatNode) blowdownCooldown.getPrimarySide()
-                        .getNode(1)).getTemperature() - 273.5);
+                        .getNode(1)).getTemperature() - 273.15);
         outputValues.setParameterValue("Blowdown#TreatmentOutTemp",
-                blowdownTreatedOutNode.getTemperature() - 273.5);
+                blowdownTreatedOutNode.getTemperature() - 273.15);
         outputValues.setParameterValue("Blowdown#TreatmentFlow",
                 blowdownTreatment.getFlow());
         outputValues.setParameterValue("Blowdown#RegeneratorSecondaryOutTemp",
                 ((HeatNode) blowdownRegenerator.getPrimarySide()
-                        .getNode(1)).getTemperature() - 273.5);
+                        .getNode(1)).getTemperature() - 273.15);
         outputValues.setParameterValue("Blowdown#CoolantOutTemp",
                 ((HeatNode) blowdownCooldown.getSecondarySide()
-                        .getNode(0)).getTemperature() - 273.5);
+                        .getNode(0)).getTemperature() - 273.15);
         outputValues.setParameterValue("Blowdown#CoolantOutFlow",
                 blowdownValveCoolant.getValveElement().getFlow());
         outputValues.setParameterValue("Blowdown#ValveDrain",
@@ -5994,12 +5994,12 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 blowdownReturnValve[0].getValveElement().getFlow()
                 + blowdownReturnValve[1].getValveElement().getFlow());
         outputValues.setParameterValue("Blowdown#ReturnTemp",
-                blowdownOutNode.getTemperature() - 273.5);
+                blowdownOutNode.getTemperature() - 273.15);
 
         for (int idx = 0; idx < 2; idx++) {
             outputValues.setParameterValue(
                     "Feedwater" + (idx + 1) + "#Temperature",
-                    feedwaterPumpCollectorNodes[idx].getTemperature() - 273.5);
+                    feedwaterPumpCollectorNodes[idx].getTemperature() - 273.15);
             outputValues.setParameterValue(
                     "Feedwater" + (idx + 1) + "#Pressure",
                     feedwaterPumpCollectorNodes[idx]
@@ -6013,13 +6013,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
             outputValues.setParameterValue(
                     "AuxCond" + (idx + 1) + "#Temperature",
                     auxCondensers[idx].getPrimarySideReservoir()
-                            .getTemperature() - 273.5);
+                            .getTemperature() - 273.15);
             outputValues.setParameterValue(
                     "AuxCond" + (idx + 1) + "#SteamFlow",
                     auxCondSteamValve[idx].getValveElement().getFlow());
         }
         outputValues.setParameterValue("AuxCond#CondensateTemperature",
-                auxCondCondInNode.getTemperature() - 273.5);
+                auxCondCondInNode.getTemperature() - 273.15);
 
         for (int idx = 0; idx < 2; idx++) {
             outputValues.setParameterValue(
