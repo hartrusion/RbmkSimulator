@@ -138,7 +138,7 @@ public class ReactorCore extends Subsystem implements Runnable {
      * Core temperature in Kelvin, used to generate the negative temperature
      * effect, it's the average of all fuel rods.
      */
-    private double coreTemp = 305;
+    private double coreTemp = 273.15 + 30.04;
 
     /**
      * A value between 0..100 % that describes the contribution of temperature

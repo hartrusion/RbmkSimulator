@@ -3036,8 +3036,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // ... but use 6.5 as long as there's no fill thing implemented:
         makeupStorage.setInitialMass(7.1 * 997 * 100); // m = h * rho * A
 
+        // The temperatures below are the static state that the simulation
+        // reaches after two hours without any operator action. They have to be
+        // determined again if the natural circulation or the cooling changes.
+
         // Coolant is supplied only by the one auxiliary pump.
         coolantAuxPump.setInitialCondition(true, true);
+        coolantAuxPump.setInitialTemperature(273.15 + 22.04, 273.15 + 27.0);
 
         // Main circulation - common IC for both cases (there are 2 below...)
         for (int idx = 0; idx <= 1; idx++) { // 2 sides
@@ -3067,20 +3072,22 @@ public class ThermalLayout extends Subsystem implements Runnable {
             // 21000 is a good value for easy start. reduce this for more things
             // to do on startup.
             loopSteamDrum[idx].setInitialMass(14000);
-            loopSteamDrum[idx].setInitialTemperature(36.8 + 273.15);
+            loopSteamDrum[idx].setInitialTemperature(29.42 + 273.15);
             loopMcpMass[idx].getHeatHandler()
                     .setInitialTemperature(273.15 + 22.0);
             loopBypass[idx].initOpening(100); // Open Bypass
             loopDownflow[idx].getHeatHandler()
-                    .setInitialTemperature(273.15 + 25.3);
+                    .setInitialTemperature(273.15 + 25.4);
 
             blowdownPipeFromMcp[idx].getHeatHandler().setInitialTemperature(
-                    25.3 + 273.5);
+                    25.4 + 273.15);
             blowdownReturn[idx].getHeatHandler().setInitialTemperature(
-                    21.7 + 273.5);
+                    22.19 + 273.15);
         }
         // Blowdown/Cooldown one pump is in operation
         blowdownCooldownPumps[1].setInitialCondition(true, true, true);
+        blowdownCooldownPumps[1].setInitialTemperature(
+                273.15 + 25.73, 273.15 + 30.66);
 
         // Deaerator
         for (int idx = 0; idx <= 1; idx++) {
@@ -3113,6 +3120,19 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
         turbineRehasterMass.initConditions(273.15 + 22.5);
 
+        // The steam masses have the ambient temperature of the turbine, same
+        // as the rotor and stator masses in the turbine class.
+        double turbineHeatEnergy = (273.15 + 24.0)
+                * Water.INSTANCE.getSpecificHeatCapacity();
+        turbineHighPressureInMass.getPhasedHandler()
+                .setInitialHeatEnergy(turbineHeatEnergy);
+        turbineHighPressureOutMass.getPhasedHandler()
+                .setInitialHeatEnergy(turbineHeatEnergy);
+        turbineLowPressureInMass.getPhasedHandler()
+                .setInitialHeatEnergy(turbineHeatEnergy);
+        turbineLowPressureOutMass.getPhasedHandler()
+                .setInitialHeatEnergy(turbineHeatEnergy);
+
         // Initial fill of the bubbler pool. It is 400 m^2 in size, so with a 
         // fill height of 30 cm that will be 400 m^2 * 0.3 m = 120 m^3 which 
         // is 120 tons of water.
@@ -3125,6 +3145,15 @@ public class ThermalLayout extends Subsystem implements Runnable {
         for (int idx = 0; idx < 2; idx++) {
             eccsPressureVessel[idx].setInitialMass(
                     1000 * 25.0 * (1.0 - Math.pow(25e5 / 35e5, 1.0 / 1.4)));
+        }
+
+        // The water in the stopped ECCS pumps has the ambient temperature,
+        // which is also the initial temperature of the pump housings.
+        for (int idx = 0; idx < 3; idx++) {
+            eccsPspPump[idx].getPumpEffortSource()
+                    .setInitialTemperature(273.15 + 20.0);
+            eccsCcsPump[idx].getPumpEffortSource()
+                    .setInitialTemperature(273.15 + 20.0);
         }
 
         // </editor-fold>

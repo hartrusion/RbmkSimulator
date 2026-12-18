@@ -855,8 +855,8 @@ public class Turbine extends Subsystem implements Runnable {
 
         // Initialize Temperatures
         for (int idx = 0; idx < 4; idx++) {
-            thermalMassRotor[idx].setInitialEffort(273.15 + 22);
-            thermalMassStator[idx].setInitialEffort(273.15 + 22);
+            thermalMassRotor[idx].setInitialEffort(273.15 + 24.0);
+            thermalMassStator[idx].setInitialEffort(273.15 + 24.0);
         }
     }
 

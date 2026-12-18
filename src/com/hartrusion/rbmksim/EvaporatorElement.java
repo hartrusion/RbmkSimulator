@@ -328,10 +328,11 @@ public class EvaporatorElement extends FuelElement {
 
         // Initial conditions
         evaporator.setInitialState(1e5,
-                273.5 + 25.3, 273.5 + 36.8);
+                273.15 + 25.42, 273.15 + 29.42);
+        thermalLiftPressure = (29.42 - 25.4) * 500;
         channelLeak.setOpenConnection();
         channelMass.getHeatHandler()
-                .setInitialTemperature(273.15 + 25.3);
+                .setInitialTemperature(273.15 + 25.42);
     }
 
     @Override

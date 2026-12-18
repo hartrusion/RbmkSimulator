@@ -288,7 +288,7 @@ public class FuelElement extends ReactorElement {
         thermalInnerResistance.setResistanceParameter(7.2e-5);
 
         // Initial State
-        thermalCapacity.setInitialEffort(273.15 + 38);
+        thermalCapacity.setInitialEffort(273.15 + 30.04);
     }
 
     /**

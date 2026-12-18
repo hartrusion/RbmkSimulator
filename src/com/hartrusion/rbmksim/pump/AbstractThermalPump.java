@@ -175,6 +175,22 @@ public abstract class AbstractThermalPump {
     }
 
     /**
+     * Sets the temperatures of the thermal model before the simulation starts.
+     * A pump that is in operation from the beginning is warmer than the
+     * ambient, which is the default for both temperatures.
+     * <p>
+     * LLM code generated with Claude Opus 5.5.
+     *
+     * @param waterTemperature Temperature of the water inside the pump in K
+     * @param housingTemperature Temperature of the pump housing in K
+     */
+    public void setInitialTemperature(double waterTemperature,
+            double housingTemperature) {
+        pump.setInitialTemperature(waterTemperature);
+        housing.setInitialWallTemperature(housingTemperature);
+    }
+
+    /**
      * Gives the elements of the thermal model names that start with the name
      * of the pump assembly. Called from initName of the derived classes after
      * the name was set, while the derived classes name the pump element
