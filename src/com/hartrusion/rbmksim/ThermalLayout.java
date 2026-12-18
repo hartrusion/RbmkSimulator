@@ -2942,6 +2942,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
             eccsPspCooler[idx].getSecondarySide()
                     .setResistanceParameter(1000);
             eccsPspCoolantValve[idx].initCharacteristicSimple(200);
+            eccsPspCooler[idx].initCharacteristic(5.0);
         }
 
         // Sprinkler pumps: Those do 200 kg/s each on 10 bar, so resistance
@@ -2950,6 +2951,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
             bubblerSprinklerPump[idx].initCharacteristic(15e5, 10e5, 500);
             bubblerSprinklerCooler[idx].getPrimarySide()
                     .setResistanceParameter(1000);
+            bubblerSprinklerCooler[idx].initCharacteristic(5.0);
         }
 
         // ECCS Dimensioning
