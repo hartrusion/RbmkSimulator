@@ -205,6 +205,32 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         jLabelReadingSprinklerOutTemp = new javax.swing.JLabel();
         jLabelReadingSprinkler1CoolantTemp = new javax.swing.JLabel();
         jLabelReadingSprinkler2CoolantTemp = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel18 = new javax.swing.JLabel();
+        jLabel19 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
+        jLabel21 = new javax.swing.JLabel();
+        jLabel22 = new javax.swing.JLabel();
+        jLabel23 = new javax.swing.JLabel();
+        jLabel24 = new javax.swing.JLabel();
+        jLabel25 = new javax.swing.JLabel();
+        jLabel26 = new javax.swing.JLabel();
+        jLabel27 = new javax.swing.JLabel();
+        jLabel28 = new javax.swing.JLabel();
+        jLabel29 = new javax.swing.JLabel();
+        jLabel31 = new javax.swing.JLabel();
+        jLabel32 = new javax.swing.JLabel();
+        jLabel33 = new javax.swing.JLabel();
+        jLabel34 = new javax.swing.JLabel();
+        jLabel35 = new javax.swing.JLabel();
+        jLabel37 = new javax.swing.JLabel();
+        jLabel36 = new javax.swing.JLabel();
+        jLabel30 = new javax.swing.JLabel();
+        jLabel38 = new javax.swing.JLabel();
+        jLabel39 = new javax.swing.JLabel();
+        jLabel40 = new javax.swing.JLabel();
+        jLabel41 = new javax.swing.JLabel();
+        jLabel42 = new javax.swing.JLabel();
         mnemonicBackground = new com.hartrusion.rbmksim.gui.mnemonic.MnemonicECCSBackground();
 
         setMaximumSize(new java.awt.Dimension(1200, 728));
@@ -739,11 +765,193 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         jLabelReadingSprinkler2CoolantTemp.setText("___ °C");
         jLabelReadingSprinkler2CoolantTemp.setOpaque(true);
         add(jLabelReadingSprinkler2CoolantTemp, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 213, 56, 16));
+
+        jLabel17.setFont(jLabel17.getFont().deriveFont(jLabel17.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel17.getFont().getSize()-3));
+        jLabel17.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel17.setText("1.1");
+        add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(66, 440, 24, -1));
+
+        jLabel18.setFont(jLabel18.getFont().deriveFont(jLabel18.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel18.getFont().getSize()-3));
+        jLabel18.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel18.setText("2.1");
+        add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(148, 440, 24, -1));
+
+        jLabel19.setFont(jLabel19.getFont().deriveFont(jLabel19.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel19.getFont().getSize()-3));
+        jLabel19.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel19.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel19.setText("1.2");
+        add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 440, 24, -1));
+
+        jLabel20.setFont(jLabel20.getFont().deriveFont(jLabel20.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel20.getFont().getSize()-3));
+        jLabel20.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel20.setText("2.2");
+        add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(258, 440, 24, -1));
+
+        jLabel21.setFont(jLabel21.getFont().deriveFont(jLabel21.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel21.getFont().getSize()-3));
+        jLabel21.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel21.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel21.setText("1.3");
+        add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(294, 440, 24, -1));
+
+        jLabel22.setFont(jLabel22.getFont().deriveFont(jLabel22.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel22.getFont().getSize()-3));
+        jLabel22.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel22.setText("2.3");
+        add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 440, 24, -1));
+
+        jLabel23.setFont(jLabel23.getFont().deriveFont(jLabel23.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel23.getFont().getSize()-3));
+        jLabel23.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel23.setText("1.1");
+        add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(438, 440, 24, -1));
+
+        jLabel24.setFont(jLabel24.getFont().deriveFont(jLabel24.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel24.getFont().getSize()-3));
+        jLabel24.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel24.setText("2.1");
+        add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(516, 440, 24, -1));
+
+        jLabel25.setFont(jLabel25.getFont().deriveFont(jLabel25.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel25.getFont().getSize()-3));
+        jLabel25.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel25.setText("1.2");
+        add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(548, 440, 24, -1));
+
+        jLabel26.setFont(jLabel26.getFont().deriveFont(jLabel26.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel26.getFont().getSize()-3));
+        jLabel26.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel26.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel26.setText("2.2");
+        add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(628, 440, 24, -1));
+
+        jLabel27.setFont(jLabel27.getFont().deriveFont(jLabel27.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel27.getFont().getSize()-3));
+        jLabel27.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel27.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel27.setText("1.3");
+        add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(662, 440, 24, -1));
+
+        jLabel28.setFont(jLabel28.getFont().deriveFont(jLabel28.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel28.getFont().getSize()-3));
+        jLabel28.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel28.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel28.setText("2.3");
+        add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(744, 440, 24, -1));
+
+        jLabel29.setFont(jLabel29.getFont().deriveFont(jLabel29.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel29.getFont().getSize()-3));
+        jLabel29.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel29.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel29.setText("Feed Pump 3");
+        add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 98, 74, -1));
+
+        jLabel31.setFont(jLabel31.getFont().deriveFont(jLabel31.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel31.getFont().getSize()-3));
+        jLabel31.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel31.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel31.setText("1.1");
+        add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(66, 192, 24, -1));
+
+        jLabel32.setFont(jLabel32.getFont().deriveFont(jLabel32.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel32.getFont().getSize()-3));
+        jLabel32.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel32.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel32.setText("2.1");
+        add(jLabel32, new org.netbeans.lib.awtextra.AbsoluteConstraints(148, 192, 24, -1));
+
+        jLabel33.setFont(jLabel33.getFont().deriveFont(jLabel33.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel33.getFont().getSize()-3));
+        jLabel33.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel33.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel33.setText("1.2");
+        add(jLabel33, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 192, 24, -1));
+
+        jLabel34.setFont(jLabel34.getFont().deriveFont(jLabel34.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel34.getFont().getSize()-3));
+        jLabel34.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel34.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel34.setText("2.2");
+        add(jLabel34, new org.netbeans.lib.awtextra.AbsoluteConstraints(258, 192, 24, -1));
+
+        jLabel35.setFont(jLabel35.getFont().deriveFont(jLabel35.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel35.getFont().getSize()-3));
+        jLabel35.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel35.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel35.setText("1.3");
+        add(jLabel35, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 192, 24, -1));
+
+        jLabel37.setFont(jLabel37.getFont().deriveFont(jLabel37.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel37.getFont().getSize()-3));
+        jLabel37.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel37.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel37.setText("Pressure");
+        add(jLabel37, new org.netbeans.lib.awtextra.AbsoluteConstraints(788, 436, 80, -1));
+
+        jLabel36.setFont(jLabel36.getFont().deriveFont(jLabel36.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel36.getFont().getSize()-3));
+        jLabel36.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel36.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel36.setText("2.3");
+        add(jLabel36, new org.netbeans.lib.awtextra.AbsoluteConstraints(426, 192, 24, -1));
+
+        jLabel30.setFont(jLabel30.getFont().deriveFont(jLabel30.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel30.getFont().getSize()-3));
+        jLabel30.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel30.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel30.setText("Suppr. Pool");
+        add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(788, 450, 80, -1));
+
+        jLabel38.setFont(jLabel38.getFont().deriveFont(jLabel38.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel38.getFont().getSize()-3));
+        jLabel38.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel38.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel38.setText("Pressure");
+        add(jLabel38, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 22, 64, -1));
+
+        jLabel39.setFont(jLabel39.getFont().deriveFont(jLabel39.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel39.getFont().getSize()-3));
+        jLabel39.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel39.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel39.setText("Vessels");
+        add(jLabel39, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 36, 64, -1));
+
+        jLabel40.setFont(jLabel40.getFont().deriveFont(jLabel40.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel40.getFont().getSize()-3));
+        jLabel40.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel40.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel40.setText("Condensate Storage");
+        add(jLabel40, new org.netbeans.lib.awtextra.AbsoluteConstraints(906, 564, 94, -1));
+
+        jLabel41.setFont(jLabel41.getFont().deriveFont(jLabel41.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel41.getFont().getSize()-3));
+        jLabel41.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel41.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel41.setText("DA 2");
+        add(jLabel41, new org.netbeans.lib.awtextra.AbsoluteConstraints(456, 32, 32, -1));
+
+        jLabel42.setFont(jLabel42.getFont().deriveFont(jLabel42.getFont().getStyle() & ~java.awt.Font.BOLD, jLabel42.getFont().getSize()-3));
+        jLabel42.setForeground(new java.awt.Color(14, 222, 194));
+        jLabel42.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel42.setText("DA 1");
+        add(jLabel42, new org.netbeans.lib.awtextra.AbsoluteConstraints(286, 32, 32, -1));
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
+    private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
+    private javax.swing.JLabel jLabel24;
+    private javax.swing.JLabel jLabel25;
+    private javax.swing.JLabel jLabel26;
+    private javax.swing.JLabel jLabel27;
+    private javax.swing.JLabel jLabel28;
+    private javax.swing.JLabel jLabel29;
+    private javax.swing.JLabel jLabel30;
+    private javax.swing.JLabel jLabel31;
+    private javax.swing.JLabel jLabel32;
+    private javax.swing.JLabel jLabel33;
+    private javax.swing.JLabel jLabel34;
+    private javax.swing.JLabel jLabel35;
+    private javax.swing.JLabel jLabel36;
+    private javax.swing.JLabel jLabel37;
+    private javax.swing.JLabel jLabel38;
+    private javax.swing.JLabel jLabel39;
+    private javax.swing.JLabel jLabel40;
+    private javax.swing.JLabel jLabel41;
+    private javax.swing.JLabel jLabel42;
     private javax.swing.JLabel jLabelReadingCcsLevel;
     private javax.swing.JLabel jLabelReadingCcsPump1Flow;
     private javax.swing.JLabel jLabelReadingCcsPump2Flow;
