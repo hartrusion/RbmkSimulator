@@ -37,6 +37,7 @@ import com.hartrusion.modeling.assemblies.PhasedHeatExchangerNoMass;
 import com.hartrusion.modeling.assemblies.PhasedSuperheater;
 import com.hartrusion.modeling.automated.BaseAutomatedValve;
 import com.hartrusion.modeling.automated.DummyValve;
+import com.hartrusion.modeling.automated.HeatFluidPump;
 import com.hartrusion.modeling.automated.PhasedValve;
 import com.hartrusion.modeling.automated.PhasedValveControlled;
 import com.hartrusion.modeling.converters.PhasedHeatFluidConverter;
@@ -464,8 +465,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final HeatValveControlled[][] eccsPspPumpValve
             = new HeatValveControlled[2][3];
     private final HeatNode[] eccsPspPumpOut = new HeatNode[3];
-    private final ThermalHeatFluidPump[] eccsPspPump
-            = new ThermalHeatFluidPump[3];
+    private final HeatFluidPump[] eccsPspPump
+            = new HeatFluidPump[3];
     private final HeatExchangerNoMass[] eccsPspCooler
             = new HeatExchangerNoMass[3];
     private final HeatNode[] eccsPspPumpCoolerOut = new HeatNode[3];
@@ -475,8 +476,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final HeatValveControlled[][] eccsCcsPumpValve
             = new HeatValveControlled[2][3];
     private final HeatNode[] eccsCcsPumpOut = new HeatNode[3];
-    private final ThermalHeatFluidPump[] eccsCcsPump
-            = new ThermalHeatFluidPump[3];
+    private final HeatFluidPump[] eccsCcsPump
+            = new HeatFluidPump[3];
     // Pressure vessels
     private final ThermalHeatFluidPumpSimple eccsPvFillPump;
     private final HeatNode eccsPvFillPumpOut;
@@ -1354,7 +1355,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
             eccsPspPumpOut[idx] = new HeatNode();
             eccsPspPumpOut[idx].setName("ECCS"
                     + (idx + 1) + "#PspPumpOut");
-            eccsPspPump[idx] = new ThermalHeatFluidPump();
+            eccsPspPump[idx] = new HeatFluidPump();
             eccsPspPump[idx].initName("ECCS"
                     + (idx + 1) + "#PspPump");
             eccsPspCooler[idx] = new HeatExchangerNoMass();
@@ -1382,7 +1383,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
             eccsCcsPumpOut[idx] = new HeatNode();
             eccsCcsPumpOut[idx].setName("ECCS"
                     + (idx + 1) + "#CcsPumpOut");
-            eccsCcsPump[idx] = new ThermalHeatFluidPump();
+            eccsCcsPump[idx] = new HeatFluidPump();
             eccsCcsPump[idx].initName("ECCS"
                     + (idx + 1) + "#CcsPump");
         }
@@ -4944,7 +4945,6 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // the hotwell with up to about 50 °C.
         List<AbstractThermalPump> coldPumps = new ArrayList<>();
         coldPumps.addAll(List.of(makeupPumps));
-        coldPumps.addAll(List.of(eccsCcsPump));
         coldPumps.add(eccsPvFillPump);
         coldPumps.add(coolantAuxPump);
         coldPumps.addAll(List.of(coolantMainPumps));
@@ -4959,7 +4959,6 @@ public class ThermalLayout extends Subsystem implements Runnable {
         List<AbstractThermalPump> warmPumps = new ArrayList<>();
         warmPumps.addAll(List.of(auxCondPumps));
         warmPumps.addAll(List.of(bubblerSprinklerPump));
-        warmPumps.addAll(List.of(eccsPspPump));
         for (AbstractThermalPump pump : warmPumps) {
             pump.setTemperatureAlarmLimits(120.0, 135.0, 150.0);
             pump.registerAlarm(alarmManager, alarmUpdater);
