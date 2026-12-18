@@ -140,6 +140,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private FrameDebugFissionPower frameDebugPower;
     private FrameDebugVoiding frameDebugVoiding;
     private FrameDebugFlow frameDebugFlow;
+    private FrameDebugFuelRupture frameDebugRupture;
 
     /**
      * Window with information about the simulation core, which is opened from
@@ -278,6 +279,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemTriggerDisaster = new javax.swing.JMenuItem();
         jMenuItemEnableOperator = new javax.swing.JMenuItem();
         jMenuItemSetTestPower = new javax.swing.JMenuItem();
+        jMenuItemTestRupture = new javax.swing.JMenuItem();
         jMenuItemDebugDiagramPreheaters = new javax.swing.JMenuItem();
         jMenuItemDebugTurbineHPTemp = new javax.swing.JMenuItem();
         jMenuItemDebugTurbineLPTemp = new javax.swing.JMenuItem();
@@ -629,6 +631,11 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemSetTestPower.setToolTipText("Adds a thermal power in MW to the whole core, distributed over all fuel elements (used for testing only)");
         jMenuItemSetTestPower.addActionListener(this::jMenuItemSetTestPowerActionPerformed);
         jMenuSecret.add(jMenuItemSetTestPower);
+
+        jMenuItemTestRupture.setText("Trigger Fuel Channel Rupture");
+        jMenuItemTestRupture.setToolTipText("Opens a window in which a click on a fuel element ruptures its channel (used for testing only)");
+        jMenuItemTestRupture.addActionListener(this::jMenuItemTestRuptureActionPerformed);
+        jMenuSecret.add(jMenuItemTestRupture);
 
         jMenuItemDebugDiagramPreheaters.setText("Preheater Raw Temperatures");
         jMenuItemDebugDiagramPreheaters.addActionListener(this::jMenuItemDebugDiagramPreheatersActionPerformed);
@@ -1392,6 +1399,22 @@ public class ControlPanel extends javax.swing.JFrame implements
         controller.userAction(new ActionCommand("Reactor#TestPower", testPower));
     }//GEN-LAST:event_jMenuItemSetTestPowerActionPerformed
 
+    private void jMenuItemTestRuptureActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemTestRuptureActionPerformed
+        if (frameDebugRupture == null) {
+            frameDebugRupture = new FrameDebugFuelRupture();
+            frameDebugRupture.registerActionReceiver(controller);
+            java.awt.EventQueue.invokeLater(() -> {
+                frameDebugRupture.setVisible(true);
+            });
+            frameDebugRupture.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosing(java.awt.event.WindowEvent evt) {
+                    frameDebugRupture = null;
+                }
+            });
+        }
+    }//GEN-LAST:event_jMenuItemTestRuptureActionPerformed
+
     private void jMenuItemPRV2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemPRV2ActionPerformed
         // Check if there is already an active frame using the desired class
         for (InternalFrameDiagram df : diagrams) {
@@ -2099,6 +2122,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemShowCoreInfo;
     private javax.swing.JMenuItem jMenuItemStartServer;
     private javax.swing.JMenuItem jMenuItemStartupPressureSetpoint;
+    private javax.swing.JMenuItem jMenuItemTestRupture;
     private javax.swing.JMenuItem jMenuItemTriggerDisaster;
     private javax.swing.JMenuItem jMenuItemTurbine;
     private javax.swing.JMenuItem jMenuItemTurbineBypass;

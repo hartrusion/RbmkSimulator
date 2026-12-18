@@ -659,6 +659,15 @@
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemSetTestPowerActionPerformed"/>
                   </Events>
                 </MenuItem>
+                <MenuItem class="javax.swing.JMenuItem" name="jMenuItemTestRupture">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Trigger Fuel Channel Rupture"/>
+                    <Property name="toolTipText" type="java.lang.String" value="Opens a window in which a click on a fuel element ruptures its channel (used for testing only)"/>
+                  </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemTestRuptureActionPerformed"/>
+                  </Events>
+                </MenuItem>
                 <MenuItem class="javax.swing.JMenuItem" name="jMenuItemDebugDiagramPreheaters">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Preheater Raw Temperatures"/>

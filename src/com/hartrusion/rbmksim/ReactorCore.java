@@ -949,6 +949,15 @@ public class ReactorCore extends Subsystem implements Runnable {
                 f.repair();
             }
         }
+        if (ac.getPropertyName().startsWith("Fuel")
+                && ac.getPropertyName().endsWith("#TestRupture")) {
+            // The name contains the coordinate, e.g. "Fuel2634#TestRupture".
+            int identifier = Integer.parseInt(ac.getPropertyName().substring(
+                    "Fuel".length(), ac.getPropertyName().indexOf('#')));
+            ((FuelElement) getElement(ChannelData.getRow(identifier),
+                    ChannelData.getColumn(identifier))).testRupture();
+            return;
+        }
         if (!ac.getPropertyName().startsWith("Reactor#")) {
             return;
         }

@@ -635,6 +635,18 @@ public class FuelElement extends ReactorElement {
     }
 
     /**
+     * Ruptures this fuel channel for testing purposes, as it otherwise only
+     * happens when the fuel gets too hot. Called from the reactor core when the
+     * user clicks on this element in the hidden test window of the GUI. The
+     * rupture stays until {@link #repair()} is called.
+     * <p>
+     * LLM code generated with Claude Opus 5.5.
+     */
+    public void testRupture() {
+        ruptured = true;
+    }
+
+    /**
      * Sets the rupture state to false.
      */
     public void repair() {
