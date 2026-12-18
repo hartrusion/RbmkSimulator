@@ -432,6 +432,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final PhasedHeatFluidConverter[] bubblerPoolInConverter
             = new PhasedHeatFluidConverter[2];
     private final HeatNode[] bubblerPoolHeatIn = new HeatNode[2];
+    private final PhasedNode[] makeupInFromEccs = new PhasedNode[2];
+    private final PhasedHeatFluidConverter[] makeupInConverter
+            = new PhasedHeatFluidConverter[2];
+    private final HeatNode[] makeupHeatInFromEccs = new HeatNode[2];
     private final PhasedNode[] bubblerPoolOut = new PhasedNode[5];
     private final PhasedHeatFluidConverter[] bubblerPoolOutConverter
             = new PhasedHeatFluidConverter[5];
@@ -1282,7 +1286,6 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     + (idx + 1) + "#PoolOut");
         }
         for (int idx = 0; idx < bubblerPoolOutConverter.length; idx++) {
-
             bubblerPoolOutConverter[idx] = new PhasedHeatFluidConverter(
                     Water.INSTANCE);
             bubblerPoolOutConverter[idx].setName("Bubbler"
@@ -1290,6 +1293,18 @@ public class ThermalLayout extends Subsystem implements Runnable {
             bubblerPoolHeatOut[idx] = new HeatNode();
             bubblerPoolHeatOut[idx].setName("Bubbler"
                     + (idx + 1) + "#PoolHeatOut");
+        }
+        for (int idx = 0; idx < makeupInFromEccs.length; idx++) {
+            makeupInFromEccs[idx] = new PhasedNode();
+            makeupInFromEccs[idx].setName("Makeup"
+                    + (idx + 1) + "#InFromECCS");
+            makeupInConverter[idx] = new PhasedHeatFluidConverter(
+                    Water.INSTANCE);
+            makeupInConverter[idx].setName("Makeup"
+                    + (idx + 1) + "#InConverterFromECCS");
+            makeupHeatInFromEccs[idx] = new HeatNode();
+            makeupHeatInFromEccs[idx].setName("Makeup"
+                    + (idx + 1) + "#HeatInFromECCS");
         }
 
         // The environment to dispose excess steam is modeled as an model origin
@@ -1551,7 +1566,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
             // for leakage simulation.
             core.initConnectLoop(idx + 1,
                     loopDistributor[idx], loopSteamDrum[idx],
-                    bubblerPoolIn[8 + idx]);
+                    bubblerPoolIn[6 + idx]);
         }
 
         // Connect steam shutoff valves to drum 
@@ -2222,13 +2237,18 @@ public class ThermalLayout extends Subsystem implements Runnable {
             eccsDrainValve[idx].getValveElement().connectBetween(
                     loopNodeDrumWaterOut[idx], eccsDrainValveOutNode[idx]);
             eccsDrainCooler[idx].getPrimarySide().connectBetween(
-                    eccsDrainValveOutNode[idx], bubblerPoolIn[idx + 6]);
+                    eccsDrainValveOutNode[idx], makeupInFromEccs[idx]);
+            // Secondary side
             eccsDrainCoolerValve[idx].getValveElement().connectBetween(
                     coolantMainNode,
                     eccsDrainCoolerCoolantInNode[idx]);
             eccsDrainCooler[idx].getSecondarySide().connectBetween(
                     eccsDrainCoolerCoolantInNode[idx],
                     coolantSinkNode);
+            // To CCS (still called makeup here);
+            makeupInConverter[idx].connectBetween(
+                    makeupInFromEccs[idx], makeupHeatInFromEccs[idx]);
+            makeupStorage.connectTo(makeupHeatInFromEccs[idx]);
         }
 
         // Pumps from cold condensate storage (makeup) to cool the undamaged 
@@ -2994,8 +3014,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // reactor pressure so they use same characteristic pressure like the
         // feedwater pumps
         for (int idx = 0; idx < 3; idx++) {
-            eccsPspPump[idx].initCharacteristic(95e5, 65e5, 350);
-            eccsCcsPump[idx].initCharacteristic(95e5, 65e5, 350);
+            eccsPspPump[idx].initCharacteristic(95e5, 65e5, 40);
+            eccsCcsPump[idx].initCharacteristic(95e5, 65e5, 40);
         }
 
         // </editor-fold>
