@@ -2924,15 +2924,16 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     7.9e6 / 400);
         }
 
-        // ECCS Coolant loops: there will be 200 kg/s available per open valve
+        // ECCS Coolant loops: there will be 500 kg/s available per open valve
         // and all of those are connected to the main coolant pumps (if they 
         // are not working, things will go bad). The main coolant pumps have an
-        // operating pressure of 5 bars, so its R=5e5/200 = 2500 and that will
-        // be split with 500 on valve and 2000 on cooler.
+        // operating pressure of 5 bars, so its R=5e5/200 = 1000 and that will
+        // be split with 200 on valve and 800 on cooler. But: Turns out the 
+        // flow is not enough so values are just tweaked somehow
         for (int idx = 0; idx < 2; idx++) {
             bubblerSprinklerCooler[idx].getSecondarySide()
-                    .setResistanceParameter(400);
-            bubblerSprinklerCoolerValve[idx].initCharacteristicSimple(200);
+                    .setResistanceParameter(200);
+            bubblerSprinklerCoolerValve[idx].initCharacteristicSimple(150);
             eccsDrainCooler[idx].getSecondarySide()
                     .setResistanceParameter(1000);
             eccsDrainCoolerValve[idx].initCharacteristicSimple(200);
