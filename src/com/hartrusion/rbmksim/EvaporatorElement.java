@@ -57,6 +57,12 @@ public class EvaporatorElement extends FuelElement {
 
     private double criticalPowerRatio;
 
+    /**
+     * Part of the thermal lift in Pa that is caused by the temperature
+     * difference between the evaporator and the downcomer. It is calculated
+     * with the results of a cycle and used in the next one, so it is part of
+     * the saved state.
+     */
     private double thermalLiftPressure;
 
     /**
@@ -98,7 +104,7 @@ public class EvaporatorElement extends FuelElement {
 
     /**
      * Reference to the array that holds the temperature of the downcomers which
-     * is used to generate the thermal lift value.
+     * is used to generate the temperature part of the thermal lift value.
      */
     private double[] downcomerTemperature;
 
@@ -338,15 +344,11 @@ public class EvaporatorElement extends FuelElement {
         outputValues.setParameterValue(propertyFlow, flow);
         outputValues.setParameterValue(propertyVoiding, voiding);
 
-        // Limit the thermal loop to always have a minimum flow and not exceed 
-        // a certain limit - due to the nature of the model it is otherwise 
-        // possible that the flow goes reversed, there is no real gravity.
-        thermalLiftPressure = Math.min(1.8e5, Math.max(1.2e4,
-                (evaporator.getTemperature()
-                - downcomerTemperature[loop - 1])
-                * 2000)); // try-and-error obtained number
-
-        thermalLift.setEffort(thermalLiftPressure);
+        // The temperature difference vanishes as soon as the whole loop boils,
+        // although the circulation is strongest then. It is therefore only a
+        // small part of the thermal lift, see updateThermalLift().
+        thermalLiftPressure = (evaporator.getTemperature()
+                - downcomerTemperature[loop - 1]) * 500;
 
         // How many fuel channels asisgned to this evaporator are in a ruptured
         // state?
@@ -370,11 +372,7 @@ public class EvaporatorElement extends FuelElement {
         }
 
         // get power from all control rods connected to this evaporator group
-        double groupFissionPower = 0.0;
-        for (FuelElement f : fuelElements) {
-            groupFissionPower += f.getFissionPower();
-        }
-        groupFissionPower = groupFissionPower * 1e6; // MW to W
+        double groupFissionPower = getGroupFissionPower() * 1e6; // MW to W
 
         // Calculate the Critical Power Ratio - this is Skala code
         // K4N0000 according to Choronobyl Family. This describes a factor of
@@ -402,6 +400,54 @@ public class EvaporatorElement extends FuelElement {
 
         // Send this also
         outputValues.setParameterValue(propertyCpr, criticalPowerRatio);
+    }
+
+    /**
+     * Sets the thermal lift, which drives the natural circulation, for the
+     * cycle that is about to be calculated. As there is no gravity in the
+     * model, the lift is generated from the thermal power, which causes the
+     * steam and therefore the lift in the real channel. The power does not
+     * depend on the flow, so there is no feedback that could oscillate, which
+     * would be the case if the voiding was used.
+     * <p>
+     * Called from the reactor core after the power of this cycle is known and
+     * before the solver of the thermal layout runs.
+     * <p>
+     * LLM code generated with Claude Opus 5.5.
+     *
+     * @param forcedFlowFactor 1.0 without main circulation pumps, 0.0 if they
+     * deliver the flow of full load
+     */
+    public void updateThermalLift(double forcedFlowFactor) {
+        // The full lift is reached with 0.53 MW per fuel element, which is 200
+        // MW for the core and about the decay heat after a shutdown from full
+        // load. It results in about 1050 kg/s per loop. The root keeps the
+        // circulation high while the decay heat goes down.
+        double powerLift = 3.3e5 * Math.min(1.0, Math.sqrt(
+                getGroupFissionPower() / fuelElements.size() / 0.53));
+
+        // The circulation is interrupted when the steam drum runs empty. The
+        // lift fades out over the last 20 cm, from -95 cm to -115 cm level.
+        double drumLevelFactor = Math.min(1.0, Math.max(0.0,
+                steamDrum.getFillHeight() / 0.2));
+
+        // Always keep a minimum lift, the flow could otherwise go reversed.
+        thermalLift.setEffort(Math.min(3.5e5, Math.max(1.2e4,
+                powerLift * forcedFlowFactor * drumLevelFactor
+                + thermalLiftPressure)));
+    }
+
+    /**
+     * Sums up the power of all fuel elements connected to this evaporator.
+     *
+     * @return Thermal power in MW, including decay heat and idle power
+     */
+    private double getGroupFissionPower() {
+        double groupFissionPower = 0.0;
+        for (FuelElement f : fuelElements) {
+            groupFissionPower += f.getFissionPower();
+        }
+        return groupFissionPower;
     }
 
     /**

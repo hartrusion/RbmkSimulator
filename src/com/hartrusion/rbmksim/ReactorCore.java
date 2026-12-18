@@ -1795,6 +1795,22 @@ public class ReactorCore extends Subsystem implements Runnable {
     }
 
     /**
+     * Called from the thermal layout in each cycle after the pumps and valves
+     * were updated and before the solver runs, so that the thermal lift of all
+     * evaporators uses the power and the pump state of the same cycle.
+     * <p>
+     * LLM code generated with Claude Opus 5.5.
+     *
+     * @param forcedFlowFactor One value per loop, 1.0 without main circulation
+     * pumps and 0.0 if they deliver the flow of full load
+     */
+    public void updateThermalLift(double[] forcedFlowFactor) {
+        for (EvaporatorElement evap : evaporatorElements) {
+            evap.updateThermalLift(forcedFlowFactor[evap.getLoop() - 1]);
+        }
+    }
+
+    /**
      * Checks the plant state that it is in a state where it allows the RPS to
      * be cleared. Note that the Alarm system is a trigger-event only, if an
      * alarm does shut down the reactor, it does not prevent it to be

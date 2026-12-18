@@ -20,6 +20,7 @@ import com.hartrusion.control.SetpointIntegrator;
 import com.hartrusion.control.ValveActuatorMonitor;
 import com.hartrusion.modeling.automated.PropertyChangeProvider;
 import com.hartrusion.modeling.automated.PumpState;
+import com.hartrusion.modeling.general.EffortSource;
 import com.hartrusion.modeling.heatfluid.HeatLinearValve;
 import com.hartrusion.modeling.heatfluid.HeatNode;
 import com.hartrusion.modeling.initial.AbstractAC;
@@ -368,6 +369,19 @@ public class ThermalHeatFluidPump extends AbstractThermalPump implements
         state = 0;
         pumpState = PumpState.OFFLINE;
         pump.setEffort(0.0);
+    }
+
+    /**
+     * Access to the effort source that represents the pump. Its effort is the
+     * head that this assembly applies in the current cycle, which is zero
+     * after the pump was stopped by the operator.
+     * <p>
+     * LLM code generated with Claude Opus 5.5.
+     *
+     * @return Effort source between suction and discharge valve
+     */
+    public EffortSource getPumpEffortSource() {
+        return pump;
     }
 
     public HeatLinearValve getSuctionValve() {

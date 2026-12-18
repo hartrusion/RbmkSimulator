@@ -5565,6 +5565,11 @@ public class ThermalLayout extends Subsystem implements Runnable {
         hotwell.getPrimarySideReservoir().setAmbientPressure(
                 condenserVacuum.getOutput());
 
+        // Set the thermal lift for the natural circulation, which needs the
+        // pump and valve values that are valid for this cycle.
+        core.updateThermalLift(new double[]{
+            calculateForcedFlowFactor(0), calculateForcedFlowFactor(1)});
+
         // Reset and solve (update) the whole thermal layout one cycle.
         solver.prepareCalculation();
         solver.doCalculation();
@@ -6287,6 +6292,49 @@ public class ThermalLayout extends Subsystem implements Runnable {
     @Override
     public void updateNotification(String propertyName) {
 
+    }
+
+    /**
+     * Determines how much of the natural circulation is left besides the forced
+     * circulation of the main circulation pumps. The friction of the model is
+     * linear, while it rises with the square of the flow in the real loop. The
+     * thermal lift is therefore much larger than the real one to get a realistic
+     * natural circulation and must not be added to the head of the pumps.
+     * <p>
+     * The forced flow is calculated only from the pump efforts and the
+     * resistances that the solver will use in this cycle and not from its
+     * results, so the thermal lift gets no feedback from the previous cycle.
+     * <p>
+     * LLM code generated with Claude Opus 5.5.
+     *
+     * @param idx Index of the loop, 0 or 1
+     * @return 1.0 without pumps, 0.0 if they deliver the flow of full load
+     */
+    private double calculateForcedFlowFactor(int idx) {
+        // The pumps with their valves are parallel sources with an inner
+        // resistance, the bypass is parallel to them. A closed valve has an
+        // infinite resistance, so a pump behind it does not contribute.
+        double conductance = 1 / loopBypass[idx].getValveElement()
+                .getResistance();
+        double sourceFlow = 0.0;
+        for (int jdx = 0; jdx < 4; jdx++) {
+            double pumpConductance = 1
+                    / (loopMcpAssembly[idx][jdx].getSuctionValve()
+                            .getResistance()
+                    + loopMcpAssembly[idx][jdx].getDischargeValve()
+                            .getResistance()
+                    + loopTrimValve[idx][jdx].getValveElement()
+                            .getResistance());
+            conductance += pumpConductance;
+            sourceFlow += pumpConductance * loopMcpAssembly[idx][jdx]
+                    .getPumpEffortSource().getEffort();
+        }
+        // The fuel channels have 293.1 Pa/kg*s per loop. With three pumps and
+        // open trim valves, the result is 5643 kg/s, which has to be above the
+        // limit of 5600 kg/s to have no natural circulation on full load.
+        double forcedFlow = sourceFlow / (1 + conductance
+                * (loopDownflow[idx].getResistance() + 293.1));
+        return Math.max(0.0, 1 - forcedFlow / 5600);
     }
 
     @Override
