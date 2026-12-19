@@ -44,14 +44,13 @@
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemRepairActionPerformed"/>
               </Events>
             </MenuItem>
-            <MenuItem class="javax.swing.JMenuItem" name="jMenuItemECCSHandValves">
+            <MenuItem class="javax.swing.JMenuItem" name="jMenuItemManualEccsFeeds3">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Open ECCS hand valves"/>
+                <Property name="text" type="java.lang.String" value="Manually Open ECCS Feeds 3"/>
                 <Property name="toolTipText" type="java.lang.String" value="Send someone down to the reactor to open the ECCS valves from Feed Pump 3 to the core"/>
-                <Property name="enabled" type="boolean" value="false"/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemECCSHandValvesActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemManualEccsFeeds3ActionPerformed"/>
               </Events>
             </MenuItem>
             <MenuItem class="javax.swing.JPopupMenu$Separator" name="jSeparator2">

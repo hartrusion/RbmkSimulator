@@ -607,6 +607,19 @@ public class ThermalLayout extends Subsystem implements Runnable {
      */
     private static final double BOOSTER_CAVITATION_DECREASE = 20.0;
 
+    /**
+     * Number of cycles between the action that opens the feed valves of the
+     * third ECCS line by hand and the moment at which they begin to open,
+     * which is 8 s with the cycle time of 100 ms.
+     */
+    private static final int ECCS_FEED_OPEN_DELAY_CYCLES = 80;
+
+    /**
+     * Remaining cycles until both feed valves of the third ECCS line are
+     * opened by hand, or 0 if nobody is on the way to open them.
+     */
+    private int eccsFeedOpenCountdown;
+
     ThermalLayout() {
         // calculate linear factor for pressure setpoint y=m(x-x1)+y1
         // with m = (y2-y1)/(x2-x1) with x power and y pressure
@@ -5542,6 +5555,15 @@ public class ThermalLayout extends Subsystem implements Runnable {
             }
         }
 
+        // Open the feed valves of the third ECCS line by hand after the delay.
+        if (eccsFeedOpenCountdown > 0) {
+            eccsFeedOpenCountdown--;
+            if (eccsFeedOpenCountdown == 0) {
+                eccsFeedValve[0][2].operateOpenValve();
+                eccsFeedValve[1][2].operateOpenValve();
+            }
+        }
+
         // Before this run method is invoked from the MainLoop, the controller
         // will be triggered to fire all property updates (this will invoke
         // handleAction in this class here. So the first thing happening is
@@ -6610,6 +6632,11 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 bubblerSprinklerPump[idx].handleAction(ac);
                 bubblerSprinklerCoolerValve[idx].handleAction(ac);
             }
+        } else if (ac.getPropertyName().equals("ECCS#ManuallyOpenFeeds3")) {
+            // A repeated action does not restart the running delay.
+            if (eccsFeedOpenCountdown == 0) {
+                eccsFeedOpenCountdown = ECCS_FEED_OPEN_DELAY_CYCLES;
+            }
         } else if (ac.getPropertyName().startsWith("ECCS")) {
             for (int idx = 0; idx < 2; idx++) {
                 for (int jdx = 0; jdx < 3; jdx++) {
@@ -6801,6 +6828,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // force property change event with this:
         oldStartupPressureSetpointActive = !startupPressureSetpointActive;
         startupPressureSetpointAlarmFired = false;
+        // A manual opening that was requested before loading must not open the
+        // valves of the loaded state.
+        eccsFeedOpenCountdown = 0;
 
         // Reset all alarm value monitors so they will re-fire their alarms on
         // loading. Alarms will be cleared and as those alarm value monitors 

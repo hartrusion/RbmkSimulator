@@ -83,7 +83,7 @@ import java.util.Set;
  * that is connected to a temperature of 500 °C through a thermal resistance.
  * Feed pump 3 can still pump the water of the deaerators into the ECCS lines
  * in an attempt to cool the core, but as the core does not exist anymore, the
- * ECCS hand valves at the end of these lines lead the water directly into the
+ * feed valves at the end of these lines lead the water directly into the
  * pool. As there is no more steam, the main ejectors keep only their
  * condensate side with the valves into and out of each ejector and the ejector
  * bypass, while the heat exchangers are replaced by flow resistances with
@@ -271,17 +271,19 @@ public class PostExplosionModel extends Subsystem implements Runnable {
     private final HeatNode feedwaterSparePumpOut;
     private final HeatValveControlled[] eccsFPFillValve
             = new HeatValveControlled[2];
-    private final HeatNode[] eccsHandValveIn = new HeatNode[2];
+    private final HeatNode[] eccsFeedIn = new HeatNode[2];
 
     /**
-     * Hand valves at the end of the ECCS lines, which replace the feed valves
-     * of the ECCS into the core. They can be opened with a menu entry, which
-     * represents someone who opens them by hand in the reactor building. As
-     * the core does not exist anymore, the water flows from there directly
-     * into the pressure suppression pool. The feedwater is warm already, so
-     * it does not pass the debris heater.
+     * Feed valves of the third ECCS line of each side, ECCS13#FeedValve and
+     * ECCS23#FeedValve, which keep the position that they had in ThermalLayout
+     * at the moment of the explosion. The ECCS panel cannot operate them
+     * anymore, they can only be opened with a menu entry, which represents
+     * someone who opens them by hand in the reactor building. As the core
+     * does not exist anymore, the water flows from there directly into the
+     * pressure suppression pool. The feedwater is warm already, so it does
+     * not pass the debris heater.
      */
-    private final HeatValve[] eccsHandValve = new HeatValve[2];
+    private final HeatValve[] eccsFeedValve = new HeatValve[2];
 
     private final HeatFluidTank makeupStorage;
     private final HeatNode makeupStorageNode;
@@ -378,6 +380,20 @@ public class PostExplosionModel extends Subsystem implements Runnable {
      */
     private static final double BOOSTER_CAVITATION_DECREASE = 20.0;
 
+    /**
+     * Number of cycles between the action that opens the feed valves of the
+     * third ECCS line by hand and the moment at which they begin to open,
+     * which is 8 s with the cycle time of 100 ms. ThermalLayout has the same
+     * delay.
+     */
+    private static final int ECCS_FEED_OPEN_DELAY_CYCLES = 80;
+
+    /**
+     * Remaining cycles until both feed valves of the third ECCS line are
+     * opened by hand, or 0 if nobody is on the way to open them.
+     */
+    private int eccsFeedOpenCountdown;
+
     private Turbine turbine;
 
     /**
@@ -393,6 +409,11 @@ public class PostExplosionModel extends Subsystem implements Runnable {
      * Forwards all GUI states of this model to the controller and remembers
      * the state that the GUI showed before. All pumps and valves of this model
      * get this listener instead of the controller.
+     * <p>
+     * The feed valves of the third ECCS line are only shown when they are
+     * open. In any other position they are shown as offline like the remaining
+     * ECCS, so that the GUI does not reveal that they are closed and could
+     * still be opened.
      */
     private final PropertyChangeListener recordingSignalListener
             = new PropertyChangeListener() {
@@ -402,6 +423,17 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             if (!frozenDisplayStates.containsKey(name)) {
                 frozenDisplayStates.put(name,
                         controller.getOldChangeValue(name));
+            }
+            boolean eccsFeedValvePosition
+                    = name.equals("ECCS13#FeedValve_Pos")
+                    || name.equals("ECCS23#FeedValve_Pos");
+            if (eccsFeedValvePosition
+                    && evt.getNewValue() != ValveState.OPEN) {
+                controller.propertyChange(new PropertyChangeEvent(
+                        evt.getSource(), name,
+                        controller.getOldChangeValue(name),
+                        ValveState.OFFLINE));
+                return;
             }
             controller.propertyChange(evt);
         }
@@ -513,11 +545,11 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             eccsFPFillValve[idx] = new HeatValveControlled();
             eccsFPFillValve[idx].registerController(new TwoPointControl());
             eccsFPFillValve[idx].initName("ECCS" + (idx + 1) + "#FPFillValve");
-            eccsHandValveIn[idx] = new HeatNode();
-            eccsHandValveIn[idx].setName(
-                    "PostExplosion#ECCS" + (idx + 1) + "HandValveIn");
-            eccsHandValve[idx] = new HeatValve();
-            eccsHandValve[idx].initName("ECCS" + (idx + 1) + "#HandValve");
+            eccsFeedIn[idx] = new HeatNode();
+            eccsFeedIn[idx].setName(
+                    "PostExplosion#ECCS" + (idx + 1) + "3FeedIn");
+            eccsFeedValve[idx] = new HeatValve();
+            eccsFeedValve[idx].initName("ECCS" + (idx + 1) + "3#FeedValve");
         }
         feedwaterSparePumpIn = new HeatNode();
         feedwaterSparePumpIn.setName("Feedwater#SparePumpIn");
@@ -728,9 +760,9 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             feedwaterSparePumpInValve[idx].getValveElement().connectBetween(
                     deaeratorNode[idx], feedwaterSparePumpIn);
             eccsFPFillValve[idx].getValveElement().connectBetween(
-                    feedwaterSparePumpOut, eccsHandValveIn[idx]);
-            eccsHandValve[idx].getValveElement().connectBetween(
-                    eccsHandValveIn[idx], poolInNode);
+                    feedwaterSparePumpOut, eccsFeedIn[idx]);
+            eccsFeedValve[idx].getValveElement().connectBetween(
+                    eccsFeedIn[idx], poolInNode);
         }
         feedwaterPump3.getSuctionValve().connectTo(feedwaterSparePumpIn);
         feedwaterPump3.getDischargeValve().connectTo(feedwaterSparePumpOut);
@@ -822,13 +854,14 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             feedwaterSparePumpInValve[idx].initCharacteristicSimple(200);
             eccsFPFillValve[idx].initCharacteristicSimple(5000);
             // In ThermalLayout, the ECCS lines end in the core against the
-            // drum pressure. Without that counter pressure, the hand valves
-            // limit the flow, so that feed pump 3 delivers its design flow of
-            // 388 kg/s at 65 bar with both lines open. Both lines in parallel
+            // drum pressure. Without that counter pressure, the feed valves
+            // get a higher resistance than there to limit the flow, so that
+            // feed pump 3 delivers its design flow of 388 kg/s at 65 bar with
+            // both lines open. Both lines in parallel
             // then need (5000 + R) / 2 = 65e5 / 388, which gives R = 28500.
             // With one line open, the pump delivers
             // 95e5 / (7732 + 5000 + 28500) = 230 kg/s.
-            eccsHandValve[idx].initCharacteristicSimple(28500);
+            eccsFeedValve[idx].initCharacteristicSimple(28500);
         }
         feedwaterPump3.initCharacteristic(95e5, 65e5, 388);
 
@@ -898,7 +931,7 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         // </editor-fold>
 
         // All remaining elements are connected with each other through the
-        // pool, into which both the leak and the ECCS hand valves lead, only
+        // pool, into which both the leak and the ECCS feed valves lead, only
         // the four turbine thermal models are separate.
         solver.setString("PostExplosionSolver");
         solver.addNetwork(coolantMainNode);
@@ -931,7 +964,7 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             runner.submit(deaeratorVent[idx]);
             runner.submit(feedwaterSparePumpInValve[idx]);
             runner.submit(eccsFPFillValve[idx]);
-            runner.submit(eccsHandValve[idx]);
+            runner.submit(eccsFeedValve[idx]);
             runner.submit(makeupPumps[idx]);
             runner.submit(setpointDALevel[idx]);
             runner.submit(ejectorStartup[idx]);
@@ -1299,6 +1332,14 @@ public class PostExplosionModel extends Subsystem implements Runnable {
 
     @Override
     public void run() {
+        if (eccsFeedOpenCountdown > 0) {
+            eccsFeedOpenCountdown--;
+            if (eccsFeedOpenCountdown == 0) {
+                eccsFeedValve[0].operateOpenValve();
+                eccsFeedValve[1].operateOpenValve();
+            }
+        }
+
         runner.invokeAll();
 
         makeupFillDrainSource.setFlow(
@@ -1577,13 +1618,16 @@ public class PostExplosionModel extends Subsystem implements Runnable {
     /**
      * Receives the user actions for the remaining systems. Actions for the
      * pumps and valves that do not exist in this model are ignored, so those
-     * cannot be operated anymore.
+     * cannot be operated anymore. The actions of the ECCS panel for the feed
+     * valves of the third ECCS line are ignored as well, although these valves
+     * exist, because only the menu entry can open them after the explosion.
      */
     @Override
     public void handleAction(ActionCommand ac) {
-        if (ac.getPropertyName().equals("PostExplosion#ECCSHandValves")) {
-            for (int idx = 0; idx < 2; idx++) {
-                eccsHandValve[idx].operateOpenValve();
+        if (ac.getPropertyName().equals("ECCS#ManuallyOpenFeeds3")) {
+            // A repeated action does not restart the running delay.
+            if (eccsFeedOpenCountdown == 0) {
+                eccsFeedOpenCountdown = ECCS_FEED_OPEN_DELAY_CYCLES;
             }
             return;
         }
