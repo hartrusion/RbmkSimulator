@@ -18,8 +18,12 @@ The following table lists the functions of the material layer that the concept u
 |---|---|
 | `MaterialLayer.add` from any node | One call from the hotwell reaches the whole water-steam circuit with about 180 mass elements, while the coolant network stays separate |
 | Ideal mixing in every element with a mass | Delays and dilution in drums, hotwell, deaerators, pumps, polishing lines and treatment |
-| Manipulation with a target concentration and a virtual flow | Removal with target 0, approach of the pump corrosion to its target, regeneration and rinsing of a polishing line |
-| Outflow limit of a PhasedClosedSteamedReservoir per node | Volatility at the steam outlet of the drums, but only as an absolute value |
+| Virtual flow with a target concentration (`MaterialLayer.addVirtualFlow`) | Approach of the pump corrosion to its target, gas removal in the deaerators and the hotwell, treatment of the blowdown, regeneration and rinsing of a polishing line |
+| Feed of a constant amount per second (`MaterialLayer.addFeed`) | Air in-leakage, activation by the fuel and release of fission products |
+| Fraction towards a target in an element without a mass (`MaterialLayer.addFraction`) | Removal efficiency of a polishing line without the calculation of a virtual flow |
+| Exchange rate of each virtual flow, feed and fraction | Load of a polishing line, which its class integrates from the removed amount per second |
+| Outflow fraction and outflow limit of a PhasedClosedSteamedReservoir per node | Volatility at the steam outlet of the drums |
+| Initial conditions | The concentrations are saved and loaded together with the state of each element, without a change of the save game |
 | Half-life per material | Decay of `activation` |
 | Origin concentration | Clean makeup water |
 | Computing time | Four materials cost about 0.5 ms per cycle, which is 11 % of a cycle of 4.3 ms |
@@ -28,16 +32,11 @@ A tracer that was put into one drum spread through the whole plant within about 
 
 ### 1.2 Missing Capabilities
 
-The following points are missing in the material layer. The workaround describes how the concept could be implemented without the extension, and the recommendation says whether the extension is worth it.
+The extensions that were listed here before, which are the initial conditions, the outflow fraction, the constant source, the removal by a flow-through element and the removed amount, are available now. The following points remain, but none of them blocks the implementation.
 
-1. **Save games.** The concentrations of the mass elements are not part of the initial conditions, so that a save game loses the whole water chemistry and every loaded state starts with zero. `MaterialElementMass` or the elements themselves have to save the concentration of each material, and the classes of the simulator have to save their own states, such as the load of a polishing line. There is no workaround, so this extension is required.
-2. **Relative outflow fraction.** The splitter of a reservoir limits the outflow concentration only to an absolute value, whereas the concept needs a fraction of the content, such as 0.1 % of the drum water for `ions`. The owner of the drum could set the absolute limit in each cycle to the fraction times the current concentration, but a fraction per node and material in `MaterialElementMassSplitter` is a small extension and is recommended.
-3. **Constant source.** A constant amount per second, such as the air in-leakage or the activation of a fuel group, can only be expressed as a manipulation with a very high target and a very small virtual flow, which hides the meaning of the value. An additive source term per material in `MaterialElementMass` is recommended.
-4. **Removal by a flow-through element.** A removal efficiency of an element with a flow requires the owner to calculate the virtual flow F = Q·η/(1 − η) in each cycle from the flow of the element. This works with the existing manipulation, and a convenience method that does this inside the material element is optional.
-5. **Removed amount.** The load of a polishing line needs the amount that the manipulation removed in a cycle. The owner can calculate it from the virtual flow and the concentration of the element, and an exact getter for the removed amount of the last run is optional.
-6. **Enriched outflow.** The steam of a deaerator vent cannot carry more gas than the content, because the splitter only lowers an outflow concentration. The concept removes the gas by a sink proportional to the vent flow, which is sufficient, so that an enrichment factor is not needed.
-7. **Conservation in transients.** A step of a tracer in one drum lost 7.4 % of the inventory in the first second and kept a permanent deficit of 0.45 %, while stationary states are exact. A plausible cause is that an outflow leaves with the concentration of the current run, whereas the mixing formula divides by the mass plus the inflow, which assumes that the outflow leaves with the new concentration. This should be investigated, but it does not block the implementation.
-8. **Concentration of a node without flow.** `MaterialLayer.getConcentration` returns 0.0 for a node without flow, so that a reading on a node falls to zero when its path is closed. Readings should therefore use the concentration of a mass element, or the display has to keep the last value.
+1. **Enriched outflow.** The steam of a deaerator vent cannot carry more gas than the content, because the splitter only lowers an outflow concentration. The concept removes the gas by a sink proportional to the vent flow, which is sufficient, so that an enrichment factor is not needed.
+2. **Conservation in transients.** A step of a tracer in one drum lost 7.4 % of the inventory in the first second and kept a permanent deficit of 0.45 %, while stationary states are exact. The mixing formula divides by the mass plus the inflow of one step, whereas the outflow leaves with the concentration of the current run. With constant flows, the formula therefore conserves the inventory of slightly larger masses, which include the inflow of one step, so that the deviation is bounded and does not accumulate. The temperature is calculated with the same formula, so that it should not be changed for the materials alone.
+3. **Concentration of a node without flow.** A node keeps its last concentration when its path is closed, and it returns 0.0 only until the first flow passes it, which is also the case after loading a save game. Readings should therefore use the concentration of a mass element.
 
 ## 2 Changes in the Simulator
 
@@ -50,7 +49,7 @@ The condensate polishing does not exist in the model yet, and the following poin
 1. A new collector node behind the main ejectors is needed, into which the ejector outlet valves and the ejector bypass lead instead of the suction of the booster pumps.
 2. A class for one polishing line owns its inlet valve, its mass element of 20 t with a resistance of 250 Pa·s/kg and its outlet valve, connects them between the new collector and the suction of the booster pumps, and runs the states in service, isolated, regenerating, rinsing and ready. Two instances and a bypass valve of 350 Pa·s/kg form the polishing.
 3. The ejector inlet and outlet valves have to be changed from 500 to 150 Pa·s/kg, so that the hydraulics of the full load state stay unchanged with one line in service. This has to be confirmed in the running model, because the dimensioning spreadsheet of the condensation still contains the old values.
-4. The class calculates the efficiency from the flow of the line and its load, sets the virtual sink flows of `ions` and `fission`, sums the load and the activity of the resin, and saves its state.
+4. The class calculates the efficiency from the flow of the line and its load, sets it as fractions of `ions` and `fission`, sums the load and the activity of the resin from their exchange rates, and saves its state. The fractions have to act in an element without a mass in front of the mass element, such as the inlet valve, and not as the virtual sink flow in the mass element that the concept describes. That sink would need about 29 500 kg/s at 97 %, so that it would also remove the regeneration chemicals from the content within less than a second, instead of letting them be flushed into the condensate.
 5. The condensate polishing has no mnemonic of its own yet, because the condensate mnemonic only reserves its place with a plain rectangle and a bypass valve. A new mnemonic has to be created that shows both lines with their four valves, the bypass, the states of the regeneration and the outlet conductivity of each line, and the rectangle on the condensate mnemonic remains the overview of the polishing. A panel to operate the lines and the regeneration is needed as well.
 
 ### 2.2 Deaerators and Hotwell
@@ -76,7 +75,7 @@ The remaining changes concern the existing elements and the states of the simula
 
 1. The treatment of the blowdown system needs the removal of `ions` and `fission` with 95 %, calculated from its flow.
 2. The steam outlets of both drums need the fractions of the concept for each material.
-3. The materials have to be added in ThermalLayout after the network is complete, with the step time of the solver and the half-life of `activation`, and the comment that still names five materials has to be updated.
+3. The materials have to be added in ThermalLayout after the network is complete and before a save game is loaded, with the step time of the solver and the half-life of `activation`, and the comment that still names five materials has to be updated.
 4. The cold initial state needs the corrosion products of the standstill in the reactor circuit, and the existing save games contain no material state, so that they either start with sensible stationary values or have to be replaced. The serialVersionUID of SaveGame has to be changed when the save format changes.
 5. The conductivity values have to be sent to the six existing reading labels and to the new readings of the polishing lines, and the activity alarms of the concept have to be registered for each place.
 
