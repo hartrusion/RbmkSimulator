@@ -1,8 +1,8 @@
 # Konzept der Wasserchemie und der Aktivität
 
-Dieses Dokument hält die Entscheidungen darüber fest, was der Simulator für die Wasserchemie und die Radioaktivität des Wasser-Dampf-Kreislaufs berechnet, an welchen Stellen welcher Stoff zugeführt, abgetrennt oder entfernt wird und wie groß diese Effekte sind. Das Konzept stützt sich auf die Stoffschicht von PhxNetMod, welche Konzentrationen entlang aller Ströme des Netzwerks transportiert, und auf das hydraulische Layout von ThermalLayout, dessen Ströme bei Volllast feststehen und den Auslegungsfall bilden. Alle Zahlen dieses Dokuments wurden dem laufenden Modell bei Volllast entnommen oder aus diesen Werten mit einer konzentrierten Bilanz des Kreislaufs berechnet, sodass sie einen Vorschlag für die erste Implementierung darstellen und im laufenden Simulator abgestimmt werden.
+Dieses Dokument hält die Entscheidungen darüber fest, was der Simulator für die Wasserchemie und die Radioaktivität des Wasser-Dampf-Kreislaufs berechnet, welche Stellen der Anlage welche Besonderheit haben und welche Zahlenwerte für jede von ihnen veranschlagt werden. Das Konzept stützt sich auf die Stoffschicht von PhxNetMod, welche Konzentrationen entlang aller Ströme des Netzwerks transportiert, und auf das hydraulische Layout von ThermalLayout. Die Massen und Ströme wurden dem laufenden Modell bei Volllast, bei 50 % Last, bei einer extrem geringen Last und im Anfangszustand entnommen. Die Konzentrationen wurden in demselben Modell mit den Quellen und Entnahmen aus Kapitel 4 berechnet, sodass sie den realen Transport durch das Netzwerk bereits enthalten. Werte, die nur abgeschätzt wurden, sind als solche gekennzeichnet. Alle Quellstärken und Grenzwerte bleiben ein Vorschlag, der im laufenden Simulator abgestimmt wird.
 
-Die Dinge, welche die aktuelle Architektur noch nicht leisten kann, und die Fragen, die noch entschieden werden müssen, sind in dem separaten Dokument [WaterChemistryOpenPoints.md](WaterChemistryOpenPoints.md) gesammelt.
+Die Dinge, die im Simulator noch geändert werden müssen, und die Fragen, die noch entschieden werden müssen, sind in dem separaten Dokument [WaterChemistryOpenPoints.md](WaterChemistryOpenPoints.md) gesammelt.
 
 Dieses Dokument ist eine Übersetzung von [WaterChemistryConcept.md](WaterChemistryConcept.md), welche mit dem LLM Claude Opus 5.5 erstellt wurde. Bei Abweichungen gilt das englische Original, das ebenfalls mit dem LLM Claude Opus 5.5 aus den Vorgaben des Autors erzeugt wurde.
 
@@ -12,13 +12,31 @@ Die Wasserchemie soll im Hintergrund arbeiten und nur durch wenige Messungen sic
 
 ### 1.1 Was der Operator sieht
 
-Der Operator sieht Leitfähigkeitsanzeigen in µS/cm an einigen Stellen des Kreislaufs, die bereits als Anzeigefelder auf den Mnemonik-Tafeln vorhanden sind. Die Radioaktivität wird nicht als Wert angezeigt, sondern nur durch Warnungen und Alarme gemeldet, wenn an einer Stelle ein Grenzwert überschritten wird, sodass der Operator von einem Brennstoffschaden durch Alarme erfährt, die sich so durch die Anlage ausbreiten, wie es das kontaminierte Wasser tut. Ein Trend der Trommelleitfähigkeit zeigt zum Beispiel die Anreicherung, die aus einer vergessenen Reinigung des Abschlämmsystems folgt, während eine steigende Aktivität des Kondensationsbeckens erst durch dessen Alarm bekannt wird.
+Der Operator sieht Leitfähigkeitsanzeigen in µS/cm an einigen Stellen des Kreislaufs, die bereits als Anzeigefelder auf den Mnemonik-Tafeln vorhanden sind. Die Radioaktivität wird nicht als Wert angezeigt, sondern nur durch Alarme gemeldet, wenn an einer Stelle ein Grenzwert überschritten wird, sodass der Operator von einem Brennstoffschaden durch Alarme erfährt, die sich so durch die Anlage ausbreiten, wie es das kontaminierte Wasser tut. Ein Trend der Trommelleitfähigkeit zeigt zum Beispiel die Anreicherung, die aus einer vergessenen Reinigung des Abschlämmsystems folgt, während eine steigende Aktivität des Kondensationsbeckens erst durch dessen Alarm bekannt wird.
 
-### 1.2 Grundsätze der Berechnung
+### 1.2 Was mit Stoffen berechnet wird
 
-Jeder Stoff wird von der Stoffschicht mit idealer Durchmischung in allen Elementen transportiert, die eine Masse besitzen, sodass sich die Verzögerungen und die Verdünnung ohne zusätzlichen Code aus den vorhandenen Massen und Strömen ergeben. Quellen, Abtrennungen und Entnahmen wirken über die Stoffmanipulation, die Ausflussgrenzen der Reservoirs und die Halbwertszeit der Stoffschicht auf die Elemente des Netzwerks. Die Klassen, denen die Elemente gehören, wie etwa eine Pumpe oder eine neue Polierstrecke, setzen diese Parameter in jedem Zyklus aus ihrem eigenen Zustand, wodurch die Chemie bei der Komponente bleibt, die sie verursacht.
+Jeder Stoff wird von der Stoffschicht mit idealer Durchmischung in allen Elementen transportiert, die eine Masse besitzen, sodass sich die Verzögerungen und die Verdünnung ohne zusätzlichen Code aus den vorhandenen Massen und Strömen ergeben. Die Besonderheiten einer Stelle wirken über die Funktionen der Stoffschicht, welche die folgende Tabelle auflistet, auf ein Element des Netzwerks. Die Klasse, der das Element gehört, wie etwa eine Pumpe oder eine Reinigungsstraße, setzt die Werte in jedem Zyklus aus ihrem eigenen Zustand, wodurch die Chemie bei der Komponente bleibt, die sie verursacht.
+
+**Tabelle 1.2.1**: Funktionen der Stoffschicht, welche die Stellen verwenden
+
+| Funktion | Bedeutung | Verwendet von |
+|---|---|---|
+| Virtueller Strom mit einem Zielwert | Der Inhalt eines Massenelements nähert sich der Zielkonzentration an, als würde ein Strom mit dieser Konzentration einen Teil davon ersetzen | Korrosion der Pumpen und der Turbine, Lufteinbruch, Gasentfernung, Abschlämmreinigung |
+| Einspeisung | Eine konstante Menge pro Sekunde gelangt in ein Massenelement | Aktivierung, Spaltprodukte, Kondensatorleck |
+| Anteil mit einem Zielwert | Ein Teil des durchströmenden Stoffs wird in einem Element ohne Masse entfernt | Kondensatreinigung |
+| Ausflussanteil | Nur ein Teil der Konzentration des Inhalts verlässt ein Reservoir über einen bestimmten Knoten | Dampfaustritt der Trommeln |
+| Halbwertszeit | Die Konzentration zerfällt in allen Elementen | Aktivierung |
 
 Ein Stoff wird niemals durch eine direkte Änderung einer Konzentration von außen entfernt oder hinzugefügt, weil nur der Transport durch das Netzwerk die Stoffbilanz mit den Strömen in Einklang hält, die der Operator steuert.
+
+### 1.3 Was programmatisch berechnet wird
+
+Ein Vorgang, der nur innerhalb einer Komponente stattfindet und kein Wasser mit dem Kreislauf austauscht, wird nicht mit Stoffen berechnet. Er wird durch Zustandsgrößen in der Klasse der Komponente abgebildet, und zwar auf dieselbe Weise wie das Kondensatorvakuum, bei dem ein Integrator die angenommenen Effekte aufsummiert, statt dass die Luft berechnet wird. Dies betrifft die folgenden Vorgänge:
+
+- Die Beladung einer Reinigungsstraße ist ein Integrator, der die von der Straße entfernte Menge aufsummiert.
+- Die Regenerierung einer Reinigungsstraße ist eine zeitgesteuerte Abfolge, die denselben Integrator absenkt. Die Regenerierchemikalien, das Spülwasser und das Abwasser gibt es im Modell nicht.
+- Die Aktivität des Harzes einer Reinigungsstraße ist ein zweiter Integrator, der zusammen mit der Beladung abgesenkt wird.
 
 ## 2 Stoffe
 
@@ -29,11 +47,11 @@ Es werden vier Stoffe transportiert, von denen zwei die Leitfähigkeit und zwei 
 | Name | Stellt dar | Einheit | Halbwertszeit | Leitfähigkeit | Aktivität |
 |---|---|---|---|---|---|
 | `gas` | Gelöste Gase, hauptsächlich Luft aus dem Vakuum und aus undichten Dichtungen | µS/cm | keine | ja | nein |
-| `ions` | Nicht flüchtige Verunreinigungen, nämlich Korrosionsprodukte von Pumpen, Turbine und Rohren, Salz eines Kondensatorlecks und Regenerierchemikalien | µS/cm | keine | ja | nein |
+| `ions` | Nicht flüchtige Verunreinigungen, nämlich Korrosionsprodukte von Pumpen und Turbine und das Salz eines Kondensatorlecks | µS/cm | keine | ja | nein |
 | `activation` | Kurzlebige Aktivierungsprodukte, die der Brennstoff im umgebenden Wasser erzeugt | relative Aktivität | 120 s | nein | ja |
 | `fission` | Spaltprodukte aus beschädigtem Brennstoff | relative Aktivität | keine | nein | ja |
 
-Die Konzentrationen von `gas` und `ions` werden direkt als Überschussleitfähigkeit über reinem Wasser ausgedrückt, sodass keine Umrechnung nötig ist. Die Aktivität wird in einer relativen Einheit ausgedrückt, bei der 1,0 der Aktivierung des Trommelwassers bei voller Leistung entspricht, weil keine absoluten Werte angezeigt werden und die Grenzwerte im Verhältnis zum Normalbetrieb angegeben werden können.
+Die Konzentrationen von `gas` und `ions` werden direkt als Überschussleitfähigkeit über reinem Wasser ausgedrückt, sodass keine Umrechnung nötig ist. Die Aktivität wird in einer relativen Einheit ausgedrückt, bei der 1,0 ungefähr der Aktivierung des Trommelwassers bei voller Leistung entspricht, weil keine absoluten Werte angezeigt werden und die Grenzwerte im Verhältnis zum Normalbetrieb angegeben werden können.
 
 ```
 conductivity [µS/cm] = 0.055 + gas + ions
@@ -42,146 +60,227 @@ activity     [-]     = activation + fission
 
 **Abbildung 2.1**: Auswertung einer Messstelle, wobei 0,055 µS/cm die Leitfähigkeit von reinem Wasser bei 25 °C ist
 
-Die Halbwertszeit von 120 s für `activation` ist ein Spielwert zwischen Stickstoff-16 mit 7 s, der im Kondensator vollständig zerfallen und das Speisewasser nie erreichen würde, und Stickstoff-13 mit 10 min. Sie lässt das Speisewasser im Betrieb etwa 60 % der Trommelaktivität tragen, während 10 min nach einer Schnellabschaltung nur noch etwa 3 % der Aktivität übrig sind. Die Spaltprodukte erhalten keine Halbwertszeit, weil die maßgeblichen Nuklide wie Iod-131 mit 8 Tagen oder Caesium-137 mit 30 Jahren während einer Sitzung nicht merklich zerfallen, sodass der Operator sie mit den Reinigungsanlagen entfernen muss.
+Die Halbwertszeit von 120 s für `activation` ist ein Spielwert zwischen Stickstoff-16 mit 7 s, der im Kondensator vollständig zerfallen und das Speisewasser nie erreichen würde, und Stickstoff-13 mit 10 min. Sie lässt das Speisewasser bei Volllast etwa 57 % der Trommelaktivität tragen, während 10 min nach einer Schnellabschaltung nur noch etwa 3 % der Aktivität übrig sind. Die Spaltprodukte erhalten keine Halbwertszeit, weil die maßgeblichen Nuklide wie Iod-131 mit 8 Tagen oder Caesium-137 mit 30 Jahren während einer Sitzung nicht merklich zerfallen, sodass der Operator sie mit den Reinigungsanlagen entfernen muss.
 
-## 3 Auslegungsfall bei Volllast
+## 3 Lastzustände der Anlage
 
-Das hydraulische Netzwerk des Simulators ist vollständig, und sein stationärer Volllastzustand ist die Referenz für die Dimensionierung. Dieses Kapitel listet die Massen und Ströme auf, welche die Bilanzen der folgenden Kapitel verwenden.
+Das hydraulische Netzwerk bestimmt, wie schnell sich ein Stoff ausbreitet und wie viel Wasser die Reinigungsanlagen durchströmt. Dieses Kapitel listet die Massen und Ströme von vier Zuständen auf, von denen Volllast und 50 % Last stationär sind und die Auslegungsfälle bilden. Die extrem geringe Last liegt weit unterhalb des Bereichs, in dem die Anlage betrieben werden darf. Die Anlage bleibt in diesem Zustand nicht von selbst, sodass seine Werte eine Momentaufnahme sind, die nur die Grenzen des Konzepts zeigt. Der Anfangszustand ist der kalte Stillstand, mit dem der Simulator startet.
 
 ### 3.1 Massen
 
-Die folgende Tabelle listet die Wassermassen auf, welche die Zeitkonstanten der Chemie bestimmen. Der Reaktorkreislauf besteht aus beiden Dampftrommeln, den 48 Kanalgruppen mit ihren Kanalmassen und Verdampfern, den Fallrohren und den Hauptumwälzpumpen, die durch einen Umlauf von 11 400 kg/s innerhalb von etwa 8 s durchmischt werden und daher als eine Masse wirken.
+Die folgende Tabelle listet die Wassermassen auf, welche die Zeitkonstanten der Chemie bestimmen. Der Reaktorkreislauf besteht aus beiden Dampftrommeln, den 48 Kanalgruppen mit ihren Kanalmassen und Verdampfern, den Fallrohren und den Hauptumwälzpumpen. Der Umlauf von mehr als 11 000 kg/s durchmischt ihn im Leistungsbetrieb innerhalb von etwa 9 s, sodass er wie eine einzige Masse wirkt.
 
-**Tabelle 3.1.1**: Wassermassen bei Volllast
+**Tabelle 3.1.1**: Wassermassen in Tonnen
 
-| Teil | Masse |
-|---|---|
-| Reaktorkreislauf insgesamt | 95,7 t |
-| davon beide Dampftrommeln | 36,0 t |
-| davon Kanalmassen und Verdampfer | 58,6 t |
-| Hotwell | 39,2 t |
-| Beide Entgaser | 75,4 t |
-| Primärreservoir des Überhitzers (Zwischenüberhitzerkondensat) | 14,3 t |
-| Abschlämmreinigung | 0,6 t |
-| Widerstand der Hauptstrahlsauger, je einer von dreien | 0,3 t |
-| Kondensationsbecken | 300 t |
-| Zusatzwasserspeicher | 620 t |
-| Vorgeschlagene Polierstrecke, je eine von zweien | 20 t |
+| Teil | Volllast | 50 % Last | Extrem geringe Last | Anfangszustand |
+|---|---|---|---|---|
+| Reaktorkreislauf insgesamt | 95,8 | 96,3 | 97,0 | 93,5 |
+| davon beide Dampftrommeln | 36,1 | 36,1 | 36,4 | 28,0 |
+| davon Kanalmassen und Verdampfer | 58,6 | 59,1 | 59,5 | 64,5 |
+| Hotwell | 39,2 | 28,2 | 26,7 | 11,5 |
+| Beide Entgaser | 75,3 | 76,0 | 76,8 | 20,0 |
+| Primärreservoir des Überhitzers (Überhitzerkondensat) | 14,3 | 14,4 | 14,3 | 12,0 |
+| Abschlämmreinigung | 0,6 | 0,6 | 0,6 | 0,6 |
+| Strang eines Hauptejektors, je einer von drei | 0,3 | 0,3 | 0,3 | 0,3 |
+| Zusatzwasserspeicher | 620 | 630 | 630 | 708 |
+| Kondensationsbecken | 300 | 300 | 300 | 300 |
+| Reinigungsstraße, je eine von zwei (neu) | 20 | 20 | 20 | 20 |
 
 ### 3.2 Ströme
 
-Die folgende Tabelle listet die Ströme des stationären Volllastzustands auf. Etwa 29 % des Dampfes kehren als Zwischenüberhitzerkondensat und als Heizdampf zu den Entgasern zurück, ohne die Hotwell zu durchlaufen, sodass dieser Teil des Wassers die Kondensatreinigung niemals passiert.
+Die folgende Tabelle listet die Ströme der vier Zustände auf. Bei Volllast kehren 29 % des Dampfes als Überhitzerkondensat und als Heizdampf zu den Entgasern zurück, ohne die Hotwell zu passieren, sodass dieser Teil des Wassers nicht durch die Kondensatreinigung läuft. Bei 50 % Last ist der Anteil derselbe.
 
-**Tabelle 3.2.1**: Ströme bei Volllast
+**Tabelle 3.2.1**: Ströme in kg/s
 
-| Strom | Wert |
-|---|---|
-| Dampf aus beiden Trommeln, Speisewasser in beide Trommeln | 1241,7 kg/s |
-| Umlauf durch die Kanäle | 11 401 kg/s |
-| Kondensat von der Hotwell durch die Hauptstrahlsauger zu den Entgasern | 914,3 kg/s |
-| Zwischenüberhitzerkondensat in die Entgaser | 278,1 kg/s |
-| Heizdampf der Entgaser | 79,5 kg/s |
-| Brüdendampf beider Entgaser zur Hotwell | 30,2 kg/s |
-| Abschlämmung durch die Reinigung, in den Kreislauf zurückgeführt | 95,7 kg/s |
-| Kondensattemperatur hinter den Hauptstrahlsaugern | 37,2 °C |
+| Strom | Volllast | 50 % Last | Extrem geringe Last | Anfangszustand |
+|---|---|---|---|---|
+| Dampf aus beiden Trommeln | 1241 | 605 | 63 | 0 |
+| Umlauf durch die Kanäle | 11 336 | 11 336 | 8977 | 751 |
+| Dampf durch die Niederdruckturbine | 721 | 377 | 49 | 0 |
+| Kondensat von der Hotwell zu den Entgasern | 914 | 445 | 40 | 0 |
+| Überhitzerkondensat in die Entgaser | 278 | 123 | 10 | 0 |
+| Heizdampf der Entgaser | 80 | 54 | 0 | 0 |
+| Brüdendampf beider Entgaser zur Hotwell | 30,2 | 16,6 | 0 | 0 |
+| Dampf der Hauptejektoren | 15,2 | 7,2 | 0,8 | 0 |
+| Abschlämmung durch die Reinigung | 95,7 | 95,7 | 95,7 | 0 |
+| Abschlämmung, welche die Reinigung umgeht | 0 | 0 | 0 | 417 |
 
-Ein Stoff, der in eine Trommel eingemischt wird, verteilt sich innerhalb von etwa 10 Minuten über den ganzen Kreislauf, was das laufende Modell mit einem Tracer bestätigt hat.
+Auch die Anzahl der Komponenten in Betrieb unterscheidet sich, was den Durchfluss der einzelnen Komponente verändert. Die folgende Tabelle listet sie auf.
 
-## 4 Stellen und ihre Funktion
+**Tabelle 3.2.2**: Komponenten in Betrieb
 
-Dieses Kapitel beschreibt für jede Stelle des Kreislaufs, was sie mit den Stoffen macht. Die Stellen sind entlang des Wasserflusses vom Kondensator zur Trommel und zurück geordnet.
+| Komponente | Volllast | 50 % Last | Extrem geringe Last | Anfangszustand |
+|---|---|---|---|---|
+| Hauptumwälzpumpen | 6 mit je 1889 kg/s | 6 mit je 1889 kg/s | 6 mit 1200 bis 2400 kg/s | 0 |
+| Speisepumpen | 4 mit je 310 kg/s | 2 mit je 303 kg/s | 2 mit je 23 kg/s | 0 |
+| Hotwellpumpen und Boosterpumpen, jeweils | 2 mit je 457 kg/s | 1 mit 445 kg/s | 1 mit 40 kg/s | 0 |
+| Hauptejektoren | 2 | 1 | 1 | 0 |
+| Reinigungsstraßen (neu) | 1 | 1 | 1 | 0 |
+| Temperatur vor der Kondensatreinigung | 37 °C | 36 °C | 23 °C | 22 °C |
 
-### 4.1 Kondensator, Turbine und Hotwell
+Ein Stoff, der in eine Trommel eingemischt wird, breitet sich innerhalb von etwa 10 Minuten durch den gesamten Kreislauf aus.
 
-Die Turbine gibt Korrosionsprodukte und die Luft ab, die in das Vakuum einströmt, und die Hauptstrahlsauger entfernen einen Teil des Gases aus der Hotwell. Die geplanten Turbinendichtungen mit Sperrdampf werden im hydraulischen Netzwerk nur durch Dampf dargestellt, der in den Kondensator geleitet wird, sodass ihre Wirkung auf die Chemie eine zusätzliche Luftquelle ist, solange die Dichtungen offen sind.
+## 4 Stellen und ihre Besonderheiten
 
-**Tabelle 4.1.1**: Quellen und Senken am Kondensator
+Dieses Kapitel beschreibt für jede Stelle des Kreislaufs, was sie mit den Stoffen macht. Der erste Abschnitt gibt eine Übersicht, und die folgenden Abschnitte erklären jede Stelle entlang des Wasserwegs von der Turbine bis zur Trommel.
 
-| Stelle und Element | Stoff | Wirkung bei Volllast | Mechanismus |
+### 4.1 Übersicht
+
+Die folgende Tabelle listet jede Stelle auf, an der ein Stoff zugeführt, entfernt oder zurückgehalten wird. Alle anderen Elemente transportieren und mischen nur, wie Abschnitt 4.9 für die wichtigsten von ihnen beschreibt.
+
+**Tabelle 4.1.1**: Stellen mit einer Besonderheit
+
+| Stelle | Element des Modells | Besonderheit | Volllast | 50 % Last |
+|---|---|---|---|---|
+| Turbine | Austrittsmasse des Niederdruckteils | Führt `ions` durch Korrosion zu | 45 µS/cm·kg/s | 23,5 µS/cm·kg/s |
+| Kondensator unter Vakuum | Hotwell-Reservoir | Führt `gas` durch den Lufteinbruch zu | 28 µS/cm·kg/s | 27 µS/cm·kg/s |
+| Hauptejektoren und Anfahrejektoren | Hotwell-Reservoir | Entfernen `gas` | 50 % des eintretenden Gases | 49 % des eintretenden Gases |
+| Kondensatorrohrleck (Störung) | Hotwell-Reservoir | Führt `ions` zu | 300 µS/cm·kg/s je kg/s Leck | 300 µS/cm·kg/s je kg/s Leck |
+| Kondensatreinigung (neu) | Eintrittsventil jeder Straße | Entfernt `ions` und `fission` | 97,0 % und 95,0 % mit einer Straße | 99,9 % und 99,8 % mit einer Straße |
+| Entgaser | Entgaserreservoirs | Entfernen `gas` mit dem Brüdendampf | 80 % | 82 % |
+| Alle Pumpen | Wassermasse jeder Pumpe | Führen `ions` durch Korrosion zu | 2,8 µS/cm·kg/s je Hauptumwälzpumpe | 2,9 µS/cm·kg/s je Hauptumwälzpumpe |
+| Dampftrommeln | Dampfaustritt beider Trommeln | Halten `ions` und `fission` zurück | 0,1 % und 5 % gehen mit dem Dampf | 0,1 % und 5 % gehen mit dem Dampf |
+| Brennstoff | Verdampfer jeder Kanalgruppe | Führt `activation` zu | 1068 Einheiten·kg/s insgesamt | 534 Einheiten·kg/s insgesamt |
+| Beschädigter Brennstoff | Verdampfer der betroffenen Kanalgruppe | Führt `fission` zu | Stoß von 9,6·10⁶ Einheiten·kg und 45 Einheiten·kg/s je Element | Derselbe Stoß und 22,5 Einheiten·kg/s je Element |
+| Abschlämmreinigung | Reinigungselement | Entfernt `ions` und `fission` | 95 % | 95 % |
+
+### 4.2 Turbine, Kondensator und Hotwell
+
+Die Turbine setzt Korrosionsprodukte frei, das Vakuum saugt Luft an, und die Ejektoren entfernen einen Teil des Gases wieder. Alle diese Effekte erreichen die Hotwell, von der aus das Kondensat seinen Weg beginnt.
+
+**Tabelle 4.2.1**: Quellen und Senken am Kondensator
+
+| Stelle und Element | Stoff | Funktion | Wert |
 |---|---|---|---|
-| Turbine, Austrittsmasse des Niederdruckteils | `ions` | 45 µS/cm·kg/s, proportional zum Dampfstrom | Annäherung an 5 µS/cm mit einem virtuellen Strom von 9,1 kg/s |
-| Turbine, Austrittsmasse des Niederdruckteils | `gas` | 28 µS/cm·kg/s normaler Lufteinbruch, das Fünffache bei offenen Turbinendichtungen | Konstante Quelle |
-| Hotwell | `gas` | 50 % des Gases im Kondensat werden entfernt, solange die Hauptstrahlsauger laufen | Senke mit dem virtuellen Strom 914 kg/s, skaliert mit dem Betrieb der Strahlsauger |
-| Hotwell, Kondensatorrohrleck | `ions` | Leckstrom mal 300 µS/cm, zum Beispiel 1 kg/s oder 5 kg/s | Quelle während der Störung |
+| Turbine, Austrittsmasse des Niederdruckteils | `ions` | Virtueller Strom mit dem Zielwert 5 µS/cm | F = 9,1 kg/s bei 720,6 kg/s Dampf, proportional zum Dampfstrom |
+| Hotwell, Lufteinbruch | `gas` | Virtueller Strom mit dem Zielwert 1,0 µS/cm | F = 28 kg/s · (1 − p / 1 bar) · f_seal, wobei p der absolute Kondensatordruck ist |
+| Hotwell, Turbinendichtungen | `gas` | Faktor f_seal des Lufteinbruchs | 1 mit Sperrdampf, 5 mit offenen Turbinendichtungen |
+| Hotwell, Hauptejektoren | `gas` | Virtueller Strom mit dem Zielwert 0 | F = 60 kg/s je kg/s Ejektordampf, also 910 kg/s bei Volllast und 435 kg/s bei 50 % Last |
+| Hotwell, Anfahrejektoren | `gas` | Virtueller Strom mit dem Zielwert 0 | F = 457 kg/s je kg/s Ejektordampf, sodass ein Anfahrejektor einen Hauptejektor ersetzt |
+| Hotwell, Kondensatorrohrleck | `ions` | Einspeisung während der Störung | 300 µS/cm mal Leckstrom, mit 1 kg/s als kleinem und 5 kg/s als großem Leck |
 
-Die Hotwell hat im Normalbetrieb eine Leitfähigkeit von 0,12 µS/cm, die bei einem Leck von 1 kg/s auf 0,45 µS/cm und bei einem Leck von 5 kg/s auf 1,75 µS/cm steigt, sodass ein Leck an der Hotwell sichtbar wird, bevor es die Trommel erreicht.
+Der Lufteinbruch ist an das Vakuum gekoppelt und nähert sich der Leitfähigkeit von luftgesättigtem Wasser an, die etwa 1 µS/cm beträgt. Eine konstante Einspeisung würde die Leitfähigkeit der Hotwell im Stillstand um etwa 9 µS/cm pro Stunde erhöhen, weil dort weder ein Kondensatstrom noch ein Ejektor das Gas entfernt. Mit der Kopplung bleibt die Hotwell im Stillstand sauber, weil kein Vakuum vorhanden ist. Der Zielwert von 1 µS/cm begrenzt das Gas, falls das Vakuum noch besteht, während die Ejektoren abgestellt sind.
 
-### 4.2 Kondensatreinigung
+Die Entfernung durch die Ejektoren folgt deren Dampf, der bei einer extrem geringen Last auf 0,8 kg/s sinkt, sodass die Hauptejektoren dann nur noch sehr wenig Gas entfernen. Die Hotwell erreichte in diesem Zustand nach 5 min 0,26 µS/cm und stieg noch weiter, wobei eine Abschätzung des Endwerts 0,35 µS/cm ergibt. Ein Leitfähigkeitsalarm der Hotwell ist in diesem Bereich daher ein zutreffender Hinweis darauf, dass die Anfahrejektoren in Betrieb sein sollten.
 
-Die Kondensatreinigung liegt zwischen den Hauptstrahlsaugern und den Boosterpumpen, wo die Kondensat-Mnemonik ihren Platz bisher nur mit einem einfachen Rechteck und einem Bypassventil freihält. Die Einzelheiten der Kondensatreinigung werden auf einer eigenen Mnemonik dargestellt, die noch nicht existiert. Sie besteht aus zwei Polierstrecken, von denen normalerweise eine in Betrieb ist, während die andere regeneriert wird oder bereitsteht, und aus einem Bypass um beide Strecken.
+### 4.3 Kondensatreinigung
 
-#### 4.2.1 Hydraulische Darstellung
+Die Kondensatreinigung ist eine Ionenaustauschanlage mit zwei parallelen Reinigungsstraßen zwischen den Hauptejektoren und den Boosterpumpen. Die Kondensat-Mnemonik reserviert ihren Platz nur mit einem einfachen Rechteck und einem Bypassventil, sodass die Einzelheiten auf einer eigenen Mnemonik gezeigt werden, die es noch nicht gibt.
 
-Jede Polierstrecke ist eine eigene Klasse, der ein Eintrittsventil, ein Massenelement mit einem Strömungswiderstand und ein Austrittsventil gehören und die diese mit den connect-Methoden der Elemente in ThermalLayout einbindet. Zwei Instanzen dieser Klasse bilden die Kondensatreinigung, die durch ein Bypassventil parallel zu beiden Strecken vervollständigt wird. Das Massenelement ist ein HeatVolumizedFlowResistance mit 20 t, sodass die Strecke das Kondensat um etwa 22 s verzögert und einen Inhalt hält, der während der Regeneration verändert werden kann.
+#### 4.3.1 Hydraulische Abbildung
 
-Eine Strecke in Betrieb darf die Hydraulik des Volllastzustands nicht verändern. Zwischen den Hotwellpumpen und den Boosterpumpen durchläuft das Kondensat derzeit nur die Strecken der Hauptstrahlsauger mit ihren Eintritts- und Austrittsventilen von je 500 Pa·s/kg und ihrem Widerstand von 105 Pa·s/kg, sodass die beiden Strecken in Betrieb bei 914,3 kg/s einen Druckabfall von 5,05 bar haben, was einem Ersatzwiderstand von 552,5 Pa·s/kg entspricht. Da es keinen eigenen Ersatzwiderstand für die Kondensatreinigung gibt, muss die Kondensatreinigung ihren Druckabfall den Ventilen der Strahlsauger entnehmen.
+Jede Reinigungsstraße ist eine eigene Klasse, die ein Eintrittsventil, ein Massenelement mit einem Strömungswiderstand und ein Austrittsventil besitzt. Zwei Instanzen dieser Klasse bilden die Kondensatreinigung, und ein Bypassventil parallel zu beiden Straßen vervollständigt sie. Die Austrittsventile der Ejektoren und der Ejektorbypass führen in einen neuen Sammelknoten vor der Kondensatreinigung, von dem aus beide Straßen und der Bypass zur Saugseite der Boosterpumpen führen. Das Massenelement ist ein HeatVolumizedFlowResistance mit 20 t, das das Kondensat bei 914 kg/s um 22 s und bei 445 kg/s um 45 s verzögert.
 
-**Tabelle 4.2.1.1**: Vorgeschlagene Widerstände, die den Volllastzustand erhalten (Pa·s/kg, Ventile vollständig offen)
+Die Kondensatreinigung darf den Volllastzustand nicht verändern. Zwischen den beiden Pumpenstufen durchströmt das Kondensat derzeit nur die Stränge der Hauptejektoren, deren Ein- und Austrittsventile je 500 Pa·s/kg haben und deren Widerstand 95 Pa·s/kg beträgt. Die Kondensatreinigung übernimmt ihren Druckabfall deshalb von den Ejektorventilen.
 
-| Element | Aktuell | Vorschlag |
+**Tabelle 4.3.1.1**: Widerstände in Pa·s/kg bei voll geöffneten Ventilen
+
+| Element | Derzeit | Neu |
 |---|---|---|
-| Eintritts- und Austrittsventil der Strahlsauger, je | 500 | 150 |
-| Strahlsaugerstrecke mit ihrem Widerstand von 105 | 1105 | 405 |
-| Zwei Strahlsaugerstrecken parallel | 552,5 | 202,5 |
-| Eintrittsventil der Polierstrecke | – | 50 |
-| Widerstand der Polierstrecke (Massenelement) | – | 250 |
-| Austrittsventil der Polierstrecke | – | 50 |
-| Eine Polierstrecke in Betrieb | – | 350 |
+| Ein- und Austrittsventil eines Ejektors, je | 500 | 150 |
+| Ejektorstrang mit seinem Widerstand von 95 | 1095 | 395 |
+| Zwei parallele Ejektorstränge | 547,5 | 197,5 |
+| Eintrittsventil der Reinigungsstraße | – | 50 |
+| Widerstand der Reinigungsstraße (Massenelement) | – | 250 |
+| Austrittsventil der Reinigungsstraße | – | 50 |
+| Eine Reinigungsstraße | – | 350 |
 | Bypassventil der Kondensatreinigung | – | 350 |
-| Summe zwischen den Pumpenstufen mit einer Strecke | 552,5 | 552,5 |
+| Volllast, zwei Ejektoren und eine Reinigungsstraße | 547,5 | 547,5 |
+| Volllast, zwei Ejektoren und zwei Reinigungsstraßen | – | 372,5 |
+| 50 % Last, ein Ejektor und eine Reinigungsstraße | 1095 | 745 |
+| 50 % Last, ein Ejektor und zwei Reinigungsstraßen | – | 570 |
 
-Die Austrittsventile der Strahlsauger und der Bypass der Strahlsauger führen dann in einen neuen Sammelknoten vor der Kondensatreinigung, von dem aus die Polierstrecken und der Bypass der Kondensatreinigung zur Saugseite der Boosterpumpen führen. Mit zwei Strecken in Betrieb fällt der Widerstand auf 377,5 Pa·s/kg, was den Kondensatstrom leicht erhöht, wobei die füllstandsgeregelten Ventile zu den Entgasern dies jedoch ausgleichen.
+Bei Volllast mit einer Straße bleiben der Gesamtwiderstand und damit der hydraulische Zustand genau gleich. In den anderen Fällen sinkt der Widerstand, was die füllstandsgeregelten Ventile zu den Entgasern vollständig ausgleichen. Dies wurde im Modell bestätigt, in dem der Kondensatstrom innerhalb von 5 min auf seinen vorherigen Wert zurückkehrte.
 
-#### 4.2.2 Entfernung und Beladung
+**Tabelle 4.3.1.2**: Öffnung der füllstandsgeregelten Ventile zu den Entgasern
 
-Die Entfernung einer Strecke hängt von ihrem Durchfluss ab, sodass eine Strecke weniger entfernt, wenn der volle Kondensatstrom sie durchläuft, als wenn sich zwei Strecken den Strom teilen oder die Last reduziert ist. Dies wird wie der Wirkungsgrad eines Wärmeübertragers mit einer Anzahl von Übertragungseinheiten modelliert, was eine spielerische Entscheidung ist, die es dem Operator erlaubt, ein größeres Leck entweder mit zwei Strecken oder mit reduzierter Last zu beherrschen.
+| Zustand | Derzeit | Eine Reinigungsstraße | Zwei Reinigungsstraßen |
+|---|---|---|---|
+| Volllast, 914 kg/s | 88 % | 88 % | 80 % |
+| 50 % Last, 447 kg/s | 43 % | 39 % | 38 % |
+
+#### 4.3.2 Entfernung und Beladung
+
+Die Entfernung einer Straße hängt von ihrem Durchfluss ab, sodass eine Straße weniger entfernt, wenn der volle Kondensatstrom sie durchströmt, als wenn sich zwei Straßen den Strom teilen oder die Last reduziert ist. Dies wird wie der Wirkungsgrad eines Wärmetauschers mit einer Anzahl von Übertragungseinheiten modelliert.
 
 ```
-eta = (1 - exp(-NTU * Q_nominal / Q_line)) * f_load
-NTU_ions = 3.5, NTU_fission = 3.0, NTU_gas = NTU_activation = 0, Q_nominal = 914 kg/s
+eta    = (1 - exp(-NTU * 914 kg/s / Q_line)) * f_load
+NTU    = 3.5 for ions, 3.0 for fission, 0 for gas and activation
 f_load = 1 up to a load of 85 %, then falling linearly to 0 at 100 %
-virtual sink flow F = Q_line * eta / (1 - eta), applied with the target 0
 ```
 
-**Abbildung 4.2.2.1**: Entfernungswirkungsgrad einer Polierstrecke, wobei `f_load` bis zu einer Beladung von 85 % gleich 1 ist und danach linear auf 0 bei 100 % fällt und der virtuelle Senkenstrom F mit dem Zielwert 0 angewendet wird
+**Abbildung 4.3.2.1**: Entfernungswirkungsgrad einer Reinigungsstraße, wobei `f_load` bis zu einer Beladung von 85 % gleich 1 ist und danach linear auf 0 bei 100 % fällt
 
-**Tabelle 4.2.2.1**: Entfernung einer Strecke für `ions`
+**Tabelle 4.3.2.1**: Wirkungsgrad einer Straße, die zu weniger als 85 % beladen ist
 
-| Durchfluss der Strecke | Wirkungsgrad | Situation |
+| Durchfluss der Straße | `ions` | `fission` | Situation |
+|---|---|---|---|
+| 914 kg/s | 97,0 % | 95,0 % | Eine Straße bei Volllast |
+| 457 kg/s | 99,9 % | 99,8 % | Zwei Straßen bei Volllast oder eine Straße bei 50 % Last |
+| 229 kg/s | 100,0 % | 100,0 % | Zwei Straßen bei 50 % Last |
+
+Der Wirkungsgrad wird als Anteil mit dem Zielwert 0 im Eintrittsventil der Straße gesetzt, das keine Masse hat. Er darf nicht im Massenelement wirken, weil der dafür nötige virtuelle Strom von etwa 29 500 kg/s in weniger als einer Sekunde auch den gesamten Inhalt von 20 t reinigen würde. Mit dem Anteil im Eintrittsventil wird der Inhalt stattdessen durch das strömende Kondensat ausgetauscht, sodass sich eine erschöpfte Straße mit der Verzögerung ihrer Masse an ihrem Austritt bemerkbar macht.
+
+Das Gas wird nicht entfernt, weil der gelöste Sauerstoff und Stickstoff, die es hauptsächlich darstellt, einen Ionenaustauscher passieren. `activation` passiert ihn ebenfalls, weil sie von selbst zerfällt.
+
+Die Beladung ist ein Integrator in der Klasse der Straße. Sein Eingang ist die Menge, die der Anteil im letzten Zyklus tatsächlich entfernt hat und welche die Stoffschicht als Austauschrate zurückgibt, sodass keine zweite Bilanz berechnet werden muss.
+
+```
+d(load)/dt = (removed ions + 0.3 * removed fission) / 6.3e5 µS/cm·kg
+```
+
+**Abbildung 4.3.2.2**: Beladung einer Reinigungsstraße, wobei 1,0 die erschöpfte Straße ist
+
+**Tabelle 4.3.2.2**: Zeit, bis eine einzelne Straße in Betrieb eine Beladung von 85 % erreicht
+
+| Situation | Entfernt bei Volllast | Zeit bei Volllast | Entfernt bei 50 % Last | Zeit bei 50 % Last |
+|---|---|---|---|---|
+| Normalbetrieb | 44,5 µS/cm·kg/s | 3,3 h | 24,3 µS/cm·kg/s | 6,1 h |
+| Kondensatorleck von 1 kg/s | 336 µS/cm·kg/s | 27 min | 324 µS/cm·kg/s | 28 min |
+| Kondensatorleck von 5 kg/s | 1500 µS/cm·kg/s | 6 min | 1500 µS/cm·kg/s (abgeschätzt) | 6 min |
+| Brennstoffschaden mit einem Stoß | bis zu 2900 Einheiten·kg/s `fission` | 13 min | bis zu 1500 Einheiten·kg/s `fission` | 35 min |
+
+Eine reduzierte Last hilft nicht gegen ein Leck, weil die eintretende Salzmenge nur vom Leck abhängt. Bei einem Leck von 1 kg/s kann der Operator durch Wechseln der Straßen mithalten, da eine Regenerierung weniger Zeit benötigt als die Erschöpfung der anderen Straße. Ein Leck von 5 kg/s erschöpft beide Straßen innerhalb von 12 min, selbst wenn sie sich den Strom teilen, sodass die Kondensatreinigung dem Operator nur die Zeit verschafft, das Leck zu beenden oder abzufahren.
+
+#### 4.3.3 Regenerierung
+
+Die Regenerierung wird programmatisch berechnet, wie Abschnitt 1.3 erklärt. Die Klasse der Straße führt einen Zustandsautomaten aus, der weder eine Konzentration ändert noch einen Strom benötigt. Der Inhalt des Massenelements von 20 t behält seine Konzentrationen, solange die Straße geschlossen ist, sodass nur seine `activation` zerfällt.
+
+**Tabelle 4.3.3.1**: Zustände einer Reinigungsstraße
+
+| Zustand | Bedingung | Wirkung |
 |---|---|---|
-| 914 kg/s | 97,0 % | Eine Strecke bei Volllast |
-| 457 kg/s | 99,9 % | Zwei Strecken bei Volllast oder eine Strecke bei halber Last |
-| 229 kg/s | 100,0 % | Zwei Strecken bei halber Last |
+| In Betrieb | Beide Ventile offen | Die Straße entfernt Stoffe gemäß ihrem Wirkungsgrad, die Beladung steigt |
+| Abgesperrt | Mindestens ein Ventil geschlossen | Nichts geschieht |
+| Regenerierung | Vom Operator gestartet, während beide Ventile geschlossen sind | Die Beladung sinkt um 10 % pro Minute, bis sie 0 erreicht, was bei einer erschöpften Straße 10 min und ab einer Beladung von 85 % 8,5 min dauert. Die Aktivität des Harzes sinkt im selben Verhältnis |
+| Spülen | Folgt automatisch | Feste Zeit von 3 min ohne Wirkung auf den Kreislauf |
+| Bereit | Folgt automatisch | Die Straße ist geschlossen und kann in Betrieb genommen werden |
 
-Das Gas wird nicht entfernt, weil der gelöste Sauerstoff und Stickstoff, die es hauptsächlich darstellt, einen Ionenaustauscher passieren. Die Beladung einer Strecke wächst um die gewichtete Menge, die sie tatsächlich entfernt, wobei `ions` mit dem Gewicht 1,0 und `fission` mit dem Gewicht 0,3 aufsummiert werden, und ihre Kapazität von 6,3·10⁵ µS/cm·kg reicht im Normalbetrieb bei Volllast 4 h. Ein Leck von 1 kg/s erschöpft eine Strecke in etwa 31 min, sodass der Operator durch Wechseln der Strecken mithalten kann, während ein Leck von 5 kg/s eine Strecke in etwa 7 min erschöpft und beide Strecken benötigt, wodurch keine Strecke für die Regeneration übrig bleibt. Ein Brennstoffschaden belädt das Harz zusätzlich mit Spaltprodukten, sodass eine Strecke während der Reinigung nach etwa 15 min regeneriert werden muss.
+Die Ventile der Straße sind während der Regenerierung und des Spülens verriegelt, sodass ein Öffnungsbefehl abgewiesen wird, bis die Straße bereit ist. Der Operator kann die Regenerierung anhalten, wonach die Straße mit der bis dahin erreichten Beladung abgesperrt bleibt. Beide Straßen dürfen nicht gleichzeitig regeneriert werden, weil die Anlage nur eine Regenerierstation hat.
 
-Die Austrittsleitfähigkeit jeder Strecke ist das Anzeichen einer erschöpften Strecke, weil der Wirkungsgrad oberhalb von 85 % der Beladung sinkt und die Leitfähigkeit hinter der Strecke steigt. Die Beladung selbst wird nicht angezeigt.
+#### 4.3.4 Betrieb
 
-#### 4.2.3 Regeneration
+Im Normalbetrieb führt eine Straße den vollen Kondensatstrom, während die andere Straße bereit ist oder regeneriert wird. Zwei parallele Straßen werden verwendet, wenn die Hotwell ein Leck anzeigt oder nachdem ein Brennstoffschaden aufgetreten ist. Der Bypass ist im Normalbetrieb geschlossen. Er wird für das Anfahren benötigt und immer dann, wenn beide Straßen außer Betrieb sind, weil der Kondensatweg sonst unterbrochen wäre.
 
-Die Klasse einer Polierstrecke führt die Regeneration als zeitgesteuerte Abfolge aus, die voraussetzt, dass beide Ventile der Strecke geschlossen sind, und die den Stoff des Inhalts direkt über die Manipulation ihres Massenelements verändert. Die folgende Tabelle listet die Zustände auf, deren Dauern Vorschläge sind.
+Die Kondensatreinigung hat keine automatische Schutzfunktion, die den Bypass öffnet. Wenn der Operator beide Straßen schließt, ohne den Bypass zu öffnen, verlieren die Boosterpumpen ihren Zulauf, was die vorhandenen Alarme der Pumpen melden.
 
-**Tabelle 4.2.3.1**: Zustände einer Polierstrecke
+### 4.4 Entgaser
 
-| Zustand | Ventile | Wirkung |
-|---|---|---|
-| In Betrieb | offen | Entfernt `ions` und `fission`, die Beladung wächst |
-| Abgesperrt | geschlossen | Es passiert nichts, der Inhalt behält seine Konzentrationen |
-| Regenerieren | geschlossen, erforderlich | 10 min, am Ende wird die Beladung auf null gesetzt und der Inhalt erhält 50 µS/cm `ions` aus den Regenerierchemikalien |
-| Spülen | geschlossen, erforderlich | 3 min, der Inhalt nähert sich mit einer Zeitkonstante von 1 min an 0 µS/cm an |
-| Bereit | geschlossen | Die Strecke kann in Betrieb genommen werden |
+Eine Klasse für beide Entgaser kennt die beiden Entgaserreservoirs und ihre Brüdenventile, sodass sie das Gas mit dem Brüdenstrom entfernen kann. Der virtuelle Strom mit dem Zielwert 0 beträgt 167 kg/s je kg/s Brüdenstrom.
 
-Eine Strecke, die geöffnet wird, bevor das Spülen beendet ist, spült ihre Regenerierchemikalien in das Kondensat, was ohne weiteren Code die Trommelleitfähigkeit erhöht. Die Spaltprodukte, die das Harz entfernt hat, werden als Aktivität der Strecke festgehalten, die einen Alarm an der Kondensatreinigung auslöst und durch die Regeneration in den flüssigen Abfall überführt wird.
+**Tabelle 4.4.1**: Gasentfernung eines Entgasers
 
-### 4.3 Entgaser
+| Zustand | Brüdenstrom | Virtueller Strom | Entfernung |
+|---|---|---|---|
+| Volllast, Brüdenventil offen | 15,2 kg/s | 2540 kg/s | 80 % |
+| 50 % Last, Brüdenventil offen | 8,3 kg/s | 1390 kg/s | 82 % |
+| Brüdenventil geschlossen oder kein Dampf | 0 | 0 | 0 % |
 
-Eine Klasse für beide Entgaser kennt die beiden Entgaserreservoirs und ihre Brüdenventile, sodass sie das Gas mit dem Brüdenstrom entfernen kann. Der Entgaser entfernt 80 % des eintretenden Gases, solange das Brüdenventil vollständig offen ist und 15,2 kg/s durchlässt, was einem virtuellen Senkenstrom von 2540 kg/s oder 167 kg/s je kg/s Brüdenstrom entspricht. Die Senke ist proportional zum tatsächlichen Brüdenstrom, sodass ein teilweise geöffnetes Brüdenventil weniger und ein vergessenes Brüdenventil gar nichts entfernt.
+Die Senke ist proportional zum tatsächlichen Brüdenstrom, sodass ein teilweise geöffnetes Brüdenventil weniger und ein vergessenes Brüdenventil nichts entfernt. Der Brüdenstrom selbst wird zur Hotwell geführt, wo die Ejektoren die Hälfte seines Gases entfernen. Mit geschlossenen Brüdenventilen erreicht das Speisewasser 0,087 µS/cm bei Volllast und 0,116 µS/cm bei 50 % Last. Der Fehler wirkt sich bei 50 % Last stärker aus, weil derselbe Lufteinbruch nur auf die Hälfte des Kondensats trifft.
 
-Der Brüdenstrom selbst wird zur Hotwell geleitet, wo die Strahlsauger die Hälfte seines Gases entfernen, sodass das Gas im Brüdenstrom nicht zurückgehalten werden muss. Bei geschlossenen Brüdenventilen steigt das Gas des Speisewassers innerhalb von 20 min von 0,003 µS/cm auf etwa 0,032 µS/cm, sodass das Speisewasser 0,088 µS/cm erreicht, was nahe an seinem Grenzwert von 0,1 µS/cm liegt.
+### 4.5 Pumpen
 
-### 4.4 Pumpen
-
-Jede Pumpe gibt Korrosionsprodukte in ihre Wassermasse ab, die sich einer Zielkonzentration von 5 µS/cm annähert, anstatt unbegrenzt zu wachsen. Eine Pumpe hat eine eigene Wassermasse, welche die Stoffschicht als Massenelement behandelt, sodass jede Pumpenklasse die Manipulation ihres eigenen Elements setzen kann. Der virtuelle Strom wächst mit dem Förderstrom, der Temperatur des Wassers und dem gelösten Gas, weil heißes und sauerstoffreiches Wasser schneller korrodiert. Der Gasfaktor wirkt erst oberhalb von 0,01 µS/cm, was etwa dem Dreifachen des normalen Gases im Speisewasser entspricht, sodass er ein vergessenes Brüdenventil des Entgasers oder offene Turbinendichtungen an die Trommelleitfähigkeit koppelt.
+Jede Pumpe gibt Korrosionsprodukte an ihre Wassermasse ab, die sich einer Zielkonzentration von 5 µS/cm annähert, statt unbegrenzt zu steigen. Der virtuelle Strom wächst mit dem geförderten Strom, der Temperatur des Wassers und dem gelösten Gas, weil heißes und sauerstoffreiches Wasser schneller korrodiert. Der Gasfaktor wirkt erst oberhalb von 0,01 µS/cm, was dem Vierfachen des normalen Gases im Speisewasser bei Volllast und dem Doppelten des normalen Werts bei 50 % Last entspricht, sodass er ein vergessenes Brüdenventil der Entgaser mit der Trommelleitfähigkeit koppelt. Das Kondensat vor den Entgasern enthält mehr Gas als diesen Wert, weshalb die kalten Kondensatpumpen bei 50 % Last etwas schneller korrodieren.
 
 ```
 F_pump = 1.0e-4 * Q_pump * f_T * f_gas
@@ -189,171 +288,260 @@ f_T    = 1 + max(T - 60 °C, 0) / 100 K, at most 5
 f_gas  = 1 + max(gas / 0.01 µS/cm - 1, 0)
 ```
 
-**Abbildung 4.4.1**: Virtueller Strom der Korrosion einer Pumpe mit dem Zielwert 5 µS/cm, wobei `f_T` auf höchstens 5 begrenzt ist
+**Abbildung 4.5.1**: Virtueller Strom der Korrosion einer Pumpe mit dem Zielwert 5 µS/cm, wobei `f_T` auf höchstens 5 begrenzt ist
 
-Mit diesen Werten hat jede der sechs laufenden Hauptumwälzpumpen bei 270 °C einen virtuellen Strom von etwa 0,59 kg/s und die vier Speisepumpen haben je etwa 0,06 kg/s, während die kalten Kondensatpumpen wenig beitragen. Die Hauptumwälzpumpen sind daher die Hauptquelle der Trommelleitfähigkeit, und der Reaktorkreislauf nähert sich etwa 4,4 µS/cm an, wenn seine Reinigung lange außer Betrieb ist. Eine stillstehende Pumpe hat keinen Durchfluss und gibt daher nichts ab.
+**Tabelle 4.5.1**: Korrosion der Pumpen im Normalbetrieb
 
-### 4.5 Dampftrommeln
+| Pumpe | Virtueller Strom bei Volllast | Virtueller Strom bei 50 % Last | `ions` aller laufenden Pumpen bei Volllast |
+|---|---|---|---|
+| Hauptumwälzpumpe | je 0,59 kg/s, 270 °C | je 0,60 kg/s, 276 °C | 16,8 µS/cm·kg/s |
+| Speisepumpe | je 0,064 kg/s, 166 °C | je 0,055 kg/s, 143 °C | 1,3 µS/cm·kg/s |
+| Hotwellpumpe und Boosterpumpe | je 0,076 kg/s | je 0,147 kg/s | 1,5 µS/cm·kg/s |
 
-Die Dampftrommeln trennen die Stoffe nach ihrer Flüchtigkeit, weil ein Stoff die Trommel mit dem Dampf nur in dem Anteil verlässt, den der Dampf mitführt. Der Anteil wird für den Dampfaustritt jeder Trommel gesetzt, und der verbleibende Stoff bleibt im Trommelwasser und reichert sich dort an.
+Die Hauptumwälzpumpen sind daher bei jeder Last die Hauptquelle der Trommelleitfähigkeit, und der Reaktorkreislauf nähert sich langsam mehr als 4 µS/cm an, wenn seine Reinigung außer Betrieb bleibt. Eine stehende Pumpe hat keinen Durchfluss und gibt daher nichts ab.
 
-**Tabelle 4.5.1**: Anteil der Konzentration im Trommelwasser, der mit dem Dampf austritt
+### 4.6 Dampftrommeln
 
-| Stoff | Anteil | Begründung |
+Die Dampftrommeln trennen die Stoffe nach ihrer Flüchtigkeit, weil ein Stoff nur mit dem Anteil mit dem Dampf austritt, den der Dampf mitführt. Der Ausflussanteil wird für den Dampfaustritt jeder Trommel gesetzt, und der übrige Stoff bleibt im Trommelwasser und reichert sich dort an.
+
+**Tabelle 4.6.1**: Anteil der Konzentration des Trommelwassers, der mit dem Dampf austritt
+
+| Stoff | Anteil | Grund |
 |---|---|---|
 | `gas` | 100 % | Gase verlassen die Trommel vollständig mit dem Dampf |
 | `ions` | 0,1 % | Feuchte des Dampfes |
 | `activation` | 100 % | Verhält sich wie die gasförmigen Aktivierungsprodukte |
-| `fission` | 5 % | Flüchtiges Iod und Edelgase, ein Spielwert, der die Kondensatreinigung an der Reinigung teilhaben lässt |
+| `fission` | 5 % | Flüchtiges Iod und Edelgase, ein Spielwert, der die Kondensatreinigung an der Reinigung teilnehmen lässt |
 
-### 4.6 Brennstoff und Kern
+### 4.7 Brennstoff und Reaktorkern
 
-Die Brennelemente erzeugen die Aktivierung des umgebenden Wassers, und beschädigter Brennstoff setzt Spaltprodukte frei. Beides wirkt auf die Wassermasse der Verdampfergruppe, zu der ein Brennelement gehört, sodass der Stoff dort in den Kreislauf gelangt, wo die Leistung erzeugt wird.
+Die Brennelemente erzeugen die Aktivierung des umgebenden Wassers, und beschädigter Brennstoff setzt Spaltprodukte frei. Beides wirkt als Einspeisung auf den Verdampfer der Kanalgruppe, zu der ein Brennelement gehört, sodass der Stoff dort in den Kreislauf gelangt, wo die Leistung entsteht.
 
-Die Aktivierungsquelle einer Gruppe ist proportional zur Spaltleistung ihrer Brennelemente, und alle Gruppen zusammen setzen bei voller Leistung 1068 Aktivitätseinheiten·kg/s frei, was im Trommelwasser die Aktivität 1,0 ergibt. Die Aktivität folgt der Leistung mit einer Verzögerung von etwa einer Halbwertszeit, sodass sie nach einer Schnellabschaltung rasch abfällt.
+Die Aktivierung einer Gruppe ist proportional zur Spaltleistung ihrer Brennelemente. Alle 48 Gruppen zusammen setzen bei voller Leistung 1068 Einheiten·kg/s frei, was 22,3 Einheiten·kg/s je Gruppe entspricht und eine Aktivität von 0,95 im Trommelwasser ergibt. Bei 50 % Leistung erreicht die Trommel 0,56, weil der geringere Dampfstrom auch weniger `activation` aus dem Reaktorkreislauf trägt.
 
 Ein beschädigtes Brennelement ist ein neuer Zustand des Brennstoffs, der zwischen dem intakten Element und dem gerissenen Kanal liegt und sich nur durch die Freisetzung von Spaltprodukten zeigt. Seine Freisetzung besteht aus einem Stoß des Spaltinventars und aus einer kontinuierlichen Freisetzung unter Leistung.
 
-**Tabelle 4.6.1**: Vorgeschlagene Freisetzung eines beschädigten Brennelements
+**Tabelle 4.7.1**: Freisetzung eines beschädigten Brennelements
 
 | Teil | Wert | Wirkung |
 |---|---|---|
-| Stoß | 100 Aktivitätseinheiten verteilt im Kreislaufwasser, was 9,6·10⁶ Einheiten·kg entspricht, freigesetzt mit einer Zeitkonstante von 2 min | Schwere Alarme an der Trommel, der Reinigung und der Hotwell, Warnungen an den Entgasern |
-| Kontinuierliche Freisetzung | 45 Einheiten·kg/s je beschädigtem Element bei voller Leistung, proportional zu seiner Leistung | Etwa 0,3 Aktivitätseinheiten in der Trommel je beschädigtem Element, sodass mehrere beschädigte Elemente die Alarme aktiv halten |
+| Stoß | 9,6·10⁶ Einheiten·kg, freigesetzt mit einer Zeitkonstante von 2 min, was 100 Einheiten im Wasser des Reaktorkreislaufs entspricht | Bis zu 137 Einheiten in der Trommel nach 4 min, weil der Stoß zunächst nur eine Gruppe erreicht |
+| Kontinuierliche Freisetzung | 45 Einheiten·kg/s je beschädigtem Element bei voller Leistung, proportional zu seiner Leistung | Etwa 0,3 Einheiten in der Trommel je beschädigtem Element, sodass mehrere beschädigte Elemente die Alarme aktiv halten |
 
-Der Auslöser des Schadens ist noch offen und in den offenen Punkten aufgeführt. Ein gerissener Kanal setzt seine Spaltprodukte auf dieselbe Weise frei, und sein Wasser erreicht das Kondensationsbecken über den bestehenden Leckpfad.
+Der Auslöser des Schadens ist noch offen und in den offenen Punkten aufgeführt. Ein gerissener Kanal, der bei einer Brennstofftemperatur von 850 °C entsteht, setzt seine Spaltprodukte auf dieselbe Weise frei, und sein Wasser erreicht das Kondensationsbecken über den bestehenden Leckpfad.
 
-### 4.7 Abschlämmreinigung
+### 4.8 Abschlämmreinigung
 
-Die Reinigung des Abschlämmsystems ist das bestehende Massenelement von 600 kg mit seinem Bypassventil, und sie entfernt 95 % der durchströmenden `ions` und `fission`, was einem virtuellen Senkenstrom vom 19-fachen ihres Durchflusses entspricht. Sie wird nicht regeneriert und hat keine Kapazität, sodass sie arbeitet, solange Wasser sie durchströmt. Mit 95,7 kg/s reinigt die Abschlämmreinigung den Reaktorkreislauf mit einer Zeitkonstante von 17,5 min.
+Die Reinigung des Abschlämmsystems ist das bestehende Massenelement von 600 kg mit seinem Bypassventil. Sie entfernt 95 % der durchströmenden `ions` und `fission`, wofür der virtuelle Strom mit dem Zielwert 0 das 19-fache ihres Durchflusses beträgt. Sie wird nicht regeneriert und hat keine Kapazität, sodass sie arbeitet, solange Wasser sie durchströmt. Der Durchfluss von 95,7 kg/s hängt nicht von der Last ab, sodass die Abschlämmreinigung den Reaktorkreislauf bei jeder Last mit einer Zeitkonstante von etwa 17,5 min reinigt.
 
-Im Anfangszustand des Simulators kühlt das Abschlämmsystem zwar, sein Strom umgeht jedoch die Reinigung, sodass der Operator ihn durch die Reinigung leiten muss, bevor die Korrosionsprodukte des Stillstands entfernt werden können.
+Die vorhandenen Alarme der Abschlämmreinigung, die für den Durchfluss bei 65 und 140 kg/s und für die Temperatur bei 40 und 60 °C liegen, bleiben die Betriebsgrenzen. Die Abschlämmreinigung reagiert nicht besonders, wenn sie überschritten werden.
 
-### 4.8 Weitere Stellen
+### 4.9 Weitere Stellen und Anfangswerte
 
-Die folgenden Stellen benötigen keinen eigenen Code, weil der Transport der Stoffschicht sie bereits abdeckt. Sie werden aufgeführt, damit ihr Verhalten ein bekannter Teil des Konzepts ist.
+Die folgenden Stellen benötigen keinen Chemiecode, weil der Transport der Stoffschicht sie bereits abdeckt. Sie werden aufgeführt, damit ihr Verhalten ein bekannter Teil des Konzepts ist.
 
-**Tabelle 4.8.1**: Stellen ohne eigenen Chemiecode
+**Tabelle 4.9.1**: Stellen ohne Chemiecode
 
 | Stelle | Verhalten |
 |---|---|
-| Kondensationsbecken | Nimmt das Wasser eines Kanalrisses und der Trommelentleerung auf, sodass seine Aktivität steigt, wenn kontaminiertes Wasser dorthin geleitet wird |
-| Zusatzwasserspeicher | Nimmt alle Entleerungen auf und versorgt die Hotwell, sodass abgelassenes kontaminiertes Wasser in den Kreislauf zurückkehrt |
+| Kondensationsbecken | Nimmt das Wasser eines Kanalrisses und den Dampf der Entlastungsventile der Trommeln auf, sodass seine Aktivität steigt, wenn kontaminiertes Wasser oder kontaminierter Dampf dorthin geleitet wird |
+| Zusatzwasserspeicher (Kaltkondensat) | Nimmt die Entleerungen der Trommeln, des Abschlämmsystems, der Entgaser und der Hotwell auf und versorgt die Hotwell, sodass abgelassenes kontaminiertes Wasser in den Kreislauf zurückkehrt |
 | Zusatzwasserquelle | Liefert sauberes Wasser mit der Konzentration 0 |
-| Umgebung | Ein Stoff, der über die Sicherheitsventile austritt, verlässt das Modell |
+| Umgebung | Ein Stoff, der das Modell über eine offene Grenze verlässt, verschwindet |
 | ECCS-Behälter | Behalten ihre Anfangskonzentration, bis sie eingespeist werden |
+| Vorwärmer und Überhitzer | Nur Transport und Verzögerung |
+
+Der Simulator startet überall mit sauberem Wasser außer im Reaktorkreislauf, in dem sich die Korrosionsprodukte des Stillstands angesammelt haben.
+
+**Tabelle 4.9.2**: Anfangskonzentrationen des Kaltstarts
+
+| Stelle | `ions` | Andere Stoffe |
+|---|---|---|
+| Dampftrommeln, Kanäle, Fallrohre, Hauptumwälzpumpen und Abschlämmsystem | 0,8 µS/cm | 0 |
+| Alle anderen Stellen | 0 | 0 |
 
 ## 5 Messstellen und Alarme
 
-Der Operator erhält Leitfähigkeitsanzeigen an den Stellen, an denen die Mnemonik-Tafeln bereits Anzeigefelder haben, und die Aktivität nur als Alarme. Dieses Kapitel listet beides auf.
+Der Operator erhält Leitfähigkeitsanzeigen an den Stellen, an denen die Mnemonik-Tafeln bereits Anzeigefelder haben, und die Aktivität nur als Alarme. Dieses Kapitel listet beides mit den Normalwerten und den Alarmgrenzwerten auf. HIGH1 ist die Warnung und HIGH2 der Alarm des vorhandenen Alarmsystems. Die Stufen MAX1 und MAX2 werden nicht verwendet, weil sie im Simulator mit Schutzaktionen verbunden sind und die Wasserchemie keine auslöst.
 
-### 5.1 Leitfähigkeitsanzeigen
+### 5.1 Leitfähigkeit
 
-Die folgende Tabelle ordnet die bestehenden Anzeigefelder den Stellen des Modells zu und gibt ihre Werte im Normalbetrieb an.
+Die folgende Tabelle ordnet die Anzeigen den Stellen des Modells zu und gibt ihre Normalwerte mit einer Reinigungsstraße und der Abschlämmreinigung in Betrieb an.
 
-**Tabelle 5.1.1**: Leitfähigkeitsanzeigen
+**Tabelle 5.1.1**: Leitfähigkeitsanzeigen und Alarmgrenzwerte in µS/cm
 
-| Anzeigefeld | Stelle im Modell | Normal bei Volllast | Warnung | Grenzwert |
-|---|---|---|---|---|
-| Leitfähigkeit der Hotwell (Kondensat-Mnemonik) | Hotwell-Reservoir | 0,12 µS/cm | 0,3 µS/cm | 1,0 µS/cm |
-| Austritt jeder Polierstrecke (neu) | Massenelement der Strecke | 0,07 µS/cm | 0,08 µS/cm | 0,1 µS/cm |
-| Kondensatleitfähigkeit (Vorwärmer-Mnemonik) | Saugseite der Boosterpumpen | 0,07 µS/cm | – | – |
-| Leitfähigkeit von Entgaser 1 und 2 | Entgaserreservoirs | 0,06 µS/cm | 0,08 µS/cm | 0,1 µS/cm |
-| Trommelleitfähigkeit (Schleifen-Mnemonik) | Wasser der Dampftrommel | 0,28 µS/cm | 0,5 µS/cm | 1,0 µS/cm |
-| Rücklaufleitfähigkeit (Abschlämm-Mnemonik) | Hinter der Reinigung | 0,07 µS/cm | – | – |
+| Anzeige | Stelle im Modell | Volllast | 50 % Last | HIGH1 | HIGH2 |
+|---|---|---|---|---|---|
+| Hotwell (Kondensat-Mnemonik) | Hotwell-Reservoir | 0,121 | 0,141 | 0,30 | 1,00 |
+| Austritt der Reinigungsstraße 1 und 2 (neu) | Massenelement der Straße | 0,073 | 0,090 | 0,100 | 0,115 |
+| Kondensat (Vorwärmer-Mnemonik) | Saugseite der Boosterpumpen | 0,074 | 0,090 | – | – |
+| Entgaser 1 und 2 | Entgaserreservoirs | 0,059 | 0,061 | 0,080 | 0,100 |
+| Trommel 1 und 2 (Schleifen-Mnemonik) | Wasser der Dampftrommel | 0,278 | 0,263 | 0,50 | 1,00 |
+| Rücklauf (Abschlämm-Mnemonik) | Reinigungselement | 0,069 | 0,070 | – | – |
 
-Die Grenzwerte von 0,1 µS/cm für das Speisewasser und 1,0 µS/cm für das Trommelwasser sind die dokumentierten Grenzwerte von RBMK-1000-Anlagen, während die Warnungen Entwurfsentscheidungen sind. Der Trommelwert von 0,28 µS/cm liegt etwas höher als die gemessenen 0,08 bis 0,23 µS/cm realer Anlagen, damit ein Fehler früher sichtbar wird.
+Die HIGH2-Grenzwerte von 0,1 µS/cm für das Speisewasser in den Entgasern und von 1,0 µS/cm für das Trommelwasser sind die dokumentierten Grenzwerte von RBMK-1000-Anlagen, während alle anderen Grenzwerte Entwurfsentscheidungen sind. Sie wurden durch die folgenden Gründe bestimmt:
 
-### 5.2 Aktivitätsalarme
+- Die Warnung der Hotwell bei 0,30 µS/cm liegt oberhalb der Werte bei offenen Turbinendichtungen, die zu 0,18 µS/cm bei Volllast und 0,25 µS/cm bei 50 % Last führen, und unterhalb des kleinsten Kondensatorlecks mit 0,45 µS/cm.
+- Die Grenzwerte am Austritt der Reinigungsstraßen liegen oberhalb des Normalwerts bei 50 % Last. Sie sind höher als im früheren Vorschlag, dessen Warnung bei 0,08 µS/cm bei 50 % Last dauerhaft aktiv gewesen wäre, weil der einzelne Ejektor doppelt so viel Gas im Kondensat zurücklässt. Bei Volllast löst eine erschöpfte Straße HIGH1 bei einer Beladung von 93 % und HIGH2 bei 98 % aus.
+- Das Gas passiert die Kondensatreinigung, sodass ein Gasproblem auch deren Austritt ansteigen lässt. Der Operator erkennt eine erschöpfte Straße daran, dass der Austritt steigt, während die Hotwell auf ihrem Normalwert bleibt.
 
-Die Aktivität wird an den Stellen der folgenden Tabelle ausgewertet und löst nur Warnungen und Alarme aus, deren Schwellen oberhalb der Aktivierung bei voller Leistung liegen, sodass die Aktivierung allein sie nie auslöst. Die Schwellen sind Vorschläge.
+Die Anzeige einer Reinigungsstraße ist nur gültig, solange die Straße in Betrieb ist, sodass ihre Alarme in allen anderen Zuständen unterdrückt werden.
 
-**Tabelle 5.2.1**: Aktivitätsalarme
+### 5.2 Aktivität
 
-| Stelle | Aktivierung bei voller Leistung | Warnung | Schwerer Alarm |
-|---|---|---|---|
-| Reaktorkreislauf, Dampfleitungen und Turbine | 1,0 | 1,5 | 3,0 |
-| Eintritt der Abschlämmreinigung | 1,0 | 1,5 | 3,0 |
-| Hotwell und Kondensat | 0,79 | 1,2 | 2,0 |
-| Harz der Polierstrecke (neu) | – | beladungsabhängig | beladungsabhängig |
-| Entgaser und Speisewasser | 0,59 | 1,0 | 2,0 |
-| Kondensationsbecken | 0 | 0,1 | 1,0 |
-| Zusatzwasserspeicher | 0 | 0,1 | 1,0 |
+Die Aktivität wird an den Stellen der folgenden Tabelle ausgewertet und löst nur Alarme aus. Alle Grenzwerte liegen oberhalb der Aktivierung bei voller Leistung, sodass die Aktivierung allein sie nie auslöst.
+
+**Tabelle 5.2.1**: Aktivitätsalarme in relativen Einheiten
+
+| Stelle | Stelle im Modell | Volllast | 50 % Last | HIGH1 | HIGH2 | Höchster Wert nach einem Stoß bei Volllast |
+|---|---|---|---|---|---|---|
+| Trommel 1 und 2 | Wasser der Dampftrommel | 0,95 | 0,56 | 1,5 | 3,0 | 137 |
+| Abschlämmreinigung | Reinigungselement | 0,91 | 0,54 | 1,5 | 3,0 | 4,3 |
+| Hotwell | Hotwell-Reservoir | 0,72 | 0,38 | 1,2 | 2,0 | 3,9 |
+| Entgaser 1 und 2 | Entgaserreservoirs | 0,54 | 0,22 | 1,0 | 2,0 | 1,5 mit Kondensatreinigung, 4,0 ohne Kondensatreinigung |
+| Harz der Reinigungsstraße 1 und 2 (neu) | Integrator der Straße | 0 | 0 | 5 | 50 | etwa 100 bei einer erschöpften Straße |
+| Kondensationsbecken | Reservoir des Kondensationsbeckens | 0 | 0 | 0,1 | 1,0 | abhängig vom Leck |
+| Zusatzwasserspeicher | Tank des Zusatzwasserspeichers | 0 | 0 | 0,1 | 1,0 | abhängig vom abgelassenen Wasser |
+
+Die Aktivität des Harzes ist die entfernte Menge an `fission` geteilt durch die Masse der Straße von 20 t, sodass sie dieselbe Einheit wie die Aktivität des Wassers hat. Ihr Alarm zeigt dem Operator, dass die Straße Spaltprodukte enthält, und er verschwindet erst mit der Regenerierung.
 
 ## 6 Erwartetes Verhalten
 
-Die konzentrierte Bilanz des Kreislaufs mit den Werten der Kapitel 3 und 4 ergibt das folgende Verhalten, das die Grundlage für die Abstimmung im laufenden Simulator ist.
+Die folgenden Werte wurden im Modell mit den Zahlen aus Kapitel 4 berechnet und sind die Grundlage für die Abstimmung. Der Wirkungsgrad der Kondensatreinigung wurde in diesen Berechnungen konstant gehalten, sodass sie die Erschöpfung einer Straße nicht enthalten.
 
 ### 6.1 Stationäre Zustände
 
-Die folgende Tabelle zeigt die Leitfähigkeit an den Messstellen für den Normalbetrieb und für den stationären Zustand jedes Fehlers.
+Die folgenden Tabellen zeigen die Leitfähigkeit an den Messstellen für den Normalbetrieb und für jeden Fehler. Eine Reinigungsstraße und die Abschlämmreinigung sind in Betrieb, sofern nichts anderes angegeben ist. Werte, die HIGH1 auslösen, sind mit einem Stern gekennzeichnet und Werte, die HIGH2 auslösen, mit zwei Sternen.
 
-**Tabelle 6.1.1**: Stationäre Leitfähigkeit in µS/cm
+**Tabelle 6.1.1**: Leitfähigkeit bei Volllast in µS/cm
 
 | Fall | Hotwell | Nach der Kondensatreinigung | Entgaser | Trommel |
 |---|---|---|---|---|
-| Normal, eine Strecke | 0,121 | 0,073 | 0,059 | 0,277 |
-| Zwei Strecken | 0,121 | 0,072 | 0,058 | 0,263 |
-| Kondensatreinigung umgangen | 0,123 | 0,123 | 0,094 | 0,739 |
-| Brüdenventile der Entgaser geschlossen | 0,135 | 0,087 | 0,088 | 0,697 |
-| Fünffacher Lufteinbruch (offene Dichtungen) | 0,241 | 0,193 | 0,077 | 0,497 |
-| Leck 1 kg/s, eine Strecke | 0,449 | 0,083 | 0,066 | 0,369 |
-| Leck 1 kg/s, zwei Strecken | 0,449 | 0,072 | 0,058 | 0,266 |
-| Leck 5 kg/s, eine Strecke | 1,754 | 0,122 | 0,094 | 0,736 |
-| Leck 5 kg/s, zwei Strecken | 1,752 | 0,073 | 0,059 | 0,277 |
-| Leck 5 kg/s, eine Strecke, 50 % Last | 3,383 | 0,091 | 0,062 | 0,280 |
-| Abschlämmreinigung außer Betrieb | 0,125 | 0,073 | 0,060 | 4,431 |
+| Normal, eine Straße | 0,121 | 0,074 | 0,059 | 0,278 |
+| Zwei Straßen | 0,121 | 0,073 | 0,058 | 0,265 |
+| Kondensatreinigung umgangen oder erschöpft | 0,123 | 0,124 ** | 0,096 * | 0,753 * |
+| Brüdenventile der Entgaser geschlossen, nach 1 h | 0,137 | 0,088 | 0,087 * | 0,651 * |
+| Offene Turbinendichtungen | 0,181 | 0,137 ** | 0,071 | 0,35 |
+| Leck von 1 kg/s, eine Straße | 0,450 * | 0,084 | 0,066 | 0,372 |
+| Leck von 5 kg/s, eine Straße | 1,763 ** | 0,123 ** | 0,095 * | 0,743 * |
+| Leck von 5 kg/s, zwei Straßen | 1,762 ** | 0,074 | 0,059 | 0,279 |
+| Abschlämmreinigung außer Betrieb, nach 2 h | 0,122 | 0,074 | 0,060 | 1,586 ** |
 
-Die Tabelle enthält nicht die Erschöpfung des Harzes, welche die Zeit verkürzt, in der eine Strecke ein Leck beherrschen kann, wie Kapitel 4.2.2 beschreibt.
+**Tabelle 6.1.2**: Leitfähigkeit bei 50 % Last in µS/cm
+
+| Fall | Hotwell | Nach der Kondensatreinigung | Entgaser | Trommel |
+|---|---|---|---|---|
+| Normal, eine Straße | 0,141 | 0,090 | 0,061 | 0,263 |
+| Kondensatreinigung umgangen oder erschöpft | 0,144 | 0,148 ** | 0,102 ** | 0,520 * |
+| Brüdenventile der Entgaser geschlossen, nach 1 h | 0,169 | 0,117 ** | 0,116 ** | 1,027 ** |
+| Offene Turbinendichtungen | 0,255 | 0,209 ** | 0,081 * | 0,478 |
+| Leck von 1 kg/s, eine Straße | 0,812 * | 0,090 | 0,061 | 0,267 |
 
 ### 6.2 Zeitverhalten
 
-Die folgende Tabelle listet die Zeiten auf, die der Operator erleben wird, und zwar alle bei Volllast, sofern nichts anderes angegeben ist.
+Die folgende Tabelle listet die Zeiten auf, die der Operator erleben wird.
 
 **Tabelle 6.2.1**: Zeitverhalten
 
-| Ereignis | Verhalten |
+| Ereignis | Volllast | 50 % Last |
+|---|---|---|
+| Abschlämmreinigung außer Betrieb, Trommel bei HIGH1 | nach 18 min | nach 20 min |
+| Abschlämmreinigung außer Betrieb, Trommel bei HIGH2 | nach 62 min | nach etwa 70 min (abgeschätzt) |
+| Kondensatreinigung umgangen, Trommel bei HIGH1 | nach 13 min | nach 46 min |
+| Brüdenventile der Entgaser geschlossen, Entgaser bei HIGH1 | nach 10 min | nach 6 min, gefolgt von HIGH2 nach 18 min |
+| Brüdenventile der Entgaser geschlossen, Trommel bei HIGH1 | nach 24 min | nach 18 min, gefolgt von HIGH2 nach 55 min |
+| Leck von 1 kg/s, Hotwell bei HIGH1 | nach weniger als 1 min | nach weniger als 1 min |
+| Reinigungsstraße im Normalbetrieb erschöpft | 85 % nach 3,3 h, HIGH1 nach 3,8 h | 85 % nach 6,1 h |
+| Schnellabschaltung | Aktivität nach 2 min bei 40 %, nach 5 min bei 14 % und nach 10 min bei 3 % | dasselbe Verhältnis |
+
+Die folgende Tabelle zeigt, wie lange die Aktivitätsalarme nach einem Brennstoffschaden mit einem Stoß bestehen bleiben. Ohne die Kondensatreinigung dauert die Reinigung länger, und das kontaminierte Kondensat erreicht auch das Speisewasser, sodass die Entgaser ihre Alarme ebenfalls auslösen.
+
+**Tabelle 6.2.2**: Dauer der Aktivitätsalarme nach einem Stoß
+
+| Stelle und Alarm | Volllast, zwei Straßen | Volllast, Kondensatreinigung umgangen | 50 % Last, zwei Straßen |
+|---|---|---|---|
+| Trommel, HIGH2 | 52 min | 74 min | 63 min |
+| Trommel, HIGH1 | 67 min | etwa 90 min | 77 min |
+| Hotwell, HIGH2 | 18 min | 27 min | 19 min |
+| Hotwell, HIGH1 | 30 min | 45 min | 29 min |
+| Entgaser, HIGH2 | nicht erreicht | 25 min | nicht erreicht |
+| Entgaser, HIGH1 | 16 min | 47 min | 12 min |
+
+Der Stoß bringt eine einzelne Straße bei Volllast nach 13 min auf eine Beladung von 85 %. Zwei Straßen teilen sich die Beladung und erreichen nach 1 h etwa 87 %, sodass die Reinigung entweder beide Straßen oder eine zwischenzeitliche Regenerierung benötigt. Wenn der Reaktor abgeschaltet wird, trägt kein Dampf mehr Spaltprodukte zur Hotwell, sodass nur die Abschlämmreinigung den Reaktorkreislauf reinigt. Die Trommel bleibt dann etwa 60 min oberhalb von HIGH2 und etwa 75 min oberhalb von HIGH1, was aus der Zeitkonstante der Abschlämmreinigung abgeschätzt ist.
+
+### 6.3 Stillstand und Anfahren
+
+Der Simulator startet in einem kalten Stillstand, in dem das Abschlämmsystem den Reaktor kühlt, während sein Strom von 417 kg/s die Reinigung umgeht. Der Reaktorkreislauf enthält 0,8 µS/cm `ions`, sodass die Trommeln 0,86 µS/cm anzeigen und der HIGH1-Alarm der Trommelleitfähigkeit von Anfang an aktiv ist. Dieser Zustand wird akzeptiert, weil nichts die Korrosionsprodukte entfernt, solange die Reinigung umgangen wird.
+
+Die Aufkonzentrierung im Stillstand ist sehr gering, da nur eine kalte Abschlämmpumpe läuft, die weniger als 0,01 µS/cm pro Stunde zuführt. Sie wird bemerkbar, sobald die Hauptumwälzpumpen laufen. Sechs von ihnen führen in kaltem Wasser etwa 0,2 µS/cm pro Stunde und bei 270 °C etwa 0,55 µS/cm pro Stunde zu, sodass die Trommel während des Aufheizens ihren HIGH2-Grenzwert von 1,0 µS/cm überschreitet, wenn der Operator die Reinigung vergisst.
+
+Der Operator nimmt die Reinigung zu einem beliebigen Zeitpunkt des Anfahrens in Betrieb, indem er ihren Bypass schließt und den Weg durch den Regenerator zu den Trommeln öffnet, wonach der Abschlämmstrom von 417 auf 98 kg/s sinkt. Die Leitfähigkeit muss sich danach sichtbar verbessern, wie die folgende Tabelle für den kalten Kreislauf zeigt.
+
+**Tabelle 6.3.1**: Trommelleitfähigkeit, nachdem die Reinigung im Stillstand in Betrieb genommen wurde
+
+| Zeit | Trommelleitfähigkeit |
 |---|---|
-| Abschlämmreinigung außer Betrieb | Trommel nach 30 min bei 0,64 µS/cm, nach 1 h bei 0,96 µS/cm, nach 2 h bei 1,5 µS/cm |
-| Brüdenventile der Entgaser geschlossen | Speisewasser nach 10 min bei 0,082 µS/cm, Trommel nach 20 min bei 0,51 µS/cm und nach 80 min bei 0,69 µS/cm |
-| Polierstrecke im Normalbetrieb | Nach 4 h erschöpft |
-| Leck 1 kg/s | Eine Strecke nach 31 min erschöpft, die Regeneration dauert 13 min |
-| Reinigung des Kreislaufs mit der Abschlämmreinigung ab 2,0 µS/cm | Nach 14 min unter 1,0 µS/cm, nach 31 min unter 0,5 µS/cm |
-| Schnellabschaltung | Aktivität nach 2 min bei 40 %, nach 5 min bei 14 % und nach 10 min bei 3 % |
-| Brennstoffschaden mit einem Stoß von 100 Einheiten, Abschlämmreinigung und eine Strecke in Betrieb | Trommel nach etwa 47 min unter dem schweren Alarm und nach etwa 65 min unter der Warnung, eine Polierstrecke nach etwa 15 min erschöpft |
-| Derselbe Brennstoffschaden nur mit der Abschlämmreinigung | Trommel nach etwa 70 min unter dem schweren Alarm und nach mehr als 90 min unter der Warnung |
+| 0 min | 0,86 µS/cm |
+| 5 min | 0,74 µS/cm |
+| 10 min | 0,58 µS/cm |
+| 14 min | 0,48 µS/cm, der HIGH1-Alarm verschwindet |
+| 20 min | 0,37 µS/cm |
+| 30 min | 0,24 µS/cm |
 
-Die Reinigung nach einem Brennstoffschaden dauert mit beiden Reinigungsanlagen etwa 45 bis 65 min Spielzeit, was nahe an dem beabsichtigten Aufwand von einer halben bis einer dreiviertel Stunde liegt, während sie deutlich länger dauert, wenn eine der Anlagen nicht genutzt wird. Die Größe des Stoßes und die Alarmschwellen sind die Parameter, um sie zu verkürzen.
+Die Hotwell und die Entgaser starten mit sauberem Wasser und bleiben sauber, bis das Vakuum gezogen wird und die Turbine Dampf erhält. Die Kondensatreinigung wird nicht benötigt, bevor das Kondensat zu den Entgasern strömt.
 
-### 6.3 Anfahren
+## 7 Fehlende Wege der Anlage
 
-Der Simulator startet in einem kalten Zustand, in dem der Reaktorkreislauf Korrosionsprodukte des Stillstands enthält, sodass der Operator zuerst die Abschlämmreinigung in Betrieb nehmen muss. Die Abschlämmreinigung kann den Kreislauf nicht schneller reinigen als mit ihrer Zeitkonstante von etwa 17,5 min, die sich aus der Masse des Kreislaufs und dem Durchfluss der Reinigung ergibt, und der kalte Kreislauf enthält mehr Wasser als bei Volllast. Eine Reinigung in 2 bis 3 Minuten ist daher nur möglich, wenn der Anfangswert knapp über dem Grenzwert liegt, zum Beispiel bei 1,2 µS/cm mit einem Anfahrgrenzwert von 1,0 µS/cm, der nach etwa 3,5 min erreicht wird, während die weitere Reinigung auf den Normalwert während des Aufheizens fortgesetzt wird.
+Der Transport der Stoffe kann nur entlang von Strömen funktionieren, die es in der Anlage gibt. Dieses Kapitel listet die Wege auf, die das Konzept nach einem Brennstoffschaden benötigen würde und die das hydraulische Layout noch nicht bietet. Der Autor entscheidet gesondert über sie, sodass sie kein Teil der ersten Implementierung sind.
 
-## 7 Vergleich mit RXMODEL
+### 7.1 Umlauf des Kondensats
+
+Nach einem Brennstoffschaden kann das Kondensat nur gereinigt werden, während es durch die Kondensatreinigung zu den Entgasern strömt. Ein vollständiger Umlauf des Kondensats durch die Kondensatreinigung, ohne dass die Entgaser gespeist werden, ist noch nicht möglich, weil die beiden vorhandenen Rückführungen vor der Kondensatreinigung abzweigen. Die folgende Tabelle listet sie zusammen mit dem Weg auf, der das Wasser aus dem Zusatzwasserspeicher zurückführt.
+
+**Tabelle 7.1.1**: Vorhandene Wege des Kondensats an der Hotwell
+
+| Weg | Abzweig | Folge |
+|---|---|---|
+| Mindestmengenventil zur Hotwell | Hinter den Hotwellpumpen | Wälzt das Wasser der Hotwell um, ohne es zu reinigen |
+| Entleerungsventil der Hotwell zum Zusatzwasserspeicher | Hinter den Hotwellpumpen | Führt ungereinigtes und möglicherweise kontaminiertes Kondensat in den Zusatzwasserspeicher |
+| Füllventil der Hotwell aus dem Zusatzwasserspeicher | Hinter den Zusatzwasserpumpen | Führt das Wasser des Zusatzwasserspeichers in die Hotwell |
+
+Eine Rückführung, die hinter der Kondensatreinigung abzweigt, würde die Lücke schließen. Wenn sie zur Hotwell führte, könnte der Operator die Hotwell unabhängig vom Reaktor reinigen. Wenn sie zum Zusatzwasserspeicher führte, könnte er zusammen mit dem vorhandenen Füllventil auch den Speicher reinigen. Der Autor kümmert sich um diesen Weg.
+
+### 7.2 Reinigung des Kaltkondensats und des Kondensationsbeckens
+
+Kontaminiertes Wasser sammelt sich in dem Zusatzwasserspeicher mit seinen 620 t und nach einem Kanalriss in dem Kondensationsbecken mit seinen 300 t. Keines von beiden hat eine eigene Reinigung. Der Zusatzwasserspeicher kann nur gereinigt werden, indem sein Wasser durch den Kreislauf geführt wird, und der einzige Weg für das Wasser des Kondensationsbeckens führt über die Notkühlung in den Reaktorkreislauf und von dort über eine Entleerung in den Zusatzwasserspeicher. Zwei Erweiterungen sind möglich:
+
+1. Der Zusatzwasserspeicher erhält eine getrennte Reinigungsanlage. Mit einem Strom von 200 kg/s, welcher der Auslegungsstrom einer Zusatzwasserpumpe ist, und einem Wirkungsgrad von 95 % würde sie den Speicher mit einer Zeitkonstante von 54 min reinigen.
+2. Eine Pumpe vom Kondensationsbecken zum Zusatzwasserspeicher erlaubt es dem Operator, das Wasser passend hin- und herzupumpen, sodass das kontaminierte Wasser des Beckens im Speicher oder mit der Rückführung aus Abschnitt 7.1 in der Kondensatreinigung gereinigt werden kann.
+
+Das Konzept deckt beide Erweiterungen bereits ab, weil die Stoffe jedem neuen Strom ohne zusätzlichen Code folgen. Eine getrennte Reinigungsanlage würde dieselbe Funktion wie die Abschlämmreinigung verwenden.
+
+## 8 Vergleich mit RXMODEL
 
 RXMODEL, der Simulator von Simgenics aus den 1990er Jahren, ist das Vorbild dieses Projekts, und seine Wasserchemie wurde im Detail analysiert. Dieses Kapitel vergleicht das Konzept damit, weil RXMODEL mit sehr wenigen Gleichungen ein überzeugendes Erlebnis für den Operator erreicht, obwohl es mehrere Defizite hat, die das Konzept vermeidet.
 
-### 7.1 Wo der Simulator detaillierter wird
+### 8.1 Wo der Simulator detaillierter wird
 
 Das Konzept transportiert jeden Stoff mit jedem Strom des Netzwerks und hält die Stoffbilanz ein, während RXMODEL nur drei Inventare in der Trommel, der Hotwell und den Polierern führt und die meisten Ströme, einschließlich des Dampfes, der Entleerungen und der Notspeisung, nichts mitführen lässt. Die folgende Tabelle vergleicht die wichtigsten Punkte.
 
-**Tabelle 7.1.1**: Vergleich der Modelle
+**Tabelle 8.1.1**: Vergleich der Modelle
 
 | Thema | RXMODEL | Dieses Konzept |
 |---|---|---|
 | Transport | Drei Inventare, die meisten Ströme führen nichts mit, keine Erhaltung | Alle Ströme des Wasser-Dampf-Kreislaufs, etwa 180 Massenelemente, Erhaltung durch das Netzwerk |
 | Einheit der Leitfähigkeit | Dimensionslos, in % angezeigt | µS/cm mit den dokumentierten RBMK-Grenzwerten |
-| Kondensatreinigung | 10 % des Kondensats, Zweipunktregelung um ein Zehntel der Erschöpfung | Voller Strom zwischen den Pumpenstufen, Wirkungsgrad nach Durchfluss, Erschöpfung nach der entfernten Menge |
-| Regeneration | 475 s, ein Knopf, kein Spülen | Abgesperrte Abfolge mit Spülen, ein vergessenes Spülen kontaminiert das Kondensat |
+| Kondensatreinigung | 10 % des Kondensats, Zweipunktregelung um ein Zehntel der Erschöpfung | Voller Strom zwischen den Pumpenstufen in zwei parallelen Straßen, Wirkungsgrad nach Durchfluss, Erschöpfung nach der entfernten Menge |
+| Regeneration | 475 s, ein Knopf, kein Spülen | Ebenfalls programmatisch, zwei Straßen, die abgesperrt, in 10 min regeneriert und in 3 min gespült werden, mit verriegelten Ventilen |
 | Reinigung des Reaktorwassers | Keine | Abschlämmreinigung als einzige Senke der Kreislaufkorrosion |
 | Entgaser | Heizdampf reduziert einen Sauerstoffterm | Brüdenstrom entfernt das Gas, das die Korrosion der Pumpen antreibt |
 | Flüchtigkeit an der Trommel | Keine | Anteil je Stoff am Dampfaustritt |
 | Korrosion | Eine Quelle proportional zu Umlauf und Temperatur | Jede Pumpe und die Turbine, mit Annäherung an einen Zielwert |
 | Aktivität im Betrieb | Keine, der Dampf führt keine Aktivität | Aktivierung des Wassers mit einer Halbwertszeit, die Turbine und das Speisewasser sind aktiv |
 | Spaltprodukte | Inventar in der Trommel, von den Polierern entfernt, in die Leitfähigkeit eingerechnet | Überall transportiert, von beiden Reinigungsanlagen entfernt, getrennt von der Leitfähigkeit |
-| Anfahren | Keine Anfangskontamination | Korrosionsprodukte des Stillstands müssen durch die Abschlämmreinigung entfernt werden |
+| Anfahren | Keine Anfangskontamination | Korrosionsprodukte des Stillstands, welche die Abschlämmreinigung während des Anfahrens entfernt |
 
-### 7.2 Wo RXMODEL noch besser ist
+### 8.2 Wo RXMODEL noch besser ist
 
 Mehrere Aspekte von RXMODEL bleiben besser als dieses Konzept, obwohl ihre Implementierung einfach ist. Sie werden hier aufgeführt, weil es sich lohnen könnte, einige davon später zu übernehmen.
 
