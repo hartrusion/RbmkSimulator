@@ -218,6 +218,16 @@ public class PostExplosionModel extends Subsystem implements Runnable {
     private final HeatFluidTank pool;
 
     private final HeatFluidTank hotwell;
+
+    /**
+     * Inlet of the hotwell for the minimum flow return and the fill valve. It
+     * is separate from hotwellNode, from which the hotwell pumps take their
+     * suction, because water that returns into the suction node would flow
+     * straight back into the pumps without mixing with the content of the
+     * hotwell, so that the waste heat of the pumps would stay in that
+     * circulation until they trip by over temperature.
+     */
+    private final HeatNode hotwellInNode;
     private final HeatNode hotwellNode;
     private final ThermalHeatFluidPump[] condensationHotwellPump
             = new ThermalHeatFluidPump[3];
@@ -484,6 +494,8 @@ public class PostExplosionModel extends Subsystem implements Runnable {
 
         hotwell = new HeatFluidTank();
         hotwell.setName("PostExplosion#Hotwell");
+        hotwellInNode = new HeatNode();
+        hotwellInNode.setName("PostExplosion#HotwellInNode");
         hotwellNode = new HeatNode();
         hotwellNode.setName("PostExplosion#HotwellNode");
         for (int idx = 0; idx < 3; idx++) {
@@ -724,6 +736,7 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         debrisTemperature.connectBetween(debrisZeroNode, debrisNode);
         debrisOrigin.connectTo(debrisZeroNode);
 
+        hotwell.connectTo(hotwellInNode);
         hotwell.connectTo(hotwellNode);
         for (int idx = 0; idx < 3; idx++) {
             condensationHotwellPump[idx].getSuctionValve()
@@ -736,7 +749,7 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                     .connectTo(preheaterCondensateIn);
         }
         condensationMinFlowValve.getValveElement().connectBetween(
-                condensationPumpOut, hotwellNode);
+                condensationPumpOut, hotwellInNode);
         for (int idx = 0; idx < 3; idx++) {
             ejectorMainFlowIn[idx].getValveElement().connectBetween(
                     condensationPumpOut, ejectorMainCondensateIn[idx]);
@@ -776,7 +789,7 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             makeupPumps[idx].getDischargeValve().connectTo(makeupPumpsOut);
         }
         hotwellFillValve.getValveElement().connectBetween(
-                makeupPumpsOut, hotwellNode);
+                makeupPumpsOut, hotwellInNode);
         hotwellDrainValve.getValveElement().connectBetween(
                 condensationPumpOut, makeupStorageNode);
 
