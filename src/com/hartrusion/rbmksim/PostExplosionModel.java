@@ -1279,8 +1279,6 @@ public class PostExplosionModel extends Subsystem implements Runnable {
             outputValues.setParameterValue(
                     "ECCS" + (idx + 1) + "#SteamToPoolFlow", 0.0);
             outputValues.setParameterValue(
-                    loop + "#EccsFeedFlow", 0.0);
-            outputValues.setParameterValue(
                     "PRV" + (idx + 1) + "#ToPoolFlow", 0.0);
             outputValues.setParameterValue(
                     "PRV" + (idx + 1) + "#ToEnvironmentFlow", 0.0);
@@ -1438,6 +1436,11 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                     "Deaerator" + (idx + 1) + "#FeedFlow",
                     deaeratorNode[idx].getFlow(
                             feedwaterSparePumpInValve[idx].getValveElement()));
+            // The third line is the only ECCS line that is left, so that its
+            // feed valve carries the whole feed flow of the loop.
+            outputValues.setParameterValue(
+                    "Loop" + (idx + 1) + "#EccsFeedFlow",
+                    eccsFeedValve[idx].getValveElement().getFlow());
         }
 
         outputValues.setParameterValue("BubblerPool#Level",
