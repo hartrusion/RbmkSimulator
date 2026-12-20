@@ -14,12 +14,12 @@ import java.beans.PropertyChangeEvent;
  * Control panel of the condensate polishing. It operates the valves of both
  * polishing lines and the four valves that both lines have in common, and it
  * starts the regeneration of a line. The state of all valves is shown on
- * PanelMnemonicPolishing.
+ * PanelMnemonicPolishing, while the two gauges show the load of the resin of
+ * each line in percent.
  * <p>
- * The two gauges are reserved for the load of the filters, and the switch for
- * the automatic regeneration sends its command already. Neither the load nor
- * the automatic regeneration exists in the model yet, so that the gauges and
- * the light next to the switch do not change.
+ * The switch for the automatic regeneration sends its command already. The
+ * automatic regeneration does not exist in the model yet, so that the light
+ * next to the switch does not change.
  * <p>
  * LLM code generated with Claude Opus 5.5
  *
@@ -447,7 +447,15 @@ public class PanelPolishing extends AbstractPanelWidget
 
     @Override
     public void updateComponent(String propertyName, double newValue) {
-
+        if (!propertyName.startsWith("Polisher")) {
+            return;
+        }
+        switch (propertyName) {
+            case "Polisher1#Load" ->
+                chornobylGauge1.setChornobylValue((float) newValue);
+            case "Polisher2#Load" ->
+                chornobylGauge2.setChornobylValue((float) newValue);
+        }
     }
 
     @Override

@@ -35,7 +35,7 @@ Ein Stoff wird niemals durch eine direkte Änderung einer Konzentration von auß
 Ein Vorgang, der nur innerhalb einer Komponente stattfindet und kein Wasser mit dem Kreislauf austauscht, wird nicht mit Stoffen berechnet. Er wird durch Zustandsgrößen in der Klasse der Komponente abgebildet, und zwar auf dieselbe Weise wie das Kondensatorvakuum, bei dem ein Integrator die angenommenen Effekte aufsummiert, statt dass die Luft berechnet wird. Dies betrifft die folgenden Vorgänge:
 
 - Die Beladung einer Reinigungsstraße ist ein Integrator, der die von der Straße entfernte Menge aufsummiert.
-- Die Regenerierung einer Reinigungsstraße ist eine zeitgesteuerte Abfolge, die denselben Integrator absenkt. Die Regenerierchemikalien, das Spülwasser und das Abwasser gibt es im Modell nicht.
+- Die Regenerierung einer Reinigungsstraße ist eine zeitgesteuerte Abfolge, die denselben Integrator auf null zurücksetzt. Die Regenerierchemikalien, das Spülwasser und das Abwasser gibt es im Modell nicht.
 - Die Aktivität des Harzes einer Reinigungsstraße ist ein zweiter Integrator, der zusammen mit der Beladung abgesenkt wird.
 
 ## 2 Stoffe
@@ -253,11 +253,10 @@ Die Regenerierung wird programmatisch berechnet, wie Abschnitt 1.3 erklärt. Die
 |---|---|---|
 | In Betrieb | Beide Ventile offen | Die Straße entfernt Stoffe gemäß ihrem Wirkungsgrad, die Beladung steigt |
 | Abgesperrt | Mindestens ein Ventil geschlossen | Nichts geschieht |
-| Regenerierung | Vom Operator gestartet, während beide Ventile geschlossen sind | Die Beladung sinkt um 10 % pro Minute, bis sie 0 erreicht, was bei einer erschöpften Straße 10 min und ab einer Beladung von 85 % 8,5 min dauert. Die Aktivität des Harzes sinkt im selben Verhältnis |
-| Spülen | Folgt automatisch | Feste Zeit von 3 min ohne Wirkung auf den Kreislauf |
-| Bereit | Folgt automatisch | Die Straße ist geschlossen und kann in Betrieb genommen werden |
+| Regenerierung | Vom Operator gestartet, während beide Ventile geschlossen sind | Sechs Schritte von 8 bis 12 s ersetzen das verbrauchte Harz durch frisches Harz, wobei das Spülen den Abschluss bildet. Die Beladung und die Aktivität des Harzes werden auf 0 gesetzt, sobald das verbrauchte Harz ausgespült ist, was 20 s nach dem Start der Fall ist |
+| Bereit | Folgt automatisch, nachdem die Ventile der Regenerierung geschlossen haben, 60 s nach dem Start | Die Straße ist geschlossen und kann in Betrieb genommen werden |
 
-Die Ventile der Straße sind während der Regenerierung und des Spülens verriegelt, sodass ein Öffnungsbefehl abgewiesen wird, bis die Straße bereit ist. Der Operator kann die Regenerierung anhalten, wonach die Straße mit der bis dahin erreichten Beladung abgesperrt bleibt. Beide Straßen dürfen nicht gleichzeitig regeneriert werden, weil die Anlage nur eine Regenerierstation hat.
+Die Regenerierung wurde auf 60 s verkürzt, damit der Operator nicht auf sie warten muss, während sie ihre Schritte trotzdem im Mnemonic zeigt. Die Ventile der Straße sind während der Regenerierung verriegelt, sodass sie geschlossen gehalten werden, bis die Straße bereit ist. Beide Straßen dürfen nicht gleichzeitig regeneriert werden, weil die Anlage nur eine Regenerierstation hat.
 
 #### 4.3.4 Betrieb
 
@@ -489,7 +488,7 @@ Der Operator nimmt die Reinigung zu einem beliebigen Zeitpunkt des Anfahrens in 
 | 20 min | 0,37 µS/cm |
 | 30 min | 0,24 µS/cm |
 
-Die Hotwell und die Entgaser starten mit sauberem Wasser und bleiben sauber, bis das Vakuum gezogen wird und die Turbine Dampf erhält. Die Kondensatreinigung wird nicht benötigt, bevor das Kondensat zu den Entgasern strömt.
+Die Hotwell und die Entgaser starten mit sauberem Wasser und bleiben sauber, bis das Vakuum gezogen wird und die Turbine Dampf erhält. Die Kondensatreinigung wird nicht benötigt, bevor das Kondensat zu den Entgasern strömt. Der Simulator startet deshalb mit offenem Bypass der Kondensatreinigung und mit beiden Straßen abgesperrt, wobei Straße 1 eine Beladung von 12 % und Straße 2 eine Beladung von 57 % hat, sodass der Operator Straße 2 regenerieren sollte, bevor er sie in Betrieb nimmt.
 
 ## 7 Fehlende Wege der Anlage
 

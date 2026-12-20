@@ -3225,10 +3225,14 @@ public class ThermalLayout extends Subsystem implements Runnable {
             deaerator[idx].setInitialMass(10000);
             deaerator[idx].setInitialTemperature(35 + 273.15);
         }
-        // Line 1 of the condensate polishing is in service, line 2 is isolated.
+        // The condensate passes the bypass of the polishing, while both lines
+        // are isolated. Line 2 is loaded so far that the operator should
+        // regenerate it before it is put into service.
         polishingIntakeValve.initOpening(100);
-        condensatePolisher[0].initInService();
         polishingOutletValve.initOpening(100);
+        polishingBypass.initOpening(100);
+        condensatePolisher[0].initLoad(12.0);
+        condensatePolisher[1].initLoad(57.0);
 
         // Corrosion products of the standstill in the reactor circuit, all
         // other systems start with clean water.
@@ -6336,6 +6340,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
             outputValues.setParameterValue(
                     "Polisher" + (idx + 1) + "#Conductivity",
                     condensatePolisher[idx].getConductivity());
+            outputValues.setParameterValue(
+                    "Polisher" + (idx + 1) + "#Load",
+                    condensatePolisher[idx].getLoad());
             outputValues.setParameterValue(
                     "Deaerator" + (idx + 1) + "#Conductivity",
                     WaterChemistry.getConductivity(deaerator[idx]));

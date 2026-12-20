@@ -82,6 +82,13 @@ public class SaveGame implements Serializable {
      */
     private TurbineState turbineState;
 
+    /**
+     * Load of the resin of each line of the condensate polishing in percent,
+     * with the name of the line as key. It is null in save games that were
+     * written before the polishing had a load.
+     */
+    private LinkedHashMap<String, Double> polisherLoad;
+
     public SaveGame() {
         this.timestamp = LocalDateTime.now();
         this.networkIC = new LinkedHashMap<>();
@@ -193,6 +200,37 @@ public class SaveGame implements Serializable {
                         boosterCavitationState[idx]);
             }
         }
+    }
+
+    /**
+     * Stores the load of the resin of one line of the condensate polishing.
+     * <p>
+     * LLM code generated with Claude Opus 5.5
+     *
+     * @param lineName Name of the line, as it is used for its runner state
+     * @param load Load in percent
+     */
+    public void setPolisherLoad(String lineName, double load) {
+        if (polisherLoad == null) {
+            polisherLoad = new LinkedHashMap<>();
+        }
+        polisherLoad.put(lineName, load);
+    }
+
+    /**
+     * Returns the saved load of the resin of one line of the condensate
+     * polishing.
+     * <p>
+     * LLM code generated with Claude Opus 5.5
+     *
+     * @param lineName Name of the line, as it is used for its runner state
+     * @return Load in percent, or null if the save game contains no load
+     */
+    public Double getPolisherLoad(String lineName) {
+        if (polisherLoad == null) {
+            return null;
+        }
+        return polisherLoad.get(lineName);
     }
 
     public boolean isBlowdownBalanceActive() {

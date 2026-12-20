@@ -35,7 +35,7 @@ A material is never removed or added by a direct change of a concentration from 
 A process that only takes place inside a component and exchanges no water with the circuit is not calculated with materials. It is represented by state variables in the class of the component, in the same way as the condenser vacuum, for which an integrator sums up the assumed effects instead of a calculation of the air. This applies to the following processes:
 
 - The load of a polishing line is an integrator, which sums up the amount that the line has removed.
-- The regeneration of a polishing line is a timed sequence that lowers the same integrator. The regeneration chemicals, the rinse water and the waste water do not exist in the model.
+- The regeneration of a polishing line is a timed sequence that resets the same integrator to zero. The regeneration chemicals, the rinse water and the waste water do not exist in the model.
 - The activity of the resin of a polishing line is a second integrator, which is lowered together with the load.
 
 ## 2 Materials
@@ -253,11 +253,10 @@ The regeneration is calculated programmatically, as section 1.3 explains. The cl
 |---|---|---|
 | In service | Both valves open | The line removes material according to its efficiency, the load rises |
 | Isolated | At least one valve closed | Nothing happens |
-| Regenerating | Started by the operator while both valves are closed | The load falls with 10 % per minute until it reaches 0, which takes 10 min for an exhausted line and 8.5 min from a load of 85 %. The activity of the resin falls in the same proportion |
-| Rinsing | Follows automatically | Fixed time of 3 min without any effect on the circuit |
-| Ready | Follows automatically | The line is closed and can be put into service |
+| Regenerating | Started by the operator while both valves are closed | Six steps of 8 to 12 s replace the spent resin by fresh resin, which ends with the rinsing. The load and the activity of the resin are set to 0 as soon as the spent resin has been flushed out, which is the case 20 s after the start |
+| Ready | Follows automatically after the valves of the regeneration have closed, 60 s after the start | The line is closed and can be put into service |
 
-The valves of the line are interlocked during the regeneration and the rinsing, so that an open command is refused until the line is ready. The operator can stop the regeneration, which leaves the line isolated with the load that it has reached. Both lines must not be regenerated at the same time, because the plant has only one regeneration station.
+The regeneration was shortened to 60 s, so that the operator does not have to wait for it, while it still shows its steps on the mnemonic. The valves of the line are interlocked during the regeneration, so that they are kept closed until the line is ready. Both lines must not be regenerated at the same time, because the plant has only one regeneration station.
 
 #### 4.3.4 Operation
 
@@ -489,7 +488,7 @@ The operator puts the treatment into service at some point of the startup by clo
 | 20 min | 0.37 µS/cm |
 | 30 min | 0.24 µS/cm |
 
-The hotwell and the deaerators start with clean water and stay clean until the vacuum is drawn and the turbine gets steam. The condensate polishing is not needed before the condensate flows to the deaerators.
+The hotwell and the deaerators start with clean water and stay clean until the vacuum is drawn and the turbine gets steam. The condensate polishing is not needed before the condensate flows to the deaerators. The simulator therefore starts with the bypass of the polishing open and with both lines isolated, where line 1 has a load of 12 % and line 2 a load of 57 %, so that the operator should regenerate line 2 before it is put into service.
 
 ## 7 Missing Paths of the Plant
 

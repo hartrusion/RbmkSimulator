@@ -46,7 +46,9 @@ The first stage of the concept is implemented with the materials `gas` and `ions
 
 The following parts are part of the simulator.
 
-- Both polishing lines lie in parallel between the two common valves of the polishing, behind the collector node of the main ejectors. Line 1 is in service when the simulator starts, while line 2 is isolated. A line removes ions according to its flow, while its resin is never exhausted.
+- Both polishing lines lie in parallel between the two common valves of the polishing, behind the collector node of the main ejectors. When the simulator starts, the condensate passes the bypass of the polishing, while both lines are isolated. A line removes ions according to its flow and its load.
+- The load of a line is integrated from the exchange rate of its removal and lowers the efficiency above 85 %. It starts with 12 % for line 1 and with 57 % for line 2, is part of the save game and is shown in percent on the two gauges of the panel.
+- The regeneration takes 60 s and can only be started while the intake and the outlet valve of the line are closed. It resets the load to 0 as soon as the spent resin has been flushed out, and the safe closed provider of both valves keeps them closed until the regeneration has finished.
 - The bypass of the polishing has the resistance of one line and leads around the common valves, so that the condensate flow stays the same when it replaces the line. A further valve leads the clean condensate into the makeup storage, so that one hotwell pump can circulate about 600 kg/s through the polishing.
 - PanelPolishing operates all valves and starts the regeneration of a line whose valves are closed.
 - The booster bypass begins at the collector node, so that it leads around the polishing. When the booster pumps are switched off and the bypass is open, the line gets no flow and the condensate reaches the deaerators without being cleaned.
@@ -58,8 +60,8 @@ The following parts are part of the simulator.
 
 The following points are missing to complete the condensate polishing.
 
-1. The load of the resin has to be integrated from the exchange rate, has to reduce the efficiency above 85 %, has to be saved and has to be shown on the two gauges that are reserved for it on the panel.
-2. The regeneration sequence has to reset the load, and its step is not part of the save game.
+1. The step of the regeneration is not part of the save game, so that a regeneration that was saved has ended after loading. The line then keeps the saved load, which is 0 if the spent resin had already been flushed out.
+2. Both lines can be regenerated at the same time, although the plant has only one regeneration station.
 3. The automatic regeneration, which also switches between both lines, is not part of the concept yet. The panel already sends its switch as `Polishing#RegenerationControlCommand` and shows the state `Polishing#RegenerationControlState` with a light, but the model does not process the command.
 4. The mnemonic of the polishing has no readings for the outlet conductivity of the lines, although the values `Polisher1#Conductivity` and `Polisher2#Conductivity` are available.
 5. The alarm of a line has to be suppressed while the line is isolated, because its water keeps its last conductivity. ValueAlarmMonitor has no public method for this.
@@ -86,7 +88,8 @@ The concept was revised according to the following decisions.
 3. **Standstill and startup.** The enrichment in the reactor circuit is accepted in the initial state. The operator puts the treatment into service at some point of the startup, after which the conductivity has to improve, so that no fast cleanup and no separate startup limit are required.
 4. **Circulation of the condensate after a fuel damage.** The clean condensate can be led into the makeup storage, so that it circulates completely. Chapter 7 of the concept lists the existing paths and the possible extensions, which are a separate purification of the cold condensate in the makeup storage or a pump from the bubbler pool to the makeup storage.
 5. **Booster bypass without a check valve.** Running booster pumps press the condensate through the open booster bypass back to their own suction, which is more than 1300 kg/s through the polishing at full load. This is accepted, because it only matters during the startup, and the characteristics can be adjusted later if it turns out to be disturbing. The bypass of the polishing is the intended way around the lines, and it can also be used to provoke a fault of the condensate polishing.
-6. **Display of the polishing load.** The load of each line will be shown on a gauge of the panel, in addition to the outlet conductivity.
+6. **Display of the polishing load.** The load of each line is shown on a gauge of the panel, in addition to the outlet conductivity.
+7. **Short regeneration and start state.** The regeneration takes 60 s, and the load returns to 0 as soon as the spent resin has been flushed out. The simulator starts with the bypass of the polishing open and both lines isolated, where line 1 has a load of 12 % and line 2 a load of 57 %.
 
 ### 3.2 Open Decisions
 

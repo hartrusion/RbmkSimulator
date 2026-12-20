@@ -57,15 +57,22 @@ import java.util.Map;
  * ions are removed in the intake valve, which has no mass. If the filter line
  * removed them, its whole content of 20 t would be cleaned at once and not
  * only the water that flows in. The gas is not removed, because dissolved
- * oxygen and nitrogen pass an ion exchanger. The resin is never exhausted, so
- * that the line can stay in service for an unlimited time without a
- * regeneration.
+ * oxygen and nitrogen pass an ion exchanger.
+ *
+ * <p>
+ * The resin takes up the removed ions until it is exhausted, which is
+ * represented by the load of the line in percent. The load sums up the amount
+ * of ions that the intake valve has removed, and above EXHAUSTION_ONSET it
+ * lowers the efficiency of the line, so that the ions pass the line more and
+ * more and the conductivity at the outlet rises.
  *
  * <p>
  * The other valves of the line are only needed for the regeneration, which is
- * a step sequence with fixed times that opens two valves in each step. Wash
- * water, resin and nitrogen do not exist in the model, so those valves are
- * dummy valves that only have a position for the mnemonic display. The label
+ * a step sequence with fixed times that opens two valves in each step. It
+ * replaces the spent resin by fresh resin, so that the load returns to 0 as
+ * soon as the spent resin was flushed out. Wash water, resin and nitrogen do
+ * not exist in the model, so those valves are dummy valves that only have a
+ * position for the mnemonic display. The label
  * of each valve in MnemonicPolishing.svg is mentioned at its declaration,
  * where the second line uses the same labels with the suffix "-2".
  *
@@ -96,9 +103,26 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     private static final double NOMINAL_FLOW = 914.0;
 
     /**
+     * Amount of ions in µS/cm·kg that the resin takes up from fresh resin to
+     * a load of 100 %. A line that cleans the condensate at full load removes
+     * about 44.5 µS/cm·kg/s, so that it reaches the EXHAUSTION_ONSET after
+     * 3.3 h.
+     */
+    private static final double LOAD_CAPACITY = 6.3e5;
+
+    /**
+     * Load in percent up to which the resin removes the ions with its full
+     * efficiency. Above it, the efficiency falls linearly to 0 at a load of
+     * 100 %.
+     */
+    private static final double EXHAUSTION_ONSET = 85.0;
+
+    /**
      * Steps of the regeneration in the order in which they are performed. The
      * last step is followed by IDLE again. The spent resin is not regenerated
      * in the mixed bed filter, it is replaced by a charge of fresh resin.
+     * Including the 4 s that the valves need to close at the end, the whole
+     * regeneration takes 60 s.
      */
     private enum RegenerationStep {
         /**
@@ -109,34 +133,37 @@ public class CondensatePolisher extends Subsystem implements Runnable {
          * Wash water flows upwards through the mechanical filter and carries
          * the retained particles into the waste water.
          */
-        BACKWASH(120),
+        BACKWASH(8),
         /**
          * Water from below flushes the spent resin out of the mixed bed.
          */
-        RESIN_DISCHARGE(240),
+        RESIN_DISCHARGE(12),
         /**
          * Fresh resin is flushed into the mixed bed, while the transport water
          * leaves through the resin trap.
          */
-        RESIN_FILL(180),
+        RESIN_FILL(10),
         /**
          * Nitrogen from below mixes cation and anion resin, which have
          * separated during the filling because of their different density.
          */
-        MIXING(120),
+        MIXING(8),
         /**
          * The vessel is filled up with water slowly, as the resins would
          * separate again otherwise.
          */
-        WATER_FILL(60),
+        WATER_FILL(8),
         /**
          * Water flows downwards through the resin into the waste water until
          * the resin is clean.
          */
-        RINSING(180);
+        RINSING(10);
 
         /**
          * Duration of the step in seconds, including the valve movements.
+         * The valves of the previous step need 4 s to close and the valves of
+         * the step another 4 s to open, so that a step should not be shorter
+         * than 8 s.
          */
         private final int duration;
 
@@ -157,6 +184,12 @@ public class CondensatePolisher extends Subsystem implements Runnable {
      * intake valve.
      */
     private MaterialFraction ionsRemoval;
+
+    /**
+     * Load of the resin in percent, where 0 is fresh resin and 100 is an
+     * exhausted line that no longer removes any ions.
+     */
+    private double load;
 
     /**
      * Name under which the positions of all valves of this line are saved.
@@ -274,11 +307,10 @@ public class CondensatePolisher extends Subsystem implements Runnable {
         openValves.put(RegenerationStep.RINSING,
                 List.of(washWaterValve, drainValve));
 
-        // Resin and wash water must not get into the condensate.
-        intakeValve.addSafeClosedProvider(
-                () -> step == RegenerationStep.IDLE);
-        outletValve.addSafeClosedProvider(
-                () -> step == RegenerationStep.IDLE);
+        // Resin and wash water must not get into the condensate, so that the
+        // valves are kept closed until the regeneration is finished.
+        intakeValve.addSafeClosedProvider(this::isReadyForService);
+        outletValve.addSafeClosedProvider(this::isReadyForService);
 
         runner.submit(intakeValve);
         runner.submit(outletValve);
@@ -317,12 +349,12 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     }
 
     /**
-     * Opens both valves of the line before the simulation starts, so that the
-     * line is in service from the beginning.
+     * Sets the load of the resin with which the simulation starts.
+     *
+     * @param initialLoad Load in percent
      */
-    public void initInService() {
-        intakeValve.initOpening(100);
-        outletValve.initOpening(100);
+    public void initLoad(double initialLoad) {
+        load = initialLoad;
     }
 
     /**
@@ -335,14 +367,36 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     }
 
     /**
-     * Sets the efficiency of the line from the flow of the current cycle.
-     * Called from the thermal layout in each cycle after the network was
-     * solved. Without any flow, the efficiency gets 1.0, which has no effect.
+     * Adds the ions that the line has removed in the current cycle to the load
+     * and sets the efficiency of the line from the flow and the load. Called
+     * from the thermal layout in each cycle after the network was solved, so
+     * that the efficiency acts in the next cycle. Without any flow, the
+     * efficiency is not reduced by the flow, which has no effect because no
+     * water passes the line.
      */
     public void updateFiltration() {
+        // The exchange rate is negative, because the fraction lowers the
+        // concentration towards its target of 0.
+        double removed = -ionsRemoval.getExchangeRate();
+        load += removed * 100.0 / LOAD_CAPACITY / CYCLES_PER_SECOND;
+        load = Math.min(load, 100.0);
+
+        double loadFactor = 1.0;
+        if (load > EXHAUSTION_ONSET) {
+            loadFactor = (100.0 - load) / (100.0 - EXHAUSTION_ONSET);
+        }
         double flow = Math.abs(intakeValve.getValveElement().getFlow());
-        ionsRemoval.setFraction(1.0 - Math.exp(
-                -IONS_TRANSFER_UNITS * NOMINAL_FLOW / flow));
+        ionsRemoval.setFraction(loadFactor * (1.0 - Math.exp(
+                -IONS_TRANSFER_UNITS * NOMINAL_FLOW / flow)));
+    }
+
+    /**
+     * Returns the load of the resin.
+     *
+     * @return Load in percent, 100 for an exhausted line
+     */
+    public double getLoad() {
+        return load;
     }
 
     /**
@@ -360,6 +414,10 @@ public class CondensatePolisher extends Subsystem implements Runnable {
         if (step != RegenerationStep.IDLE) {
             remainingCycles--;
             if (remainingCycles <= 0) {
+                // The fresh resin of the following steps is not loaded.
+                if (step == RegenerationStep.RESIN_DISCHARGE) {
+                    load = 0.0;
+                }
                 RegenerationStep[] steps = RegenerationStep.values();
                 enterStep(steps[(step.ordinal() + 1) % steps.length]);
             }
@@ -393,6 +451,25 @@ public class CondensatePolisher extends Subsystem implements Runnable {
                 valve.operateOpenValve();
             }
         }
+    }
+
+    /**
+     * Tells whether the line may be put into service, which is the case when
+     * no regeneration is active and all valves of the regeneration are
+     * closed. It keeps the intake and the outlet valve closed otherwise.
+     *
+     * @return true if the intake and the outlet valve may be opened
+     */
+    private boolean isReadyForService() {
+        if (step != RegenerationStep.IDLE) {
+            return false;
+        }
+        for (DummyValve valve : regenerationValves) {
+            if (valve.getOpening() > 0) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -430,6 +507,7 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     @Override
     public void saveTo(SaveGame save) {
         save.addRunnerState(runnerName, runner.getCurrentAutomationCondition());
+        save.setPolisherLoad(runnerName, load);
     }
 
     @Override
@@ -439,6 +517,11 @@ public class CondensatePolisher extends Subsystem implements Runnable {
         // line, which then keeps its current valve positions.
         if (states != null) {
             runner.setRunnablesAutomationCondition(states);
+        }
+        // Save games from before the load existed keep the current load.
+        Double savedLoad = save.getPolisherLoad(runnerName);
+        if (savedLoad != null) {
+            load = savedLoad;
         }
         // The regeneration is not part of the save game.
         step = RegenerationStep.IDLE;
