@@ -49,9 +49,7 @@ import java.util.Map;
  * <p>
  * The two outer nodes belong to ThermalLayout and are handed over with
  * connectIntakeToNode and connectOutletToNode, where they connect both lines
- * with the two common valves of the polishing. A line that is not connected
- * does not take part in the simulation, so that only its valve positions are
- * calculated.
+ * with the two common valves of the polishing.
  *
  * <p>
  * The line removes the ions of the WaterChemistry from the condensate, for
@@ -328,8 +326,8 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     }
 
     /**
-     * Lets the line remove ions. Must only be called for a connected line and
-     * after the materials were added to the network.
+     * Lets the line remove ions. Has to be called after the line was connected
+     * and the materials were added to the network.
      */
     public void initFiltration() {
         ionsRemoval = MaterialLayer.addFraction(
@@ -339,8 +337,7 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     /**
      * Sets the efficiency of the line from the flow of the current cycle.
      * Called from the thermal layout in each cycle after the network was
-     * solved and only for a line with initFiltration. Without any flow, the
-     * efficiency gets 1.0, which has no effect.
+     * solved. Without any flow, the efficiency gets 1.0, which has no effect.
      */
     public void updateFiltration() {
         double flow = Math.abs(intakeValve.getValveElement().getFlow());

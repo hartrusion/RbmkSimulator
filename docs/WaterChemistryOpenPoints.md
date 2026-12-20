@@ -46,25 +46,24 @@ The first stage of the concept is implemented with the materials `gas` and `ions
 
 The following parts are part of the simulator.
 
-- The first polishing line lies between the two common valves of the polishing, behind the collector node of the main ejectors, and is in service when the simulator starts. It removes ions according to its flow, while its resin is never exhausted.
+- Both polishing lines lie in parallel between the two common valves of the polishing, behind the collector node of the main ejectors. Line 1 is in service when the simulator starts, while line 2 is isolated. A line removes ions according to its flow, while its resin is never exhausted.
 - The bypass of the polishing has the resistance of one line and leads around the common valves, so that the condensate flow stays the same when it replaces the line. A further valve leads the clean condensate into the makeup storage, so that one hotwell pump can circulate about 600 kg/s through the polishing.
 - PanelPolishing operates all valves and starts the regeneration of a line whose valves are closed.
 - The booster bypass begins at the collector node, so that it leads around the polishing. When the booster pumps are switched off and the bypass is open, the line gets no flow and the condensate reaches the deaerators without being cleaned.
 - The class WaterChemistry contains the corrosion of the turbine, the air in-leakage, the gas removal of the ejectors and the deaerators, the moisture of the drum steam and the treatment of the blowdown. The pumps calculate their corrosion themselves.
-- The reactor circuit starts with 0.8 µS/cm of `ions`, all six conductivity readings of the mnemonics show their values, and the conductivity alarms of the hotwell, the first polishing line, the deaerators and the drums are registered.
+- The reactor circuit starts with 0.8 µS/cm of `ions`, all six conductivity readings of the mnemonics show their values, and the conductivity alarms of the hotwell, both polishing lines, the deaerators and the drums are registered.
 - The concentrations and all valves of the polishing are part of the save game. A save game from before this stage contains neither of them, so that the valves and the concentrations keep the values they had before loading, and the conductivity reaches its stationary value after one to two hours.
 
 ### 2.2 Condensate Polishing
 
 The following points are missing to complete the condensate polishing.
 
-1. The second line has to be connected. Its valves can be operated on the panel, but no water flows through it yet.
-2. The load of the resin has to be integrated from the exchange rate, has to reduce the efficiency above 85 %, has to be saved and has to be shown on the two gauges that are reserved for it on the panel.
-3. The regeneration sequence has to reset the load, and its step is not part of the save game.
-4. The automatic regeneration, which also switches between both lines, is not part of the concept yet. The panel already sends its switch as `Polishing#RegenerationControlCommand` and shows the state `Polishing#RegenerationControlState` with a light, but the model does not process the command.
-5. The mnemonic of the polishing has no reading for the outlet conductivity of a line, although the value `Polisher1#Conductivity` is available.
-6. The alarm of a line has to be suppressed while the line is isolated, because its water keeps its last conductivity. ValueAlarmMonitor has no public method for this.
-7. The dimensioning spreadsheet of the condensation still contains the old resistance of 500 Pa·s/kg for the ejector valves.
+1. The load of the resin has to be integrated from the exchange rate, has to reduce the efficiency above 85 %, has to be saved and has to be shown on the two gauges that are reserved for it on the panel.
+2. The regeneration sequence has to reset the load, and its step is not part of the save game.
+3. The automatic regeneration, which also switches between both lines, is not part of the concept yet. The panel already sends its switch as `Polishing#RegenerationControlCommand` and shows the state `Polishing#RegenerationControlState` with a light, but the model does not process the command.
+4. The mnemonic of the polishing has no readings for the outlet conductivity of the lines, although the values `Polisher1#Conductivity` and `Polisher2#Conductivity` are available.
+5. The alarm of a line has to be suppressed while the line is isolated, because its water keeps its last conductivity. ValueAlarmMonitor has no public method for this.
+6. The dimensioning spreadsheet of the condensation still contains the old resistance of 500 Pa·s/kg for the ejector valves.
 
 ### 2.3 Other Components
 

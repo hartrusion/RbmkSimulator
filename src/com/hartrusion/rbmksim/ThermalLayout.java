@@ -364,8 +364,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
     // The two common valves isolate the whole polishing, and the bypass leads
     // around them. The valve to the storage returns the clean condensate into
     // the makeup storage, so that the hotwell pumps can circulate the cold
-    // condensate through the polishing. Only line 1 is connected, line 2 does
-    // not exist in the network yet.
+    // condensate through the polishing.
     private final HeatValve polishingIntakeValve;
     private final HeatNode polishingIntakeNode;
     private final CondensatePolisher[] condensatePolisher
@@ -1894,8 +1893,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // booster pumps.
         polishingIntakeValve.getValveElement().connectBetween(
                 ejectorMainFlowOutNode, polishingIntakeNode);
-        condensatePolisher[0].connectIntakeToNode(polishingIntakeNode);
-        condensatePolisher[0].connectOutletToNode(polishingOutletNode);
+        for (CondensatePolisher polisher : condensatePolisher) {
+            polisher.connectIntakeToNode(polishingIntakeNode);
+            polisher.connectOutletToNode(polishingOutletNode);
+        }
         polishingOutletValve.getValveElement().connectBetween(
                 polishingOutletNode, condensationBoosterPumpIn);
         polishingBypass.getValveElement().connectBetween(
@@ -3134,7 +3135,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     mainSteamDrumNode[idx]);
         }
         waterChemistry.initTreatment(blowdownTreatment);
-        condensatePolisher[0].initFiltration();
+        for (CondensatePolisher polisher : condensatePolisher) {
+            polisher.initFiltration();
+        }
 
         // The pumps of the cooling water are not listed, because they belong
         // to a separate network. The pumps of type HeatFluidPump, which supply
@@ -3222,7 +3225,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
             deaerator[idx].setInitialMass(10000);
             deaerator[idx].setInitialTemperature(35 + 273.15);
         }
-        // One line of the condensate polishing is in service.
+        // Line 1 of the condensate polishing is in service, line 2 is isolated.
         polishingIntakeValve.initOpening(100);
         condensatePolisher[0].initInService();
         polishingOutletValve.initOpening(100);
@@ -5089,13 +5092,16 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.registerAlarmManager(alarmManager);
         alarmUpdater.submit(am);
 
-        am = new ValueAlarmMonitor();
-        am.setName("Polisher1Conductivity");
-        am.addInputProvider(() -> condensatePolisher[0].getConductivity());
-        am.defineAlarm(0.115, AlarmState.HIGH2);
-        am.defineAlarm(0.1, AlarmState.HIGH1);
-        am.registerAlarmManager(alarmManager);
-        alarmUpdater.submit(am);
+        for (int idx = 0; idx < 2; idx++) {
+            CondensatePolisher polisher = condensatePolisher[idx];
+            am = new ValueAlarmMonitor();
+            am.setName("Polisher" + (idx + 1) + "Conductivity");
+            am.addInputProvider(() -> polisher.getConductivity());
+            am.defineAlarm(0.115, AlarmState.HIGH2);
+            am.defineAlarm(0.1, AlarmState.HIGH1);
+            am.registerAlarmManager(alarmManager);
+            alarmUpdater.submit(am);
+        }
 
         // Temperatures after Preheaters and ejectors, those will not have any
         // actions, just some alarm values to point out that something is not
@@ -5825,7 +5831,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // Update the water chemistry with the flows of this cycle, which has an
         // effect in the next cycle.
         waterChemistry.run();
-        condensatePolisher[0].updateFiltration();
+        for (CondensatePolisher polisher : condensatePolisher) {
+            polisher.updateFiltration();
+        }
         for (AbstractThermalPump pump : corrodingPumps) {
             pump.updateCorrosion();
         }
@@ -6320,13 +6328,14 @@ public class ThermalLayout extends Subsystem implements Runnable {
         outputValues.setParameterValue("Hotwell#Conductivity",
                 WaterChemistry.getConductivity(
                         hotwell.getPrimarySideReservoir()));
-        outputValues.setParameterValue("Polisher1#Conductivity",
-                condensatePolisher[0].getConductivity());
         outputValues.setParameterValue("Condensate#Conductivity",
                 WaterChemistry.getConductivity(preheaterPiping[0]));
         outputValues.setParameterValue("Blowdown#TreatmentConductivity",
                 WaterChemistry.getConductivity(blowdownTreatment));
         for (int idx = 0; idx < 2; idx++) {
+            outputValues.setParameterValue(
+                    "Polisher" + (idx + 1) + "#Conductivity",
+                    condensatePolisher[idx].getConductivity());
             outputValues.setParameterValue(
                     "Deaerator" + (idx + 1) + "#Conductivity",
                     WaterChemistry.getConductivity(deaerator[idx]));
