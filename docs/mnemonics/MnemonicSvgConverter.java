@@ -60,8 +60,8 @@ import org.w3c.dom.Node;
  *
  * <p>
  * All coordinates are converted to pixels of the exported drawing size,
- * transformations are applied to the coordinates. Line caps, line joins and
- * the miter limit are taken as they are defined in the SVG.
+ * transformations are applied to the coordinates. Line caps, line joins, the
+ * miter limit and dash patterns are taken as they are defined in the SVG.
  *
  * @author Viktor Alexander Hartung
  */
@@ -140,7 +140,7 @@ public class MnemonicSvgConverter {
     private static final List<String> INHERITED_PROPERTIES = List.of(
             "fill", "fill-opacity", "stroke", "stroke-width",
             "stroke-linecap", "stroke-linejoin", "stroke-miterlimit",
-            "stroke-dasharray", "stroke-opacity");
+            "stroke-dasharray", "stroke-dashoffset", "stroke-opacity");
 
     /**
      * Style properties which can also be given as XML attributes (SVG
@@ -149,7 +149,8 @@ public class MnemonicSvgConverter {
     private static final List<String> PRESENTATION_ATTRIBUTES = List.of(
             "fill", "fill-opacity", "stroke", "stroke-width",
             "stroke-linecap", "stroke-linejoin", "stroke-miterlimit",
-            "stroke-dasharray", "stroke-opacity", "opacity", "display");
+            "stroke-dasharray", "stroke-dashoffset", "stroke-opacity",
+            "opacity", "display");
 
     /**
      * Matches either a command letter or a number of SVG path data.
@@ -1014,19 +1015,15 @@ public class MnemonicSvgConverter {
             return false;
         }
         checkOpacity(style, "stroke-opacity", id);
-        String dashArray = style.getOrDefault("stroke-dasharray", "none");
-        if (!"none".equals(dashArray)) {
-            throw new UnsupportedSvgException("Element \"" + id
-                    + "\" uses a dashed stroke, which is not supported.");
-        }
         if (!isUniformScaling(transform)) {
             throw new UnsupportedSvgException("The stroke of element \"" + id
                     + "\" is distorted by its transformation.");
         }
         setColor(stroke, id);
 
+        double scale = Math.sqrt(Math.abs(transform.getDeterminant()));
         double width = parseStyleNumber(style, "stroke-width", 1.0, id)
-                * Math.sqrt(Math.abs(transform.getDeterminant()));
+                * scale;
         double miterLimit = parseStyleNumber(style, "stroke-miterlimit",
                 SVG_DEFAULT_MITER_LIMIT, id);
         String cap = style.getOrDefault("stroke-linecap", "butt");
@@ -1070,16 +1067,54 @@ public class MnemonicSvgConverter {
             constantName = constantName + "_MITERLIMIT_"
                     + formatNumber(miterLimit).replace('.', '_');
         }
+        String dashArguments = "";
+        String dashArray = style.getOrDefault("stroke-dasharray", "none");
+        if (!"none".equals(dashArray)) {
+            List<String> dashes = parseDashArray(dashArray, scale, id);
+            String dashOffset = formatNumber(parseStyleNumber(style,
+                    "stroke-dashoffset", 0.0, id) * scale);
+            constantName = constantName + "_DASH_"
+                    + String.join("_", dashes).replace('.', '_');
+            if (!"0".equals(dashOffset)) {
+                constantName = constantName + "_OFFSET_"
+                        + dashOffset.replace('.', '_').replace('-', 'M');
+            }
+            dashArguments = ",\n                    new float[]{"
+                    + String.join("F, ", dashes) + "F}, " + dashOffset + "F";
+        }
         strokeConstants.put(constantName, "new BasicStroke("
                 + formatNumber(width) + "F, " + javaCap + ",\n"
                 + "                    " + javaJoin + ", "
-                + formatNumber(miterLimit) + "F)");
+                + formatNumber(miterLimit) + "F" + dashArguments + ")");
         if (!constantName.equals(currentStroke)) {
             statements.add(STATEMENT_INDENT + "g2d.setStroke(" + constantName
                     + ");");
             currentStroke = constantName;
         }
         return true;
+    }
+
+    /**
+     * Reads the lengths of the dashes and gaps of a dashed stroke.
+     *
+     * @param dashArray Value of the property stroke-dasharray.
+     * @param scale Scale factor from SVG units to pixels.
+     * @param id Id of the element for error messages.
+     * @return Formatted lengths in pixels.
+     */
+    private static List<String> parseDashArray(String dashArray, double scale,
+            String id) throws UnsupportedSvgException {
+        List<String> dashes = new ArrayList<>();
+        for (String length : dashArray.trim().split("[\\s,]+")) {
+            if (!NUMBER.matcher(length).matches()
+                    || Double.parseDouble(length) * scale < TOLERANCE) {
+                throw new UnsupportedSvgException("Element \"" + id
+                        + "\" uses the unsupported dash pattern \""
+                        + dashArray + "\".");
+            }
+            dashes.add(formatNumber(Double.parseDouble(length) * scale));
+        }
+        return dashes;
     }
 
     private void setColor(String svgColor, String id)

@@ -357,6 +357,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final PhasedHeatFluidConverter ejectorToHotwellConverter;
     // private final PhasedNode ejectorToHotwellPhasedNode;
 
+    // Condensate polishing, not connected to the condensate path yet
+    private final CondensatePolisher[] condensatePolisher
+            = new CondensatePolisher[2];
+
     private final PhasedCondenserNoMass[] preheater
             = new PhasedCondenserNoMass[3];
     private final PhasedHeatExchangerNoMass[] preheaterCondensateCooler
@@ -1124,6 +1128,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
         ejectorToHotwellConverter.setName("Ejector#ToHotwellConverter");
         //ejectorToHotwellPhasedNode = new PhasedNode();
         // ejectorToHotwellPhasedNode.setName("Ejector#ToHotwellPhasedNode");
+
+        for (int idx = 0; idx < 2; idx++) {
+            condensatePolisher[idx] = new CondensatePolisher(idx + 1);
+        }
 
         for (int idx = 0; idx < 3; idx++) {
             preheater[idx] = new PhasedCondenserNoMass(Water.INSTANCE);
@@ -3338,6 +3346,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
             runner.submit(eccsPRValve[idx]);
             runner.submit(eccsDrainValve[idx]);
             runner.submit(eccsDrainCoolerValve[idx]);
+        }
+
+        // The polishing lines have runner instances of their own.
+        for (int idx = 0; idx < 2; idx++) {
+            condensatePolisher[idx].registerParameterOutput(outputValues);
+            condensatePolisher[idx].registerController(controller);
+            condensatePolisher[idx].init();
         }
 
         // Add Solo control loops
@@ -5572,6 +5587,14 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // opening values or pump effort source values to the thermal layout 
         // model.
         runner.invokeAll();
+
+        for (int idx = 0; idx < 2; idx++) {
+            // TODO: Temporary test for the mnemonic display, repeats the
+            // regeneration endlessly. Remove as soon as the lines are
+            // connected and the operator can start the regeneration.
+            condensatePolisher[idx].startRegeneration();
+            condensatePolisher[idx].run();
+        }
 
         // Makeup system: Fill, drain or do nothing, according to the dummy 
         // valve positions

@@ -30,7 +30,7 @@ into the project; copy the generated file into the package
 The converter only supports what the drawings need: layers and groups 
 (including transformations), paths with straight lines and cubic bezier 
 curves, circles, ellipses, rectangles without rounded corners and arcs drawn 
-with the Inkscape circle tool. Line caps, line joins and the miter limit are 
-taken exactly as set in the svg. Colors must be one of the colors defined in 
-`MnemonicColors`. Anything else, like text, transparency or dashed lines, 
+with the Inkscape circle tool. Line caps, line joins, the miter limit and 
+dash patterns are taken exactly as set in the svg. Colors must be one of the 
+colors defined in `MnemonicColors`. Anything else, like text or transparency, 
 aborts the conversion of that file with an error message.
