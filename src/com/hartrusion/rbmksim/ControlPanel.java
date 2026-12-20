@@ -715,6 +715,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemCoolantActionPerformed(null);
         jMenuItemPressureSetpointActionPerformed(null);
         jMenuItemViewAlarmListActionPerformed(null);
+        jMenuItemPolishingActionPerformed(null);
 
         // Align them in a preset grid layout.
         // 1st row:
@@ -763,6 +764,9 @@ public class ControlPanel extends javax.swing.JFrame implements
         JDesktopPaneEnhanced.windowPlaceRightTo(
                 getControlPanelInstance("Pressure Setpoint"),
                 getControlPanelInstance("Coolant"));
+        JDesktopPaneEnhanced.windowPlaceRightTo(
+                getControlPanelInstance("Condensate Polishing"),
+                getControlPanelInstance("Pressure Setpoint"));
     }//GEN-LAST:event_jMenuItemPresetFullActionPerformed
 
     private void jMenuItemPresetNoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemPresetNoneActionPerformed
