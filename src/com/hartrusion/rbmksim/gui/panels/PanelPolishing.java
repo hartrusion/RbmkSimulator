@@ -87,7 +87,13 @@ public class PanelPolishing extends AbstractPanelWidget
         setMinimumSize(new java.awt.Dimension(364, 130));
         setPreferredSize(new java.awt.Dimension(364, 130));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        chornobylGauge1.setChornobylTicks(new float[] {0.0f, 25.0f, 50.0f, 75.0f, 100.0f});
+        chornobylGauge1.setChornobylUnitText("%");
         add(chornobylGauge1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 4, -1, -1));
+
+        chornobylGauge2.setChornobylTicks(new float[] {0.0f, 25.0f, 50.0f, 75.0f, 100.0f});
+        chornobylGauge2.setChornobylUnitText("%");
         add(chornobylGauge2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 34, -1, -1));
 
         jLabelGaugeLine1.setFont(jLabelGaugeLine1.getFont().deriveFont(jLabelGaugeLine1.getFont().getSize()-2f));

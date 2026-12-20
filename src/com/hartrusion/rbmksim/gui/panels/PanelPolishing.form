@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.4" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+<Form version="1.7" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
   <Properties>
     <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
       <Dimension value="[364, 130]"/>
@@ -30,6 +30,12 @@
   </Layout>
   <SubComponents>
     <Container class="com.hartrusion.rbmksim.gui.elements.ChornobylGauge" name="chornobylGauge1">
+      <Properties>
+        <Property name="chornobylTicks" type="[F" editor="org.netbeans.modules.form.editors.PrimitiveTypeArrayEditor">
+          <PropertyValue value="[0.0, 25.0, 50.0, 75.0, 100.0]"/>
+        </Property>
+        <Property name="chornobylUnitText" type="java.lang.String" value="%"/>
+      </Properties>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
           <AbsoluteConstraints x="50" y="4" width="-1" height="-1"/>
@@ -41,6 +47,12 @@
       </Layout>
     </Container>
     <Container class="com.hartrusion.rbmksim.gui.elements.ChornobylGauge" name="chornobylGauge2">
+      <Properties>
+        <Property name="chornobylTicks" type="[F" editor="org.netbeans.modules.form.editors.PrimitiveTypeArrayEditor">
+          <PropertyValue value="[0.0, 25.0, 50.0, 75.0, 100.0]"/>
+        </Property>
+        <Property name="chornobylUnitText" type="java.lang.String" value="%"/>
+      </Properties>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
           <AbsoluteConstraints x="50" y="34" width="-1" height="-1"/>
