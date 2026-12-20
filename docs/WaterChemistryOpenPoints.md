@@ -84,6 +84,7 @@ The concept was revised according to the following decisions.
 2. **Programmatic regeneration.** The regeneration is represented by state variables like the condenser vacuum and is not calculated with materials.
 3. **Standstill and startup.** The enrichment in the reactor circuit is accepted in the initial state. The operator puts the treatment into service at some point of the startup, after which the conductivity has to improve, so that no fast cleanup and no separate startup limit are required.
 4. **Circulation of the condensate after a fuel damage.** The author adds a path with which the condensate can be circulated completely. Chapter 7 of the concept lists the existing paths and the possible extensions, which are a separate purification of the cold condensate in the makeup storage or a pump from the bubbler pool to the makeup storage.
+5. **Booster bypass without a check valve.** Running booster pumps press the condensate through the open booster bypass back to their own suction, which is more than 1300 kg/s through the polishing at full load. This is accepted, because it only matters during the startup, and the characteristics can be adjusted later if it turns out to be disturbing. The bypass of the polishing is the intended way around the lines, and it can also be used to provoke a fault of the condensate polishing.
 
 ### 3.2 Open Decisions
 
@@ -97,4 +98,3 @@ The following points are not decided yet, and the concept contains a proposal fo
 6. **Temperature limit of the resins.** Real ion exchangers are isolated above about 60 °C, which could be added to the polishing lines and the treatment as an operating limit.
 7. **Display of the polishing load.** The concept hides the load and shows only the outlet conductivity of each line, which has to be confirmed against the more direct display of RXMODEL.
 8. **Values for tuning.** The half-life of 120 s, the steam fraction of 5 % for `fission`, the capacity of a polishing line, the burst of a damaged fuel element and all alarm thresholds are game values, which will be tuned in the running simulator.
-9. **Booster bypass with running booster pumps.** The bypass has no check valve, so that running booster pumps press the condensate through the open bypass back to their own suction. At full load, more than 1300 kg/s circulated through the polishing in this way, and the deaerators lost their supply. The same circulation existed before the polishing was connected, so that it has to be decided whether the bypass gets a check valve or an interlock.
