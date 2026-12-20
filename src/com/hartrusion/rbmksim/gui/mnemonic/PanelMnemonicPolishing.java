@@ -31,9 +31,7 @@ import java.beans.PropertyChangeEvent;
  * The display only shows the states of valves. The valves of a polishing line
  * belong to its CondensatePolisher, whose number is part of the property name
  * ("Polisher1#", "Polisher2#"). The four valves that both lines have in
- * common use the prefix "Polishing#". The bypass and the valve to the
- * condensate storage do not exist in the model yet, so that they are shown
- * closed.
+ * common use the prefix "Polishing#".
  *
  * <p>
  * The background with the lines and vessels is drawn by

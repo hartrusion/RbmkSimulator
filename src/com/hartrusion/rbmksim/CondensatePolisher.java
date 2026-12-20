@@ -166,6 +166,11 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     private final String runnerName;
 
     /**
+     * Property name of the action that starts the regeneration of this line.
+     */
+    private final String regenerateActionName;
+
+    /**
      * V3, leads water between mechanical filter and mixed bed filter. It
      * supplies the backwash of the mechanical filter upwards as well as the
      * filling and rinsing of the mixed bed filter downwards.
@@ -231,6 +236,7 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     public CondensatePolisher(int lineNumber) {
         String prefix = "Polisher" + lineNumber + "#";
         runnerName = "condensatePolisher" + lineNumber;
+        regenerateActionName = prefix + "Regenerate";
 
         intakeValve.initName(prefix + "IntakeValve");
         intakeNode.setName(prefix + "IntakeNode");
@@ -419,6 +425,9 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     public void handleAction(ActionCommand ac) {
         intakeValve.handleAction(ac);
         outletValve.handleAction(ac);
+        if (ac.getPropertyName().equals(regenerateActionName)) {
+            startRegeneration();
+        }
     }
 
     @Override

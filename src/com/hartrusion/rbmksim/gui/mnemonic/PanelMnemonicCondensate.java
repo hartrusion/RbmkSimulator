@@ -335,6 +335,8 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
     @Override
     public void updateComponent(PropertyChangeEvent evt) {
         switch (evt.getPropertyName()) {
+            case "Polishing#Bypass_Pos" ->
+                valvePolisherBypass.showValveState(evt.getNewValue());
             case "Condensation1#CondensatePumpSuctionValve_Pos" ->
                 valveCondensatePump1Suction.showValveState(evt.getNewValue());
             case "Condensation1#CondensatePumpPump_State" -> {

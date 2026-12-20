@@ -361,14 +361,19 @@ public class ThermalLayout extends Subsystem implements Runnable {
     // private final PhasedNode ejectorToHotwellPhasedNode;
 
     // Condensate polishing between the main ejectors and the booster pumps.
-    // The two common valves isolate the whole polishing. Only line 1 is
-    // connected, line 2 and the bypass do not exist in the network yet.
+    // The two common valves isolate the whole polishing, and the bypass leads
+    // around them. The valve to the storage returns the clean condensate into
+    // the makeup storage, so that the hotwell pumps can circulate the cold
+    // condensate through the polishing. Only line 1 is connected, line 2 does
+    // not exist in the network yet.
     private final HeatValve polishingIntakeValve;
     private final HeatNode polishingIntakeNode;
     private final CondensatePolisher[] condensatePolisher
             = new CondensatePolisher[2];
     private final HeatNode polishingOutletNode;
     private final HeatValve polishingOutletValve;
+    private final HeatValve polishingBypass;
+    private final HeatValve polishingToStorageValve;
 
     private final PhasedCondenserNoMass[] preheater
             = new PhasedCondenserNoMass[3];
@@ -1167,6 +1172,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
         polishingOutletNode.setName("Polishing#OutletNode");
         polishingOutletValve = new HeatValve();
         polishingOutletValve.initName("Polishing#OutletValve");
+        polishingBypass = new HeatValve();
+        polishingBypass.initName("Polishing#Bypass");
+        polishingToStorageValve = new HeatValve();
+        polishingToStorageValve.initName("Polishing#ToCondensateStorageValve");
 
         for (int idx = 0; idx < 3; idx++) {
             preheater[idx] = new PhasedCondenserNoMass(Water.INSTANCE);
@@ -1889,6 +1898,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
         condensatePolisher[0].connectOutletToNode(polishingOutletNode);
         polishingOutletValve.getValveElement().connectBetween(
                 polishingOutletNode, condensationBoosterPumpIn);
+        polishingBypass.getValveElement().connectBetween(
+                ejectorMainFlowOutNode, condensationBoosterPumpIn);
+        polishingToStorageValve.getValveElement().connectBetween(
+                polishingOutletNode, makeupStorageDrainCollector);
 
         // Minimum flow return of the hotwell pumps into the hotwell. It enters
         // through condenser cooler 6, so that the main coolant flow removes
@@ -2772,6 +2785,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // Condensate polishing, the lines define their own properties.
         polishingIntakeValve.initCharacteristicSimple(25);
         polishingOutletValve.initCharacteristicSimple(25);
+        // The bypass has the resistance of one line with the common valves, so
+        // that the condensate flow does not change when it replaces the line.
+        polishingBypass.initCharacteristicSimple(350);
+        // One hotwell pump circulates about 600 kg/s through one line into the
+        // makeup storage. The way through the ejectors or their bypass and the
+        // condenser vacuum only change this flow by a few percent.
+        polishingToStorageValve.initCharacteristicSimple(750);
 
         // Preheaters: Those will not get any vacuum modeled but in general 
         // they should be of lower pressure than the turbine itself, which is
@@ -3464,6 +3484,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
         runner.submit(polishingIntakeValve);
         runner.submit(polishingOutletValve);
+        runner.submit(polishingBypass);
+        runner.submit(polishingToStorageValve);
         // The polishing lines have runner instances of their own.
         for (int idx = 0; idx < 2; idx++) {
             condensatePolisher[idx].registerParameterOutput(outputValues);
@@ -6836,6 +6858,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
             // Includes both prefixes, "Polishing#" and "Polisher1#".
             polishingIntakeValve.handleAction(ac);
             polishingOutletValve.handleAction(ac);
+            polishingBypass.handleAction(ac);
+            polishingToStorageValve.handleAction(ac);
             for (CondensatePolisher polisher : condensatePolisher) {
                 polisher.handleAction(ac);
             }

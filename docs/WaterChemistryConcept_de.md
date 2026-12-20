@@ -493,11 +493,11 @@ Die Hotwell und die Entgaser starten mit sauberem Wasser und bleiben sauber, bis
 
 ## 7 Fehlende Wege der Anlage
 
-Der Transport der Stoffe kann nur entlang von Strömen funktionieren, die es in der Anlage gibt. Dieses Kapitel listet die Wege auf, die das Konzept nach einem Brennstoffschaden benötigen würde und die das hydraulische Layout noch nicht bietet. Der Autor entscheidet gesondert über sie, sodass sie kein Teil der ersten Implementierung sind.
+Der Transport der Stoffe kann nur entlang von Strömen funktionieren, die es in der Anlage gibt. Dieses Kapitel beschreibt die Wege, die das Konzept nach einem Brennstoffschaden benötigt. Den Umlauf des Kondensats gibt es, während das hydraulische Layout die Wege aus Abschnitt 7.2 noch nicht bietet, über die der Autor gesondert entscheidet.
 
 ### 7.1 Umlauf des Kondensats
 
-Nach einem Brennstoffschaden kann das Kondensat nur gereinigt werden, während es durch die Kondensatreinigung zu den Entgasern strömt. Ein vollständiger Umlauf des Kondensats durch die Kondensatreinigung, ohne dass die Entgaser gespeist werden, ist noch nicht möglich, weil die beiden vorhandenen Rückführungen vor der Kondensatreinigung abzweigen. Die folgende Tabelle listet sie zusammen mit dem Weg auf, der das Wasser aus dem Zusatzwasserspeicher zurückführt.
+Das Kondensat kann durch die Kondensatreinigung umgewälzt werden, ohne dass die Entgaser gespeist werden, weil ein Ventil das gereinigte Kondensat vom Austritt der Straßen in den Zusatzwasserspeicher führt. Die folgende Tabelle listet diesen Weg zusammen mit den anderen Wegen an der Hotwell auf.
 
 **Tabelle 7.1.1**: Vorhandene Wege des Kondensats an der Hotwell
 
@@ -505,9 +505,10 @@ Nach einem Brennstoffschaden kann das Kondensat nur gereinigt werden, während e
 |---|---|---|
 | Mindestmengenventil zur Hotwell | Hinter den Hotwellpumpen | Wälzt das Wasser der Hotwell um, ohne es zu reinigen |
 | Entleerungsventil der Hotwell zum Zusatzwasserspeicher | Hinter den Hotwellpumpen | Führt ungereinigtes und möglicherweise kontaminiertes Kondensat in den Zusatzwasserspeicher |
+| Ablaufventil der Kondensatreinigung zum Zusatzwasserspeicher | Hinter den Reinigungsstraßen, vor dem gemeinsamen Austrittsventil | Führt gereinigtes Kondensat in den Zusatzwasserspeicher |
 | Füllventil der Hotwell aus dem Zusatzwasserspeicher | Hinter den Zusatzwasserpumpen | Führt das Wasser des Zusatzwasserspeichers in die Hotwell |
 
-Eine Rückführung, die hinter der Kondensatreinigung abzweigt, würde die Lücke schließen. Wenn sie zur Hotwell führte, könnte der Operator die Hotwell unabhängig vom Reaktor reinigen. Wenn sie zum Zusatzwasserspeicher führte, könnte er zusammen mit dem vorhandenen Füllventil auch den Speicher reinigen. Der Autor kümmert sich um diesen Weg.
+Eine Hotwellpumpe wälzt auf diese Weise etwa 600 kg/s um, wofür das Ablaufventil einen Widerstand von 750 Pa·s/kg hat. Das gemeinsame Austrittsventil ist dabei geschlossen, und die Füllstandsregelung der Hotwell betätigt das Füllventil, sodass es denselben Strom aus dem Zusatzwasserspeicher zurückführt. Das Wasser der Hotwell und des Zusatzwasserspeichers wird dadurch unabhängig vom Reaktor gereinigt. Der Strom lag im Modell je nach Weg durch die Hauptejektoren zwischen 580 und 626 kg/s.
 
 ### 7.2 Reinigung des Kaltkondensats und des Kondensationsbeckens
 
@@ -550,7 +551,7 @@ Mehrere Aspekte von RXMODEL bleiben besser als dieses Konzept, obwohl ihre Imple
 2. Der Brennstoffschaden von RXMODEL wächst je Zone in zwei Stufen mit einer Temperaturschwelle, die bei Überleistung sinkt, sodass die Spaltquelle allmählich ansteigt, bevor ein Kanal reißt. Der Simulator kennt nur den Riss bei 850 °C, und der Auslöser des neuen beschädigten Zustands ist noch offen.
 3. Schlechte Wasserchemie hat in RXMODEL Folgen, weil eine hohe Trommelleitfähigkeit die Wartungskosten und die Containment-Aktivität erhöht. Das Konzept löst nur Alarme aus und hat keine dauerhafte Folge wie Kosten, Ablagerungen oder Schäden.
 4. RXMODEL zählt fallengelassene frische und abgebrannte Brennelemente der Brennelementhandhabung, welche die Containment-Aktivität erhöhen, und wertet einen Heliumterm als Leckindikator aus.
-5. RXMODEL zeigt die Erschöpfung eines Polierers direkt an und löst bei 80 % einen Alarm aus, was die Aufgabe leicht verständlich macht. Das Konzept verbirgt die Beladung bewusst und zeigt nur die Austrittsleitfähigkeit, was einer realen Anlage näher kommt, aber schwerer zu erlernen ist.
+5. RXMODEL zeigt die Erschöpfung eines Polierers direkt an und löst bei 80 % einen Alarm aus, was die Aufgabe leicht verständlich macht. Das Bedienpanel der Kondensatreinigung hat für jede Straße eine Anzeige der Beladung, die diese zeigen wird, sobald die Beladung berechnet wird.
 6. Das Kondensatorrohrleck existiert in RXMODEL als fertige Störung mit einem sichtbaren Füllstandsanstieg in der Hotwell, während der Simulator noch keine Störung dafür hat.
 7. Ein überfluteter Entgaser belädt in RXMODEL den HEPA-Filter, was einen Bedienfehler in einem System mit der Folge in einem anderen System verknüpft, und das Konzept hat keine vergleichbare Querverbindung.
 

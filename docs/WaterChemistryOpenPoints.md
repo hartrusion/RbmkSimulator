@@ -47,6 +47,8 @@ The first stage of the concept is implemented with the materials `gas` and `ions
 The following parts are part of the simulator.
 
 - The first polishing line lies between the two common valves of the polishing, behind the collector node of the main ejectors, and is in service when the simulator starts. It removes ions according to its flow, while its resin is never exhausted.
+- The bypass of the polishing has the resistance of one line and leads around the common valves, so that the condensate flow stays the same when it replaces the line. A further valve leads the clean condensate into the makeup storage, so that one hotwell pump can circulate about 600 kg/s through the polishing.
+- PanelPolishing operates all valves and starts the regeneration of a line whose valves are closed.
 - The booster bypass begins at the collector node, so that it leads around the polishing. When the booster pumps are switched off and the bypass is open, the line gets no flow and the condensate reaches the deaerators without being cleaned.
 - The class WaterChemistry contains the corrosion of the turbine, the air in-leakage, the gas removal of the ejectors and the deaerators, the moisture of the drum steam and the treatment of the blowdown. The pumps calculate their corrosion themselves.
 - The reactor circuit starts with 0.8 µS/cm of `ions`, all six conductivity readings of the mnemonics show their values, and the conductivity alarms of the hotwell, the first polishing line, the deaerators and the drums are registered.
@@ -56,10 +58,10 @@ The following parts are part of the simulator.
 
 The following points are missing to complete the condensate polishing.
 
-1. The second line has to be connected, and the bypass valve of 350 Pa·s/kg has to be added, which the mnemonics show closed until then.
-2. The load of the resin has to be integrated from the exchange rate, has to reduce the efficiency above 85 % and has to be saved.
-3. The regeneration sequence exists, but nothing starts it. It has to reset the load, and its step is not part of the save game.
-4. A panel is needed to operate the valves and the regeneration. ThermalLayout already passes the actions to the valves of the polishing.
+1. The second line has to be connected. Its valves can be operated on the panel, but no water flows through it yet.
+2. The load of the resin has to be integrated from the exchange rate, has to reduce the efficiency above 85 %, has to be saved and has to be shown on the two gauges that are reserved for it on the panel.
+3. The regeneration sequence has to reset the load, and its step is not part of the save game.
+4. The automatic regeneration, which also switches between both lines, is not part of the concept yet. The panel already sends its switch as `Polishing#RegenerationControlCommand` and shows the state `Polishing#RegenerationControlState` with a light, but the model does not process the command.
 5. The mnemonic of the polishing has no reading for the outlet conductivity of a line, although the value `Polisher1#Conductivity` is available.
 6. The alarm of a line has to be suppressed while the line is isolated, because its water keeps its last conductivity. ValueAlarmMonitor has no public method for this.
 7. The dimensioning spreadsheet of the condensation still contains the old resistance of 500 Pa·s/kg for the ejector valves.
@@ -83,8 +85,9 @@ The concept was revised according to the following decisions.
 1. **Two parallel polishing lines.** The condensate polishing consists of two lines of the same kind and a bypass.
 2. **Programmatic regeneration.** The regeneration is represented by state variables like the condenser vacuum and is not calculated with materials.
 3. **Standstill and startup.** The enrichment in the reactor circuit is accepted in the initial state. The operator puts the treatment into service at some point of the startup, after which the conductivity has to improve, so that no fast cleanup and no separate startup limit are required.
-4. **Circulation of the condensate after a fuel damage.** The author adds a path with which the condensate can be circulated completely. Chapter 7 of the concept lists the existing paths and the possible extensions, which are a separate purification of the cold condensate in the makeup storage or a pump from the bubbler pool to the makeup storage.
+4. **Circulation of the condensate after a fuel damage.** The clean condensate can be led into the makeup storage, so that it circulates completely. Chapter 7 of the concept lists the existing paths and the possible extensions, which are a separate purification of the cold condensate in the makeup storage or a pump from the bubbler pool to the makeup storage.
 5. **Booster bypass without a check valve.** Running booster pumps press the condensate through the open booster bypass back to their own suction, which is more than 1300 kg/s through the polishing at full load. This is accepted, because it only matters during the startup, and the characteristics can be adjusted later if it turns out to be disturbing. The bypass of the polishing is the intended way around the lines, and it can also be used to provoke a fault of the condensate polishing.
+6. **Display of the polishing load.** The load of each line will be shown on a gauge of the panel, in addition to the outlet conductivity.
 
 ### 3.2 Open Decisions
 
@@ -96,5 +99,4 @@ The following points are not decided yet, and the concept contains a proposal fo
 4. **Consequences.** The concept only raises alarms, so that it has to be decided whether bad water chemistry shall have lasting consequences such as costs, deposits or a reduced lifetime, as in RXMODEL.
 5. **Release to the environment.** Gas that the ejectors or the deaerators remove and material that leaves through the relief valves to the environment disappear, so that it has to be decided whether a stack or containment activity is wanted.
 6. **Temperature limit of the resins.** Real ion exchangers are isolated above about 60 °C, which could be added to the polishing lines and the treatment as an operating limit.
-7. **Display of the polishing load.** The concept hides the load and shows only the outlet conductivity of each line, which has to be confirmed against the more direct display of RXMODEL.
-8. **Values for tuning.** The half-life of 120 s, the steam fraction of 5 % for `fission`, the capacity of a polishing line, the burst of a damaged fuel element and all alarm thresholds are game values, which will be tuned in the running simulator.
+7. **Values for tuning.** The half-life of 120 s, the steam fraction of 5 % for `fission`, the capacity of a polishing line, the burst of a damaged fuel element and all alarm thresholds are game values, which will be tuned in the running simulator.

@@ -493,11 +493,11 @@ The hotwell and the deaerators start with clean water and stay clean until the v
 
 ## 7 Missing Paths of the Plant
 
-The transport of the materials can only work along flows that exist in the plant. This chapter lists the paths that the concept would need after a fuel damage and that the hydraulic layout does not offer yet. The author decides on them separately, so that they are not a part of the first implementation.
+The transport of the materials can only work along flows that exist in the plant. This chapter describes the paths that the concept needs after a fuel damage. The circulation of the condensate exists, while the paths of section 7.2 are not offered by the hydraulic layout yet, and the author decides on them separately.
 
 ### 7.1 Circulation of the Condensate
 
-After a fuel damage, the condensate can only be cleaned while it flows through the polishing to the deaerators. A complete circulation of the condensate through the polishing without feeding the deaerators is not possible yet, because the two existing return paths branch off in front of the polishing. The following table lists them together with the path that leads the water back from the makeup storage.
+The condensate can be circulated through the polishing without feeding the deaerators, because a valve leads the clean condensate from the outlet of the lines into the makeup storage. The following table lists this path together with the other paths around the hotwell.
 
 **Table 7.1.1**: Existing paths of the condensate around the hotwell
 
@@ -505,9 +505,10 @@ After a fuel damage, the condensate can only be cleaned while it flows through t
 |---|---|---|
 | Minimum flow valve to the hotwell | Behind the hotwell pumps | Circulates the water of the hotwell without cleaning it |
 | Hotwell drain valve to the makeup storage | Behind the hotwell pumps | Leads unpolished and possibly contaminated condensate into the makeup storage |
+| Storage valve of the polishing to the makeup storage | Behind the polishing lines, in front of the common outlet valve | Leads clean condensate into the makeup storage |
 | Hotwell fill valve from the makeup storage | Behind the makeup pumps | Leads the water of the makeup storage into the hotwell |
 
-A return path that branches off behind the polishing would close the gap. If it led to the hotwell, the operator could clean the hotwell independently of the reactor. If it led to the makeup storage, the operator could also clean the storage together with the existing fill valve. The author takes care of this path.
+One hotwell pump circulates about 600 kg/s in this way, for which the storage valve has a resistance of 750 Pa·s/kg. The common outlet valve is closed and the level control of the hotwell operates the fill valve, so that it returns the same flow from the makeup storage. The water of the hotwell and of the makeup storage is therefore cleaned independently of the reactor. The flow was between 580 and 626 kg/s in the model, depending on the path through the main ejectors.
 
 ### 7.2 Purification of the Cold Condensate and the Bubbler Pool
 
@@ -550,7 +551,7 @@ Several aspects of RXMODEL remain better than this concept, although their imple
 2. The fuel damage of RXMODEL grows in two stages per zone with a temperature threshold that decreases with overpower, so that the fission source rises gradually before a channel ruptures. The simulator only knows the rupture at 850 °C, and the trigger of the new damaged state is still open.
 3. Bad water chemistry has consequences in RXMODEL, because a high drum conductivity raises the maintenance costs and the containment activity. The concept only raises alarms and has no lasting consequence such as costs, deposits or damage.
 4. RXMODEL counts dropped fresh and spent fuel assemblies of the fuel handling, which raise the containment activity, and evaluates a helium term as a leak indicator.
-5. RXMODEL shows the exhaustion of a polisher directly and raises an alarm at 80 %, which makes the task easy to understand. The concept deliberately hides the load and only shows the outlet conductivity, which is closer to a real plant but harder to learn.
+5. RXMODEL shows the exhaustion of a polisher directly and raises an alarm at 80 %, which makes the task easy to understand. The panel of the polishing has a gauge for the load of each line, which will show it as soon as the load is calculated.
 6. The condenser tube leak exists in RXMODEL as a ready malfunction with a visible level rise in the hotwell, whereas the simulator has no malfunction for it yet.
 7. A flooded deaerator loads the HEPA filter in RXMODEL, which links an operating error of one system with the consequence in another system, and the concept has no comparable cross link.
 

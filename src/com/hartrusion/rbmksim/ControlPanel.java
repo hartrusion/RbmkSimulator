@@ -23,6 +23,7 @@ import com.hartrusion.rbmksim.gui.panels.PanelBlowdown;
 import com.hartrusion.rbmksim.gui.panels.PanelMCP;
 import com.hartrusion.rbmksim.gui.panels.PanelCoreControl;
 import com.hartrusion.rbmksim.gui.panels.PanelCoolant;
+import com.hartrusion.rbmksim.gui.panels.PanelPolishing;
 import com.hartrusion.rbmksim.gui.panels.PanelPreheaters;
 import com.hartrusion.rbmksim.gui.panels.PanelFeedwater;
 import com.hartrusion.rbmksim.gui.panels.PanelBypassValve;
@@ -227,6 +228,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemTurbineBypass = new javax.swing.JMenuItem();
         jMenuItemCondensation = new javax.swing.JMenuItem();
         jMenuItemPreheaters = new javax.swing.JMenuItem();
+        jMenuItemPolishing = new javax.swing.JMenuItem();
         jMenuItemGenerator = new javax.swing.JMenuItem();
         jSeparator13 = new javax.swing.JPopupMenu.Separator();
         jMenuItemCoolant = new javax.swing.JMenuItem();
@@ -432,6 +434,10 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemPreheaters.setText("Preheater");
         jMenuItemPreheaters.addActionListener(this::jMenuItemPreheatersActionPerformed);
         jMenuControls.add(jMenuItemPreheaters);
+
+        jMenuItemPolishing.setText("Condensate Polishing");
+        jMenuItemPolishing.addActionListener(this::jMenuItemPolishingActionPerformed);
+        jMenuControls.add(jMenuItemPolishing);
 
         jMenuItemGenerator.setText("Generator");
         jMenuItemGenerator.addActionListener(this::jMenuItemGeneratorActionPerformed);
@@ -883,6 +889,17 @@ public class ControlPanel extends javax.swing.JFrame implements
         // if theres no active frame, generate it and make it known here.
         initializeControlPanel(new PanelPreheaters(), "Preheaters");
     }//GEN-LAST:event_jMenuItemPreheatersActionPerformed
+
+    private void jMenuItemPolishingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemPolishingActionPerformed
+        for (InternalFramePanel pf : panels) {
+            if (pf.getPanelName().equals("Condensate Polishing")) {
+                pf.toFront();
+                return;
+            }
+        }
+        // if theres no active frame, generate it and make it known here.
+        initializeControlPanel(new PanelPolishing(), "Condensate Polishing");
+    }//GEN-LAST:event_jMenuItemPolishingActionPerformed
 
     private void jMenuItemGeneratorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemGeneratorActionPerformed
         for (InternalFramePanel pf : panels) {
@@ -2124,6 +2141,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemPRV1;
     private javax.swing.JMenuItem jMenuItemPRV2;
     private javax.swing.JMenuItem jMenuItemPause;
+    private javax.swing.JMenuItem jMenuItemPolishing;
     private javax.swing.JMenuItem jMenuItemPreheaters;
     private javax.swing.JMenuItem jMenuItemPresetFull;
     private javax.swing.JMenuItem jMenuItemPresetLevelControl;
