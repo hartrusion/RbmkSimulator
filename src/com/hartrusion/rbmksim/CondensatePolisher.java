@@ -21,6 +21,9 @@ import com.hartrusion.modeling.automated.DummyValve;
 import com.hartrusion.modeling.automated.HeatValve;
 import com.hartrusion.modeling.heatfluid.HeatNode;
 import com.hartrusion.modeling.heatfluid.HeatVolumizedFlowResistance;
+import com.hartrusion.modeling.initial.AbstractAC;
+import com.hartrusion.modeling.material.MaterialFraction;
+import com.hartrusion.modeling.material.MaterialLayer;
 import com.hartrusion.mvc.ActionCommand;
 import java.util.EnumMap;
 import java.util.List;
@@ -28,7 +31,7 @@ import java.util.Map;
 
 /**
  * One line of the condensate polishing, which cleans the condensate between
- * the hotwell pumps and the booster pumps. ThermalLayout holds two instances,
+ * the main ejectors and the booster pumps. ThermalLayout holds two instances,
  * which are the two parallel lines of the plant.
  *
  * <p>
@@ -39,14 +42,26 @@ import java.util.Map;
  *
  * <pre>
  *   o---[intakeValve]---o---XXXXXXXX---o---[outletValve]---o
- * node of           intakeNode     outletNode           node of
- * hotwell pumps             filterLine            booster pumps
+ * common            intakeNode     outletNode           common
+ * intake valve              filterLine            outlet valve
  * </pre>
  *
  * <p>
  * The two outer nodes belong to ThermalLayout and are handed over with
- * connectIntakeToNode and connectOutletToNode. The line does not take part in
- * the simulation before both are connected.
+ * connectIntakeToNode and connectOutletToNode, where they connect both lines
+ * with the two common valves of the polishing. A line that is not connected
+ * does not take part in the simulation, so that only its valve positions are
+ * calculated.
+ *
+ * <p>
+ * The line removes the ions of the WaterChemistry from the condensate, for
+ * which initFiltration has to be called after the materials were added. The
+ * ions are removed in the intake valve, which has no mass. If the filter line
+ * removed them, its whole content of 20 t would be cleaned at once and not
+ * only the water that flows in. The gas is not removed, because dissolved
+ * oxygen and nitrogen pass an ion exchanger. The resin is never exhausted, so
+ * that the line can stay in service for an unlimited time without a
+ * regeneration.
  *
  * <p>
  * The other valves of the line are only needed for the regeneration, which is
@@ -67,6 +82,20 @@ public class CondensatePolisher extends Subsystem implements Runnable {
      * Calculation cycles per second, the MainLoop runs every 100 ms.
      */
     private static final int CYCLES_PER_SECOND = 10;
+
+    /**
+     * Number of transfer units of the resin for ions at the nominal flow. As
+     * in a heat exchanger, the part of the ions that remains in the water is
+     * exp(-NTU), which is 3 % at the nominal flow.
+     */
+    private static final double IONS_TRANSFER_UNITS = 3.5;
+
+    /**
+     * Flow in kg/s for which IONS_TRANSFER_UNITS is valid, which is the whole
+     * condensate at full load. The water stays longer in the resin with a
+     * lower flow, so that more ions are removed.
+     */
+    private static final double NOMINAL_FLOW = 914.0;
 
     /**
      * Steps of the regeneration in the order in which they are performed. The
@@ -124,6 +153,17 @@ public class CondensatePolisher extends Subsystem implements Runnable {
             = new HeatVolumizedFlowResistance();
     private final HeatNode outletNode = new HeatNode();
     private final HeatValve outletValve = new HeatValve(); // V2
+
+    /**
+     * Removal of the ions, which acts on the water that flows through the
+     * intake valve.
+     */
+    private MaterialFraction ionsRemoval;
+
+    /**
+     * Name under which the positions of all valves of this line are saved.
+     */
+    private final String runnerName;
 
     /**
      * V3, leads water between mechanical filter and mixed bed filter. It
@@ -190,6 +230,7 @@ public class CondensatePolisher extends Subsystem implements Runnable {
      */
     public CondensatePolisher(int lineNumber) {
         String prefix = "Polisher" + lineNumber + "#";
+        runnerName = "condensatePolisher" + lineNumber;
 
         intakeValve.initName(prefix + "IntakeValve");
         intakeNode.setName(prefix + "IntakeNode");
@@ -207,8 +248,10 @@ public class CondensatePolisher extends Subsystem implements Runnable {
 
         filterLine.connectBetween(intakeNode, outletNode);
 
+        // Together with the two common valves of 25 each, the path through one
+        // line has 350 Pa s/kg, which are 3.2 bar at 914 kg/s.
         intakeValve.initCharacteristicSimple(50);
-        filterLine.setResistanceParameter(250);
+        filterLine.setResistanceParameter(200);
         filterLine.setMass(20000);
         filterLine.getHeatHandler().setInitialTemperature(273.15 + 20.0);
         outletValve.initCharacteristicSimple(50);
@@ -253,7 +296,7 @@ public class CondensatePolisher extends Subsystem implements Runnable {
      * Connects the intake valve to the node from which the line takes the
      * condensate.
      *
-     * @param node Node in flow direction behind the hotwell pumps
+     * @param node Node in flow direction behind the common intake valve
      */
     public void connectIntakeToNode(HeatNode node) {
         intakeValve.getValveElement().connectBetween(node, intakeNode);
@@ -263,10 +306,50 @@ public class CondensatePolisher extends Subsystem implements Runnable {
      * Connects the outlet valve to the node to which the line returns the
      * clean condensate.
      *
-     * @param node Node in flow direction in front of the booster pumps
+     * @param node Node in flow direction in front of the common outlet valve
      */
     public void connectOutletToNode(HeatNode node) {
         outletValve.getValveElement().connectBetween(outletNode, node);
+    }
+
+    /**
+     * Opens both valves of the line before the simulation starts, so that the
+     * line is in service from the beginning.
+     */
+    public void initInService() {
+        intakeValve.initOpening(100);
+        outletValve.initOpening(100);
+    }
+
+    /**
+     * Lets the line remove ions. Must only be called for a connected line and
+     * after the materials were added to the network.
+     */
+    public void initFiltration() {
+        ionsRemoval = MaterialLayer.addFraction(
+                intakeValve.getValveElement(), "ions");
+    }
+
+    /**
+     * Sets the efficiency of the line from the flow of the current cycle.
+     * Called from the thermal layout in each cycle after the network was
+     * solved and only for a line with initFiltration. Without any flow, the
+     * efficiency gets 1.0, which has no effect.
+     */
+    public void updateFiltration() {
+        double flow = Math.abs(intakeValve.getValveElement().getFlow());
+        ionsRemoval.setFraction(1.0 - Math.exp(
+                -IONS_TRANSFER_UNITS * NOMINAL_FLOW / flow));
+    }
+
+    /**
+     * Returns the conductivity of the water in the line, which is also the
+     * conductivity at its outlet.
+     *
+     * @return Conductivity in µS/cm
+     */
+    public double getConductivity() {
+        return WaterChemistry.getConductivity(filterLine);
     }
 
     @Override
@@ -336,5 +419,22 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     public void handleAction(ActionCommand ac) {
         intakeValve.handleAction(ac);
         outletValve.handleAction(ac);
+    }
+
+    @Override
+    public void saveTo(SaveGame save) {
+        save.addRunnerState(runnerName, runner.getCurrentAutomationCondition());
+    }
+
+    @Override
+    public void load(SaveGame save) {
+        List<AbstractAC> states = save.getRunnerState(runnerName);
+        // Save games from before the polishing existed do not contain the
+        // line, which then keeps its current valve positions.
+        if (states != null) {
+            runner.setRunnablesAutomationCondition(states);
+        }
+        // The regeneration is not part of the save game.
+        step = RegenerationStep.IDLE;
     }
 }

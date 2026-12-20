@@ -1795,6 +1795,23 @@ public class ReactorCore extends Subsystem implements Runnable {
     }
 
     /**
+     * Sets the concentration of a material in the water of all fuel channels
+     * before the simulation starts. Called from the thermal layout, which adds
+     * the materials to the network.
+     * <p>
+     * LLM code generated with Claude Opus 5.5.
+     *
+     * @param materialName Name of the material, see WaterChemistry
+     * @param concentration Concentration in the unit of the material
+     */
+    public void setInitialConcentration(String materialName,
+            double concentration) {
+        for (EvaporatorElement evap : evaporatorElements) {
+            evap.setInitialConcentration(materialName, concentration);
+        }
+    }
+
+    /**
      * Called from the thermal layout in each cycle after the pumps and valves
      * were updated and before the solver runs, so that the thermal lift of all
      * evaporators uses the power and the pump state of the same cycle.

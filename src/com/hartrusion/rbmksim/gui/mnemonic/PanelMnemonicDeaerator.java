@@ -587,6 +587,12 @@ public class PanelMnemonicDeaerator extends com.hartrusion.util.JPanelScaleable
             case "Deaerator2#Level" ->
                 jLabelReadingDA2Level.setText(
                         String.format("%.1f", newValue) + " cm");
+            case "Deaerator1#Conductivity" ->
+                jLabelReadingDA1Conductivity.setText(
+                        String.format("%.3f", newValue));
+            case "Deaerator2#Conductivity" ->
+                jLabelReadingDA2Conductivity.setText(
+                        String.format("%.3f", newValue));
             case "Deaerator1#Temperature" ->
                 jLabelReadingDA1Temperature.setText(
                         String.format("%.0f", newValue));

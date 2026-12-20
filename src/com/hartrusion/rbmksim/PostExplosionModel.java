@@ -1150,7 +1150,11 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                     ControlCommand.MANUAL_OPERATION);
         }
 
-        sendUnavailableStates(thermalLayoutStates);
+        // The polishing lines have runners of their own in the snapshot.
+        for (List<AbstractAC> states
+                : explosionState.getAllRunnerStates().values()) {
+            sendUnavailableStates(states);
+        }
         writeFrozenValues();
         turbine.setShaftPower(0.0);
     }
@@ -1205,14 +1209,14 @@ public class PostExplosionModel extends Subsystem implements Runnable {
      * the same name as an element of this model are excluded. Setpoints keep
      * their last value.
      *
-     * @param thermalLayoutStates Automation conditions of the snapshot
+     * @param snapshotStates Automation conditions of one runner of the snapshot
      */
-    private void sendUnavailableStates(List<AbstractAC> thermalLayoutStates) {
+    private void sendUnavailableStates(List<AbstractAC> snapshotStates) {
         Set<String> ownNames = new HashSet<>();
         for (AbstractAC ac : runner.getCurrentAutomationCondition()) {
             ownNames.add(ac.getObjectName());
         }
-        for (AbstractAC ac : thermalLayoutStates) {
+        for (AbstractAC ac : snapshotStates) {
             String name = ac.getObjectName();
             if (ownNames.contains(name)) {
                 continue;

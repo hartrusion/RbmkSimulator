@@ -355,6 +355,9 @@ public class PanelMnemonicPreheaters extends com.hartrusion.util.JPanelScaleable
     @Override
     public void updateComponent(String propertyName, double newValue) {
         switch (propertyName) {
+            case "Condensate#Conductivity" ->
+                jLabelReadingCondensateConductivity.setText(
+                        String.format("%.3f", newValue) + " µS/cm");
             case "Preheater1#CondensateTemperature" ->
                 jLabelReadingTemp1.setText(
                         String.format("%3.1f", newValue) + " °C");

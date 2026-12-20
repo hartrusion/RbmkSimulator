@@ -24,6 +24,7 @@ import com.hartrusion.modeling.heatfluid.HeatFrictionedFlowResistance;
 import com.hartrusion.modeling.heatfluid.HeatNode;
 import com.hartrusion.modeling.heatfluid.HeatSimpleFlowResistance;
 import com.hartrusion.modeling.heatfluid.HeatVolumizedFlowResistance;
+import com.hartrusion.modeling.material.MaterialLayer;
 import com.hartrusion.modeling.phasedfluid.PhasedClosedSteamedReservoir;
 import com.hartrusion.modeling.phasedfluid.PhasedExpandingThermalExchanger;
 import com.hartrusion.modeling.phasedfluid.PhasedExpandingThermalVolumeHandler;
@@ -333,6 +334,23 @@ public class EvaporatorElement extends FuelElement {
         channelLeak.setOpenConnection();
         channelMass.getHeatHandler()
                 .setInitialTemperature(273.15 + 25.42);
+    }
+
+    /**
+     * Sets the concentration of a material in the water of the channel and the
+     * evaporator before the simulation starts.
+     * <p>
+     * LLM code generated with Claude Opus 5.5.
+     *
+     * @param materialName Name of the material, see WaterChemistry
+     * @param concentration Concentration in the unit of the material
+     */
+    public void setInitialConcentration(String materialName,
+            double concentration) {
+        MaterialLayer.setInitialConcentration(channelMass, materialName,
+                concentration);
+        MaterialLayer.setInitialConcentration(evaporator, materialName,
+                concentration);
     }
 
     @Override

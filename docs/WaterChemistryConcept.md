@@ -165,11 +165,11 @@ The removal by the ejectors follows their steam, which falls to 0.8 kg/s at an e
 
 ### 4.3 Condensate Polishing
 
-The condensate polishing is an ion exchange plant with two parallel polishing lines between the main ejectors and the booster pumps. The condensate mnemonic only reserves its place with a plain rectangle and a bypass valve, so that the details will be shown on a mnemonic of its own, which does not exist yet.
+The condensate polishing is an ion exchange plant with two parallel polishing lines between the main ejectors and the booster pumps. The condensate mnemonic only shows it as a plain rectangle with a bypass valve, while the details are shown on a mnemonic of its own. Two common valves in front of and behind both lines isolate the whole plant in addition to the valves of each line.
 
 #### 4.3.1 Hydraulic Representation
 
-Each polishing line is a class of its own that owns an inlet valve, a mass element with a flow resistance and an outlet valve. Two instances of this class form the polishing, and a bypass valve in parallel to both lines completes it. The ejector outlet valves and the ejector bypass lead into a new collector node in front of the polishing, from which both lines and the bypass lead to the suction of the booster pumps. The mass element is a HeatVolumizedFlowResistance with 20 t, which delays the condensate by 22 s at 914 kg/s and by 45 s at 445 kg/s.
+Each polishing line is a class of its own that owns an inlet valve, a mass element with a flow resistance and an outlet valve. Two instances of this class form the polishing, and a bypass valve in parallel to both lines completes it. The ejector outlet valves and the ejector bypass lead into a collector node in front of the polishing. From there, the common intake valve leads to both lines, and the common outlet valve leads from them to the suction of the booster pumps, while the bypass of the polishing lies in parallel to all of them. The booster bypass also begins at the collector node, so that it leads around the polishing and the booster pumps. If the condensate takes this way, the lines get no flow and the condensate reaches the deaerators without being cleaned. The mass element is a HeatVolumizedFlowResistance with 20 t, which delays the condensate by 22 s at 914 kg/s and by 45 s at 445 kg/s.
 
 The polishing must not change the full load state. The condensate currently passes only the main ejector lines between the two pump stages, whose inlet and outlet valves have 500 Pa·s/kg each and whose resistance has 95 Pa·s/kg. The polishing therefore takes its pressure drop from the ejector valves.
 
@@ -180,17 +180,18 @@ The polishing must not change the full load state. The condensate currently pass
 | Ejector inlet and outlet valve, each | 500 | 150 |
 | Ejector line with its resistance of 95 | 1095 | 395 |
 | Two ejector lines in parallel | 547.5 | 197.5 |
+| Common intake and outlet valve of the polishing, each | – | 25 |
 | Polishing line inlet valve | – | 50 |
-| Polishing line resistance (mass element) | – | 250 |
+| Polishing line resistance (mass element) | – | 200 |
 | Polishing line outlet valve | – | 50 |
-| One polishing line | – | 350 |
+| One polishing line with both common valves | – | 350 |
 | Polishing bypass valve | – | 350 |
 | Full load, two ejectors and one polishing line | 547.5 | 547.5 |
-| Full load, two ejectors and two polishing lines | – | 372.5 |
+| Full load, two ejectors and two polishing lines | – | 397.5 |
 | 50 % load, one ejector and one polishing line | 1095 | 745 |
-| 50 % load, one ejector and two polishing lines | – | 570 |
+| 50 % load, one ejector and two polishing lines | – | 595 |
 
-At full load with one line, the total resistance and therefore the hydraulic state stay exactly the same. In the other cases the resistance falls, which the level controlled valves to the deaerators compensate completely. This was confirmed in the model, in which the condensate flow returned to its previous value within 5 min.
+At full load with one line, the total resistance and therefore the hydraulic state stay exactly the same. In the other cases the resistance falls, which the level controlled valves to the deaerators compensate completely. This was confirmed in the model, in which the condensate flow returned to its previous value within 5 min. The openings with two lines were determined without the common valves, whose share in the resistance makes them slightly larger.
 
 **Table 4.3.1.2**: Opening of the level controlled valves to the deaerators
 
@@ -374,7 +375,7 @@ The following table assigns the readings to the places of the model and gives th
 |---|---|---|---|---|---|
 | Hotwell (condensate mnemonic) | Hotwell reservoir | 0.121 | 0.141 | 0.30 | 1.00 |
 | Outlet of polishing line 1 and 2 (new) | Mass element of the line | 0.073 | 0.090 | 0.100 | 0.115 |
-| Condensate (preheater mnemonic) | Suction of the booster pumps | 0.074 | 0.090 | – | – |
+| Condensate (preheater mnemonic) | Mass behind the first preheater, which the condensate also reaches through the booster bypass | 0.074 | 0.090 | – | – |
 | Deaerator 1 and 2 | Deaerator reservoirs | 0.059 | 0.061 | 0.080 | 0.100 |
 | Drum 1 and 2 (loop mnemonic) | Steam drum water | 0.278 | 0.263 | 0.50 | 1.00 |
 | Return (blowdown mnemonic) | Treatment element | 0.069 | 0.070 | – | – |

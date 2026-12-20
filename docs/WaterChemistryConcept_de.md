@@ -165,11 +165,11 @@ Die Entfernung durch die Ejektoren folgt deren Dampf, der bei einer extrem gerin
 
 ### 4.3 Kondensatreinigung
 
-Die Kondensatreinigung ist eine Ionenaustauschanlage mit zwei parallelen Reinigungsstraßen zwischen den Hauptejektoren und den Boosterpumpen. Die Kondensat-Mnemonik reserviert ihren Platz nur mit einem einfachen Rechteck und einem Bypassventil, sodass die Einzelheiten auf einer eigenen Mnemonik gezeigt werden, die es noch nicht gibt.
+Die Kondensatreinigung ist eine Ionenaustauschanlage mit zwei parallelen Reinigungsstraßen zwischen den Hauptejektoren und den Boosterpumpen. Die Kondensat-Mnemonik zeigt sie nur als einfaches Rechteck mit einem Bypassventil, während die Einzelheiten auf einer eigenen Mnemonik gezeigt werden. Zwei gemeinsame Ventile vor und hinter beiden Straßen sperren zusätzlich zu den Ventilen jeder Straße die gesamte Anlage ab.
 
 #### 4.3.1 Hydraulische Abbildung
 
-Jede Reinigungsstraße ist eine eigene Klasse, die ein Eintrittsventil, ein Massenelement mit einem Strömungswiderstand und ein Austrittsventil besitzt. Zwei Instanzen dieser Klasse bilden die Kondensatreinigung, und ein Bypassventil parallel zu beiden Straßen vervollständigt sie. Die Austrittsventile der Ejektoren und der Ejektorbypass führen in einen neuen Sammelknoten vor der Kondensatreinigung, von dem aus beide Straßen und der Bypass zur Saugseite der Boosterpumpen führen. Das Massenelement ist ein HeatVolumizedFlowResistance mit 20 t, das das Kondensat bei 914 kg/s um 22 s und bei 445 kg/s um 45 s verzögert.
+Jede Reinigungsstraße ist eine eigene Klasse, die ein Eintrittsventil, ein Massenelement mit einem Strömungswiderstand und ein Austrittsventil besitzt. Zwei Instanzen dieser Klasse bilden die Kondensatreinigung, und ein Bypassventil parallel zu beiden Straßen vervollständigt sie. Die Austrittsventile der Ejektoren und der Ejektorbypass führen in einen Sammelknoten vor der Kondensatreinigung. Von dort führt das gemeinsame Eintrittsventil zu beiden Straßen und das gemeinsame Austrittsventil von ihnen zur Saugseite der Boosterpumpen, während der Bypass der Kondensatreinigung parallel zu allen liegt. Auch der Boosterbypass beginnt am Sammelknoten, sodass er die Kondensatreinigung und die Boosterpumpen umgeht. Nimmt das Kondensat diesen Weg, bekommen die Straßen keinen Durchfluss, und das Kondensat erreicht die Entgaser ungereinigt. Das Massenelement ist ein HeatVolumizedFlowResistance mit 20 t, das das Kondensat bei 914 kg/s um 22 s und bei 445 kg/s um 45 s verzögert.
 
 Die Kondensatreinigung darf den Volllastzustand nicht verändern. Zwischen den beiden Pumpenstufen durchströmt das Kondensat derzeit nur die Stränge der Hauptejektoren, deren Ein- und Austrittsventile je 500 Pa·s/kg haben und deren Widerstand 95 Pa·s/kg beträgt. Die Kondensatreinigung übernimmt ihren Druckabfall deshalb von den Ejektorventilen.
 
@@ -180,17 +180,18 @@ Die Kondensatreinigung darf den Volllastzustand nicht verändern. Zwischen den b
 | Ein- und Austrittsventil eines Ejektors, je | 500 | 150 |
 | Ejektorstrang mit seinem Widerstand von 95 | 1095 | 395 |
 | Zwei parallele Ejektorstränge | 547,5 | 197,5 |
+| Gemeinsames Eintritts- und Austrittsventil der Kondensatreinigung, je | – | 25 |
 | Eintrittsventil der Reinigungsstraße | – | 50 |
-| Widerstand der Reinigungsstraße (Massenelement) | – | 250 |
+| Widerstand der Reinigungsstraße (Massenelement) | – | 200 |
 | Austrittsventil der Reinigungsstraße | – | 50 |
-| Eine Reinigungsstraße | – | 350 |
+| Eine Reinigungsstraße mit beiden gemeinsamen Ventilen | – | 350 |
 | Bypassventil der Kondensatreinigung | – | 350 |
 | Volllast, zwei Ejektoren und eine Reinigungsstraße | 547,5 | 547,5 |
-| Volllast, zwei Ejektoren und zwei Reinigungsstraßen | – | 372,5 |
+| Volllast, zwei Ejektoren und zwei Reinigungsstraßen | – | 397,5 |
 | 50 % Last, ein Ejektor und eine Reinigungsstraße | 1095 | 745 |
-| 50 % Last, ein Ejektor und zwei Reinigungsstraßen | – | 570 |
+| 50 % Last, ein Ejektor und zwei Reinigungsstraßen | – | 595 |
 
-Bei Volllast mit einer Straße bleiben der Gesamtwiderstand und damit der hydraulische Zustand genau gleich. In den anderen Fällen sinkt der Widerstand, was die füllstandsgeregelten Ventile zu den Entgasern vollständig ausgleichen. Dies wurde im Modell bestätigt, in dem der Kondensatstrom innerhalb von 5 min auf seinen vorherigen Wert zurückkehrte.
+Bei Volllast mit einer Straße bleiben der Gesamtwiderstand und damit der hydraulische Zustand genau gleich. In den anderen Fällen sinkt der Widerstand, was die füllstandsgeregelten Ventile zu den Entgasern vollständig ausgleichen. Dies wurde im Modell bestätigt, in dem der Kondensatstrom innerhalb von 5 min auf seinen vorherigen Wert zurückkehrte. Die Öffnungen mit zwei Straßen wurden ohne die gemeinsamen Ventile bestimmt, deren Anteil am Widerstand sie geringfügig größer macht.
 
 **Tabelle 4.3.1.2**: Öffnung der füllstandsgeregelten Ventile zu den Entgasern
 
@@ -374,7 +375,7 @@ Die folgende Tabelle ordnet die Anzeigen den Stellen des Modells zu und gibt ihr
 |---|---|---|---|---|---|
 | Hotwell (Kondensat-Mnemonik) | Hotwell-Reservoir | 0,121 | 0,141 | 0,30 | 1,00 |
 | Austritt der Reinigungsstraße 1 und 2 (neu) | Massenelement der Straße | 0,073 | 0,090 | 0,100 | 0,115 |
-| Kondensat (Vorwärmer-Mnemonik) | Saugseite der Boosterpumpen | 0,074 | 0,090 | – | – |
+| Kondensat (Vorwärmer-Mnemonik) | Masse hinter dem ersten Vorwärmer, die das Kondensat auch über den Boosterbypass erreicht | 0,074 | 0,090 | – | – |
 | Entgaser 1 und 2 | Entgaserreservoirs | 0,059 | 0,061 | 0,080 | 0,100 |
 | Trommel 1 und 2 (Schleifen-Mnemonik) | Wasser der Dampftrommel | 0,278 | 0,263 | 0,50 | 1,00 |
 | Rücklauf (Abschlämm-Mnemonik) | Reinigungselement | 0,069 | 0,070 | – | – |

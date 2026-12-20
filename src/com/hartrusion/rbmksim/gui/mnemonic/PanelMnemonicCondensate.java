@@ -98,7 +98,6 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
         setPreferredSize(new java.awt.Dimension(652, 228));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        valvePolisherBypass.setActive(true);
         valvePolisherBypass.setVertical(true);
         add(valvePolisherBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(72, 17, -1, -1));
 
@@ -478,6 +477,9 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
             case "EjectorMain3#SteamValve" ->
                 jLabelReadingEjector3CondensateValve.setText(
                         String.format("%3.0f", newValue));
+            case "Hotwell#Conductivity" ->
+                jLabelReadingHotwellConductivity.setText(
+                        String.format("%.3f", newValue) + " µS/cm");
             case "Condensation#HotwellPumpsOutTemp" ->
                 jLabelReadingCondensateTempFromHotwell.setText(
                         String.format("%5.1f", newValue) + " °C");

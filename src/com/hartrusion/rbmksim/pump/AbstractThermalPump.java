@@ -22,6 +22,9 @@ import com.hartrusion.alarm.AlarmUpdater;
 import com.hartrusion.alarm.ValueAlarmMonitor;
 import com.hartrusion.modeling.assemblies.PumpHousing;
 import com.hartrusion.modeling.heatfluid.HeatEffortSourceThermalExchanger;
+import com.hartrusion.modeling.material.MaterialElementMass;
+import com.hartrusion.modeling.material.MaterialLayer;
+import com.hartrusion.modeling.material.MaterialVirtualFlow;
 
 /**
  * Holds the pump element and the thermal model of a pump assembly, which
@@ -60,9 +63,14 @@ import com.hartrusion.modeling.heatfluid.HeatEffortSourceThermalExchanger;
  * like a missing safe-off signal in their state machines, which keeps the pump
  * from being ready until it has cooled down below the lowest limit.
  * <p>
- * This class only contains the pump element and the thermal part, because the
- * state machines of the two derived pump assemblies differ, while the thermal
- * part is identical.
+ * A pump also releases corrosion products into its water, which raises the
+ * conductivity of the water. This only takes place if initCorrosion was
+ * called, because the pumps of the cooling water do not belong to the
+ * water-steam circuit, for which the water chemistry is calculated.
+ * <p>
+ * This class only contains the pump element, the thermal part and the
+ * corrosion, because the state machines of the two derived pump assemblies
+ * differ, while these parts are identical.
  * <p>
  * LLM code generated with Claude Opus 5.5.
  *
@@ -130,6 +138,39 @@ public abstract class AbstractThermalPump {
     private static final double AMBIENT_TEMPERATURE = 293.15;
 
     /**
+     * Conductivity in µS/cm that the corrosion in the water of the pump
+     * approaches, so that the corrosion products do not grow without limit.
+     */
+    private static final double CORROSION_TARGET = 5.0;
+
+    /**
+     * Virtual flow of the corrosion for each kg/s of pumped water, which is
+     * valid for cold water without gas.
+     */
+    private static final double CORROSION_FLOW_FACTOR = 1.0e-4;
+
+    /**
+     * Temperature in K above which the corrosion gets faster.
+     */
+    private static final double CORROSION_BASE_TEMPERATURE = 273.15 + 60.0;
+
+    /**
+     * Temperature rise in K above CORROSION_BASE_TEMPERATURE that doubles the
+     * corrosion.
+     */
+    private static final double CORROSION_TEMPERATURE_RISE = 100.0;
+
+    private static final double CORROSION_MAX_TEMPERATURE_FACTOR = 5.0;
+
+    /**
+     * Concentration of the dissolved gas in µS/cm above which the corrosion is
+     * proportional to the gas. It is higher than the normal value of the
+     * feedwater, so that only a missing degasification in the deaerators has
+     * an influence on the hot pumps.
+     */
+    private static final double CORROSION_GAS_THRESHOLD = 0.01;
+
+    /**
      * Pump element with the mass of the water inside the pump, which the
      * derived classes connect between their valves.
      */
@@ -161,6 +202,12 @@ public abstract class AbstractThermalPump {
      * is running.
      */
     private double wasteHeatPower = 0.0;
+
+    /**
+     * Corrosion products that the pump adds to its water, or null for a pump
+     * without corrosion.
+     */
+    private MaterialVirtualFlow corrosion;
 
     private boolean temperatureLimitsSet = false;
     private double temperatureHigh1;
@@ -307,6 +354,33 @@ public abstract class AbstractThermalPump {
         monitor.defineAlarm(temperatureHigh1, AlarmState.HIGH1);
         monitor.registerAlarmManager(alarmManager);
         alarmUpdater.submit(monitor);
+    }
+
+    /**
+     * Lets the pump release corrosion products into its water. Has to be
+     * called after the materials of the WaterChemistry were added to the
+     * network and is required before updateCorrosion can be used.
+     */
+    public void initCorrosion() {
+        corrosion = MaterialLayer.addVirtualFlow(pump, "ions");
+        corrosion.setTarget(CORROSION_TARGET);
+    }
+
+    /**
+     * Sets the corrosion from the flow, the temperature and the gas of the
+     * water inside the pump. Called from the thermal layout in each cycle
+     * after the network was solved, because the flow is only known then. A
+     * pump without flow releases nothing.
+     */
+    public void updateCorrosion() {
+        double temperatureFactor = 1.0 + Math.max(0.0,
+                pump.getTemperature() - CORROSION_BASE_TEMPERATURE)
+                / CORROSION_TEMPERATURE_RISE;
+        double gas = ((MaterialElementMass) pump.getMaterialElement())
+                .getConcentration("gas");
+        corrosion.setFlow(CORROSION_FLOW_FACTOR * Math.abs(pump.getFlow())
+                * Math.min(CORROSION_MAX_TEMPERATURE_FACTOR, temperatureFactor)
+                * Math.max(1.0, gas / CORROSION_GAS_THRESHOLD));
     }
 
     /**

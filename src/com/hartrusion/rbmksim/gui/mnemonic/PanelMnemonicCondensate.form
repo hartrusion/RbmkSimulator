@@ -31,7 +31,6 @@
   <SubComponents>
     <Container class="com.hartrusion.rbmksim.gui.mnemonic.Valve" name="valvePolisherBypass">
       <Properties>
-        <Property name="active" type="boolean" value="true"/>
         <Property name="vertical" type="boolean" value="true"/>
       </Properties>
       <Constraints>

@@ -538,6 +538,9 @@ public class PanelMnemonicBlowdown extends com.hartrusion.util.JPanelScaleable i
                 jLabelReadingCoolerPrimaryOutTemp.setText(
                         String.format("%.1f", newValue)
                                 .replaceAll("(\\.\\d+?)0*$", "$1") + " °C");
+            case "Blowdown#TreatmentConductivity" ->
+                jLabelReadingReturnConductivity.setText(
+                        String.format("%.3f", newValue) + " µS/cm");
             case "Blowdown#TreatmentOutTemp" ->
                 jLabelReadingTreatmentOutTemp.setText(
                         String.format("%.1f", newValue)

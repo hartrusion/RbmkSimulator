@@ -50,6 +50,7 @@ import com.hartrusion.modeling.heatfluid.HeatNode;
 import com.hartrusion.modeling.heatfluid.HeatOrigin;
 import com.hartrusion.modeling.heatfluid.HeatSimpleFlowResistance;
 import com.hartrusion.modeling.heatfluid.HeatVolumizedFlowResistance;
+import com.hartrusion.modeling.material.MaterialLayer;
 import com.hartrusion.modeling.phasedfluid.PhasedClosedSteamedReservoir;
 import com.hartrusion.modeling.phasedfluid.PhasedEffortSource;
 import com.hartrusion.modeling.phasedfluid.PhasedTurbineStage;
@@ -304,8 +305,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
     // The booster bypass connects the outlet of the main ejectors directly
     // with the discharge side of the booster pumps, so that the hotwell pumps
-    // can supply the preheaters without running booster pumps. LLM code
-    // generated with Claude Opus 5.5.
+    // can supply the preheaters without running booster pumps. It also leads
+    // around the condensate polishing, which gets no flow while the condensate
+    // takes this way. LLM code generated with Claude Opus 5.5.
     private final HeatValve condensationBoosterBypass;
     private final HeatValveControlled[] condensationValveToDA
             = new HeatValveControlled[2];
@@ -353,13 +355,20 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final HeatNode[] ejectorMainFlowReistanceNode = new HeatNode[3];
     private final HeatValve[] ejectorMainFlowOut = new HeatValve[3];
     private final HeatValve ejectorMainBypass;
+    private final HeatNode ejectorMainFlowOutNode; // outlet of all ejectors
     private final HeatNode ejectorToHotwellHeatNode;
     private final PhasedHeatFluidConverter ejectorToHotwellConverter;
     // private final PhasedNode ejectorToHotwellPhasedNode;
 
-    // Condensate polishing, not connected to the condensate path yet
+    // Condensate polishing between the main ejectors and the booster pumps.
+    // The two common valves isolate the whole polishing. Only line 1 is
+    // connected, line 2 and the bypass do not exist in the network yet.
+    private final HeatValve polishingIntakeValve;
+    private final HeatNode polishingIntakeNode;
     private final CondensatePolisher[] condensatePolisher
             = new CondensatePolisher[2];
+    private final HeatNode polishingOutletNode;
+    private final HeatValve polishingOutletValve;
 
     private final PhasedCondenserNoMass[] preheater
             = new PhasedCondenserNoMass[3];
@@ -508,6 +517,22 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final HeatNode[] eccsDrainCoolerCoolantInNode = new HeatNode[2];
 
     // </editor-fold>
+    private final WaterChemistry waterChemistry = new WaterChemistry();
+
+    /**
+     * All pumps of the water-steam circuit that release corrosion products
+     * into the water.
+     */
+    private final List<AbstractThermalPump> corrodingPumps = new ArrayList<>();
+
+    /**
+     * Concentration of the ions in µS/cm that the standstill has left in the
+     * reactor circuit when the simulation starts. It practically stays at this
+     * value until the main circulation pumps raise it or the treatment of the
+     * blowdown system is taken into service.
+     */
+    private static final double INITIAL_CIRCUIT_IONS = 0.8;
+
     private final Setpoint[] setpointDrumLevel = new Setpoint[2];
     private final Setpoint[] setpointDAPressure = new Setpoint[2];
     private final Setpoint[] setpointDALevel = new Setpoint[2];
@@ -1122,6 +1147,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
         }
         ejectorMainBypass = new HeatValve();
         ejectorMainBypass.initName("EjectorMain#Bypass");
+        ejectorMainFlowOutNode = new HeatNode();
+        ejectorMainFlowOutNode.setName("EjectorMain#FlowOutNode");
         ejectorToHotwellHeatNode = new HeatNode();
         ejectorToHotwellHeatNode.setName("Ejector#ToHotwellHeatNode");
         ejectorToHotwellConverter = new PhasedHeatFluidConverter(Water.INSTANCE);
@@ -1129,9 +1156,17 @@ public class ThermalLayout extends Subsystem implements Runnable {
         //ejectorToHotwellPhasedNode = new PhasedNode();
         // ejectorToHotwellPhasedNode.setName("Ejector#ToHotwellPhasedNode");
 
+        polishingIntakeValve = new HeatValve();
+        polishingIntakeValve.initName("Polishing#IntakeValve");
+        polishingIntakeNode = new HeatNode();
+        polishingIntakeNode.setName("Polishing#IntakeNode");
         for (int idx = 0; idx < 2; idx++) {
             condensatePolisher[idx] = new CondensatePolisher(idx + 1);
         }
+        polishingOutletNode = new HeatNode();
+        polishingOutletNode.setName("Polishing#OutletNode");
+        polishingOutletValve = new HeatValve();
+        polishingOutletValve.initName("Polishing#OutletValve");
 
         for (int idx = 0; idx < 3; idx++) {
             preheater[idx] = new PhasedCondenserNoMass(Water.INSTANCE);
@@ -1841,10 +1876,19 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     ejectorMainFlowReistanceNode[idx]);
             ejectorMainFlowOut[idx].getValveElement().connectBetween(
                     ejectorMainFlowReistanceNode[idx],
-                    condensationBoosterPumpIn);
+                    ejectorMainFlowOutNode);
         }
         ejectorMainBypass.getValveElement().connectBetween(
-                condensationPumpOut, condensationBoosterPumpIn);
+                condensationPumpOut, ejectorMainFlowOutNode);
+
+        // The condensate polishing lies between the main ejectors and the
+        // booster pumps.
+        polishingIntakeValve.getValveElement().connectBetween(
+                ejectorMainFlowOutNode, polishingIntakeNode);
+        condensatePolisher[0].connectIntakeToNode(polishingIntakeNode);
+        condensatePolisher[0].connectOutletToNode(polishingOutletNode);
+        polishingOutletValve.getValveElement().connectBetween(
+                polishingOutletNode, condensationBoosterPumpIn);
 
         // Minimum flow return of the hotwell pumps into the hotwell. It enters
         // through condenser cooler 6, so that the main coolant flow removes
@@ -1854,7 +1898,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         condensationMinFlowConverter.connectBetween(
                 condensationMinFlowNode, condenserCoolerIn[5]);
 
-        // After main ejectors, another set of condensate booster pumps will
+        // After the polishing, another set of condensate booster pumps will
         // force the water through the preheaters.
         for (int idx = 0; idx < condensationCondensatePump.length; idx++) {
             condensationCondensatePump[idx].getSuctionValve().connectTo(
@@ -1863,10 +1907,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
             condensationCondensatePump[idx].getDischargeValve().connectTo(
                     preheaterCondensateIn);
         }
-        // The booster bypass allows the condensate to pass the booster pumps
-        // from their suction to their discharge side.
+        // The booster bypass allows the condensate to pass the polishing and
+        // the booster pumps.
         condensationBoosterBypass.getValveElement().connectBetween(
-                condensationBoosterPumpIn, preheaterCondensateIn);
+                ejectorMainFlowOutNode, preheaterCondensateIn);
 
         // Condensate gets pumped through secondary side of low pressure 
         // preheaters. The elements are in following order, as seen for 
@@ -2667,8 +2711,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
         condensationBoosterBypass.initCharacteristicSimple(200);
         // The valves to the deaerators are dimensioned with the sheet
         // "Condensation" in docs, in which both pump stages, two of the three
-        // main ejectors and the preheaters form the path. At full load, both
-        // valves stand at about 88 % and pass 457 kg/s each.
+        // main ejectors and the preheaters form the path. One polishing line
+        // has the part of the resistance that the valves of the ejectors had
+        // in the sheet. At full load, both valves stand at about 88 % and pass
+        // 457 kg/s each.
         for (int idx = 0; idx < 2; idx++) {
             condensationValveToDA[idx].initCharacteristicAdvanced(
                     620, 2e6, 2500); // see ods sheet in docs
@@ -2705,8 +2751,12 @@ public class ThermalLayout extends Subsystem implements Runnable {
 
         // Main Ejectors
         for (int idx = 0; idx < 3; idx++) {
-            // Dummy resistor: 6 bar diff on half flow -> 6e5 / 1500
+            // At full load, the condensate passes two ejectors in parallel with
+            // (150 + 95 + 150) / 2 = 197.5 and one polishing line with 350,
+            // which is 547.5 Pa s/kg in total or 5 bar at 914 kg/s.
+            ejectorMainFlowIn[idx].initCharacteristicSimple(150);
             ejectorMainFlowReistance[idx].setResistanceParameter(95);
+            ejectorMainFlowOut[idx].initCharacteristicSimple(150);
             // The main ejectors are actually just condensers that condense some
             // steam, the amount of steam is used to determine how much the 
             // vacuum itself is affected by incoming flows from turbine.
@@ -2718,6 +2768,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
             ejectorMainSteamValve[idx].initCharacteristicSimple(1000);
         }
         ejectorMainBypass.initCharacteristicSimple(200);
+
+        // Condensate polishing, the lines define their own properties.
+        polishingIntakeValve.initCharacteristicSimple(25);
+        polishingOutletValve.initCharacteristicSimple(25);
 
         // Preheaters: Those will not get any vacuum modeled but in general 
         // they should be of lower pressure than the turbine itself, which is
@@ -3042,16 +3096,46 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // </editor-fold>
         turbine.initElementProperties();
         
+        // <editor-fold defaultstate="collapsed" desc="Water Chemistry">
         // Material Layer: This transports properties through the fluid and gets
         // added on top. Materials are abstract and made to represent values and
-        // situations that occur during operation and accidents. There is a 
-        // total of 5 elements: gas, salt, corrosion, activation and fission.
-        // Two values are measured: Radiation and conductance. Those are made 
-        // from material concentration as follows:
-        // Conductivity: 0.055 + gas + salt + corrosion
-        // Radiation: 0.1 + activation + fission + 200 * corrosion
-        
-        
+        // situations that occur during operation and accidents. The materials
+        // gas and ions make up the conductivity, see WaterChemistry. The
+        // radioactivity with the materials activation and fission is planned
+        // but not part of the model yet.
+        waterChemistry.initMaterials(hotwellOutNode, 0.1); // 100 ms cycle
+        waterChemistry.initTurbine(turbineLowPressureOutMass);
+        waterChemistry.initHotwell(hotwell.getPrimarySideReservoir(),
+                condenserVacuum, ejectorStartup, ejectorMainSteamValve,
+                ejectorSuctionValve);
+        for (int idx = 0; idx < 2; idx++) {
+            waterChemistry.initDeaerator(deaerator[idx], deaeratorVent[idx]);
+            waterChemistry.initSteamDrum(loopSteamDrum[idx],
+                    mainSteamDrumNode[idx]);
+        }
+        waterChemistry.initTreatment(blowdownTreatment);
+        condensatePolisher[0].initFiltration();
+
+        // The pumps of the cooling water are not listed, because they belong
+        // to a separate network. The pumps of type HeatFluidPump, which supply
+        // the ECCS, are only used in an accident and do not corrode.
+        corrodingPumps.addAll(List.of(makeupPumps));
+        corrodingPumps.addAll(List.of(condensationHotwellPump));
+        corrodingPumps.addAll(List.of(condensationCondensatePump));
+        corrodingPumps.addAll(List.of(auxCondPumps));
+        corrodingPumps.addAll(List.of(blowdownCooldownPumps));
+        corrodingPumps.addAll(List.of(bubblerSprinklerPump));
+        corrodingPumps.add(feedwaterPump3);
+        corrodingPumps.add(eccsPvFillPump);
+        for (int idx = 0; idx < 2; idx++) {
+            corrodingPumps.addAll(List.of(feedwaterPump[idx]));
+            corrodingPumps.addAll(List.of(loopMcpAssembly[idx]));
+        }
+        for (AbstractThermalPump pump : corrodingPumps) {
+            pump.initCorrosion();
+        }
+        // </editor-fold>
+
         // <editor-fold defaultstate="collapsed" desc="Set Initial conditions">
         // Makeup storage has 2 meters fill level initially, quite low:
         // ... but use 6.5 as long as there's no fill thing implemented:
@@ -3118,6 +3202,36 @@ public class ThermalLayout extends Subsystem implements Runnable {
             deaerator[idx].setInitialMass(10000);
             deaerator[idx].setInitialTemperature(35 + 273.15);
         }
+        // One line of the condensate polishing is in service.
+        polishingIntakeValve.initOpening(100);
+        condensatePolisher[0].initInService();
+        polishingOutletValve.initOpening(100);
+
+        // Corrosion products of the standstill in the reactor circuit, all
+        // other systems start with clean water.
+        core.setInitialConcentration("ions", INITIAL_CIRCUIT_IONS);
+        List<AbstractElement> circuitElements = new ArrayList<>();
+        circuitElements.add(blowdownToRegeneratorFirstResistance);
+        circuitElements.add(blowdownToRegeneratorSecondResistance);
+        circuitElements.add(blowdownTreatment);
+        for (int idx = 0; idx < 2; idx++) {
+            circuitElements.add(loopSteamDrum[idx]);
+            circuitElements.add(loopDownflow[idx]);
+            circuitElements.add(loopMcpMass[idx]);
+            circuitElements.add(blowdownPipeFromMcp[idx]);
+            circuitElements.add(blowdownReturn[idx]);
+            circuitElements.add(
+                    blowdownCooldownPumps[idx].getPumpEffortSource());
+            for (int jdx = 0; jdx < 4; jdx++) {
+                circuitElements.add(
+                        loopMcpAssembly[idx][jdx].getPumpEffortSource());
+            }
+        }
+        for (AbstractElement element : circuitElements) {
+            MaterialLayer.setInitialConcentration(element, "ions",
+                    INITIAL_CIRCUIT_IONS);
+        }
+
         // Todo: Something that makes more sense here.
         for (int idx = 0; idx < 2; idx++) {
             auxCondensers[idx].initConditions(320, 320, 0.8);
@@ -3348,6 +3462,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
             runner.submit(eccsDrainCoolerValve[idx]);
         }
 
+        runner.submit(polishingIntakeValve);
+        runner.submit(polishingOutletValve);
         // The polishing lines have runner instances of their own.
         for (int idx = 0; idx < 2; idx++) {
             condensatePolisher[idx].registerParameterOutput(outputValues);
@@ -4919,13 +5035,53 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.registerAlarmManager(alarmManager);
         alarmUpdater.submit(am);
 
+        // Conductivity of the water. These alarms only inform the operator and
+        // trigger nothing. The limits of the feedwater and of the drum water
+        // that are used for HIGH2 are the operating limits of the plant.
+        for (int idx = 0; idx < 2; idx++) {
+            PhasedClosedSteamedReservoir drum = loopSteamDrum[idx];
+            am = new ValueAlarmMonitor();
+            am.setName("Drum" + (idx + 1) + "Conductivity");
+            am.addInputProvider(() -> WaterChemistry.getConductivity(drum));
+            am.defineAlarm(1.0, AlarmState.HIGH2);
+            am.defineAlarm(0.5, AlarmState.HIGH1);
+            am.registerAlarmManager(alarmManager);
+            alarmUpdater.submit(am);
+
+            PhasedClosedSteamedReservoir da = deaerator[idx];
+            am = new ValueAlarmMonitor();
+            am.setName("DA" + (idx + 1) + "Conductivity");
+            am.addInputProvider(() -> WaterChemistry.getConductivity(da));
+            am.defineAlarm(0.1, AlarmState.HIGH2);
+            am.defineAlarm(0.08, AlarmState.HIGH1);
+            am.registerAlarmManager(alarmManager);
+            alarmUpdater.submit(am);
+        }
+
+        am = new ValueAlarmMonitor();
+        am.setName("HotwellConductivity");
+        am.addInputProvider(() -> WaterChemistry.getConductivity(
+                hotwell.getPrimarySideReservoir()));
+        am.defineAlarm(1.0, AlarmState.HIGH2);
+        am.defineAlarm(0.3, AlarmState.HIGH1);
+        am.registerAlarmManager(alarmManager);
+        alarmUpdater.submit(am);
+
+        am = new ValueAlarmMonitor();
+        am.setName("Polisher1Conductivity");
+        am.addInputProvider(() -> condensatePolisher[0].getConductivity());
+        am.defineAlarm(0.115, AlarmState.HIGH2);
+        am.defineAlarm(0.1, AlarmState.HIGH1);
+        am.registerAlarmManager(alarmManager);
+        alarmUpdater.submit(am);
+
         // Temperatures after Preheaters and ejectors, those will not have any
         // actions, just some alarm values to point out that something is not
         // in the desired range.
         am = new ValueAlarmMonitor();
         am.setName("MainEjectorCondensateTemp");
         am.addInputProvider(()
-                -> condensationBoosterPumpIn.getTemperature() - 273.15);
+                -> ejectorMainFlowOutNode.getTemperature() - 273.15);
         // Design temperature is 32 °C here
         am.defineAlarm(44.0, AlarmState.HIGH1);
         am.defineAlarm(52.0, AlarmState.HIGH2);
@@ -5589,10 +5745,6 @@ public class ThermalLayout extends Subsystem implements Runnable {
         runner.invokeAll();
 
         for (int idx = 0; idx < 2; idx++) {
-            // TODO: Temporary test for the mnemonic display, repeats the
-            // regeneration endlessly. Remove as soon as the lines are
-            // connected and the operator can start the regeneration.
-            condensatePolisher[idx].startRegeneration();
             condensatePolisher[idx].run();
         }
 
@@ -5647,6 +5799,14 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // Reset and solve (update) the whole thermal layout one cycle.
         solver.prepareCalculation();
         solver.doCalculation();
+
+        // Update the water chemistry with the flows of this cycle, which has an
+        // effect in the next cycle.
+        waterChemistry.run();
+        condensatePolisher[0].updateFiltration();
+        for (AbstractThermalPump pump : corrodingPumps) {
+            pump.updateCorrosion();
+        }
 
         // Get those values here so we can add them later more easy. We had to
         // simplify the model in a bad, misleading way to keep it stable.
@@ -6122,14 +6282,36 @@ public class ThermalLayout extends Subsystem implements Runnable {
 //        }
 
         outputValues.setParameterValue("EjectorMain#FeedwaterTemperature",
-                condensationBoosterPumpIn.getTemperature() - 273.15);
+                ejectorMainFlowOutNode.getTemperature() - 273.15);
         outputValues.setParameterValue("EjectorMain#FeedwaterPressure",
-                condensationBoosterPumpIn.getEffort() / 100000 - 1.0); // rel
+                ejectorMainFlowOutNode.getEffort() / 100000 - 1.0); // rel
         outputValues.setParameterValue("EjectorMain#FeedwaterFlow",
                 ejectorMainBypass.getValveElement().getFlow()
                 + ejectorMainFlowOut[0].getValveElement().getFlow()
                 + ejectorMainFlowOut[1].getValveElement().getFlow()
                 + ejectorMainFlowOut[2].getValveElement().getFlow());
+
+        // Conductivity readings. The sensors take the next element with a mass,
+        // which also has a valid value while no water flows. The condensate is
+        // measured behind the first preheater, where it also arrives if it has
+        // passed the polishing and the booster pumps through their bypass.
+        outputValues.setParameterValue("Hotwell#Conductivity",
+                WaterChemistry.getConductivity(
+                        hotwell.getPrimarySideReservoir()));
+        outputValues.setParameterValue("Polisher1#Conductivity",
+                condensatePolisher[0].getConductivity());
+        outputValues.setParameterValue("Condensate#Conductivity",
+                WaterChemistry.getConductivity(preheaterPiping[0]));
+        outputValues.setParameterValue("Blowdown#TreatmentConductivity",
+                WaterChemistry.getConductivity(blowdownTreatment));
+        for (int idx = 0; idx < 2; idx++) {
+            outputValues.setParameterValue(
+                    "Deaerator" + (idx + 1) + "#Conductivity",
+                    WaterChemistry.getConductivity(deaerator[idx]));
+            outputValues.setParameterValue(
+                    "Loop" + (idx + 1) + "#DrumConductivity",
+                    WaterChemistry.getConductivity(loopSteamDrum[idx]));
+        }
 
         outputValues.setParameterValue("Condensate#TemperatureAfterBoosterPumps",
                 preheaterCondensateIn.getTemperature() - 273.15);
@@ -6650,6 +6832,13 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 ejectorSuctionValve[idx].handleAction(ac);
             }
             ejectorMainBypass.handleAction(ac);
+        } else if (ac.getPropertyName().startsWith("Polish")) {
+            // Includes both prefixes, "Polishing#" and "Polisher1#".
+            polishingIntakeValve.handleAction(ac);
+            polishingOutletValve.handleAction(ac);
+            for (CondensatePolisher polisher : condensatePolisher) {
+                polisher.handleAction(ac);
+            }
         } else if (ac.getPropertyName().startsWith("Bubbler")) {
             for (int idx = 0; idx < 2; idx++) {
                 bubblerSprinklerPump[idx].handleAction(ac);
@@ -6832,6 +7021,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 !blowdownBalanceControlLoop.isManualMode());
         save.setTurbineHPOutSatTemp(turbineHPOutSatTemp);
         save.setStartupPressureSetpointActive(startupPressureSetpointActive);
+        for (CondensatePolisher polisher : condensatePolisher) {
+            polisher.saveTo(save);
+        }
     }
 
     @Override
@@ -6851,6 +7043,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // force property change event with this:
         oldStartupPressureSetpointActive = !startupPressureSetpointActive;
         startupPressureSetpointAlarmFired = false;
+        for (CondensatePolisher polisher : condensatePolisher) {
+            polisher.load(save);
+        }
         // A manual opening that was requested before loading must not open the
         // valves of the loaded state.
         eccsFeedOpenCountdown = 0;

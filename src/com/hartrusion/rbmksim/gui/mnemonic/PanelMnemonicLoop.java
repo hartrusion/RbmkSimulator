@@ -778,6 +778,9 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
                 jLabelReadingDrumLevel.setText(
                         String.format("%.1f", newValue)
                                 .replaceAll("(\\.\\d+?)0*$", "$1") + " cm");
+            case "DrumConductivity" ->
+                jLabelReadingDrumConductivity.setText(
+                        String.format("%.3f", newValue) + " µS/cm");
             case "DownFlow" ->
                 jLabelReadingFlowDowncomer.setText(
                         String.format("%.0f", newValue) + " kg/s");
