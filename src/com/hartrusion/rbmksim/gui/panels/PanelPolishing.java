@@ -50,21 +50,21 @@ public class PanelPolishing extends AbstractPanelWidget
         jLabelGaugeLoad1 = new javax.swing.JLabel();
         jLabelGaugeLine2 = new javax.swing.JLabel();
         jLabelGaugeLoad2 = new javax.swing.JLabel();
-        jLabelLine1Intake = new javax.swing.JLabel();
+        jLabelLineIntake = new javax.swing.JLabel();
         jButtonLine1IntakeClose = new javax.swing.JButton();
         jButtonLine1IntakeOpen = new javax.swing.JButton();
-        jLabelLine1Outlet = new javax.swing.JLabel();
+        jLabelLineOutlet = new javax.swing.JLabel();
         jButtonLine1OutletClose = new javax.swing.JButton();
         jButtonLine1OutletOpen = new javax.swing.JButton();
-        jLabelLine1Regenerate = new javax.swing.JLabel();
+        jLabelLineRegenerate = new javax.swing.JLabel();
         jButtonLine1Regenerate = new javax.swing.JButton();
-        jLabelLine2Intake = new javax.swing.JLabel();
+        jLabelLine1 = new javax.swing.JLabel();
         jButtonLine2IntakeClose = new javax.swing.JButton();
         jButtonLine2IntakeOpen = new javax.swing.JButton();
-        jLabelLine2Outlet = new javax.swing.JLabel();
+        jLabelLine2 = new javax.swing.JLabel();
         jButtonLine2OutletClose = new javax.swing.JButton();
         jButtonLine2OutletOpen = new javax.swing.JButton();
-        jLabelLine2Regenerate = new javax.swing.JLabel();
+        jLabelLine = new javax.swing.JLabel();
         jButtonLine2Regenerate = new javax.swing.JButton();
         jLabelCommonValves = new javax.swing.JLabel();
         jLabelIntake = new javax.swing.JLabel();
@@ -106,98 +106,98 @@ public class PanelPolishing extends AbstractPanelWidget
         jLabelGaugeLoad2.setText("Load");
         add(jLabelGaugeLoad2, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 46, 44, 14));
 
-        jLabelLine1Intake.setFont(jLabelLine1Intake.getFont().deriveFont(jLabelLine1Intake.getFont().getStyle() | java.awt.Font.BOLD, jLabelLine1Intake.getFont().getSize()-2));
-        jLabelLine1Intake.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelLine1Intake.setText("Intake 1");
-        add(jLabelLine1Intake, new org.netbeans.lib.awtextra.AbsoluteConstraints(182, 4, 58, 14));
+        jLabelLineIntake.setFont(jLabelLineIntake.getFont().deriveFont(jLabelLineIntake.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelLineIntake.getFont().getSize()-2));
+        jLabelLineIntake.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelLineIntake.setText("In");
+        add(jLabelLineIntake, new org.netbeans.lib.awtextra.AbsoluteConstraints(198, 4, 58, 14));
 
         jButtonLine1IntakeClose.setText("C");
         jButtonLine1IntakeClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonLine1IntakeClose.addActionListener(this::jButtonLine1IntakeCloseActionPerformed);
-        add(jButtonLine1IntakeClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 20, 20, 20));
+        add(jButtonLine1IntakeClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(204, 20, 20, 20));
 
         jButtonLine1IntakeOpen.setText("O");
         jButtonLine1IntakeOpen.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonLine1IntakeOpen.addActionListener(this::jButtonLine1IntakeOpenActionPerformed);
-        add(jButtonLine1IntakeOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 20, 20, 20));
+        add(jButtonLine1IntakeOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 20, 20, 20));
 
-        jLabelLine1Outlet.setFont(jLabelLine1Outlet.getFont().deriveFont(jLabelLine1Outlet.getFont().getStyle() | java.awt.Font.BOLD, jLabelLine1Outlet.getFont().getSize()-2));
-        jLabelLine1Outlet.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelLine1Outlet.setText("Outlet 1");
-        add(jLabelLine1Outlet, new org.netbeans.lib.awtextra.AbsoluteConstraints(242, 4, 58, 14));
+        jLabelLineOutlet.setFont(jLabelLineOutlet.getFont().deriveFont(jLabelLineOutlet.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelLineOutlet.getFont().getSize()-2));
+        jLabelLineOutlet.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelLineOutlet.setText("Out");
+        add(jLabelLineOutlet, new org.netbeans.lib.awtextra.AbsoluteConstraints(258, 4, 58, 14));
 
         jButtonLine1OutletClose.setText("C");
         jButtonLine1OutletClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonLine1OutletClose.addActionListener(this::jButtonLine1OutletCloseActionPerformed);
-        add(jButtonLine1OutletClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(248, 20, 20, 20));
+        add(jButtonLine1OutletClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(264, 20, 20, 20));
 
         jButtonLine1OutletOpen.setText("O");
         jButtonLine1OutletOpen.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonLine1OutletOpen.addActionListener(this::jButtonLine1OutletOpenActionPerformed);
-        add(jButtonLine1OutletOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(276, 20, 20, 20));
+        add(jButtonLine1OutletOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(292, 20, 20, 20));
 
-        jLabelLine1Regenerate.setFont(jLabelLine1Regenerate.getFont().deriveFont(jLabelLine1Regenerate.getFont().getStyle() | java.awt.Font.BOLD, jLabelLine1Regenerate.getFont().getSize()-2));
-        jLabelLine1Regenerate.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelLine1Regenerate.setText("Regen. 1");
-        add(jLabelLine1Regenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(302, 4, 58, 14));
+        jLabelLineRegenerate.setFont(jLabelLineRegenerate.getFont().deriveFont(jLabelLineRegenerate.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelLineRegenerate.getFont().getSize()-2));
+        jLabelLineRegenerate.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelLineRegenerate.setText("Regen.");
+        add(jLabelLineRegenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(312, 4, 50, 14));
 
         jButtonLine1Regenerate.setFont(jButtonLine1Regenerate.getFont().deriveFont(jButtonLine1Regenerate.getFont().getSize()-2f));
         jButtonLine1Regenerate.setText("●");
         jButtonLine1Regenerate.setToolTipText("Starts the regeneration of line 1, whose intake and outlet valve have to be closed.");
         jButtonLine1Regenerate.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonLine1Regenerate.addActionListener(this::jButtonLine1RegenerateActionPerformed);
-        add(jButtonLine1Regenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(321, 20, 20, 20));
+        add(jButtonLine1Regenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(328, 20, 20, 20));
 
-        jLabelLine2Intake.setFont(jLabelLine2Intake.getFont().deriveFont(jLabelLine2Intake.getFont().getStyle() | java.awt.Font.BOLD, jLabelLine2Intake.getFont().getSize()-2));
-        jLabelLine2Intake.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelLine2Intake.setText("Intake 2");
-        add(jLabelLine2Intake, new org.netbeans.lib.awtextra.AbsoluteConstraints(182, 46, 58, 14));
+        jLabelLine1.setFont(jLabelLine1.getFont().deriveFont(jLabelLine1.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelLine1.getFont().getSize()-2));
+        jLabelLine1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelLine1.setText("1");
+        add(jLabelLine1, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 24, 10, 14));
 
         jButtonLine2IntakeClose.setText("C");
         jButtonLine2IntakeClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonLine2IntakeClose.addActionListener(this::jButtonLine2IntakeCloseActionPerformed);
-        add(jButtonLine2IntakeClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 62, 20, 20));
+        add(jButtonLine2IntakeClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(204, 48, 20, 20));
 
         jButtonLine2IntakeOpen.setText("O");
         jButtonLine2IntakeOpen.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonLine2IntakeOpen.addActionListener(this::jButtonLine2IntakeOpenActionPerformed);
-        add(jButtonLine2IntakeOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 62, 20, 20));
+        add(jButtonLine2IntakeOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 48, 20, 20));
 
-        jLabelLine2Outlet.setFont(jLabelLine2Outlet.getFont().deriveFont(jLabelLine2Outlet.getFont().getStyle() | java.awt.Font.BOLD, jLabelLine2Outlet.getFont().getSize()-2));
-        jLabelLine2Outlet.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelLine2Outlet.setText("Outlet 2");
-        add(jLabelLine2Outlet, new org.netbeans.lib.awtextra.AbsoluteConstraints(242, 46, 58, 14));
+        jLabelLine2.setFont(jLabelLine2.getFont().deriveFont(jLabelLine2.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelLine2.getFont().getSize()-2));
+        jLabelLine2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelLine2.setText("2");
+        add(jLabelLine2, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 50, 10, 14));
 
         jButtonLine2OutletClose.setText("C");
         jButtonLine2OutletClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonLine2OutletClose.addActionListener(this::jButtonLine2OutletCloseActionPerformed);
-        add(jButtonLine2OutletClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(248, 62, 20, 20));
+        add(jButtonLine2OutletClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(264, 48, 20, 20));
 
         jButtonLine2OutletOpen.setText("O");
         jButtonLine2OutletOpen.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonLine2OutletOpen.addActionListener(this::jButtonLine2OutletOpenActionPerformed);
-        add(jButtonLine2OutletOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(276, 62, 20, 20));
+        add(jButtonLine2OutletOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(292, 48, 20, 20));
 
-        jLabelLine2Regenerate.setFont(jLabelLine2Regenerate.getFont().deriveFont(jLabelLine2Regenerate.getFont().getStyle() | java.awt.Font.BOLD, jLabelLine2Regenerate.getFont().getSize()-2));
-        jLabelLine2Regenerate.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelLine2Regenerate.setText("Regen. 2");
-        add(jLabelLine2Regenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(302, 46, 58, 14));
+        jLabelLine.setFont(jLabelLine.getFont().deriveFont(jLabelLine.getFont().getStyle() | java.awt.Font.BOLD, jLabelLine.getFont().getSize()-2));
+        jLabelLine.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelLine.setText("Line");
+        add(jLabelLine, new org.netbeans.lib.awtextra.AbsoluteConstraints(178, 4, 32, 14));
 
         jButtonLine2Regenerate.setFont(jButtonLine2Regenerate.getFont().deriveFont(jButtonLine2Regenerate.getFont().getSize()-2f));
         jButtonLine2Regenerate.setText("●");
         jButtonLine2Regenerate.setToolTipText("Starts the regeneration of line 2, whose intake and outlet valve have to be closed.");
         jButtonLine2Regenerate.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonLine2Regenerate.addActionListener(this::jButtonLine2RegenerateActionPerformed);
-        add(jButtonLine2Regenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(321, 62, 20, 20));
+        add(jButtonLine2Regenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(328, 48, 20, 20));
 
         jLabelCommonValves.setFont(jLabelCommonValves.getFont().deriveFont(jLabelCommonValves.getFont().getStyle() | java.awt.Font.BOLD, jLabelCommonValves.getFont().getSize()-2));
         jLabelCommonValves.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelCommonValves.setText("Common Valves");
-        add(jLabelCommonValves, new org.netbeans.lib.awtextra.AbsoluteConstraints(2, 72, 178, 14));
+        jLabelCommonValves.setText("Condensate Valves");
+        add(jLabelCommonValves, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 72, 160, 14));
 
-        jLabelIntake.setFont(jLabelIntake.getFont().deriveFont(jLabelIntake.getFont().getStyle() | java.awt.Font.BOLD, jLabelIntake.getFont().getSize()-2));
+        jLabelIntake.setFont(jLabelIntake.getFont().deriveFont(jLabelIntake.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelIntake.getFont().getSize()-2));
         jLabelIntake.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelIntake.setText("Intake");
+        jLabelIntake.setText("Cond In");
         add(jLabelIntake, new org.netbeans.lib.awtextra.AbsoluteConstraints(2, 88, 58, 14));
 
         jButtonIntakeClose.setText("C");
@@ -210,9 +210,9 @@ public class PanelPolishing extends AbstractPanelWidget
         jButtonIntakeOpen.addActionListener(this::jButtonIntakeOpenActionPerformed);
         add(jButtonIntakeOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(36, 104, 20, 20));
 
-        jLabelOutlet.setFont(jLabelOutlet.getFont().deriveFont(jLabelOutlet.getFont().getStyle() | java.awt.Font.BOLD, jLabelOutlet.getFont().getSize()-2));
+        jLabelOutlet.setFont(jLabelOutlet.getFont().deriveFont(jLabelOutlet.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelOutlet.getFont().getSize()-2));
         jLabelOutlet.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelOutlet.setText("Outlet");
+        jLabelOutlet.setText("To boost");
         add(jLabelOutlet, new org.netbeans.lib.awtextra.AbsoluteConstraints(62, 88, 58, 14));
 
         jButtonOutletClose.setText("C");
@@ -225,7 +225,7 @@ public class PanelPolishing extends AbstractPanelWidget
         jButtonOutletOpen.addActionListener(this::jButtonOutletOpenActionPerformed);
         add(jButtonOutletOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(96, 104, 20, 20));
 
-        jLabelBypass.setFont(jLabelBypass.getFont().deriveFont(jLabelBypass.getFont().getStyle() | java.awt.Font.BOLD, jLabelBypass.getFont().getSize()-2));
+        jLabelBypass.setFont(jLabelBypass.getFont().deriveFont(jLabelBypass.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelBypass.getFont().getSize()-2));
         jLabelBypass.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelBypass.setText("Bypass");
         add(jLabelBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(122, 88, 58, 14));
@@ -240,33 +240,33 @@ public class PanelPolishing extends AbstractPanelWidget
         jButtonBypassOpen.addActionListener(this::jButtonBypassOpenActionPerformed);
         add(jButtonBypassOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(156, 104, 20, 20));
 
-        jLabelToStorage.setFont(jLabelToStorage.getFont().deriveFont(jLabelToStorage.getFont().getStyle() | java.awt.Font.BOLD, jLabelToStorage.getFont().getSize()-2));
+        jLabelToStorage.setFont(jLabelToStorage.getFont().deriveFont(jLabelToStorage.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelToStorage.getFont().getSize()-2));
         jLabelToStorage.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelToStorage.setText("To Storage");
-        add(jLabelToStorage, new org.netbeans.lib.awtextra.AbsoluteConstraints(182, 88, 58, 14));
+        jLabelToStorage.setText("To CCS");
+        add(jLabelToStorage, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 88, 94, 14));
 
         jButtonToStorageClose.setText("C");
         jButtonToStorageClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToStorageClose.addActionListener(this::jButtonToStorageCloseActionPerformed);
-        add(jButtonToStorageClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 104, 20, 20));
+        add(jButtonToStorageClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(212, 104, 20, 20));
 
         jButtonToStorageOpen.setText("O");
         jButtonToStorageOpen.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToStorageOpen.addActionListener(this::jButtonToStorageOpenActionPerformed);
-        add(jButtonToStorageOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 104, 20, 20));
+        add(jButtonToStorageOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 104, 20, 20));
 
-        jLabelAutoRegenerate.setFont(jLabelAutoRegenerate.getFont().deriveFont(jLabelAutoRegenerate.getFont().getStyle() | java.awt.Font.BOLD, jLabelAutoRegenerate.getFont().getSize()-2));
+        jLabelAutoRegenerate.setFont(jLabelAutoRegenerate.getFont().deriveFont(jLabelAutoRegenerate.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelAutoRegenerate.getFont().getSize()-2));
         jLabelAutoRegenerate.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelAutoRegenerate.setText("Auto Regen.");
-        add(jLabelAutoRegenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 88, 72, 14));
+        add(jLabelAutoRegenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(286, 82, 72, 14));
 
         jToggleButtonAutoRegenerate.setFont(jToggleButtonAutoRegenerate.getFont().deriveFont(jToggleButtonAutoRegenerate.getFont().getStyle() & ~java.awt.Font.BOLD));
         jToggleButtonAutoRegenerate.setText("←");
         jToggleButtonAutoRegenerate.setToolTipText("Auto Mode");
         jToggleButtonAutoRegenerate.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jToggleButtonAutoRegenerate.addActionListener(this::jToggleButtonAutoRegenerateActionPerformed);
-        add(jToggleButtonAutoRegenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(311, 104, 20, 20));
-        add(lightBulbAutoRegenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(335, 110, -1, -1));
+        add(jToggleButtonAutoRegenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(306, 98, 20, 20));
+        add(lightBulbAutoRegenerate, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 104, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonLine1IntakeCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonLine1IntakeCloseActionPerformed
@@ -381,12 +381,12 @@ public class PanelPolishing extends AbstractPanelWidget
     private javax.swing.JLabel jLabelGaugeLoad1;
     private javax.swing.JLabel jLabelGaugeLoad2;
     private javax.swing.JLabel jLabelIntake;
-    private javax.swing.JLabel jLabelLine1Intake;
-    private javax.swing.JLabel jLabelLine1Outlet;
-    private javax.swing.JLabel jLabelLine1Regenerate;
-    private javax.swing.JLabel jLabelLine2Intake;
-    private javax.swing.JLabel jLabelLine2Outlet;
-    private javax.swing.JLabel jLabelLine2Regenerate;
+    private javax.swing.JLabel jLabelLine;
+    private javax.swing.JLabel jLabelLine1;
+    private javax.swing.JLabel jLabelLine2;
+    private javax.swing.JLabel jLabelLineIntake;
+    private javax.swing.JLabel jLabelLineOutlet;
+    private javax.swing.JLabel jLabelLineRegenerate;
     private javax.swing.JLabel jLabelOutlet;
     private javax.swing.JLabel jLabelToStorage;
     private javax.swing.JToggleButton jToggleButtonAutoRegenerate;
