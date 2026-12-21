@@ -28,8 +28,8 @@
      inkscape:document-units="px"
      showgrid="true"
      inkscape:zoom="2"
-     inkscape:cx="202.75"
-     inkscape:cy="108.75"
+     inkscape:cx="313.75"
+     inkscape:cy="121.75"
      inkscape:window-width="1920"
      inkscape:window-height="1008"
      inkscape:window-x="0"
@@ -351,7 +351,7 @@
      inkscape:groupmode="layer"
      id="layer5"
      inkscape:label="Hidden Elements 1"
-     style="display:inline"><rect
+     style="display:none"><rect
        style="display:inline;fill:#d76f78;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
        id="rect1-5-1-7-1-8"
        width="4.7625008"
