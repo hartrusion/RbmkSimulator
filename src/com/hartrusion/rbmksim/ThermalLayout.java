@@ -1921,10 +1921,11 @@ public class ThermalLayout extends Subsystem implements Runnable {
             condensationCondensatePump[idx].getDischargeValve().connectTo(
                     preheaterCondensateIn);
         }
-        // The booster bypass allows the condensate to pass the polishing and
-        // the booster pumps.
+        // The booster bypass lies in parallel to the booster pumps behind the
+        // polishing, so that the condensate is also cleaned when the hotwell
+        // pumps alone feed the deaerators through it.
         condensationBoosterBypass.getValveElement().connectBetween(
-                ejectorMainFlowOutNode, preheaterCondensateIn);
+                condensationBoosterPumpIn, preheaterCondensateIn);
 
         // Condensate gets pumped through secondary side of low pressure 
         // preheaters. The elements are in following order, as seen for 

@@ -51,14 +51,17 @@ public class MnemonicCondensateBackground extends MnemonicBackground {
         drawPolyline(g2d, 575, 212, 433, 212); // path2-1-5
         drawPolyline(g2d, 518, 19, 367, 19); // path2-48
         drawPolyline(g2d, 646, 14, 592, 14); // path2-48-0
-        drawPolyline(g2d, 150, 78, 36, 78); // path2-48-0-5
+        drawPolyline(g2d, 80, 78, 36, 78); // path2-48-0-5
+        drawPolyline(g2d, 132, 78, 82, 78); // path2-48-0-5-0
         drawPolyline(g2d, 80, 13, 47, 13); // path2-48-0-5-3
-        drawPolyline(g2d, 188, 13, 82, 13); // path2-48-0-5-3-7
-        drawPolyline(g2d, 176, 212, 104, 212); // path2-48-0-5-5
-        drawPolyline(g2d, 102, 212, 48, 212); // path2-48-0-5-8-3
-        drawPolyline(g2d, 46, 212, 18, 212); // path2-48-0-5-8-3-0
+        drawPolyline(g2d, 28, 78, 16, 78); // path2-48-0-5-3-70
+        drawPolyline(g2d, 192, 13, 82, 13); // path2-48-0-5-3-7
+        drawPolyline(g2d, 146, 212, 96, 212); // path2-48-0-5-5
+        drawPolyline(g2d, 173, 212, 148, 212); // path2-48-0-5-5-2
+        drawPolyline(g2d, 94, 212, 40, 212); // path2-48-0-5-8-3
+        drawPolyline(g2d, 38, 212, 18, 212); // path2-48-0-5-8-3-0
         drawPolyline(g2d, 646, 18, 646, 208); // path2-48-4-37-2
-        drawPolyline(g2d, 254, 175, 192, 175); // path2-48-4-7
+        drawPolyline(g2d, 254, 175, 196, 175); // path2-48-4-7
         drawPolyline(g2d, 365, 19, 212, 19); // path2-48-4-7-0
         drawPolyline(g2d, 212, 67, 276, 67); // path2-3-1-0-8
         drawPolyline(g2d, 357, 67, 421, 67); // path2-3-1-0-8-7
@@ -66,7 +69,8 @@ public class MnemonicCondensateBackground extends MnemonicBackground {
         drawPolyline(g2d, 32, 71, 32, 78); // path2-3-1-0-0-2
         drawPolyline(g2d, 81, 59, 81, 74); // path2-3-1-0-0-2-2
         drawPolyline(g2d, 222, 221, 222, 179); // path2-3-1-6
-        drawPolyline(g2d, 188, 174, 188, 17); // path2-3-1-6-0-2
+        drawPolyline(g2d, 173, 208, 173, 124); // path2-3-1-6-0-2
+        drawPolyline(g2d, 196, 171, 196, 13); // path2-3-1-6-0-2-5
         drawPolyline(g2d, 386, 175, 348, 175); // path2-48-7-8
         drawPolyline(g2d, 529, 175, 491, 175); // path2-48-7-8-4
         drawPolyline(g2d, 287, 212, 268, 212); // path2-48-7-8-0
@@ -78,6 +82,7 @@ public class MnemonicCondensateBackground extends MnemonicBackground {
         drawPolyline(g2d, 576, 131, 576, 150); // path2-3-1-53-3
         drawPolyline(g2d, 576, 194, 576, 208); // path2-3-1-5-7-8-7
         fillPolygon(g2d, 256, 175, 263, 186, 263, 164); // path7-7-1-4-2-0
+        drawPolyline(g2d, 182, 78, 134, 78); // path2-48-0-5-0-1
 
         // Layer "Elements"
         drawPolyline(g2d, 594, 10, 594, 0); // path2-3-1-6-3-4-9

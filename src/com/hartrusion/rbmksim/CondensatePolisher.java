@@ -105,10 +105,10 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     /**
      * Amount of ions in µS/cm·kg that the resin takes up from fresh resin to
      * a load of 100 %. A line that cleans the condensate at full load removes
-     * about 44.5 µS/cm·kg/s, so that it reaches the EXHAUSTION_ONSET after
-     * 3.3 h.
+     * about 44.5 µS/cm·kg/s, so that its load rises by about 60 % per hour and
+     * reaches the EXHAUSTION_ONSET after 1.4 h.
      */
-    private static final double LOAD_CAPACITY = 6.3e5;
+    private static final double LOAD_CAPACITY = 2.7e5;
 
     /**
      * Load in percent up to which the resin removes the ions with its full

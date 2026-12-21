@@ -169,7 +169,7 @@ The condensate polishing is an ion exchange plant with two parallel polishing li
 
 #### 4.3.1 Hydraulic Representation
 
-Each polishing line is a class of its own that owns an inlet valve, a mass element with a flow resistance and an outlet valve. Two instances of this class form the polishing, and a bypass valve in parallel to both lines completes it. The ejector outlet valves and the ejector bypass lead into a collector node in front of the polishing. From there, the common intake valve leads to both lines, and the common outlet valve leads from them to the suction of the booster pumps, while the bypass of the polishing lies in parallel to all of them. The booster bypass also begins at the collector node, so that it leads around the polishing and the booster pumps. If the condensate takes this way, the lines get no flow and the condensate reaches the deaerators without being cleaned. The mass element is a HeatVolumizedFlowResistance with 20 t, which delays the condensate by 22 s at 914 kg/s and by 45 s at 445 kg/s.
+Each polishing line is a class of its own that owns an inlet valve, a mass element with a flow resistance and an outlet valve. Two instances of this class form the polishing, and a bypass valve in parallel to both lines completes it. The ejector outlet valves and the ejector bypass lead into a collector node in front of the polishing. From there, the common intake valve leads to both lines, and the common outlet valve leads from them to the suction of the booster pumps, while the bypass of the polishing lies in parallel to all of them. The booster bypass lies in parallel to the booster pumps behind the polishing, so that the condensate is also cleaned when the hotwell pumps alone feed the deaerators through it. Running booster pumps circulate a part of the condensate through the open booster bypass back to their suction, which does not pass the polishing. The mass element is a HeatVolumizedFlowResistance with 20 t, which delays the condensate by 22 s at 914 kg/s and by 45 s at 445 kg/s.
 
 The polishing must not change the full load state. The condensate currently passes only the main ejector lines between the two pump stages, whose inlet and outlet valves have 500 Pa·s/kg each and whose resistance has 95 Pa·s/kg. The polishing therefore takes its pressure drop from the ejector valves.
 
@@ -227,7 +227,7 @@ The gas is not removed, because the dissolved oxygen and nitrogen that it mainly
 The load is an integrator in the class of the line. Its input is the amount that the fraction has actually removed in the last cycle, which the material layer returns as the exchange rate, so that no second balance has to be calculated.
 
 ```
-d(load)/dt = (removed ions + 0.3 * removed fission) / 6.3e5 µS/cm·kg
+d(load)/dt = (removed ions + 0.3 * removed fission) / 2.7e5 µS/cm·kg
 ```
 
 **Figure 4.3.2.2**: Load of a polishing line, where 1.0 is the exhausted line
@@ -236,12 +236,12 @@ d(load)/dt = (removed ions + 0.3 * removed fission) / 6.3e5 µS/cm·kg
 
 | Situation | Removed at full load | Time at full load | Removed at 50 % load | Time at 50 % load |
 |---|---|---|---|---|
-| Normal operation | 44.5 µS/cm·kg/s | 3.3 h | 24.3 µS/cm·kg/s | 6.1 h |
-| Condenser leak of 1 kg/s | 336 µS/cm·kg/s | 27 min | 324 µS/cm·kg/s | 28 min |
-| Condenser leak of 5 kg/s | 1500 µS/cm·kg/s | 6 min | 1500 µS/cm·kg/s (estimated) | 6 min |
-| Fuel damage with a burst | up to 2900 units·kg/s of `fission` | 13 min | up to 1500 units·kg/s of `fission` | 35 min |
+| Normal operation | 44.5 µS/cm·kg/s | 1.4 h | 24.3 µS/cm·kg/s | 2.6 h |
+| Condenser leak of 1 kg/s | 336 µS/cm·kg/s | 11 min | 324 µS/cm·kg/s | 12 min |
+| Condenser leak of 5 kg/s | 1500 µS/cm·kg/s | 2.5 min | 1500 µS/cm·kg/s (estimated) | 2.5 min |
+| Fuel damage with a burst | up to 2900 units·kg/s of `fission` | 6 min | up to 1500 units·kg/s of `fission` | 15 min |
 
-A reduced load does not help against a leak, because the amount of salt that enters depends only on the leak. With a leak of 1 kg/s, the operator can keep up by alternating the lines, since a regeneration takes less time than the exhaustion of the other line. A leak of 5 kg/s exhausts both lines within 12 min even if they share the flow, so that the polishing only gives the operator the time to stop the leak or to shut down.
+A reduced load does not help against a leak, because the amount of salt that enters depends only on the leak. With a leak of 1 kg/s, the operator can keep up by alternating the lines, since a regeneration takes less time than the exhaustion of the other line. A leak of 5 kg/s exhausts both lines within 5 min even if they share the flow, so that the polishing only gives the operator the time to stop the leak or to shut down.
 
 #### 4.3.3 Regeneration
 
@@ -451,7 +451,7 @@ The following table lists the times that the operator will experience.
 | Deaerator vents closed, deaerators at HIGH1 | after 10 min | after 6 min, followed by HIGH2 after 18 min |
 | Deaerator vents closed, drum at HIGH1 | after 24 min | after 18 min, followed by HIGH2 after 55 min |
 | Leak of 1 kg/s, hotwell at HIGH1 | after less than 1 min | after less than 1 min |
-| Polishing line exhausted in normal operation | 85 % after 3.3 h, HIGH1 after 3.8 h | 85 % after 6.1 h |
+| Polishing line exhausted in normal operation | 85 % after 1.4 h, HIGH1 after 1.6 h | 85 % after 2.6 h |
 | Scram | Activity at 40 % after 2 min, 14 % after 5 min and 3 % after 10 min | same relation |
 
 The following table lists how long the activity alarms remain after a fuel damage with one burst. Without the polishing, the cleanup takes longer and the contaminated condensate also reaches the feedwater, so that the deaerators raise their alarms as well.
@@ -467,7 +467,7 @@ The following table lists how long the activity alarms remain after a fuel damag
 | Deaerators, HIGH2 | not reached | 25 min | not reached |
 | Deaerators, HIGH1 | 16 min | 47 min | 12 min |
 
-The burst brings a single line to a load of 85 % after 13 min at full load. Two lines share the load and reach about 87 % after 1 h, so that the cleanup needs either both lines or one regeneration in between. If the reactor is shut down, no steam carries fission products to the hotwell, so that only the treatment cleans the reactor circuit. The drum then stays above HIGH2 for about 60 min and above HIGH1 for about 75 min, which is an estimate from the time constant of the treatment.
+The burst brings a single line to a load of 85 % after 6 min at full load. Two lines share the load, but they are exhausted within less than 1 h, so that the cleanup needs regenerations in between. If the reactor is shut down, no steam carries fission products to the hotwell, so that only the treatment cleans the reactor circuit. The drum then stays above HIGH2 for about 60 min and above HIGH1 for about 75 min, which is an estimate from the time constant of the treatment.
 
 ### 6.3 Standstill and Startup
 

@@ -135,36 +135,37 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
         add(valveEjector3Suction, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 71, -1, -1));
 
         valveCondensatePump1Suction.setVertical(true);
-        add(valveCondensatePump1Suction, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 82, -1, -1));
+        add(valveCondensatePump1Suction, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 82, -1, -1));
 
         valveCondensatePump2Suction.setVertical(true);
-        add(valveCondensatePump2Suction, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 82, -1, -1));
+        add(valveCondensatePump2Suction, new org.netbeans.lib.awtextra.AbsoluteConstraints(72, 82, -1, -1));
 
         valveCondensatePump3Suction.setVertical(true);
-        add(valveCondensatePump3Suction, new org.netbeans.lib.awtextra.AbsoluteConstraints(132, 82, -1, -1));
+        add(valveCondensatePump3Suction, new org.netbeans.lib.awtextra.AbsoluteConstraints(124, 82, -1, -1));
 
         pumpCondensate1.setOrientation(3);
         pumpCondensate1.setPreferredSize(new java.awt.Dimension(36, 41));
-        add(pumpCondensate1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 125, -1, -1));
+        add(pumpCondensate1, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 125, -1, -1));
 
         pumpCondensate2.setOrientation(3);
         pumpCondensate2.setPreferredSize(new java.awt.Dimension(36, 41));
-        add(pumpCondensate2, new org.netbeans.lib.awtextra.AbsoluteConstraints(71, 125, -1, -1));
+        add(pumpCondensate2, new org.netbeans.lib.awtextra.AbsoluteConstraints(63, 125, -1, -1));
 
         pumpCondensate3.setOrientation(3);
         pumpCondensate3.setPreferredSize(new java.awt.Dimension(36, 41));
-        add(pumpCondensate3, new org.netbeans.lib.awtextra.AbsoluteConstraints(123, 125, -1, -1));
+        add(pumpCondensate3, new org.netbeans.lib.awtextra.AbsoluteConstraints(115, 125, -1, -1));
 
         valveCondensatePump1Discharge.setVertical(true);
-        add(valveCondensatePump1Discharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(38, 168, -1, -1));
+        add(valveCondensatePump1Discharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 168, -1, -1));
 
         valveCondensatePump2Discharge.setVertical(true);
-        add(valveCondensatePump2Discharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(94, 168, -1, -1));
+        add(valveCondensatePump2Discharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(86, 168, -1, -1));
 
         valveCondensatePump3Discharge.setVertical(true);
-        add(valveCondensatePump3Discharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(146, 168, -1, -1));
+        add(valveCondensatePump3Discharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(138, 168, -1, -1));
         add(valveEjectorBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 203, -1, -1));
-        add(valveBoosterBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(178, 203, -1, -1));
+        valveBoosterBypass.setVertical(true);
+        add(valveBoosterBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(164, 82, -1, -1));
 
         jLabelFromHotwell.setFont(jLabelFromHotwell.getFont().deriveFont(jLabelFromHotwell.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelFromHotwell.getFont().getSize()-3));
         jLabelFromHotwell.setForeground(new java.awt.Color(14, 222, 194));

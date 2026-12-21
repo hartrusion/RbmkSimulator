@@ -169,7 +169,7 @@ Die Kondensatreinigung ist eine Ionenaustauschanlage mit zwei parallelen Reinigu
 
 #### 4.3.1 Hydraulische Abbildung
 
-Jede Reinigungsstraße ist eine eigene Klasse, die ein Eintrittsventil, ein Massenelement mit einem Strömungswiderstand und ein Austrittsventil besitzt. Zwei Instanzen dieser Klasse bilden die Kondensatreinigung, und ein Bypassventil parallel zu beiden Straßen vervollständigt sie. Die Austrittsventile der Ejektoren und der Ejektorbypass führen in einen Sammelknoten vor der Kondensatreinigung. Von dort führt das gemeinsame Eintrittsventil zu beiden Straßen und das gemeinsame Austrittsventil von ihnen zur Saugseite der Boosterpumpen, während der Bypass der Kondensatreinigung parallel zu allen liegt. Auch der Boosterbypass beginnt am Sammelknoten, sodass er die Kondensatreinigung und die Boosterpumpen umgeht. Nimmt das Kondensat diesen Weg, bekommen die Straßen keinen Durchfluss, und das Kondensat erreicht die Entgaser ungereinigt. Das Massenelement ist ein HeatVolumizedFlowResistance mit 20 t, das das Kondensat bei 914 kg/s um 22 s und bei 445 kg/s um 45 s verzögert.
+Jede Reinigungsstraße ist eine eigene Klasse, die ein Eintrittsventil, ein Massenelement mit einem Strömungswiderstand und ein Austrittsventil besitzt. Zwei Instanzen dieser Klasse bilden die Kondensatreinigung, und ein Bypassventil parallel zu beiden Straßen vervollständigt sie. Die Austrittsventile der Ejektoren und der Ejektorbypass führen in einen Sammelknoten vor der Kondensatreinigung. Von dort führt das gemeinsame Eintrittsventil zu beiden Straßen und das gemeinsame Austrittsventil von ihnen zur Saugseite der Boosterpumpen, während der Bypass der Kondensatreinigung parallel zu allen liegt. Der Boosterbypass liegt hinter der Kondensatreinigung parallel zu den Boosterpumpen, sodass das Kondensat auch dann gereinigt wird, wenn die Hotwellpumpen die Entgaser allein über ihn speisen. Laufende Boosterpumpen fördern einen Teil des Kondensats über den offenen Boosterbypass zurück zu ihrer Saugseite, wobei dieser Teil die Kondensatreinigung nicht durchläuft. Das Massenelement ist ein HeatVolumizedFlowResistance mit 20 t, das das Kondensat bei 914 kg/s um 22 s und bei 445 kg/s um 45 s verzögert.
 
 Die Kondensatreinigung darf den Volllastzustand nicht verändern. Zwischen den beiden Pumpenstufen durchströmt das Kondensat derzeit nur die Stränge der Hauptejektoren, deren Ein- und Austrittsventile je 500 Pa·s/kg haben und deren Widerstand 95 Pa·s/kg beträgt. Die Kondensatreinigung übernimmt ihren Druckabfall deshalb von den Ejektorventilen.
 
@@ -227,7 +227,7 @@ Das Gas wird nicht entfernt, weil der gelöste Sauerstoff und Stickstoff, die es
 Die Beladung ist ein Integrator in der Klasse der Straße. Sein Eingang ist die Menge, die der Anteil im letzten Zyklus tatsächlich entfernt hat und welche die Stoffschicht als Austauschrate zurückgibt, sodass keine zweite Bilanz berechnet werden muss.
 
 ```
-d(load)/dt = (removed ions + 0.3 * removed fission) / 6.3e5 µS/cm·kg
+d(load)/dt = (removed ions + 0.3 * removed fission) / 2.7e5 µS/cm·kg
 ```
 
 **Abbildung 4.3.2.2**: Beladung einer Reinigungsstraße, wobei 1,0 die erschöpfte Straße ist
@@ -236,12 +236,12 @@ d(load)/dt = (removed ions + 0.3 * removed fission) / 6.3e5 µS/cm·kg
 
 | Situation | Entfernt bei Volllast | Zeit bei Volllast | Entfernt bei 50 % Last | Zeit bei 50 % Last |
 |---|---|---|---|---|
-| Normalbetrieb | 44,5 µS/cm·kg/s | 3,3 h | 24,3 µS/cm·kg/s | 6,1 h |
-| Kondensatorleck von 1 kg/s | 336 µS/cm·kg/s | 27 min | 324 µS/cm·kg/s | 28 min |
-| Kondensatorleck von 5 kg/s | 1500 µS/cm·kg/s | 6 min | 1500 µS/cm·kg/s (abgeschätzt) | 6 min |
-| Brennstoffschaden mit einem Stoß | bis zu 2900 Einheiten·kg/s `fission` | 13 min | bis zu 1500 Einheiten·kg/s `fission` | 35 min |
+| Normalbetrieb | 44,5 µS/cm·kg/s | 1,4 h | 24,3 µS/cm·kg/s | 2,6 h |
+| Kondensatorleck von 1 kg/s | 336 µS/cm·kg/s | 11 min | 324 µS/cm·kg/s | 12 min |
+| Kondensatorleck von 5 kg/s | 1500 µS/cm·kg/s | 2,5 min | 1500 µS/cm·kg/s (abgeschätzt) | 2,5 min |
+| Brennstoffschaden mit einem Stoß | bis zu 2900 Einheiten·kg/s `fission` | 6 min | bis zu 1500 Einheiten·kg/s `fission` | 15 min |
 
-Eine reduzierte Last hilft nicht gegen ein Leck, weil die eintretende Salzmenge nur vom Leck abhängt. Bei einem Leck von 1 kg/s kann der Operator durch Wechseln der Straßen mithalten, da eine Regenerierung weniger Zeit benötigt als die Erschöpfung der anderen Straße. Ein Leck von 5 kg/s erschöpft beide Straßen innerhalb von 12 min, selbst wenn sie sich den Strom teilen, sodass die Kondensatreinigung dem Operator nur die Zeit verschafft, das Leck zu beenden oder abzufahren.
+Eine reduzierte Last hilft nicht gegen ein Leck, weil die eintretende Salzmenge nur vom Leck abhängt. Bei einem Leck von 1 kg/s kann der Operator durch Wechseln der Straßen mithalten, da eine Regenerierung weniger Zeit benötigt als die Erschöpfung der anderen Straße. Ein Leck von 5 kg/s erschöpft beide Straßen innerhalb von 5 min, selbst wenn sie sich den Strom teilen, sodass die Kondensatreinigung dem Operator nur die Zeit verschafft, das Leck zu beenden oder abzufahren.
 
 #### 4.3.3 Regenerierung
 
@@ -451,7 +451,7 @@ Die folgende Tabelle listet die Zeiten auf, die der Operator erleben wird.
 | Brüdenventile der Entgaser geschlossen, Entgaser bei HIGH1 | nach 10 min | nach 6 min, gefolgt von HIGH2 nach 18 min |
 | Brüdenventile der Entgaser geschlossen, Trommel bei HIGH1 | nach 24 min | nach 18 min, gefolgt von HIGH2 nach 55 min |
 | Leck von 1 kg/s, Hotwell bei HIGH1 | nach weniger als 1 min | nach weniger als 1 min |
-| Reinigungsstraße im Normalbetrieb erschöpft | 85 % nach 3,3 h, HIGH1 nach 3,8 h | 85 % nach 6,1 h |
+| Reinigungsstraße im Normalbetrieb erschöpft | 85 % nach 1,4 h, HIGH1 nach 1,6 h | 85 % nach 2,6 h |
 | Schnellabschaltung | Aktivität nach 2 min bei 40 %, nach 5 min bei 14 % und nach 10 min bei 3 % | dasselbe Verhältnis |
 
 Die folgende Tabelle zeigt, wie lange die Aktivitätsalarme nach einem Brennstoffschaden mit einem Stoß bestehen bleiben. Ohne die Kondensatreinigung dauert die Reinigung länger, und das kontaminierte Kondensat erreicht auch das Speisewasser, sodass die Entgaser ihre Alarme ebenfalls auslösen.
@@ -467,7 +467,7 @@ Die folgende Tabelle zeigt, wie lange die Aktivitätsalarme nach einem Brennstof
 | Entgaser, HIGH2 | nicht erreicht | 25 min | nicht erreicht |
 | Entgaser, HIGH1 | 16 min | 47 min | 12 min |
 
-Der Stoß bringt eine einzelne Straße bei Volllast nach 13 min auf eine Beladung von 85 %. Zwei Straßen teilen sich die Beladung und erreichen nach 1 h etwa 87 %, sodass die Reinigung entweder beide Straßen oder eine zwischenzeitliche Regenerierung benötigt. Wenn der Reaktor abgeschaltet wird, trägt kein Dampf mehr Spaltprodukte zur Hotwell, sodass nur die Abschlämmreinigung den Reaktorkreislauf reinigt. Die Trommel bleibt dann etwa 60 min oberhalb von HIGH2 und etwa 75 min oberhalb von HIGH1, was aus der Zeitkonstante der Abschlämmreinigung abgeschätzt ist.
+Der Stoß bringt eine einzelne Straße bei Volllast nach 6 min auf eine Beladung von 85 %. Zwei Straßen teilen sich die Beladung, sind aber in weniger als 1 h erschöpft, sodass die Reinigung zwischenzeitliche Regenerierungen benötigt. Wenn der Reaktor abgeschaltet wird, trägt kein Dampf mehr Spaltprodukte zur Hotwell, sodass nur die Abschlämmreinigung den Reaktorkreislauf reinigt. Die Trommel bleibt dann etwa 60 min oberhalb von HIGH2 und etwa 75 min oberhalb von HIGH1, was aus der Zeitkonstante der Abschlämmreinigung abgeschätzt ist.
 
 ### 6.3 Stillstand und Anfahren
 
