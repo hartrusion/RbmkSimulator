@@ -162,16 +162,6 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionCCSTemperature = new javax.swing.JLabel();
         ammeterCCSLevel = new com.hartrusion.rbmksim.gui.elements.Ammeter();
         jLabelCaptionCCSLevel = new javax.swing.JLabel();
-        jLabelCaptionGaugesDrum1 = new javax.swing.JLabel();
-        ammeterDrum1Pressure = new com.hartrusion.rbmksim.gui.elements.Ammeter();
-        jLabelCaptionDrum1Pressure = new javax.swing.JLabel();
-        ammeterDrum1Level = new com.hartrusion.rbmksim.gui.elements.Ammeter();
-        jLabelCaptionDrum1Level = new javax.swing.JLabel();
-        jLabelCaptionGaugesDrum2 = new javax.swing.JLabel();
-        ammeterDrum2Pressure = new com.hartrusion.rbmksim.gui.elements.Ammeter();
-        jLabelCaptionDrum2Pressure = new javax.swing.JLabel();
-        ammeterDrum2Level = new com.hartrusion.rbmksim.gui.elements.Ammeter();
-        jLabelCaptionDrum2Level = new javax.swing.JLabel();
         panelWidgetFillPump = new com.hartrusion.rbmksim.gui.widgets.PanelWidgetSmallPump();
         jPanel1 = new javax.swing.JPanel();
         jButtonToMcpHeader11Close = new javax.swing.JButton();
@@ -269,32 +259,32 @@ public class PanelEccs extends AbstractPanelWidget
 
         jButton1.setText("jButton1");
 
-        setMaximumSize(new java.awt.Dimension(910, 550));
-        setMinimumSize(new java.awt.Dimension(910, 550));
-        setPreferredSize(new java.awt.Dimension(910, 550));
+        setMaximumSize(new java.awt.Dimension(680, 544));
+        setMinimumSize(new java.awt.Dimension(680, 544));
+        setPreferredSize(new java.awt.Dimension(680, 544));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         ammeterVessel1Pressure.setChornobylMinimum(30.0);
         ammeterVessel1Pressure.setLeftLabel("30 bar");
         ammeterVessel1Pressure.setRightLabel("100 bar");
-        add(ammeterVessel1Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 76, 92, 58));
+        add(ammeterVessel1Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 68, 92, 58));
 
         ammeterVessel2Pressure.setChornobylMinimum(30.0);
         ammeterVessel2Pressure.setLeftLabel("30 bar");
         ammeterVessel2Pressure.setRightLabel("100 bar");
-        add(ammeterVessel2Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(122, 76, 92, 58));
+        add(ammeterVessel2Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(106, 68, 92, 58));
 
         panelWidgetSprinklerPump1.setChornobylPrefix("Bubbler1#SprinklerPump");
-        add(panelWidgetSprinklerPump1, new org.netbeans.lib.awtextra.AbsoluteConstraints(592, 266, -1, -1));
+        add(panelWidgetSprinklerPump1, new org.netbeans.lib.awtextra.AbsoluteConstraints(314, 28, -1, -1));
 
         integralSwitchPVFill1.setComponent("ECCS1#PvFillValve");
-        add(integralSwitchPVFill1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 46, -1, -1));
+        add(integralSwitchPVFill1, new org.netbeans.lib.awtextra.AbsoluteConstraints(34, 38, -1, -1));
 
         integralSwitchPVFill2.setComponent("ECCS2#PvFillValve");
-        add(integralSwitchPVFill2, new org.netbeans.lib.awtextra.AbsoluteConstraints(152, 44, -1, -1));
+        add(integralSwitchPVFill2, new org.netbeans.lib.awtextra.AbsoluteConstraints(136, 36, -1, -1));
 
         integralSwitchDrainDrum1.setComponent("ECCS1#DrainValve");
-        add(integralSwitchDrainDrum1, new org.netbeans.lib.awtextra.AbsoluteConstraints(344, 192, -1, -1));
+        add(integralSwitchDrainDrum1, new org.netbeans.lib.awtextra.AbsoluteConstraints(326, 196, -1, -1));
 
         jLabelCaptionDrainDrum1.setFont(jLabelCaptionDrainDrum1.getFont().deriveFont(jLabelCaptionDrainDrum1.getFont().getSize()-2f));
         jLabelCaptionDrainDrum1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -302,10 +292,10 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionDrainDrum1.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDrainDrum1.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDrainDrum1.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionDrainDrum1, new org.netbeans.lib.awtextra.AbsoluteConstraints(334, 174, 58, 14));
+        add(jLabelCaptionDrainDrum1, new org.netbeans.lib.awtextra.AbsoluteConstraints(316, 178, 58, 14));
 
         integralSwitchDrainDrum2.setComponent("ECCS2#DrainValve");
-        add(integralSwitchDrainDrum2, new org.netbeans.lib.awtextra.AbsoluteConstraints(408, 192, -1, -1));
+        add(integralSwitchDrainDrum2, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 196, -1, -1));
 
         jLabelCaptionDrainDrum2.setFont(jLabelCaptionDrainDrum2.getFont().deriveFont(jLabelCaptionDrainDrum2.getFont().getSize()-2f));
         jLabelCaptionDrainDrum2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -313,19 +303,19 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionDrainDrum2.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDrainDrum2.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDrainDrum2.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionDrainDrum2, new org.netbeans.lib.awtextra.AbsoluteConstraints(398, 174, 58, 14));
+        add(jLabelCaptionDrainDrum2, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 178, 58, 14));
 
         jButtonDrumDrain1CoolantClose.setText("C");
         jButtonDrumDrain1CoolantClose.setToolTipText("");
         jButtonDrumDrain1CoolantClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonDrumDrain1CoolantClose.addActionListener(this::jButtonDrumDrain1CoolantCloseActionPerformed);
-        add(jButtonDrumDrain1CoolantClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(338, 238, 20, 20));
+        add(jButtonDrumDrain1CoolantClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 242, 20, 20));
 
         jButtonDrumDrain1CoolantOpen.setText("O");
         jButtonDrumDrain1CoolantOpen.setToolTipText("");
         jButtonDrumDrain1CoolantOpen.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonDrumDrain1CoolantOpen.addActionListener(this::jButtonDrumDrain1CoolantOpenActionPerformed);
-        add(jButtonDrumDrain1CoolantOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(366, 238, 20, 20));
+        add(jButtonDrumDrain1CoolantOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(348, 242, 20, 20));
 
         jLabelCaptionDrumDrain1Coolant.setFont(jLabelCaptionDrumDrain1Coolant.getFont().deriveFont(jLabelCaptionDrumDrain1Coolant.getFont().getSize()-2f));
         jLabelCaptionDrumDrain1Coolant.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -333,19 +323,19 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionDrumDrain1Coolant.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDrumDrain1Coolant.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDrumDrain1Coolant.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionDrumDrain1Coolant, new org.netbeans.lib.awtextra.AbsoluteConstraints(336, 224, 52, 14));
+        add(jLabelCaptionDrumDrain1Coolant, new org.netbeans.lib.awtextra.AbsoluteConstraints(318, 228, 52, 14));
 
         jButtonDrumDrain2CoolantClose.setText("C");
         jButtonDrumDrain2CoolantClose.setToolTipText("");
         jButtonDrumDrain2CoolantClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonDrumDrain2CoolantClose.addActionListener(this::jButtonDrumDrain2CoolantCloseActionPerformed);
-        add(jButtonDrumDrain2CoolantClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(402, 238, 20, 20));
+        add(jButtonDrumDrain2CoolantClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(384, 242, 20, 20));
 
         jButtonDrumDrain2CoolantOpen.setText("O");
         jButtonDrumDrain2CoolantOpen.setToolTipText("");
         jButtonDrumDrain2CoolantOpen.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonDrumDrain2CoolantOpen.addActionListener(this::jButtonDrumDrain2CoolantOpenActionPerformed);
-        add(jButtonDrumDrain2CoolantOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 238, 20, 20));
+        add(jButtonDrumDrain2CoolantOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(412, 242, 20, 20));
 
         jLabelCaptionDrumDrain2Coolant.setFont(jLabelCaptionDrumDrain2Coolant.getFont().deriveFont(jLabelCaptionDrumDrain2Coolant.getFont().getSize()-2f));
         jLabelCaptionDrumDrain2Coolant.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -353,12 +343,12 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionDrumDrain2Coolant.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDrumDrain2Coolant.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionDrumDrain2Coolant.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionDrumDrain2Coolant, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 224, 52, 14));
+        add(jLabelCaptionDrumDrain2Coolant, new org.netbeans.lib.awtextra.AbsoluteConstraints(382, 228, 52, 14));
 
         jLabelCaptionDrumDrain1.setFont(jLabelCaptionDrumDrain1.getFont().deriveFont(jLabelCaptionDrumDrain1.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionDrumDrain1.getFont().getSize()-2));
         jLabelCaptionDrumDrain1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionDrumDrain1.setText("to CCS");
-        add(jLabelCaptionDrumDrain1, new org.netbeans.lib.awtextra.AbsoluteConstraints(342, 160, 106, 14));
+        add(jLabelCaptionDrumDrain1, new org.netbeans.lib.awtextra.AbsoluteConstraints(324, 164, 106, 14));
 
         jLabelCaptionPSPP1F13.setFont(jLabelCaptionPSPP1F13.getFont().deriveFont(jLabelCaptionPSPP1F13.getFont().getSize()-2f));
         jLabelCaptionPSPP1F13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -366,12 +356,12 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionPSPP1F13.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPSPP1F13.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPSPP1F13.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPSPP1F13, new org.netbeans.lib.awtextra.AbsoluteConstraints(136, 30, 72, 14));
+        add(jLabelCaptionPSPP1F13, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 22, 72, 14));
 
         jLabelCaptionDrumDrain3.setFont(jLabelCaptionDrumDrain3.getFont().deriveFont(jLabelCaptionDrumDrain3.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionDrumDrain3.getFont().getSize()-2));
         jLabelCaptionDrumDrain3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionDrumDrain3.setText("Pressure Vessels");
-        add(jLabelCaptionDrumDrain3, new org.netbeans.lib.awtextra.AbsoluteConstraints(44, 12, 146, 14));
+        add(jLabelCaptionDrumDrain3, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 4, 146, 14));
 
         jLabelCaptionPSPP1F15.setFont(jLabelCaptionPSPP1F15.getFont().deriveFont(jLabelCaptionPSPP1F15.getFont().getSize()-2f));
         jLabelCaptionPSPP1F15.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -379,33 +369,33 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionPSPP1F15.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPSPP1F15.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPSPP1F15.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPSPP1F15, new org.netbeans.lib.awtextra.AbsoluteConstraints(34, 30, 72, 14));
+        add(jLabelCaptionPSPP1F15, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 22, 72, 14));
 
         integralSwitchPV1Feed11.setComponent("ECCS11#PvValve");
         integralSwitchPV1Feed11.setControlledValve(true);
         integralSwitchPV1Feed11.setToolTipText("");
-        add(integralSwitchPV1Feed11, new org.netbeans.lib.awtextra.AbsoluteConstraints(66, 176, -1, -1));
+        add(integralSwitchPV1Feed11, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 168, -1, -1));
 
         jToggleButtonPV1Feed11Auto.setFont(jToggleButtonPV1Feed11Auto.getFont().deriveFont(jToggleButtonPV1Feed11Auto.getFont().getStyle() & ~java.awt.Font.BOLD));
         jToggleButtonPV1Feed11Auto.setText("←");
         jToggleButtonPV1Feed11Auto.setToolTipText("Auto Mode");
         jToggleButtonPV1Feed11Auto.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jToggleButtonPV1Feed11Auto.addActionListener(this::jToggleButtonPV1Feed11AutoActionPerformed);
-        add(jToggleButtonPV1Feed11Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, 20, 20));
-        add(lightBulbPV1Feed11Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(54, 186, -1, -1));
+        add(jToggleButtonPV1Feed11Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 172, 20, 20));
+        add(lightBulbPV1Feed11Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(38, 178, -1, -1));
 
         integralSwitchPV1Feed21.setComponent("ECCS21#PvValve");
         integralSwitchPV1Feed21.setControlledValve(true);
         integralSwitchPV1Feed21.setToolTipText("");
-        add(integralSwitchPV1Feed21, new org.netbeans.lib.awtextra.AbsoluteConstraints(66, 224, -1, -1));
+        add(integralSwitchPV1Feed21, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 216, -1, -1));
 
         jToggleButtonPV1Feed21Auto.setFont(jToggleButtonPV1Feed21Auto.getFont().deriveFont(jToggleButtonPV1Feed21Auto.getFont().getStyle() & ~java.awt.Font.BOLD));
         jToggleButtonPV1Feed21Auto.setText("←");
         jToggleButtonPV1Feed21Auto.setToolTipText("Auto Mode");
         jToggleButtonPV1Feed21Auto.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jToggleButtonPV1Feed21Auto.addActionListener(this::jToggleButtonPV1Feed21AutoActionPerformed);
-        add(jToggleButtonPV1Feed21Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 228, 20, 20));
-        add(lightBulbPV1Feed21Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(54, 234, -1, -1));
+        add(jToggleButtonPV1Feed21Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 220, 20, 20));
+        add(lightBulbPV1Feed21Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(38, 226, -1, -1));
 
         jLabelCaptionPV1F21.setFont(jLabelCaptionPV1F21.getFont().deriveFont(jLabelCaptionPV1F21.getFont().getSize()-2f));
         jLabelCaptionPV1F21.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -413,7 +403,7 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionPV1F21.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPV1F21.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPV1F21.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPV1F21, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 208, 72, 14));
+        add(jLabelCaptionPV1F21, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 200, 72, 14));
 
         jLabelCaptionPV1F11.setFont(jLabelCaptionPV1F11.getFont().deriveFont(jLabelCaptionPV1F11.getFont().getSize()-2f));
         jLabelCaptionPV1F11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -421,12 +411,12 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionPV1F11.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPV1F11.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPV1F11.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPV1F11, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 160, 72, 14));
+        add(jLabelCaptionPV1F11, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 152, 72, 14));
 
         integralSwitchPV2Feed22.setComponent("ECCS22#PvValve");
         integralSwitchPV2Feed22.setControlledValve(true);
         integralSwitchPV2Feed22.setToolTipText("");
-        add(integralSwitchPV2Feed22, new org.netbeans.lib.awtextra.AbsoluteConstraints(168, 224, -1, -1));
+        add(integralSwitchPV2Feed22, new org.netbeans.lib.awtextra.AbsoluteConstraints(152, 216, -1, -1));
 
         jLabelCaptionPV2F22.setFont(jLabelCaptionPV2F22.getFont().deriveFont(jLabelCaptionPV2F22.getFont().getSize()-2f));
         jLabelCaptionPV2F22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -434,7 +424,7 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionPV2F22.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPV2F22.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPV2F22.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPV2F22, new org.netbeans.lib.awtextra.AbsoluteConstraints(132, 208, 72, 14));
+        add(jLabelCaptionPV2F22, new org.netbeans.lib.awtextra.AbsoluteConstraints(116, 200, 72, 14));
 
         jLabelCaptionPV2F12.setFont(jLabelCaptionPV2F12.getFont().deriveFont(jLabelCaptionPV2F12.getFont().getSize()-2f));
         jLabelCaptionPV2F12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -442,59 +432,59 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionPV2F12.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPV2F12.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPV2F12.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPV2F12, new org.netbeans.lib.awtextra.AbsoluteConstraints(132, 160, 72, 14));
+        add(jLabelCaptionPV2F12, new org.netbeans.lib.awtextra.AbsoluteConstraints(116, 152, 72, 14));
 
         jToggleButtonPV2Feed22Auto.setFont(jToggleButtonPV2Feed22Auto.getFont().deriveFont(jToggleButtonPV2Feed22Auto.getFont().getStyle() & ~java.awt.Font.BOLD));
         jToggleButtonPV2Feed22Auto.setText("←");
         jToggleButtonPV2Feed22Auto.setToolTipText("Auto Mode");
         jToggleButtonPV2Feed22Auto.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jToggleButtonPV2Feed22Auto.addActionListener(this::jToggleButtonPV2Feed22AutoActionPerformed);
-        add(jToggleButtonPV2Feed22Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(132, 228, 20, 20));
-        add(lightBulbPV2Feed22Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(156, 234, -1, -1));
+        add(jToggleButtonPV2Feed22Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(116, 220, 20, 20));
+        add(lightBulbPV2Feed22Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 226, -1, -1));
 
         jToggleButtonPV2Feed12Auto.setFont(jToggleButtonPV2Feed12Auto.getFont().deriveFont(jToggleButtonPV2Feed12Auto.getFont().getStyle() & ~java.awt.Font.BOLD));
         jToggleButtonPV2Feed12Auto.setText("←");
         jToggleButtonPV2Feed12Auto.setToolTipText("Auto Mode");
         jToggleButtonPV2Feed12Auto.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jToggleButtonPV2Feed12Auto.addActionListener(this::jToggleButtonPV2Feed12AutoActionPerformed);
-        add(jToggleButtonPV2Feed12Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(132, 180, 20, 20));
+        add(jToggleButtonPV2Feed12Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(116, 172, 20, 20));
 
         integralSwitchPV2Feed12.setComponent("ECCS12#PvValve");
         integralSwitchPV2Feed12.setControlledValve(true);
         integralSwitchPV2Feed12.setToolTipText("");
-        add(integralSwitchPV2Feed12, new org.netbeans.lib.awtextra.AbsoluteConstraints(168, 176, -1, -1));
-        add(lightBulbPV2Feed12Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(156, 186, -1, -1));
+        add(integralSwitchPV2Feed12, new org.netbeans.lib.awtextra.AbsoluteConstraints(152, 168, -1, -1));
+        add(lightBulbPV2Feed12Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 178, -1, -1));
 
         jLabelCaptionSprinklerPumps.setFont(jLabelCaptionSprinklerPumps.getFont().deriveFont(jLabelCaptionSprinklerPumps.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionSprinklerPumps.getFont().getSize()-2));
         jLabelCaptionSprinklerPumps.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionSprinklerPumps.setText("Sprinkler Pumps");
-        add(jLabelCaptionSprinklerPumps, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 248, 146, 14));
+        add(jLabelCaptionSprinklerPumps, new org.netbeans.lib.awtextra.AbsoluteConstraints(302, 10, 146, 14));
 
         integralSwitchP3Feed13.setComponent("ECCS1#FPFillValve");
         integralSwitchP3Feed13.setControlledValve(true);
         integralSwitchP3Feed13.setToolTipText("");
-        add(integralSwitchP3Feed13, new org.netbeans.lib.awtextra.AbsoluteConstraints(266, 176, -1, -1));
+        add(integralSwitchP3Feed13, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 168, -1, -1));
 
         jToggleButtonP3Feed13Auto.setFont(jToggleButtonP3Feed13Auto.getFont().deriveFont(jToggleButtonP3Feed13Auto.getFont().getStyle() & ~java.awt.Font.BOLD));
         jToggleButtonP3Feed13Auto.setText("←");
         jToggleButtonP3Feed13Auto.setToolTipText("Auto Mode");
         jToggleButtonP3Feed13Auto.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jToggleButtonP3Feed13Auto.addActionListener(this::jToggleButtonP3Feed13AutoActionPerformed);
-        add(jToggleButtonP3Feed13Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 180, 20, 20));
-        add(lightBulbP3Feed13Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(254, 186, -1, -1));
+        add(jToggleButtonP3Feed13Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(214, 172, 20, 20));
+        add(lightBulbP3Feed13Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(238, 178, -1, -1));
 
         integralSwitchP3Feed23.setComponent("ECCS2#FPFillValve");
         integralSwitchP3Feed23.setControlledValve(true);
         integralSwitchP3Feed23.setToolTipText("");
-        add(integralSwitchP3Feed23, new org.netbeans.lib.awtextra.AbsoluteConstraints(266, 224, -1, -1));
+        add(integralSwitchP3Feed23, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 216, -1, -1));
 
         jToggleButtonP3Feed23Auto.setFont(jToggleButtonP3Feed23Auto.getFont().deriveFont(jToggleButtonP3Feed23Auto.getFont().getStyle() & ~java.awt.Font.BOLD));
         jToggleButtonP3Feed23Auto.setText("←");
         jToggleButtonP3Feed23Auto.setToolTipText("Auto Mode");
         jToggleButtonP3Feed23Auto.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jToggleButtonP3Feed23Auto.addActionListener(this::jToggleButtonP3Feed23AutoActionPerformed);
-        add(jToggleButtonP3Feed23Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 228, 20, 20));
-        add(lightBulbP3Feed23Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(254, 234, -1, -1));
+        add(jToggleButtonP3Feed23Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(214, 220, 20, 20));
+        add(lightBulbP3Feed23Auto, new org.netbeans.lib.awtextra.AbsoluteConstraints(238, 226, -1, -1));
 
         jLabelCaptionPSPP1F32.setFont(jLabelCaptionPSPP1F32.getFont().deriveFont(jLabelCaptionPSPP1F32.getFont().getSize()-2f));
         jLabelCaptionPSPP1F32.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -502,7 +492,7 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionPSPP1F32.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPSPP1F32.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPSPP1F32.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPSPP1F32, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 208, 72, 14));
+        add(jLabelCaptionPSPP1F32, new org.netbeans.lib.awtextra.AbsoluteConstraints(214, 200, 72, 14));
 
         jLabelCaptionPSPP1F33.setFont(jLabelCaptionPSPP1F33.getFont().deriveFont(jLabelCaptionPSPP1F33.getFont().getSize()-2f));
         jLabelCaptionPSPP1F33.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -510,24 +500,24 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionPSPP1F33.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPSPP1F33.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPSPP1F33.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPSPP1F33, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 160, 72, 14));
+        add(jLabelCaptionPSPP1F33, new org.netbeans.lib.awtextra.AbsoluteConstraints(214, 152, 72, 14));
 
         jLabelCaptionPSPP9.setFont(jLabelCaptionPSPP9.getFont().deriveFont(jLabelCaptionPSPP9.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionPSPP9.getFont().getSize()-2));
         jLabelCaptionPSPP9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionPSPP9.setText("Feed Pump 3");
-        add(jLabelCaptionPSPP9, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 142, 76, 14));
+        add(jLabelCaptionPSPP9, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 134, 76, 14));
 
         jButtonSprinklerCoolant1Close.setText("C");
         jButtonSprinklerCoolant1Close.setToolTipText("");
         jButtonSprinklerCoolant1Close.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonSprinklerCoolant1Close.addActionListener(this::jButtonSprinklerCoolant1CloseActionPerformed);
-        add(jButtonSprinklerCoolant1Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(594, 356, 20, 20));
+        add(jButtonSprinklerCoolant1Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(316, 118, 20, 20));
 
         jButtonSprinklerCoolant1Open.setText("O");
         jButtonSprinklerCoolant1Open.setToolTipText("");
         jButtonSprinklerCoolant1Open.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonSprinklerCoolant1Open.addActionListener(this::jButtonSprinklerCoolant1OpenActionPerformed);
-        add(jButtonSprinklerCoolant1Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(622, 356, 20, 20));
+        add(jButtonSprinklerCoolant1Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(344, 118, 20, 20));
 
         jLabelCaptionSprinklerCoolant1.setFont(jLabelCaptionSprinklerCoolant1.getFont().deriveFont(jLabelCaptionSprinklerCoolant1.getFont().getSize()-2f));
         jLabelCaptionSprinklerCoolant1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -535,22 +525,22 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionSprinklerCoolant1.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionSprinklerCoolant1.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionSprinklerCoolant1.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionSprinklerCoolant1, new org.netbeans.lib.awtextra.AbsoluteConstraints(592, 342, 52, 14));
+        add(jLabelCaptionSprinklerCoolant1, new org.netbeans.lib.awtextra.AbsoluteConstraints(314, 104, 52, 14));
 
         panelWidgetSprinklerPump2.setChornobylPrefix("Bubbler2#SprinklerPump");
-        add(panelWidgetSprinklerPump2, new org.netbeans.lib.awtextra.AbsoluteConstraints(664, 266, -1, -1));
+        add(panelWidgetSprinklerPump2, new org.netbeans.lib.awtextra.AbsoluteConstraints(386, 28, -1, -1));
 
         jButtonSprinklerCoolant2Close.setText("C");
         jButtonSprinklerCoolant2Close.setToolTipText("");
         jButtonSprinklerCoolant2Close.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonSprinklerCoolant2Close.addActionListener(this::jButtonSprinklerCoolant2CloseActionPerformed);
-        add(jButtonSprinklerCoolant2Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(666, 356, 20, 20));
+        add(jButtonSprinklerCoolant2Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(388, 118, 20, 20));
 
         jButtonSprinklerCoolant2Open.setText("O");
         jButtonSprinklerCoolant2Open.setToolTipText("");
         jButtonSprinklerCoolant2Open.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonSprinklerCoolant2Open.addActionListener(this::jButtonSprinklerCoolant2OpenActionPerformed);
-        add(jButtonSprinklerCoolant2Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(694, 356, 20, 20));
+        add(jButtonSprinklerCoolant2Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(416, 118, 20, 20));
 
         jLabelCaptionSprinklerCoolant2.setFont(jLabelCaptionSprinklerCoolant2.getFont().deriveFont(jLabelCaptionSprinklerCoolant2.getFont().getSize()-2f));
         jLabelCaptionSprinklerCoolant2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -558,15 +548,15 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionSprinklerCoolant2.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionSprinklerCoolant2.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionSprinklerCoolant2.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionSprinklerCoolant2, new org.netbeans.lib.awtextra.AbsoluteConstraints(664, 342, 52, 14));
+        add(jLabelCaptionSprinklerCoolant2, new org.netbeans.lib.awtextra.AbsoluteConstraints(386, 104, 52, 14));
 
         jLabelCaptionGaugesPSP.setFont(jLabelCaptionGaugesPSP.getFont().deriveFont(jLabelCaptionGaugesPSP.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionGaugesPSP.getFont().getSize()-2));
         jLabelCaptionGaugesPSP.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionGaugesPSP.setText("Pressure Suppresion Pool");
-        add(jLabelCaptionGaugesPSP, new org.netbeans.lib.awtextra.AbsoluteConstraints(486, 12, 200, 14));
+        add(jLabelCaptionGaugesPSP, new org.netbeans.lib.awtextra.AbsoluteConstraints(464, 32, 200, 14));
 
         integralSwitchDrum1SteamToPool.setComponent("ECCS1#PRValve");
-        add(integralSwitchDrum1SteamToPool, new org.netbeans.lib.awtextra.AbsoluteConstraints(344, 108, -1, -1));
+        add(integralSwitchDrum1SteamToPool, new org.netbeans.lib.awtextra.AbsoluteConstraints(558, 342, -1, -1));
 
         jLabelCaptionBypass4.setFont(jLabelCaptionBypass4.getFont().deriveFont(jLabelCaptionBypass4.getFont().getSize()-2f));
         jLabelCaptionBypass4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -574,10 +564,10 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionBypass4.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionBypass4.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionBypass4.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionBypass4, new org.netbeans.lib.awtextra.AbsoluteConstraints(334, 90, 58, 14));
+        add(jLabelCaptionBypass4, new org.netbeans.lib.awtextra.AbsoluteConstraints(548, 324, 58, 14));
 
         integralSwitchDrum2SteamToPool.setComponent("ECCS2#PRValve");
-        add(integralSwitchDrum2SteamToPool, new org.netbeans.lib.awtextra.AbsoluteConstraints(408, 108, -1, -1));
+        add(integralSwitchDrum2SteamToPool, new org.netbeans.lib.awtextra.AbsoluteConstraints(622, 342, -1, -1));
 
         jLabelCaptionBypass5.setFont(jLabelCaptionBypass5.getFont().deriveFont(jLabelCaptionBypass5.getFont().getSize()-2f));
         jLabelCaptionBypass5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -585,22 +575,22 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionBypass5.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionBypass5.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionBypass5.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionBypass5, new org.netbeans.lib.awtextra.AbsoluteConstraints(398, 90, 58, 14));
+        add(jLabelCaptionBypass5, new org.netbeans.lib.awtextra.AbsoluteConstraints(612, 324, 58, 14));
 
         jLabelCaptionDrumDrain8.setFont(jLabelCaptionDrumDrain8.getFont().deriveFont(jLabelCaptionDrumDrain8.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionDrumDrain8.getFont().getSize()-2));
         jLabelCaptionDrumDrain8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionDrumDrain8.setText("suppression pool");
-        add(jLabelCaptionDrumDrain8, new org.netbeans.lib.awtextra.AbsoluteConstraints(332, 72, 126, 14));
+        add(jLabelCaptionDrumDrain8, new org.netbeans.lib.awtextra.AbsoluteConstraints(546, 306, 126, 14));
 
         jLabelCaptionDrumDrain9.setFont(jLabelCaptionDrumDrain9.getFont().deriveFont(jLabelCaptionDrumDrain9.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionDrumDrain9.getFont().getSize()-2));
         jLabelCaptionDrumDrain9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionDrumDrain9.setText("RV to pressure");
-        add(jLabelCaptionDrumDrain9, new org.netbeans.lib.awtextra.AbsoluteConstraints(332, 56, 126, 14));
+        add(jLabelCaptionDrumDrain9, new org.netbeans.lib.awtextra.AbsoluteConstraints(546, 290, 126, 14));
 
         jLabelCaptionDrumDrain10.setFont(jLabelCaptionDrumDrain10.getFont().deriveFont(jLabelCaptionDrumDrain10.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionDrumDrain10.getFont().getSize()-2));
         jLabelCaptionDrumDrain10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionDrumDrain10.setText("Drum Drain");
-        add(jLabelCaptionDrumDrain10, new org.netbeans.lib.awtextra.AbsoluteConstraints(342, 144, 106, 14));
+        add(jLabelCaptionDrumDrain10, new org.netbeans.lib.awtextra.AbsoluteConstraints(324, 148, 106, 14));
 
         jLabelCaptionPVP2.setFont(jLabelCaptionPVP2.getFont().deriveFont(jLabelCaptionPVP2.getFont().getSize()-2f));
         jLabelCaptionPVP2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -608,7 +598,7 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionPVP2.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPVP2.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPVP2.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPVP2, new org.netbeans.lib.awtextra.AbsoluteConstraints(132, 134, 72, 14));
+        add(jLabelCaptionPVP2, new org.netbeans.lib.awtextra.AbsoluteConstraints(116, 126, 72, 14));
 
         jLabelCaptionPVP1.setFont(jLabelCaptionPVP1.getFont().deriveFont(jLabelCaptionPVP1.getFont().getSize()-2f));
         jLabelCaptionPVP1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -616,112 +606,62 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionPVP1.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPVP1.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionPVP1.setPreferredSize(new java.awt.Dimension(52, 14));
-        add(jLabelCaptionPVP1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 134, 72, 14));
+        add(jLabelCaptionPVP1, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 126, 72, 14));
 
         ammeterPSPTemperature.setChornobylMaximum(90.0);
         ammeterPSPTemperature.setChornobylMinimum(20.0);
         ammeterPSPTemperature.setLeftLabel("20 °C");
         ammeterPSPTemperature.setRightLabel("90 °C");
-        add(ammeterPSPTemperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(486, 30, 92, 58));
+        add(ammeterPSPTemperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(464, 50, 92, 58));
 
         jLabelCaptionPSPTemperature.setFont(jLabelCaptionPSPTemperature.getFont().deriveFont(jLabelCaptionPSPTemperature.getFont().getSize()-2f));
         jLabelCaptionPSPTemperature.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionPSPTemperature.setText("Temperature");
-        add(jLabelCaptionPSPTemperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(486, 90, 92, 14));
+        add(jLabelCaptionPSPTemperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(464, 110, 92, 14));
 
         ammeterPSPLevel.setChornobylMaximum(2.0);
         ammeterPSPLevel.setLeftLabel("0 m");
         ammeterPSPLevel.setRightLabel("2 m");
-        add(ammeterPSPLevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(594, 30, 92, 58));
+        add(ammeterPSPLevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(572, 50, 92, 58));
 
         jLabelCaptionPSPLevel.setFont(jLabelCaptionPSPLevel.getFont().deriveFont(jLabelCaptionPSPLevel.getFont().getSize()-2f));
         jLabelCaptionPSPLevel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionPSPLevel.setText("Level");
-        add(jLabelCaptionPSPLevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(594, 90, 92, 14));
+        add(jLabelCaptionPSPLevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(572, 110, 92, 14));
 
         jLabelCaptionFillPump.setFont(jLabelCaptionFillPump.getFont().deriveFont(jLabelCaptionFillPump.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionFillPump.getFont().getSize()-2));
         jLabelCaptionFillPump.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionFillPump.setText("Fill Pump");
-        add(jLabelCaptionFillPump, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 22, 82, 14));
+        add(jLabelCaptionFillPump, new org.netbeans.lib.awtextra.AbsoluteConstraints(196, 14, 82, 14));
 
         jLabelCaptionGaugesCCS.setFont(jLabelCaptionGaugesCCS.getFont().deriveFont(jLabelCaptionGaugesCCS.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionGaugesCCS.getFont().getSize()-2));
         jLabelCaptionGaugesCCS.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionGaugesCCS.setText("Cold condensate storage (Makeup)");
-        add(jLabelCaptionGaugesCCS, new org.netbeans.lib.awtextra.AbsoluteConstraints(486, 118, 200, 14));
+        add(jLabelCaptionGaugesCCS, new org.netbeans.lib.awtextra.AbsoluteConstraints(464, 138, 200, 14));
 
         ammeterCCSTemperature.setChornobylMaximum(60.0);
         ammeterCCSTemperature.setChornobylMinimum(20.0);
         ammeterCCSTemperature.setLeftLabel("20 °C");
         ammeterCCSTemperature.setRightLabel("60 °C");
-        add(ammeterCCSTemperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(486, 136, 92, 58));
+        add(ammeterCCSTemperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(464, 156, 92, 58));
 
         jLabelCaptionCCSTemperature.setFont(jLabelCaptionCCSTemperature.getFont().deriveFont(jLabelCaptionCCSTemperature.getFont().getSize()-2f));
         jLabelCaptionCCSTemperature.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionCCSTemperature.setText("Temperature");
-        add(jLabelCaptionCCSTemperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(486, 196, 92, 14));
+        add(jLabelCaptionCCSTemperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(464, 216, 92, 14));
 
         ammeterCCSLevel.setChornobylMaximum(10.0);
         ammeterCCSLevel.setLeftLabel("0 m");
         ammeterCCSLevel.setRightLabel("10 m");
-        add(ammeterCCSLevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(594, 136, 92, 58));
+        add(ammeterCCSLevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(572, 156, 92, 58));
 
         jLabelCaptionCCSLevel.setFont(jLabelCaptionCCSLevel.getFont().deriveFont(jLabelCaptionCCSLevel.getFont().getSize()-2f));
         jLabelCaptionCCSLevel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelCaptionCCSLevel.setText("Level");
-        add(jLabelCaptionCCSLevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(594, 196, 92, 14));
-
-        jLabelCaptionGaugesDrum1.setFont(jLabelCaptionGaugesDrum1.getFont().deriveFont(jLabelCaptionGaugesDrum1.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionGaugesDrum1.getFont().getSize()-2));
-        jLabelCaptionGaugesDrum1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelCaptionGaugesDrum1.setText("Steam Drum 1");
-        add(jLabelCaptionGaugesDrum1, new org.netbeans.lib.awtextra.AbsoluteConstraints(702, 12, 200, 14));
-
-        ammeterDrum1Pressure.setChornobylMaximum(75.0);
-        ammeterDrum1Pressure.setLeftLabel("0 bar");
-        ammeterDrum1Pressure.setRightLabel("75 bar");
-        add(ammeterDrum1Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(702, 30, 92, 58));
-
-        jLabelCaptionDrum1Pressure.setFont(jLabelCaptionDrum1Pressure.getFont().deriveFont(jLabelCaptionDrum1Pressure.getFont().getSize()-2f));
-        jLabelCaptionDrum1Pressure.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelCaptionDrum1Pressure.setText("Pressure");
-        add(jLabelCaptionDrum1Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(702, 90, 92, 14));
-
-        ammeterDrum1Level.setChornobylMinimum(-100.0);
-        ammeterDrum1Level.setLeftLabel("-100 cm");
-        ammeterDrum1Level.setRightLabel("100 cm");
-        add(ammeterDrum1Level, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 30, 92, 58));
-
-        jLabelCaptionDrum1Level.setFont(jLabelCaptionDrum1Level.getFont().deriveFont(jLabelCaptionDrum1Level.getFont().getSize()-2f));
-        jLabelCaptionDrum1Level.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelCaptionDrum1Level.setText("Level");
-        add(jLabelCaptionDrum1Level, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 90, 92, 14));
-
-        jLabelCaptionGaugesDrum2.setFont(jLabelCaptionGaugesDrum2.getFont().deriveFont(jLabelCaptionGaugesDrum2.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionGaugesDrum2.getFont().getSize()-2));
-        jLabelCaptionGaugesDrum2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelCaptionGaugesDrum2.setText("Steam Drum 2");
-        add(jLabelCaptionGaugesDrum2, new org.netbeans.lib.awtextra.AbsoluteConstraints(702, 118, 200, 14));
-
-        ammeterDrum2Pressure.setChornobylMaximum(75.0);
-        ammeterDrum2Pressure.setLeftLabel("0 bar");
-        ammeterDrum2Pressure.setRightLabel("75 bar");
-        add(ammeterDrum2Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(702, 136, 92, 58));
-
-        jLabelCaptionDrum2Pressure.setFont(jLabelCaptionDrum2Pressure.getFont().deriveFont(jLabelCaptionDrum2Pressure.getFont().getSize()-2f));
-        jLabelCaptionDrum2Pressure.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelCaptionDrum2Pressure.setText("Pressure");
-        add(jLabelCaptionDrum2Pressure, new org.netbeans.lib.awtextra.AbsoluteConstraints(702, 196, 92, 14));
-
-        ammeterDrum2Level.setChornobylMinimum(-100.0);
-        ammeterDrum2Level.setLeftLabel("-100 cm");
-        ammeterDrum2Level.setRightLabel("100 cm");
-        add(ammeterDrum2Level, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 136, 92, 58));
-
-        jLabelCaptionDrum2Level.setFont(jLabelCaptionDrum2Level.getFont().deriveFont(jLabelCaptionDrum2Level.getFont().getSize()-2f));
-        jLabelCaptionDrum2Level.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelCaptionDrum2Level.setText("Level");
-        add(jLabelCaptionDrum2Level, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 196, 92, 14));
+        add(jLabelCaptionCCSLevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(572, 216, 92, 14));
 
         panelWidgetFillPump.setChornobylPrefix("ECCS#PvFillPump");
-        add(panelWidgetFillPump, new org.netbeans.lib.awtextra.AbsoluteConstraints(242, 42, -1, -1));
+        add(panelWidgetFillPump, new org.netbeans.lib.awtextra.AbsoluteConstraints(212, 34, -1, -1));
 
         jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -730,13 +670,13 @@ public class PanelEccs extends AbstractPanelWidget
         jButtonToMcpHeader11Close.setToolTipText("");
         jButtonToMcpHeader11Close.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader11Close.addActionListener(this::jButtonToMcpHeader11CloseActionPerformed);
-        jPanel1.add(jButtonToMcpHeader11Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 40, 20, 20));
+        jPanel1.add(jButtonToMcpHeader11Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 42, 20, 20));
 
         jButtonToMcpHeader11Open.setText("O");
         jButtonToMcpHeader11Open.setToolTipText("");
         jButtonToMcpHeader11Open.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader11Open.addActionListener(this::jButtonToMcpHeader11OpenActionPerformed);
-        jPanel1.add(jButtonToMcpHeader11Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 40, 20, 20));
+        jPanel1.add(jButtonToMcpHeader11Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(34, 42, 20, 20));
 
         jLabelCaptionToMcp11.setFont(jLabelCaptionToMcp11.getFont().deriveFont(jLabelCaptionToMcp11.getFont().getSize()-2f));
         jLabelCaptionToMcp11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -744,24 +684,24 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionToMcp11.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp11.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp11.setPreferredSize(new java.awt.Dimension(52, 14));
-        jPanel1.add(jLabelCaptionToMcp11, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 26, -1, -1));
+        jPanel1.add(jLabelCaptionToMcp11, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 28, -1, -1));
 
         jLabelCaptionDrumDrain4.setFont(jLabelCaptionDrumDrain4.getFont().deriveFont(jLabelCaptionDrumDrain4.getFont().getStyle() | java.awt.Font.BOLD, jLabelCaptionDrumDrain4.getFont().getSize()-2));
         jLabelCaptionDrumDrain4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelCaptionDrumDrain4.setText("MCP Pressure Header");
-        jPanel1.add(jLabelCaptionDrumDrain4, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 6, 146, -1));
+        jLabelCaptionDrumDrain4.setText("ECCS to Core");
+        jPanel1.add(jLabelCaptionDrumDrain4, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 10, 112, -1));
 
         jButtonToMcpHeader12Close.setText("C");
         jButtonToMcpHeader12Close.setToolTipText("");
         jButtonToMcpHeader12Close.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader12Close.addActionListener(this::jButtonToMcpHeader12CloseActionPerformed);
-        jPanel1.add(jButtonToMcpHeader12Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 80, 20, 20));
+        jPanel1.add(jButtonToMcpHeader12Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 82, 20, 20));
 
         jButtonToMcpHeader12Open.setText("O");
         jButtonToMcpHeader12Open.setToolTipText("");
         jButtonToMcpHeader12Open.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader12Open.addActionListener(this::jButtonToMcpHeader12OpenActionPerformed);
-        jPanel1.add(jButtonToMcpHeader12Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 80, 20, 20));
+        jPanel1.add(jButtonToMcpHeader12Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(34, 82, 20, 20));
 
         jLabelCaptionToMcp12.setFont(jLabelCaptionToMcp12.getFont().deriveFont(jLabelCaptionToMcp12.getFont().getSize()-2f));
         jLabelCaptionToMcp12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -769,19 +709,19 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionToMcp12.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp12.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp12.setPreferredSize(new java.awt.Dimension(52, 14));
-        jPanel1.add(jLabelCaptionToMcp12, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 66, -1, -1));
+        jPanel1.add(jLabelCaptionToMcp12, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 68, -1, -1));
 
         jButtonToMcpHeader13Close.setText("C");
         jButtonToMcpHeader13Close.setToolTipText("");
         jButtonToMcpHeader13Close.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader13Close.addActionListener(this::jButtonToMcpHeader13CloseActionPerformed);
-        jPanel1.add(jButtonToMcpHeader13Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 120, 20, 20));
+        jPanel1.add(jButtonToMcpHeader13Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 122, 20, 20));
 
         jButtonToMcpHeader13Open.setText("O");
         jButtonToMcpHeader13Open.setToolTipText("");
         jButtonToMcpHeader13Open.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader13Open.addActionListener(this::jButtonToMcpHeader13OpenActionPerformed);
-        jPanel1.add(jButtonToMcpHeader13Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 120, 20, 20));
+        jPanel1.add(jButtonToMcpHeader13Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(34, 122, 20, 20));
 
         jLabelCaptionToMcp13.setFont(jLabelCaptionToMcp13.getFont().deriveFont(jLabelCaptionToMcp13.getFont().getSize()-2f));
         jLabelCaptionToMcp13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -789,19 +729,19 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionToMcp13.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp13.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp13.setPreferredSize(new java.awt.Dimension(52, 14));
-        jPanel1.add(jLabelCaptionToMcp13, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 106, -1, -1));
+        jPanel1.add(jLabelCaptionToMcp13, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 108, -1, -1));
 
         jButtonToMcpHeader21Close.setText("C");
         jButtonToMcpHeader21Close.setToolTipText("");
         jButtonToMcpHeader21Close.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader21Close.addActionListener(this::jButtonToMcpHeader21CloseActionPerformed);
-        jPanel1.add(jButtonToMcpHeader21Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(86, 40, 20, 20));
+        jPanel1.add(jButtonToMcpHeader21Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 42, 20, 20));
 
         jButtonToMcpHeader21Open.setText("O");
         jButtonToMcpHeader21Open.setToolTipText("");
         jButtonToMcpHeader21Open.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader21Open.addActionListener(this::jButtonToMcpHeader21OpenActionPerformed);
-        jPanel1.add(jButtonToMcpHeader21Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(114, 40, 20, 20));
+        jPanel1.add(jButtonToMcpHeader21Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(98, 42, 20, 20));
 
         jLabelCaptionToMcp21.setFont(jLabelCaptionToMcp21.getFont().deriveFont(jLabelCaptionToMcp21.getFont().getSize()-2f));
         jLabelCaptionToMcp21.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -809,19 +749,19 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionToMcp21.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp21.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp21.setPreferredSize(new java.awt.Dimension(52, 14));
-        jPanel1.add(jLabelCaptionToMcp21, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 26, -1, -1));
+        jPanel1.add(jLabelCaptionToMcp21, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 28, -1, -1));
 
         jButtonToMcpHeader22Close.setText("C");
         jButtonToMcpHeader22Close.setToolTipText("");
         jButtonToMcpHeader22Close.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader22Close.addActionListener(this::jButtonToMcpHeader22CloseActionPerformed);
-        jPanel1.add(jButtonToMcpHeader22Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(86, 80, 20, 20));
+        jPanel1.add(jButtonToMcpHeader22Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 82, 20, 20));
 
         jButtonToMcpHeader22Open.setText("O");
         jButtonToMcpHeader22Open.setToolTipText("");
         jButtonToMcpHeader22Open.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader22Open.addActionListener(this::jButtonToMcpHeader22OpenActionPerformed);
-        jPanel1.add(jButtonToMcpHeader22Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(114, 80, 20, 20));
+        jPanel1.add(jButtonToMcpHeader22Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(98, 82, 20, 20));
 
         jLabelCaptionToMcp22.setFont(jLabelCaptionToMcp22.getFont().deriveFont(jLabelCaptionToMcp22.getFont().getSize()-2f));
         jLabelCaptionToMcp22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -829,19 +769,19 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionToMcp22.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp22.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp22.setPreferredSize(new java.awt.Dimension(52, 14));
-        jPanel1.add(jLabelCaptionToMcp22, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 66, -1, -1));
+        jPanel1.add(jLabelCaptionToMcp22, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 68, -1, -1));
 
         jButtonToMcpHeader23Close.setText("C");
         jButtonToMcpHeader23Close.setToolTipText("");
         jButtonToMcpHeader23Close.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader23Close.addActionListener(this::jButtonToMcpHeader23CloseActionPerformed);
-        jPanel1.add(jButtonToMcpHeader23Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(86, 120, 20, 20));
+        jPanel1.add(jButtonToMcpHeader23Close, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 122, 20, 20));
 
         jButtonToMcpHeader23Open.setText("O");
         jButtonToMcpHeader23Open.setToolTipText("");
         jButtonToMcpHeader23Open.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jButtonToMcpHeader23Open.addActionListener(this::jButtonToMcpHeader23OpenActionPerformed);
-        jPanel1.add(jButtonToMcpHeader23Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(114, 120, 20, 20));
+        jPanel1.add(jButtonToMcpHeader23Open, new org.netbeans.lib.awtextra.AbsoluteConstraints(98, 122, 20, 20));
 
         jLabelCaptionToMcp23.setFont(jLabelCaptionToMcp23.getFont().deriveFont(jLabelCaptionToMcp23.getFont().getSize()-2f));
         jLabelCaptionToMcp23.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -849,9 +789,9 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionToMcp23.setMaximumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp23.setMinimumSize(new java.awt.Dimension(52, 14));
         jLabelCaptionToMcp23.setPreferredSize(new java.awt.Dimension(52, 14));
-        jPanel1.add(jLabelCaptionToMcp23, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 106, -1, -1));
+        jPanel1.add(jLabelCaptionToMcp23, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 108, -1, -1));
 
-        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(736, 238, 160, 154));
+        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(548, 384, 126, 154));
 
         jPanel2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -1011,7 +951,7 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionCCSP3F13.setPreferredSize(new java.awt.Dimension(52, 14));
         jPanel2.add(jLabelCaptionCCSP3F13, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 40, 72, -1));
 
-        add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(296, 284, -1, 252));
+        add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 288, -1, 252));
 
         jPanel3.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -1231,7 +1171,7 @@ public class PanelEccs extends AbstractPanelWidget
         jLabelCaptionPSPPCoolant3.setPreferredSize(new java.awt.Dimension(52, 14));
         jPanel3.add(jLabelCaptionPSPPCoolant3, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 248, -1, -1));
 
-        add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 256, 268, 290));
+        add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 250, 268, 290));
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonToMcpHeader11CloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonToMcpHeader11CloseActionPerformed
@@ -1522,10 +1462,6 @@ public class PanelEccs extends AbstractPanelWidget
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private com.hartrusion.rbmksim.gui.elements.Ammeter ammeterCCSLevel;
     private com.hartrusion.rbmksim.gui.elements.Ammeter ammeterCCSTemperature;
-    private com.hartrusion.rbmksim.gui.elements.Ammeter ammeterDrum1Level;
-    private com.hartrusion.rbmksim.gui.elements.Ammeter ammeterDrum1Pressure;
-    private com.hartrusion.rbmksim.gui.elements.Ammeter ammeterDrum2Level;
-    private com.hartrusion.rbmksim.gui.elements.Ammeter ammeterDrum2Pressure;
     private com.hartrusion.rbmksim.gui.elements.Ammeter ammeterPSPLevel;
     private com.hartrusion.rbmksim.gui.elements.Ammeter ammeterPSPTemperature;
     private com.hartrusion.rbmksim.gui.elements.Ammeter ammeterVessel1Pressure;
@@ -1596,10 +1532,6 @@ public class PanelEccs extends AbstractPanelWidget
     private javax.swing.JLabel jLabelCaptionCCSTemperature;
     private javax.swing.JLabel jLabelCaptionDrainDrum1;
     private javax.swing.JLabel jLabelCaptionDrainDrum2;
-    private javax.swing.JLabel jLabelCaptionDrum1Level;
-    private javax.swing.JLabel jLabelCaptionDrum1Pressure;
-    private javax.swing.JLabel jLabelCaptionDrum2Level;
-    private javax.swing.JLabel jLabelCaptionDrum2Pressure;
     private javax.swing.JLabel jLabelCaptionDrumDrain1;
     private javax.swing.JLabel jLabelCaptionDrumDrain10;
     private javax.swing.JLabel jLabelCaptionDrumDrain1Coolant;
@@ -1611,8 +1543,6 @@ public class PanelEccs extends AbstractPanelWidget
     private javax.swing.JLabel jLabelCaptionDrumDrain9;
     private javax.swing.JLabel jLabelCaptionFillPump;
     private javax.swing.JLabel jLabelCaptionGaugesCCS;
-    private javax.swing.JLabel jLabelCaptionGaugesDrum1;
-    private javax.swing.JLabel jLabelCaptionGaugesDrum2;
     private javax.swing.JLabel jLabelCaptionGaugesPSP;
     private javax.swing.JLabel jLabelCaptionHeaderPPSPumps;
     private javax.swing.JLabel jLabelCaptionPSPLevel;
@@ -2109,14 +2039,6 @@ public class PanelEccs extends AbstractPanelWidget
     @Override
     public void updateComponent(String propertyName, double newValue) {
         switch (propertyName) {
-            case "Loop1#DrumLevel" ->
-                ammeterDrum1Level.setChornobylValue(newValue);
-            case "Loop1#DrumPressure" ->
-                ammeterDrum1Pressure.setChornobylValue(newValue);
-            case "Loop2#DrumLevel" ->
-                ammeterDrum2Level.setChornobylValue(newValue);
-            case "Loop2#DrumPressure" ->
-                ammeterDrum2Pressure.setChornobylValue(newValue);
             case "MakeupStorage#Level" ->
                 ammeterCCSLevel.setChornobylValue(newValue);
             case "MakeupStorage#Temperature" ->
