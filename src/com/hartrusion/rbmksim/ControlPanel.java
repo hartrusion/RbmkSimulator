@@ -283,6 +283,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemEnableOperator = new javax.swing.JMenuItem();
         jMenuItemSetTestPower = new javax.swing.JMenuItem();
         jMenuItemTestRupture = new javax.swing.JMenuItem();
+        jMenuItemOpenSuctionValves = new javax.swing.JMenuItem();
         jMenuItemDebugDiagramPreheaters = new javax.swing.JMenuItem();
         jMenuItemDebugTurbineHPTemp = new javax.swing.JMenuItem();
         jMenuItemDebugTurbineLPTemp = new javax.swing.JMenuItem();
@@ -646,6 +647,11 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemTestRupture.setToolTipText("Opens a window in which a click on a fuel element ruptures its channel (used for testing only)");
         jMenuItemTestRupture.addActionListener(this::jMenuItemTestRuptureActionPerformed);
         jMenuSecret.add(jMenuItemTestRupture);
+
+        jMenuItemOpenSuctionValves.setText("Open All Suction Valves");
+        jMenuItemOpenSuctionValves.setToolTipText("Opens the suction valves of all pumps at once (used for testing only)");
+        jMenuItemOpenSuctionValves.addActionListener(this::jMenuItemOpenSuctionValvesActionPerformed);
+        jMenuSecret.add(jMenuItemOpenSuctionValves);
 
         jMenuItemDebugDiagramPreheaters.setText("Preheater Raw Temperatures");
         jMenuItemDebugDiagramPreheaters.addActionListener(this::jMenuItemDebugDiagramPreheatersActionPerformed);
@@ -1451,6 +1457,38 @@ public class ControlPanel extends javax.swing.JFrame implements
         }
     }//GEN-LAST:event_jMenuItemTestRuptureActionPerformed
 
+    private void jMenuItemOpenSuctionValvesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemOpenSuctionValvesActionPerformed
+        controller.userAction(new ActionCommand("Loop1#mcp1SuctionValve", true));
+        controller.userAction(new ActionCommand("Loop1#mcp2SuctionValve", true));
+        controller.userAction(new ActionCommand("Loop1#mcp3SuctionValve", true));
+        controller.userAction(new ActionCommand("Loop1#mcp4SuctionValve", true));
+        controller.userAction(new ActionCommand("Loop2#mcp1SuctionValve", true));
+        controller.userAction(new ActionCommand("Loop2#mcp2SuctionValve", true));
+        controller.userAction(new ActionCommand("Loop2#mcp3SuctionValve", true));
+        controller.userAction(new ActionCommand("Loop2#mcp4SuctionValve", true));
+        controller.userAction(new ActionCommand("Blowdown#CooldownPump1SuctionValve", true));
+        controller.userAction(new ActionCommand("Blowdown#CooldownPump2SuctionValve", true));
+        controller.userAction(new ActionCommand("Feedwater1#Pump1SuctionValve", true));
+        controller.userAction(new ActionCommand("Feedwater1#Pump2SuctionValve", true));
+        controller.userAction(new ActionCommand("Feedwater2#Pump1SuctionValve", true));
+        controller.userAction(new ActionCommand("Feedwater2#Pump2SuctionValve", true));
+        controller.userAction(new ActionCommand("Feedwater#Pump3SuctionValve", true));
+        controller.userAction(new ActionCommand("Condensation1#HotwellPumpSuctionValve", true));
+        controller.userAction(new ActionCommand("Condensation2#HotwellPumpSuctionValve", true));
+        controller.userAction(new ActionCommand("Condensation3#HotwellPumpSuctionValve", true));
+        controller.userAction(new ActionCommand("Condensation1#CondensatePumpSuctionValve", true));
+        controller.userAction(new ActionCommand("Condensation2#CondensatePumpSuctionValve", true));
+        controller.userAction(new ActionCommand("Condensation3#CondensatePumpSuctionValve", true));
+        controller.userAction(new ActionCommand("Makeup1#PumpsSuctionValve", true));
+        controller.userAction(new ActionCommand("Makeup2#PumpsSuctionValve", true));
+        controller.userAction(new ActionCommand("ECCS1#PspPumpSuctionValve", true));
+        controller.userAction(new ActionCommand("ECCS2#PspPumpSuctionValve", true));
+        controller.userAction(new ActionCommand("ECCS3#PspPumpSuctionValve", true));
+        controller.userAction(new ActionCommand("ECCS1#CcsPumpSuctionValve", true));
+        controller.userAction(new ActionCommand("ECCS2#CcsPumpSuctionValve", true));
+        controller.userAction(new ActionCommand("ECCS3#CcsPumpSuctionValve", true));
+    }//GEN-LAST:event_jMenuItemOpenSuctionValvesActionPerformed
+
     private void jMenuItemPRV2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemPRV2ActionPerformed
         // Check if there is already an active frame using the desired class
         for (InternalFrameDiagram df : diagrams) {
@@ -2142,6 +2180,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemMnemonicPreheaters;
     private javax.swing.JMenuItem jMenuItemMnemonicTurbine;
     private javax.swing.JMenuItem jMenuItemNewPanel;
+    private javax.swing.JMenuItem jMenuItemOpenSuctionValves;
     private javax.swing.JMenuItem jMenuItemPRV1;
     private javax.swing.JMenuItem jMenuItemPRV2;
     private javax.swing.JMenuItem jMenuItemPause;

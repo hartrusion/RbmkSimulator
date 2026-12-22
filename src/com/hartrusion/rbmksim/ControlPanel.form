@@ -683,6 +683,15 @@
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemTestRuptureActionPerformed"/>
                   </Events>
                 </MenuItem>
+                <MenuItem class="javax.swing.JMenuItem" name="jMenuItemOpenSuctionValves">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Open All Suction Valves"/>
+                    <Property name="toolTipText" type="java.lang.String" value="Opens the suction valves of all pumps at once (used for testing only)"/>
+                  </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemOpenSuctionValvesActionPerformed"/>
+                  </Events>
+                </MenuItem>
                 <MenuItem class="javax.swing.JMenuItem" name="jMenuItemDebugDiagramPreheaters">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Preheater Raw Temperatures"/>
