@@ -89,11 +89,10 @@ public class ControlPanel extends javax.swing.JFrame implements
 
     /**
      * Forwards the output snapshot to the SimulationCoreInfo window if it is
-     * open, because the window evaluates the whole snapshot to find the
-     * solvers of the model instead of single values. Called from
-     * ControlPanelManager for each received output snapshot, because the
-     * manager receives the snapshot and only forwards the single values to the
-     * control panels.
+     * open, because the window evaluates the whole snapshot to find the solvers
+     * of the model instead of single values. Called from ControlPanelManager
+     * for each received output snapshot, because the manager receives the
+     * snapshot and only forwards the single values to the control panels.
      * <p>
      * LLM code generated with Claude Opus 5.5
      *
@@ -147,8 +146,8 @@ public class ControlPanel extends javax.swing.JFrame implements
 
     /**
      * Window with information about the simulation core, which is opened from
-     * the help menu and receives the double value updates of this control
-     * panel while it is open. The field is null while the window is closed.
+     * the help menu and receives the double value updates of this control panel
+     * while it is open. The field is null while the window is closed.
      */
     private SimulationCoreInfo simulationCoreInfo;
 
@@ -161,9 +160,9 @@ public class ControlPanel extends javax.swing.JFrame implements
     }
 
     /**
-     * Marks the GUI theme that is installed while this control panel is
-     * created in the theme menu. Because a theme switch recreates all control
-     * panels, the selection only has to be set once on construction.
+     * Marks the GUI theme that is installed while this control panel is created
+     * in the theme menu. Because a theme switch recreates all control panels,
+     * the selection only has to be set once on construction.
      * <p>
      * LLM code generated with Claude Opus 5.5
      */
@@ -213,8 +212,6 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemViewCore1 = new javax.swing.JMenuItem();
         jMenuItemViewCore2 = new javax.swing.JMenuItem();
         jSeparator7 = new javax.swing.JPopupMenu.Separator();
-        jMenuItemViewECCS = new javax.swing.JMenuItem();
-        jSeparator12 = new javax.swing.JPopupMenu.Separator();
         jMenuTheme = new javax.swing.JMenu();
         jRadioButtonMenuItemThemeChornobylMetal = new javax.swing.JRadioButtonMenuItem();
         jRadioButtonMenuItemThemeChornobylMetalDark = new javax.swing.JRadioButtonMenuItem();
@@ -229,11 +226,12 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemTurbine = new javax.swing.JMenuItem();
         jMenuItemTurbineBypass = new javax.swing.JMenuItem();
         jMenuItemCondensation = new javax.swing.JMenuItem();
-        jMenuItemPreheaters = new javax.swing.JMenuItem();
         jMenuItemPolishing = new javax.swing.JMenuItem();
+        jMenuItemPreheaters = new javax.swing.JMenuItem();
         jMenuItemGenerator = new javax.swing.JMenuItem();
-        jSeparator13 = new javax.swing.JPopupMenu.Separator();
         jMenuItemCoolant = new javax.swing.JMenuItem();
+        jSeparator13 = new javax.swing.JPopupMenu.Separator();
+        jMenuItemViewECCS = new javax.swing.JMenuItem();
         jSeparator14 = new javax.swing.JPopupMenu.Separator();
         jMenuItemReactorProtection = new javax.swing.JMenuItem();
         jMenuItemTurbineProtection = new javax.swing.JMenuItem();
@@ -248,6 +246,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemMnemonicCondensation = new javax.swing.JMenuItem();
         jMenuItemMnemonicPolishing = new javax.swing.JMenuItem();
         jMenuItemMnemonicPreheaters = new javax.swing.JMenuItem();
+        jSeparator15 = new javax.swing.JPopupMenu.Separator();
         jMenuItemMnemonicCoolant = new javax.swing.JMenuItem();
         jMenuItemMnemonicEccs = new javax.swing.JMenuItem();
         jMenuDiagrams = new javax.swing.JMenu();
@@ -276,6 +275,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemPresetMPC = new javax.swing.JMenuItem();
         jMenuItemTurbineOperator = new javax.swing.JMenuItem();
         jMenuItemPresetPressureControl = new javax.swing.JMenuItem();
+        jMenuItemPresetECCS = new javax.swing.JMenuItem();
         jSeparator1 = new javax.swing.JPopupMenu.Separator();
         jMenuItemPresetNone = new javax.swing.JMenuItem();
         jMenuHelp = new javax.swing.JMenu();
@@ -374,11 +374,6 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuView.add(jMenuItemViewCore2);
         jMenuView.add(jSeparator7);
 
-        jMenuItemViewECCS.setText("Emergency Core Cooling System");
-        jMenuItemViewECCS.addActionListener(this::jMenuItemViewECCSActionPerformed);
-        jMenuView.add(jMenuItemViewECCS);
-        jMenuView.add(jSeparator12);
-
         jMenuTheme.setText("Theme");
 
         buttonGroupTheme.add(jRadioButtonMenuItemThemeChornobylMetal);
@@ -437,22 +432,26 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemCondensation.addActionListener(this::jMenuItemCondensationActionPerformed);
         jMenuControls.add(jMenuItemCondensation);
 
-        jMenuItemPreheaters.setText("Preheater");
-        jMenuItemPreheaters.addActionListener(this::jMenuItemPreheatersActionPerformed);
-        jMenuControls.add(jMenuItemPreheaters);
-
         jMenuItemPolishing.setText("Condensate Polishing");
         jMenuItemPolishing.addActionListener(this::jMenuItemPolishingActionPerformed);
         jMenuControls.add(jMenuItemPolishing);
 
+        jMenuItemPreheaters.setText("Preheater");
+        jMenuItemPreheaters.addActionListener(this::jMenuItemPreheatersActionPerformed);
+        jMenuControls.add(jMenuItemPreheaters);
+
         jMenuItemGenerator.setText("Generator");
         jMenuItemGenerator.addActionListener(this::jMenuItemGeneratorActionPerformed);
         jMenuControls.add(jMenuItemGenerator);
-        jMenuControls.add(jSeparator13);
 
         jMenuItemCoolant.setText("Coolant");
         jMenuItemCoolant.addActionListener(this::jMenuItemCoolantActionPerformed);
         jMenuControls.add(jMenuItemCoolant);
+        jMenuControls.add(jSeparator13);
+
+        jMenuItemViewECCS.setText("Emergency Core Cooling System");
+        jMenuItemViewECCS.addActionListener(this::jMenuItemViewECCSActionPerformed);
+        jMenuControls.add(jMenuItemViewECCS);
         jMenuControls.add(jSeparator14);
 
         jMenuItemReactorProtection.setText("Reactor Protection");
@@ -506,6 +505,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemMnemonicPreheaters.setText("Preheaters");
         jMenuItemMnemonicPreheaters.addActionListener(this::jMenuItemMnemonicPreheatersActionPerformed);
         jMenuMnemonics.add(jMenuItemMnemonicPreheaters);
+        jMenuMnemonics.add(jSeparator15);
 
         jMenuItemMnemonicCoolant.setText("Coolant");
         jMenuItemMnemonicCoolant.addActionListener(this::jMenuItemMnemonicCoolantActionPerformed);
@@ -616,6 +616,10 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemPresetPressureControl.setText("Pressure control");
         jMenuItemPresetPressureControl.addActionListener(this::jMenuItemPresetPressureControlActionPerformed);
         jMenuPresets.add(jMenuItemPresetPressureControl);
+
+        jMenuItemPresetECCS.setText("ECCS");
+        jMenuItemPresetECCS.addActionListener(this::jMenuItemPresetECCSActionPerformed);
+        jMenuPresets.add(jMenuItemPresetECCS);
         jMenuPresets.add(jSeparator1);
 
         jMenuItemPresetNone.setText("Clear (close all)");
@@ -1966,11 +1970,11 @@ public class ControlPanel extends javax.swing.JFrame implements
     /**
      * Opens and arranges the windows which are needed to control the drum
      * pressure during startup. The drum pressure and the startup pressure
-     * setpoint diagrams are placed in the top left corner next to the panels
-     * of the pressure setpoint, the turbine bypass and the deaerators, while
-     * the feedwater, coolant and auxiliary condensation panels are placed
-     * below them. Both loop mnemonics fill the right side so that the drum
-     * states are visible next to the controls.
+     * setpoint diagrams are placed in the top left corner next to the panels of
+     * the pressure setpoint, the turbine bypass and the deaerators, while the
+     * feedwater, coolant and auxiliary condensation panels are placed below
+     * them. Both loop mnemonics fill the right side so that the drum states are
+     * visible next to the controls.
      * <p>
      * LLM code generated with Claude Opus 5.5
      */
@@ -2029,6 +2033,21 @@ public class ControlPanel extends javax.swing.JFrame implements
                 getMnemonicInstance("Aux Condenser"),
                 getControlPanelInstance("Aux. Condensation"));
     }//GEN-LAST:event_jMenuItemPresetPressureControlActionPerformed
+
+    private void jMenuItemPresetECCSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemPresetECCSActionPerformed
+        jMenuItemPresetNoneActionPerformed(null); // close all
+
+        jMenuItemViewECCSActionPerformed(null);
+        jMenuItemMnemonicEccsActionPerformed(null);
+
+        JDesktopPaneEnhanced.windowPlaceAtZero(
+                getControlPanelInstance("Emergency Core Cooling System (ECCS)"));
+        
+        JDesktopPaneEnhanced.windowPlaceRightTo(
+                getMnemonicInstance("ECCS"),
+                getControlPanelInstance("Emergency Core Cooling System (ECCS)")
+        );
+    }//GEN-LAST:event_jMenuItemPresetECCSActionPerformed
 
     /**
      * Makes some initializations to the mnemonic frame object and add it to the
@@ -2222,6 +2241,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemPause;
     private javax.swing.JMenuItem jMenuItemPolishing;
     private javax.swing.JMenuItem jMenuItemPreheaters;
+    private javax.swing.JMenuItem jMenuItemPresetECCS;
     private javax.swing.JMenuItem jMenuItemPresetFull;
     private javax.swing.JMenuItem jMenuItemPresetLevelControl;
     private javax.swing.JMenuItem jMenuItemPresetMPC;
@@ -2268,9 +2288,9 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JPopupMenu.Separator jSeparator10;
     private javax.swing.JPopupMenu.Separator jSeparator11;
-    private javax.swing.JPopupMenu.Separator jSeparator12;
     private javax.swing.JPopupMenu.Separator jSeparator13;
     private javax.swing.JPopupMenu.Separator jSeparator14;
+    private javax.swing.JPopupMenu.Separator jSeparator15;
     private javax.swing.JPopupMenu.Separator jSeparator2;
     private javax.swing.JPopupMenu.Separator jSeparator3;
     private javax.swing.JSeparator jSeparator4;
