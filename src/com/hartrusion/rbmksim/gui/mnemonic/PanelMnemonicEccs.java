@@ -309,9 +309,11 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
         valveVessel2To22.setVertical(true);
         add(valveVessel2To22, new org.netbeans.lib.awtextra.AbsoluteConstraints(239, 192, -1, -1));
 
+        valveFeedPump3To13.setControlIndicator(true);
         valveFeedPump3To13.setVertical(true);
         add(valveFeedPump3To13, new org.netbeans.lib.awtextra.AbsoluteConstraints(375, 192, -1, -1));
 
+        valveFeedPump3To23.setControlIndicator(true);
         valveFeedPump3To23.setVertical(true);
         add(valveFeedPump3To23, new org.netbeans.lib.awtextra.AbsoluteConstraints(407, 192, -1, -1));
 
