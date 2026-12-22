@@ -135,6 +135,18 @@ public class Turbine extends Subsystem implements Runnable {
     private boolean oldTpsActive = false; // previous value
 
     /**
+     * Holds the criteria that trigger the TPS or prevent its reset, together
+     * with the cause of the last turbine trip. Created in init() because it
+     * needs the alarm manager.
+     */
+    private ProtectionCriteria tpsCriteria;
+
+    /**
+     * Turbine speed in 1/min up to which the TPS can be reset.
+     */
+    private static final double TPS_RESET_SPEED = 500;
+
+    /**
      * Value from thermal model, this is the value provided by the steam part
      * given in Megawatts. The number is a high estimate.
      */
@@ -423,6 +435,14 @@ public class Turbine extends Subsystem implements Runnable {
 
         alarmUpdater.invokeAll();
 
+        // The model does not calculate vibrations yet, so there is no value
+        // monitor whose alarm action could trip the turbine. Checking the
+        // alarm here makes the trip work as soon as something fires it.
+        if (!tpsActive && alarmManager.isAlarmActive("TurbineVibrations",
+                AlarmState.MAX1)) {
+            triggerTurbineTrip("TurbineVibrations", AlarmState.MAX1);
+        }
+
         // Send the TPS state to controller
         if (tps != oldTps) {
             controller.propertyChange(new PropertyChangeEvent(
@@ -452,6 +472,7 @@ public class Turbine extends Subsystem implements Runnable {
             controller.propertyChange(new PropertyChangeEvent(
                     this, "Turbine#ProtectionLock", oldTpsActive, tpsActive));
         }
+        tpsCriteria.update(tpsActive, controller);
 
         // Send target value back, used for the control panel lights
         outputValues.setParameterValue("Turbine#SpeedSetpointTarget",
@@ -537,12 +558,12 @@ public class Turbine extends Subsystem implements Runnable {
             }
 
             case "Turbine#TPSReset" -> {
-                // allow reset only after rods are in and there's no neutron flux.
-                if (checkTpsDisengage()) {
+                if (tpsCriteria.isResetPossible()) {
                     tpsActive = false;
                 } else {
                     LOGGER.log(Level.INFO, "Command refused, TPS still active.");
                 }
+                tpsCriteria.release(tpsActive);
             }
 
             case "Turbine#TPS" -> {
@@ -554,10 +575,19 @@ public class Turbine extends Subsystem implements Runnable {
                 }
                 if (tps.equals(ControlCommand.MANUAL_OPERATION)) {
                     tpsActive = false; // skip the need for reset when turning off
+                    tpsCriteria.release(false);
                 } else {
-                    // When switching on, check conditions if reactor can be
-                    // started up, otherwise block immediately.
-                    if (!checkTpsDisengage()) {
+                    // When switching on, check conditions if turbine can be
+                    // started up, otherwise block immediately. The speed is
+                    // not checked, so that the TPS can be switched on while
+                    // the turbine is running, whereas an engaged turning gear
+                    // trips the turbine in this case as well.
+                    boolean trip = tpsCriteria.recordTripByPresentAlarms();
+                    if (turningGearState == 2) {
+                        tpsCriteria.recordTrip("TurningGearEngaged");
+                        trip = true;
+                    }
+                    if (trip) {
                         tpsActive = true;
                         process.turbineTrip(); // close fast valves
                         turbineTrip(); // this class
@@ -686,6 +716,8 @@ public class Turbine extends Subsystem implements Runnable {
         oilPump[1].setFlow(OIL_FLOW_AUX);
         oilPressureDelay.setInitialEffort(-182250);
 
+        initTpsCriteria();
+
         ValueAlarmMonitor am;
 
         // Turbine rotor speed alarm
@@ -699,7 +731,8 @@ public class Turbine extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
             @Override
             public void run() {
-                triggerTurbineTrip();
+                triggerTurbineTrip("TurbineSpeed",
+                        AlarmState.MAX1);
             }
         });
         am.registerAlarmManager(alarmManager);
@@ -715,7 +748,8 @@ public class Turbine extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
             @Override
             public void run() {
-                triggerTurbineTrip();
+                triggerTurbineTrip("DiffExpansionHPTurbine",
+                        AlarmState.MAX1);
             }
         });
         am.registerAlarmManager(alarmManager);
@@ -730,7 +764,8 @@ public class Turbine extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
             @Override
             public void run() {
-                triggerTurbineTrip();
+                triggerTurbineTrip("DiffExpansionLPTurbine",
+                        AlarmState.MAX1);
             }
         });
         am.registerAlarmManager(alarmManager);
@@ -744,7 +779,8 @@ public class Turbine extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
             @Override
             public void run() {
-                triggerTurbineTrip();
+                triggerTurbineTrip("TurbineLubeOilPressure",
+                        AlarmState.MIN1);
             }
         });
         am.registerAlarmManager(alarmManager);
@@ -891,11 +927,16 @@ public class Turbine extends Subsystem implements Runnable {
      * Can be invoked by this or externally, this is the TPS (turbine protection
      * system) shutdown command that is supposed to close all inlet valves. It
      * can be overridden however.
+     *
+     * @param alarm name of the alarm that triggers the turbine trip, which has
+     * to be defined as a trip criterion in initTpsCriteria()
+     * @param state alarm state of that trip criterion
      */
-    public void triggerTurbineTrip() {
+    public void triggerTurbineTrip(String alarm, AlarmState state) {
         if (tps.equals(ControlCommand.MANUAL_OPERATION)) {
             return;
         }
+        tpsCriteria.recordTrip(alarm + state);
         turbineTrip();
         tpsActive = true;
     }
@@ -917,40 +958,35 @@ public class Turbine extends Subsystem implements Runnable {
     }
 
     /**
-     * Checks the plant state that it is in a state where it allows the TPS to
-     * be cleared. Note that the Alarm system is a trigger-event only
-     *
-     * @return true if everything is fine.
+     * Defines all criteria of the TPS. Each alarm that calls
+     * triggerTurbineTrip needs a criterion here, because the alarm system
+     * only triggers the trip once when the alarm occurs and the reset has to be
+     * refused as long as the alarm is present. The reset criteria make sure
+     * that the turbine has spun down and that the turning gear is disengaged
+     * before the TPS can be reset.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
      */
-    private boolean checkTpsDisengage() {
-        if (alarmManager.isAlarmActive("HotwellLevel", AlarmState.MAX1)) {
-            return false;
-        }
-        if (alarmManager.isAlarmActive("CondenserVacuum", AlarmState.MIN1)) {
-            return false;
-        }
-        if (alarmManager.isAlarmActive("Drum1Pressure", AlarmState.MIN1)) {
-            return false;
-        }
-        if (alarmManager.isAlarmActive("Drum2Pressure", AlarmState.MIN1)) {
-            return false;
-        }
-        if (alarmManager.isAlarmActive("TurbineLubeOilPressure", AlarmState.MIN1)) {
-            return false;
-        }
-        // Checks that will only be performed when not switchting the RPS back 
-        // on during already running operator. Those are designed to make sure
-        // some other state must be reached first befroe able to reset the RPS
-        if (!oldTps.equals(ControlCommand.MANUAL_OPERATION)) {
-            if (turbineVelocity.getEffort() > 500) {
-                return false; // turbine needs to spin down first
-            }
-        }
-        
-        if (turningGearState == 2) {
-            return false; // turning gear must be disengaged
-        }
-        return true;
+    private void initTpsCriteria() {
+        tpsCriteria = new ProtectionCriteria("TurbineProtection",
+                alarmManager);
+        tpsCriteria.addTripCriterion("Drum1Pressure", AlarmState.MIN1);
+        tpsCriteria.addTripCriterion("Drum2Pressure", AlarmState.MIN1);
+        tpsCriteria.addTripCriterion("HotwellLevel", AlarmState.MAX1);
+        tpsCriteria.addTripCriterion("HotwellLevel", AlarmState.MIN1);
+        tpsCriteria.addTripCriterion("CondenserVacuum", AlarmState.MIN1);
+        // The closed steam valves keep the hot condensate in the reheater as long
+        // as the TPS is active, so this alarm must not prevent the reset.
+        tpsCriteria.addTripCause("ReheaterCondensateTemp", AlarmState.MAX1);
+        tpsCriteria.addTripCriterion("TurbineSpeed", AlarmState.MAX1);
+        tpsCriteria.addTripCriterion("TurbineVibrations", AlarmState.MAX1);
+        tpsCriteria.addTripCriterion("DiffExpansionHPTurbine", AlarmState.MAX1);
+        tpsCriteria.addTripCriterion("DiffExpansionLPTurbine", AlarmState.MAX1);
+        tpsCriteria.addTripCriterion("TurbineLubeOilPressure", AlarmState.MIN1);
+        tpsCriteria.addResetCriterion("TurbineSpinning",
+                () -> turbineVelocity.getEffort() > TPS_RESET_SPEED);
+        tpsCriteria.addResetCriterion("TurningGearEngaged",
+                () -> turningGearState == 2);
     }
 
     @Override
@@ -1014,6 +1050,7 @@ public class Turbine extends Subsystem implements Runnable {
         ts.setTargetTurbineSpeed(targetTurbineSpeed);
         ts.setTps(tps);
         ts.setTpsActive(tpsActive);
+        ts.setTpsFrozenCriteria(tpsCriteria.getFrozenCriteria());
         ts.setTurningGear(turningGearState);
 
         // Lube oil system needs some more data as it is always dependend on
@@ -1043,6 +1080,7 @@ public class Turbine extends Subsystem implements Runnable {
         targetTurbineSpeed = ts.getTargetTurbineSpeed();
         tps = ts.getTps();
         tpsActive = ts.isTpsActive();
+        tpsCriteria.restore(ts.getTpsFrozenCriteria(), tpsActive);
         turningGearState = ts.getTurningGear();
 
         oilPressure.setEffort(ts.getLubeOilPressue());

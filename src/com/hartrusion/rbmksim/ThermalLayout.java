@@ -4183,7 +4183,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // there is no need to have a class field for them.
         // NOTE that there's this alarm thing that triggers alarms and events.
         // to prevent further actions, use either safety definitions here or
-        // use the checkRpsDisengage in the reactor core. Events are one-time
+        // use initRpsCriteria in the reactor core. Events are one-time
         // only, so usually there is an alarm event AND some other place that
         // prevents something because certain conditions (like alarm present)
         // are met.
@@ -4222,7 +4222,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Drum1Level",
+                        AlarmState.MAX1);
                 for (int jdx = 0; jdx < 3; jdx++) {
                     feedwaterShutoffValve[0][jdx].operateCloseValve();
                 }
@@ -4231,7 +4232,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Drum1Level",
+                        AlarmState.MIN1);
                 blowdownBalanceControlLoop.setManualMode(true);
                 blowdownReturnValve[0].operateCloseValve();
                 blowdownValveFromDrum[1].operateCloseValve();
@@ -4261,7 +4263,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Drum2Level",
+                        AlarmState.MAX1);
                 for (int jdx = 0; jdx < 3; jdx++) {
                     feedwaterShutoffValve[1][jdx].operateCloseValve();
                 }
@@ -4270,7 +4273,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Drum2Level",
+                        AlarmState.MIN1);
                 blowdownBalanceControlLoop.setManualMode(true);
                 blowdownReturnValve[1].operateCloseValve();
                 blowdownValveFromDrum[1].operateCloseValve();
@@ -4302,13 +4306,15 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
             @Override
             public void run() {
-                turbine.triggerTurbineTrip();
+                turbine.triggerTurbineTrip("Drum1Pressure",
+                        AlarmState.MIN1);
             }
         });
         am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Drum1Pressure",
+                        AlarmState.MAX1);
             }
         });
         am.registerAlarmManager(alarmManager);
@@ -4332,13 +4338,15 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
             @Override
             public void run() {
-                turbine.triggerTurbineTrip();
+                turbine.triggerTurbineTrip("Drum2Pressure",
+                        AlarmState.MIN1);
             }
         });
         am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Drum2Pressure",
+                        AlarmState.MAX1);
             }
         });
         am.registerAlarmManager(alarmManager);
@@ -4389,7 +4397,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Loop1Flow",
+                        AlarmState.MIN1);
             }
         });
         // We need both alarms as the initial state can already be min2 and
@@ -4397,7 +4406,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MIN2) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Loop1Flow",
+                        AlarmState.MIN1);
                 // Todo: Min2 trigger eccs system operation?
             }
         });
@@ -4421,20 +4431,23 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Loop2Flow",
+                        AlarmState.MIN1);
             }
-        }); */
+        });
         // We need both alarms as the initial state can already be min2 and
         // min1 would be skipped that way.
         am.addAlarmAction(new AlarmAction(AlarmState.MIN2) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Loop2Flow",
+                        AlarmState.MIN1);
                 // Todo: Min2 trigger eccs system operation
             }
         });
         am.registerAlarmManager(alarmManager);
         alarmUpdater.submit(am);
+        */
 
         // MCP Pump cavitation: This uses an aritifial value.
         am = new ValueAlarmMonitor();
@@ -4797,7 +4810,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Feed1Pressure",
+                        AlarmState.MIN1);
             }
         });
         am.registerAlarmManager(alarmManager);
@@ -4818,7 +4832,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
+                core.triggerAutoShutdown("Feed2Pressure",
+                        AlarmState.MIN1);
             }
         });
         am.registerAlarmManager(alarmManager);
@@ -4934,10 +4949,31 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
             @Override
             public void run() {
-                turbine.triggerTurbineTrip();
+                turbine.triggerTurbineTrip("CondenserVacuum",
+                        AlarmState.MIN1);
             }
         });
 
+        am.registerAlarmManager(alarmManager);
+        alarmUpdater.submit(am);
+
+        // Main cooling water through the condenser in t/s. One main coolant pump
+        // delivers 33.7, two 55.6, three 71.2 and four 82.6 t/s, so two or
+        // three pumps are the desired state, a single pump is sufficient but
+        // reported as low, and four pumps deliver more than necessary.
+        am = new ValueAlarmMonitor();
+        am.setName("CondenserCoolantFlow");
+        am.addInputProvider(() -> condenserCoolantCollector.getFlow() * 1e-3);
+        am.defineAlarm(80.0, AlarmState.HIGH1);
+        am.defineAlarm(45.0, AlarmState.LOW1);
+        am.defineAlarm(25.0, AlarmState.MIN1);
+        am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
+            @Override
+            public void run() {
+                core.triggerAutoShutdown("CondenserCoolantFlow",
+                        AlarmState.MIN1);
+            }
+        });
         am.registerAlarmManager(alarmManager);
         alarmUpdater.submit(am);
 
@@ -5009,15 +5045,19 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
-                turbine.triggerTurbineTrip();
+                core.triggerAutoShutdown("HotwellLevel",
+                        AlarmState.MAX1);
+                turbine.triggerTurbineTrip("HotwellLevel",
+                        AlarmState.MAX1);
             }
         });
         am.addAlarmAction(new AlarmAction(AlarmState.MIN1) {
             @Override
             public void run() {
-                core.triggerAutoShutdown();
-                turbine.triggerTurbineTrip();
+                core.triggerAutoShutdown("HotwellLevel",
+                        AlarmState.MIN1);
+                turbine.triggerTurbineTrip("HotwellLevel",
+                        AlarmState.MIN1);
             }
         });
         am.registerAlarmManager(alarmManager);
@@ -5169,7 +5209,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
             @Override
             public void run() {
-                turbine.triggerTurbineTrip();
+                turbine.triggerTurbineTrip("ReheaterCondensateTemp",
+                        AlarmState.MAX1);
             }
         });
         am.registerAlarmManager(alarmManager);

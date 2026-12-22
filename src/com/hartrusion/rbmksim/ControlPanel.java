@@ -28,7 +28,9 @@ import com.hartrusion.rbmksim.gui.panels.PanelPreheaters;
 import com.hartrusion.rbmksim.gui.panels.PanelFeedwater;
 import com.hartrusion.rbmksim.gui.panels.PanelBypassValve;
 import com.hartrusion.rbmksim.gui.panels.PanelAuxCondenser;
+import com.hartrusion.rbmksim.gui.panels.PanelReactorProtection;
 import com.hartrusion.rbmksim.gui.panels.PanelTurbine;
+import com.hartrusion.rbmksim.gui.panels.PanelTurbineProtection;
 import com.hartrusion.rbmksim.gui.panels.PanelDeaerators;
 import com.hartrusion.rbmksim.gui.panels.PanelGenerator;
 import com.hartrusion.mvc.ActionCommand;
@@ -232,6 +234,9 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemGenerator = new javax.swing.JMenuItem();
         jSeparator13 = new javax.swing.JPopupMenu.Separator();
         jMenuItemCoolant = new javax.swing.JMenuItem();
+        jSeparator14 = new javax.swing.JPopupMenu.Separator();
+        jMenuItemReactorProtection = new javax.swing.JMenuItem();
+        jMenuItemTurbineProtection = new javax.swing.JMenuItem();
         jMenuMnemonics = new javax.swing.JMenu();
         jMenuItemMnemonicBlowdown = new javax.swing.JMenuItem();
         jMenuItemMnemonicLoop1 = new javax.swing.JMenuItem();
@@ -448,6 +453,15 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemCoolant.setText("Coolant");
         jMenuItemCoolant.addActionListener(this::jMenuItemCoolantActionPerformed);
         jMenuControls.add(jMenuItemCoolant);
+        jMenuControls.add(jSeparator14);
+
+        jMenuItemReactorProtection.setText("Reactor Protection");
+        jMenuItemReactorProtection.addActionListener(this::jMenuItemReactorProtectionActionPerformed);
+        jMenuControls.add(jMenuItemReactorProtection);
+
+        jMenuItemTurbineProtection.setText("Turbine Protection");
+        jMenuItemTurbineProtection.addActionListener(this::jMenuItemTurbineProtectionActionPerformed);
+        jMenuControls.add(jMenuItemTurbineProtection);
 
         jMenuBar1.add(jMenuControls);
 
@@ -932,6 +946,28 @@ public class ControlPanel extends javax.swing.JFrame implements
         // if theres no active frame, generate it and make it known here.
         initializeControlPanel(new PanelCoolant(), "Coolant");
     }//GEN-LAST:event_jMenuItemCoolantActionPerformed
+
+    private void jMenuItemReactorProtectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemReactorProtectionActionPerformed
+        for (InternalFramePanel pf : panels) {
+            if (pf.getPanelName().equals("Reactor Protection")) {
+                pf.toFront();
+                return;
+            }
+        }
+        // if theres no active frame, generate it and make it known here.
+        initializeControlPanel(new PanelReactorProtection(), "Reactor Protection");
+    }//GEN-LAST:event_jMenuItemReactorProtectionActionPerformed
+
+    private void jMenuItemTurbineProtectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemTurbineProtectionActionPerformed
+        for (InternalFramePanel pf : panels) {
+            if (pf.getPanelName().equals("Turbine Protection")) {
+                pf.toFront();
+                return;
+            }
+        }
+        // if theres no active frame, generate it and make it known here.
+        initializeControlPanel(new PanelTurbineProtection(), "Turbine Protection");
+    }//GEN-LAST:event_jMenuItemTurbineProtectionActionPerformed
 
     private void jMenuItemMnemonicBlowdownActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMnemonicBlowdownActionPerformed
         // Check if there is already an active frame using the slected class
@@ -2194,6 +2230,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemPresetPressureControl;
     private javax.swing.JMenuItem jMenuItemPresetReactorOperator;
     private javax.swing.JMenuItem jMenuItemPressureSetpoint;
+    private javax.swing.JMenuItem jMenuItemReactorProtection;
     private javax.swing.JMenuItem jMenuItemRecirculation;
     private javax.swing.JMenuItem jMenuItemRepair;
     private javax.swing.JMenuItem jMenuItemSetTestPower;
@@ -2209,6 +2246,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItemTurbineHelp;
     private javax.swing.JMenuItem jMenuItemTurbineLPTemperatures;
     private javax.swing.JMenuItem jMenuItemTurbineOperator;
+    private javax.swing.JMenuItem jMenuItemTurbineProtection;
     private javax.swing.JMenuItem jMenuItemTurbineReheaterDiag;
     private javax.swing.JMenuItem jMenuItemViewAlarmList;
     private javax.swing.JMenuItem jMenuItemViewCore1;
@@ -2232,6 +2270,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JPopupMenu.Separator jSeparator11;
     private javax.swing.JPopupMenu.Separator jSeparator12;
     private javax.swing.JPopupMenu.Separator jSeparator13;
+    private javax.swing.JPopupMenu.Separator jSeparator14;
     private javax.swing.JPopupMenu.Separator jSeparator2;
     private javax.swing.JPopupMenu.Separator jSeparator3;
     private javax.swing.JSeparator jSeparator4;

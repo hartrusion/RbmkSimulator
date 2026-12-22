@@ -18,6 +18,7 @@ package com.hartrusion.rbmksim;
 
 import com.hartrusion.control.ControlCommand;
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * Holds current state for saving and loading of the turbine subsystem.
@@ -29,6 +30,11 @@ public class TurbineState implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private boolean tpsActive;
+    /**
+     * Names of the criteria that have caused the active trip, null if they are
+     * not frozen or if the save game was written before they existed.
+     */
+    private List<String> tpsFrozenCriteria;
     private ControlCommand tps;
     private double targetTurbineSpeed;
     private SpeedSelect setpointSpeedGradient;
@@ -45,6 +51,14 @@ public class TurbineState implements Serializable {
 
     public void setTpsActive(boolean tpsActive) {
         this.tpsActive = tpsActive;
+    }
+
+    public List<String> getTpsFrozenCriteria() {
+        return tpsFrozenCriteria;
+    }
+
+    public void setTpsFrozenCriteria(List<String> tpsFrozenCriteria) {
+        this.tpsFrozenCriteria = tpsFrozenCriteria;
     }
 
     public ControlCommand getTps() {

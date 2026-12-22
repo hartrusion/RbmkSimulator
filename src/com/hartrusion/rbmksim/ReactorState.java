@@ -43,6 +43,11 @@ public class ReactorState implements java.io.Serializable {
     
     private ControlCommand rps;
     private boolean rpsActive;
+    /**
+     * Names of the criteria that have caused the active trip, null if they are
+     * not frozen or if the save game was written before they existed.
+     */
+    private List<String> rpsFrozenCriteria;
     private boolean globalControlEnabled;
     private boolean globalControlActive;
     private boolean globalControlTransient;
@@ -98,6 +103,14 @@ public class ReactorState implements java.io.Serializable {
 
     public void setRpsActive(boolean rpsActive) {
         this.rpsActive = rpsActive;
+    }
+
+    public List<String> getRpsFrozenCriteria() {
+        return rpsFrozenCriteria;
+    }
+
+    public void setRpsFrozenCriteria(List<String> rpsFrozenCriteria) {
+        this.rpsFrozenCriteria = rpsFrozenCriteria;
     }
 
     public boolean isGlobalControlEnabled() {
