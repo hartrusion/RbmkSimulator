@@ -50,8 +50,8 @@ import java.util.Arrays;
  * and is shown as "---" otherwise. The four main circulation pumps (MCP) of
  * each loop are drawn as one pump symbol, which shows the highest state of
  * these four pumps, so that the symbol is shown running as soon as one of
- * the pumps runs. The valves from the PSP pumps, the CCS pumps and the
- * pressure vessels have a control indicator, which is highlighted while the
+ * the pumps runs. The valves from the PSP pumps, the CCS pumps, feed
+ * pump 3 and the pressure vessels have a control indicator, which is highlighted while the
  * two-point controller of the valve is on automatic.
  *
  * <p>
@@ -1233,8 +1233,14 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
                         evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS1#FPFillValve_Pos" ->
                 valveFeedPump3To13.showValveState(evt.getNewValue());
+            case "ECCS1#FPFillValveControlState" ->
+                valveFeedPump3To13.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS2#FPFillValve_Pos" ->
                 valveFeedPump3To23.showValveState(evt.getNewValue());
+            case "ECCS2#FPFillValveControlState" ->
+                valveFeedPump3To23.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS1#PspPumpSuctionValve_Pos" ->
                 valvePspPump1Suction.showValveState(evt.getNewValue());
             case "ECCS1#PspPumpDischargeValve_Pos" ->

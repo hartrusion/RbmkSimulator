@@ -1008,7 +1008,8 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         }
 
         // The valves from feed pump 3 into the ECCS lines have a two-point
-        // controller in ThermalLayout without any input. Here it closes the
+        // controller, which follows the drum level in ThermalLayout. As the
+        // drums do not exist anymore, it closes the
         // valves before the deaerator runs empty and opens them again when
         // the condensate pumps have refilled it, so that the input is the
         // level above the middle between both switching levels.

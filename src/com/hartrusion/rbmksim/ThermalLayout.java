@@ -641,6 +641,20 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private static final double BOOSTER_CAVITATION_DECREASE = 20.0;
 
     /**
+     * Control error in cm that closes the valves from feed pump 3 into the
+     * ECCS lines while the pressure of the pump is too low. It only has to be
+     * below the negative hysteresis of their two-point controllers.
+     */
+    private static final double ECCS_FP_FILL_CLOSE_ERROR = -100.0;
+
+    /**
+     * Pressure difference in Pa between the outlet of feed pump 3 and the
+     * third ECCS line, below which both pressures are regarded as equal. The
+     * open valve passes 0.2 kg/s with this difference.
+     */
+    private static final double ECCS_FP_FILL_PRESSURE_BAND = 1000.0;
+
+    /**
      * Number of cycles between the action that opens the feed valves of the
      * third ECCS line by hand and the moment at which they begin to open,
      * which is 8 s with the cycle time of 100 ms.
@@ -4159,6 +4173,40 @@ public class ThermalLayout extends Subsystem implements Runnable {
             ((TwoPointControl) eccsPvValve[0][idx].getController())
                     .setHysteresis(16);
             ((TwoPointControl) eccsPvValve[1][idx].getController())
+                    .setHysteresis(16);
+        }
+
+        // The valves from feed pump 3 follow the drum level as well, but they
+        // may only open while the pump outlet has a higher pressure than the
+        // ECCS line, as the water would flow backwards otherwise. This is part
+        // of the control error and not a safe closed provider, because the
+        // safety logic would switch the controller to manual operation. This
+        // way, it stays on automatic and waits for the pressure.
+        for (int idx = 0; idx < 2; idx++) {
+            final int loop = idx;
+            eccsFPFillValve[idx].getController().addInputProvider(() -> {
+                // Both pressures are not calculated yet in the first cycle.
+                if (!feedwaterSparePumpOut.effortUpdated()
+                        || !eccsFeedLineIn[loop][2].effortUpdated()) {
+                    return ECCS_FP_FILL_CLOSE_ERROR;
+                }
+                double pressureDifference = feedwaterSparePumpOut.getEffort()
+                        - eccsFeedLineIn[loop][2].getEffort();
+                if (pressureDifference < -ECCS_FP_FILL_PRESSURE_BAND) {
+                    return ECCS_FP_FILL_CLOSE_ERROR;
+                }
+                double levelError = setpointDrumLevel[0].getOutput() - 8.0
+                        - ((loopSteamDrum[loop].getFillHeight() - 1.15) * 100);
+                if (pressureDifference > ECCS_FP_FILL_PRESSURE_BAND) {
+                    return levelError;
+                }
+                // Without a pressure difference, the valve may close but not
+                // open. An open valve in front of a closed feed valve has no
+                // pressure difference and would open and close all the time if
+                // it was closed here.
+                return Math.min(levelError, 0.0);
+            });
+            ((TwoPointControl) eccsFPFillValve[idx].getController())
                     .setHysteresis(16);
         }
 
