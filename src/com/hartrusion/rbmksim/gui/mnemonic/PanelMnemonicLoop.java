@@ -792,6 +792,11 @@ public class PanelMnemonicLoop extends com.hartrusion.util.JPanelScaleable imple
                 jLabelReadingMcpInPressure.setText(
                         String.format("%.1f", newValue)
                                 .replaceAll("(\\.\\d+?)0*$", "$1") + " bar");
+            case "EccsFeedFlow" ->
+                // Rounding first avoids that a small negative flow is shown
+                // as "-0".
+                jLabelReadingECCSFlow.setText(
+                        Math.round(newValue) + " kg/s");
             case "BlowdownFlowToFeedwaterIn" ->
                 jLabelBlowdownFlow.setText(
                         String.format("%.0f", newValue) + " kg/s");

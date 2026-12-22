@@ -16,6 +16,7 @@
  */
 package com.hartrusion.rbmksim.gui.mnemonic;
 
+import com.hartrusion.control.ControlCommand;
 import com.hartrusion.modeling.automated.PumpState;
 import com.hartrusion.mvc.UpdateReceiver;
 import java.beans.PropertyChangeEvent;
@@ -49,7 +50,9 @@ import java.util.Arrays;
  * and is shown as "---" otherwise. The four main circulation pumps (MCP) of
  * each loop are drawn as one pump symbol, which shows the highest state of
  * these four pumps, so that the symbol is shown running as soon as one of
- * the pumps runs.
+ * the pumps runs. The valves from the PSP pumps, the CCS pumps and the
+ * pressure vessels have a control indicator, which is highlighted while the
+ * two-point controller of the valve is on automatic.
  *
  * <p>
  * The background with the lines and vessels is drawn by
@@ -1148,36 +1151,84 @@ public class PanelMnemonicEccs extends com.hartrusion.util.JPanelScaleable
                 valveFeed23.showValveState(evt.getNewValue());
             case "ECCS11#PspPumpValve_Pos" ->
                 valvePsp1To11.showValveState(evt.getNewValue());
+            case "ECCS11#PspPumpValveControlState" ->
+                valvePsp1To11.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS21#PspPumpValve_Pos" ->
                 valvePsp1To21.showValveState(evt.getNewValue());
+            case "ECCS21#PspPumpValveControlState" ->
+                valvePsp1To21.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS12#PspPumpValve_Pos" ->
                 valvePsp2To12.showValveState(evt.getNewValue());
+            case "ECCS12#PspPumpValveControlState" ->
+                valvePsp2To12.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS22#PspPumpValve_Pos" ->
                 valvePsp2To22.showValveState(evt.getNewValue());
+            case "ECCS22#PspPumpValveControlState" ->
+                valvePsp2To22.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS13#PspPumpValve_Pos" ->
                 valvePsp3To13.showValveState(evt.getNewValue());
+            case "ECCS13#PspPumpValveControlState" ->
+                valvePsp3To13.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS23#PspPumpValve_Pos" ->
                 valvePsp3To23.showValveState(evt.getNewValue());
+            case "ECCS23#PspPumpValveControlState" ->
+                valvePsp3To23.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS11#CcsPumpValve_Pos" ->
                 valveCcs1To11.showValveState(evt.getNewValue());
+            case "ECCS11#CcsPumpValveControlState" ->
+                valveCcs1To11.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS21#CcsPumpValve_Pos" ->
                 valveCcs1To21.showValveState(evt.getNewValue());
+            case "ECCS21#CcsPumpValveControlState" ->
+                valveCcs1To21.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS12#CcsPumpValve_Pos" ->
                 valveCcs2To12.showValveState(evt.getNewValue());
+            case "ECCS12#CcsPumpValveControlState" ->
+                valveCcs2To12.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS22#CcsPumpValve_Pos" ->
                 valveCcs2To22.showValveState(evt.getNewValue());
+            case "ECCS22#CcsPumpValveControlState" ->
+                valveCcs2To22.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS13#CcsPumpValve_Pos" ->
                 valveCcs3To13.showValveState(evt.getNewValue());
+            case "ECCS13#CcsPumpValveControlState" ->
+                valveCcs3To13.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS23#CcsPumpValve_Pos" ->
                 valveCcs3To23.showValveState(evt.getNewValue());
+            case "ECCS23#CcsPumpValveControlState" ->
+                valveCcs3To23.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS11#PvValve_Pos" ->
                 valveVessel1To11.showValveState(evt.getNewValue());
+            case "ECCS11#PvValveControlState" ->
+                valveVessel1To11.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS21#PvValve_Pos" ->
                 valveVessel1To21.showValveState(evt.getNewValue());
+            case "ECCS21#PvValveControlState" ->
+                valveVessel1To21.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS12#PvValve_Pos" ->
                 valveVessel2To12.showValveState(evt.getNewValue());
+            case "ECCS12#PvValveControlState" ->
+                valveVessel2To12.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS22#PvValve_Pos" ->
                 valveVessel2To22.showValveState(evt.getNewValue());
+            case "ECCS22#PvValveControlState" ->
+                valveVessel2To22.setControlIndicatorActive(
+                        evt.getNewValue() == ControlCommand.AUTOMATIC);
             case "ECCS1#FPFillValve_Pos" ->
                 valveFeedPump3To13.showValveState(evt.getNewValue());
             case "ECCS2#FPFillValve_Pos" ->
