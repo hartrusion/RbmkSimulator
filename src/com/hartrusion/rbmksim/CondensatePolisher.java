@@ -122,7 +122,8 @@ public class CondensatePolisher extends Subsystem implements Runnable {
      * last step is followed by IDLE again. The spent resin is not regenerated
      * in the mixed bed filter, it is replaced by a charge of fresh resin.
      * Including the 4 s that the valves need to close at the end, the whole
-     * regeneration takes 60 s.
+     * regeneration takes 60 s. The duration was, however, later now tweaked 
+     * a bit to take more time.
      */
     private enum RegenerationStep {
         /**
@@ -133,31 +134,31 @@ public class CondensatePolisher extends Subsystem implements Runnable {
          * Wash water flows upwards through the mechanical filter and carries
          * the retained particles into the waste water.
          */
-        BACKWASH(8),
+        BACKWASH(30),
         /**
          * Water from below flushes the spent resin out of the mixed bed.
          */
-        RESIN_DISCHARGE(12),
+        RESIN_DISCHARGE(30),
         /**
          * Fresh resin is flushed into the mixed bed, while the transport water
          * leaves through the resin trap.
          */
-        RESIN_FILL(10),
+        RESIN_FILL(20),
         /**
          * Nitrogen from below mixes cation and anion resin, which have
          * separated during the filling because of their different density.
          */
-        MIXING(8),
+        MIXING(15),
         /**
          * The vessel is filled up with water slowly, as the resins would
          * separate again otherwise.
          */
-        WATER_FILL(8),
+        WATER_FILL(10),
         /**
          * Water flows downwards through the resin into the waste water until
          * the resin is clean.
          */
-        RINSING(10);
+        RINSING(15);
 
         /**
          * Duration of the step in seconds, including the valve movements.
