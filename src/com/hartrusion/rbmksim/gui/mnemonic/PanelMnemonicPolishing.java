@@ -86,21 +86,55 @@ public class PanelMnemonicPolishing extends com.hartrusion.util.JPanelScaleable
         valveToBoosterPumps = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveToCondensateStorage = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
         valveBypass = new com.hartrusion.rbmksim.gui.mnemonic.Valve();
+        jLabelCondIn = new javax.swing.JLabel();
+        jLabelBoostPumps = new javax.swing.JLabel();
+        jLabelBypass = new javax.swing.JLabel();
+        jLabelPolisher1 = new javax.swing.JLabel();
+        jLabelPolisher2 = new javax.swing.JLabel();
+        jLabelDrain1 = new javax.swing.JLabel();
+        jLabelDrain2 = new javax.swing.JLabel();
+        jLabelDrain3 = new javax.swing.JLabel();
+        jLabelDrain4 = new javax.swing.JLabel();
+        jLabelPolResin1 = new javax.swing.JLabel();
+        jLabelPolResin2 = new javax.swing.JLabel();
+        jLabelToCcs1 = new javax.swing.JLabel();
+        jLabelToCcs2 = new javax.swing.JLabel();
+        jLabelFilter1 = new javax.swing.JLabel();
+        jLabelFilter2 = new javax.swing.JLabel();
+        jLabelN21 = new javax.swing.JLabel();
+        jLabelN22 = new javax.swing.JLabel();
+        jLabelPol11 = new javax.swing.JLabel();
+        jLabelVent1 = new javax.swing.JLabel();
+        jLabelVent2 = new javax.swing.JLabel();
+        jLabelDeion3 = new javax.swing.JLabel();
+        jLabelDeion2 = new javax.swing.JLabel();
+        jLabelDeion1 = new javax.swing.JLabel();
+        jLabelDeion4 = new javax.swing.JLabel();
+        jLabelReadingState1 = new javax.swing.JLabel();
+        jLabelReadingState2 = new javax.swing.JLabel();
+        jLabelReadingLoad1 = new javax.swing.JLabel();
+        jLabelReadingLoad2 = new javax.swing.JLabel();
+        jLabelReadingCondensate2Flow = new javax.swing.JLabel();
+        jLabelReadingCondensate2Temperature = new javax.swing.JLabel();
+        jLabelReadingCondensate1Temperature = new javax.swing.JLabel();
+        jLabelReadingCondensate1Flow = new javax.swing.JLabel();
+        jLabelS2 = new javax.swing.JLabel();
+        jLabelPstate = new javax.swing.JLabel();
+        jLabelS1 = new javax.swing.JLabel();
         mnemonicBackground = new com.hartrusion.rbmksim.gui.mnemonic.MnemonicPolishingBackground();
 
         setMaximumSize(new java.awt.Dimension(484, 460));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
         valvePolisher1Intake.setVertical(true);
         add(valvePolisher1Intake, new org.netbeans.lib.awtextra.AbsoluteConstraints(83, 26, -1, -1));
 
         valvePolisher1Outlet.setVertical(true);
         add(valvePolisher1Outlet, new org.netbeans.lib.awtextra.AbsoluteConstraints(83, 396, -1, -1));
-
         add(valvePolisher1WashWater, new org.netbeans.lib.awtextra.AbsoluteConstraints(48, 147, -1, -1));
 
         valvePolisher1BackwashDrain.setVertical(true);
         add(valvePolisher1BackwashDrain, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 88, -1, -1));
-
         add(valvePolisher1ResinFlush, new org.netbeans.lib.awtextra.AbsoluteConstraints(48, 291, -1, -1));
         add(valvePolisher1ResinDischarge, new org.netbeans.lib.awtextra.AbsoluteConstraints(119, 232, -1, -1));
         add(valvePolisher1ResinFill, new org.netbeans.lib.awtextra.AbsoluteConstraints(119, 196, -1, -1));
@@ -117,12 +151,10 @@ public class PanelMnemonicPolishing extends com.hartrusion.util.JPanelScaleable
 
         valvePolisher2Outlet.setVertical(true);
         add(valvePolisher2Outlet, new org.netbeans.lib.awtextra.AbsoluteConstraints(267, 396, -1, -1));
-
         add(valvePolisher2WashWater, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 147, -1, -1));
 
         valvePolisher2BackwashDrain.setVertical(true);
         add(valvePolisher2BackwashDrain, new org.netbeans.lib.awtextra.AbsoluteConstraints(334, 88, -1, -1));
-
         add(valvePolisher2ResinFlush, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 291, -1, -1));
         add(valvePolisher2ResinDischarge, new org.netbeans.lib.awtextra.AbsoluteConstraints(303, 232, -1, -1));
         add(valvePolisher2ResinFill, new org.netbeans.lib.awtextra.AbsoluteConstraints(303, 196, -1, -1));
@@ -133,7 +165,6 @@ public class PanelMnemonicPolishing extends com.hartrusion.util.JPanelScaleable
 
         valvePolisher2Drain.setVertical(true);
         add(valvePolisher2Drain, new org.netbeans.lib.awtextra.AbsoluteConstraints(334, 364, -1, -1));
-
         add(valveFromCondensatePumps, new org.netbeans.lib.awtextra.AbsoluteConstraints(326, 13, -1, -1));
         add(valveToBoosterPumps, new org.netbeans.lib.awtextra.AbsoluteConstraints(362, 431, -1, -1));
         add(valveToCondensateStorage, new org.netbeans.lib.awtextra.AbsoluteConstraints(32, 431, -1, -1));
@@ -141,11 +172,273 @@ public class PanelMnemonicPolishing extends com.hartrusion.util.JPanelScaleable
         valveBypass.setVertical(true);
         add(valveBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(439, 208, -1, -1));
 
+        jLabelCondIn.setFont(jLabelCondIn.getFont().deriveFont(jLabelCondIn.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelCondIn.getFont().getSize()-3));
+        jLabelCondIn.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelCondIn.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabelCondIn.setText("Cond In");
+        add(jLabelCondIn, new org.netbeans.lib.awtextra.AbsoluteConstraints(408, 4, 54, -1));
+
+        jLabelBoostPumps.setFont(jLabelBoostPumps.getFont().deriveFont(jLabelBoostPumps.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelBoostPumps.getFont().getSize()-3));
+        jLabelBoostPumps.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelBoostPumps.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelBoostPumps.setText("Boost Pumps");
+        add(jLabelBoostPumps, new org.netbeans.lib.awtextra.AbsoluteConstraints(404, 444, 62, -1));
+
+        jLabelBypass.setFont(jLabelBypass.getFont().deriveFont(jLabelBypass.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelBypass.getFont().getSize()-3));
+        jLabelBypass.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelBypass.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelBypass.setText("Bypass");
+        add(jLabelBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(396, 220, 40, -1));
+
+        jLabelPolisher1.setFont(jLabelPolisher1.getFont().deriveFont(jLabelPolisher1.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelPolisher1.getFont().getSize()-3));
+        jLabelPolisher1.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelPolisher1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelPolisher1.setText("Polisher 1");
+        add(jLabelPolisher1, new org.netbeans.lib.awtextra.AbsoluteConstraints(122, 48, 58, -1));
+
+        jLabelPolisher2.setFont(jLabelPolisher2.getFont().deriveFont(jLabelPolisher2.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelPolisher2.getFont().getSize()-3));
+        jLabelPolisher2.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelPolisher2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelPolisher2.setText("Polisher 2");
+        add(jLabelPolisher2, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 46, 64, -1));
+
+        jLabelDrain1.setFont(jLabelDrain1.getFont().deriveFont(jLabelDrain1.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelDrain1.getFont().getSize()-3));
+        jLabelDrain1.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelDrain1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelDrain1.setText("Drain");
+        add(jLabelDrain1, new org.netbeans.lib.awtextra.AbsoluteConstraints(142, 138, 34, -1));
+
+        jLabelDrain2.setFont(jLabelDrain2.getFont().deriveFont(jLabelDrain2.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelDrain2.getFont().getSize()-3));
+        jLabelDrain2.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelDrain2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelDrain2.setText("Drain");
+        add(jLabelDrain2, new org.netbeans.lib.awtextra.AbsoluteConstraints(326, 138, 34, -1));
+
+        jLabelDrain3.setFont(jLabelDrain3.getFont().deriveFont(jLabelDrain3.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelDrain3.getFont().getSize()-3));
+        jLabelDrain3.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelDrain3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelDrain3.setText("Drain");
+        add(jLabelDrain3, new org.netbeans.lib.awtextra.AbsoluteConstraints(326, 416, 34, -1));
+
+        jLabelDrain4.setFont(jLabelDrain4.getFont().deriveFont(jLabelDrain4.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelDrain4.getFont().getSize()-3));
+        jLabelDrain4.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelDrain4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelDrain4.setText("Drain");
+        add(jLabelDrain4, new org.netbeans.lib.awtextra.AbsoluteConstraints(142, 416, 34, -1));
+
+        jLabelPolResin1.setFont(jLabelPolResin1.getFont().deriveFont(jLabelPolResin1.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelPolResin1.getFont().getSize()-3));
+        jLabelPolResin1.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelPolResin1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelPolResin1.setText("Resin");
+        add(jLabelPolResin1, new org.netbeans.lib.awtextra.AbsoluteConstraints(348, 216, 34, -1));
+
+        jLabelPolResin2.setFont(jLabelPolResin2.getFont().deriveFont(jLabelPolResin2.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelPolResin2.getFont().getSize()-3));
+        jLabelPolResin2.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelPolResin2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelPolResin2.setText("Resin");
+        add(jLabelPolResin2, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 216, 34, -1));
+
+        jLabelToCcs1.setFont(jLabelToCcs1.getFont().deriveFont(jLabelToCcs1.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelToCcs1.getFont().getSize()-3));
+        jLabelToCcs1.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelToCcs1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelToCcs1.setText("To cold cond.");
+        add(jLabelToCcs1, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 400, 72, -1));
+
+        jLabelToCcs2.setFont(jLabelToCcs2.getFont().deriveFont(jLabelToCcs2.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelToCcs2.getFont().getSize()-3));
+        jLabelToCcs2.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelToCcs2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelToCcs2.setText("storage");
+        add(jLabelToCcs2, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 414, 72, -1));
+
+        jLabelFilter1.setFont(jLabelFilter1.getFont().deriveFont(jLabelFilter1.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelFilter1.getFont().getSize()-3));
+        jLabelFilter1.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelFilter1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelFilter1.setText("Filter");
+        add(jLabelFilter1, new org.netbeans.lib.awtextra.AbsoluteConstraints(42, 118, 36, -1));
+
+        jLabelFilter2.setFont(jLabelFilter2.getFont().deriveFont(jLabelFilter2.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelFilter2.getFont().getSize()-3));
+        jLabelFilter2.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelFilter2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelFilter2.setText("Filter");
+        add(jLabelFilter2, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 118, 36, -1));
+
+        jLabelN21.setFont(jLabelN21.getFont().deriveFont(jLabelN21.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelN21.getFont().getSize()-3));
+        jLabelN21.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelN21.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelN21.setText("N2");
+        add(jLabelN21, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 244, 22, -1));
+
+        jLabelN22.setFont(jLabelN22.getFont().deriveFont(jLabelN22.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelN22.getFont().getSize()-3));
+        jLabelN22.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelN22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelN22.setText("N2");
+        add(jLabelN22, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 244, 22, -1));
+
+        jLabelPol11.setFont(jLabelPol11.getFont().deriveFont(jLabelPol11.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelPol11.getFont().getSize()-3));
+        jLabelPol11.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelPol11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelPol11.setText("Pol.");
+        add(jLabelPol11, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 32, 26, -1));
+
+        jLabelVent1.setFont(jLabelVent1.getFont().deriveFont(jLabelVent1.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelVent1.getFont().getSize()-3));
+        jLabelVent1.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelVent1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelVent1.setText("Vent");
+        jLabelVent1.setToolTipText("");
+        add(jLabelVent1, new org.netbeans.lib.awtextra.AbsoluteConstraints(294, 102, 34, -1));
+
+        jLabelVent2.setFont(jLabelVent2.getFont().deriveFont(jLabelVent2.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelVent2.getFont().getSize()-3));
+        jLabelVent2.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelVent2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelVent2.setText("Vent");
+        jLabelVent2.setToolTipText("");
+        add(jLabelVent2, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 102, 34, -1));
+
+        jLabelDeion3.setFont(jLabelDeion3.getFont().deriveFont(jLabelDeion3.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelDeion3.getFont().getSize()-3));
+        jLabelDeion3.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelDeion3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelDeion3.setText("Deion.");
+        add(jLabelDeion3, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 294, 34, -1));
+
+        jLabelDeion2.setFont(jLabelDeion2.getFont().deriveFont(jLabelDeion2.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelDeion2.getFont().getSize()-3));
+        jLabelDeion2.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelDeion2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelDeion2.setText("Deion.");
+        add(jLabelDeion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 294, 34, -1));
+
+        jLabelDeion1.setFont(jLabelDeion1.getFont().deriveFont(jLabelDeion1.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelDeion1.getFont().getSize()-3));
+        jLabelDeion1.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelDeion1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelDeion1.setText("Deion.");
+        add(jLabelDeion1, new org.netbeans.lib.awtextra.AbsoluteConstraints(4, 150, 34, -1));
+
+        jLabelDeion4.setFont(jLabelDeion4.getFont().deriveFont(jLabelDeion4.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelDeion4.getFont().getSize()-3));
+        jLabelDeion4.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelDeion4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelDeion4.setText("Deion.");
+        add(jLabelDeion4, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 150, 34, -1));
+
+        jLabelReadingState1.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingState1.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingState1.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingState1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingState1.setText("_____________");
+        jLabelReadingState1.setOpaque(true);
+        add(jLabelReadingState1, new org.netbeans.lib.awtextra.AbsoluteConstraints(336, 296, 96, 16));
+
+        jLabelReadingState2.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingState2.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingState2.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingState2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingState2.setText("_____________");
+        jLabelReadingState2.setOpaque(true);
+        add(jLabelReadingState2, new org.netbeans.lib.awtextra.AbsoluteConstraints(336, 320, 96, 16));
+
+        jLabelReadingLoad1.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingLoad1.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingLoad1.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingLoad1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingLoad1.setText("__ %");
+        jLabelReadingLoad1.setOpaque(true);
+        add(jLabelReadingLoad1, new org.netbeans.lib.awtextra.AbsoluteConstraints(72, 216, 40, 16));
+
+        jLabelReadingLoad2.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingLoad2.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingLoad2.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingLoad2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingLoad2.setText("__ %");
+        jLabelReadingLoad2.setOpaque(true);
+        add(jLabelReadingLoad2, new org.netbeans.lib.awtextra.AbsoluteConstraints(256, 216, 40, 16));
+
+        jLabelReadingCondensate2Flow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingCondensate2Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingCondensate2Flow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingCondensate2Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingCondensate2Flow.setText("____ kg/s");
+        jLabelReadingCondensate2Flow.setOpaque(true);
+        add(jLabelReadingCondensate2Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(206, 376, 64, 16));
+
+        jLabelReadingCondensate2Temperature.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingCondensate2Temperature.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingCondensate2Temperature.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingCondensate2Temperature.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingCondensate2Temperature.setText("___,_ °C");
+        jLabelReadingCondensate2Temperature.setOpaque(true);
+        add(jLabelReadingCondensate2Temperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(206, 358, 64, 16));
+
+        jLabelReadingCondensate1Temperature.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingCondensate1Temperature.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingCondensate1Temperature.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingCondensate1Temperature.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingCondensate1Temperature.setText("___,_ °C");
+        jLabelReadingCondensate1Temperature.setOpaque(true);
+        add(jLabelReadingCondensate1Temperature, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 358, 64, 16));
+
+        jLabelReadingCondensate1Flow.setBackground(new java.awt.Color(77, 69, 27));
+        jLabelReadingCondensate1Flow.setFont(new java.awt.Font("Monospaced", 1, 10)); // NOI18N
+        jLabelReadingCondensate1Flow.setForeground(new java.awt.Color(231, 255, 166));
+        jLabelReadingCondensate1Flow.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelReadingCondensate1Flow.setText("____ kg/s");
+        jLabelReadingCondensate1Flow.setOpaque(true);
+        add(jLabelReadingCondensate1Flow, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 376, 64, 16));
+
+        jLabelS2.setFont(jLabelS2.getFont().deriveFont(jLabelS2.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelS2.getFont().getSize()-3));
+        jLabelS2.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelS2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelS2.setText("2:");
+        add(jLabelS2, new org.netbeans.lib.awtextra.AbsoluteConstraints(316, 322, 14, -1));
+
+        jLabelPstate.setFont(jLabelPstate.getFont().deriveFont(jLabelPstate.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelPstate.getFont().getSize()-3));
+        jLabelPstate.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelPstate.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelPstate.setText("Polisher state");
+        add(jLabelPstate, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 278, 92, -1));
+
+        jLabelS1.setFont(jLabelS1.getFont().deriveFont(jLabelS1.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelS1.getFont().getSize()-3));
+        jLabelS1.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelS1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelS1.setText("1:");
+        add(jLabelS1, new org.netbeans.lib.awtextra.AbsoluteConstraints(316, 298, 14, -1));
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel jLabelBoostPumps;
+    private javax.swing.JLabel jLabelBypass;
+    private javax.swing.JLabel jLabelCondIn;
+    private javax.swing.JLabel jLabelDeion1;
+    private javax.swing.JLabel jLabelDeion2;
+    private javax.swing.JLabel jLabelDeion3;
+    private javax.swing.JLabel jLabelDeion4;
+    private javax.swing.JLabel jLabelDrain1;
+    private javax.swing.JLabel jLabelDrain2;
+    private javax.swing.JLabel jLabelDrain3;
+    private javax.swing.JLabel jLabelDrain4;
+    private javax.swing.JLabel jLabelFilter1;
+    private javax.swing.JLabel jLabelFilter2;
+    private javax.swing.JLabel jLabelN21;
+    private javax.swing.JLabel jLabelN22;
+    private javax.swing.JLabel jLabelPol11;
+    private javax.swing.JLabel jLabelPolResin1;
+    private javax.swing.JLabel jLabelPolResin2;
+    private javax.swing.JLabel jLabelPolisher1;
+    private javax.swing.JLabel jLabelPolisher2;
+    private javax.swing.JLabel jLabelPstate;
+    private javax.swing.JLabel jLabelReadingCondensate1Flow;
+    private javax.swing.JLabel jLabelReadingCondensate1Temperature;
+    private javax.swing.JLabel jLabelReadingCondensate2Flow;
+    private javax.swing.JLabel jLabelReadingCondensate2Temperature;
+    private javax.swing.JLabel jLabelReadingLoad1;
+    private javax.swing.JLabel jLabelReadingLoad2;
+    private javax.swing.JLabel jLabelReadingState1;
+    private javax.swing.JLabel jLabelReadingState2;
+    private javax.swing.JLabel jLabelS1;
+    private javax.swing.JLabel jLabelS2;
+    private javax.swing.JLabel jLabelToCcs1;
+    private javax.swing.JLabel jLabelToCcs2;
+    private javax.swing.JLabel jLabelVent1;
+    private javax.swing.JLabel jLabelVent2;
     private com.hartrusion.rbmksim.gui.mnemonic.MnemonicPolishingBackground mnemonicBackground;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveBypass;
     private com.hartrusion.rbmksim.gui.mnemonic.Valve valveFromCondensatePumps;
