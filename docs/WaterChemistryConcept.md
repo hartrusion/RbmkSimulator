@@ -163,6 +163,8 @@ The air in-leakage is coupled to the vacuum and approaches the conductivity of w
 
 The removal by the ejectors follows their steam, which falls to 0.8 kg/s at an extremely low load, so that the main ejectors then remove very little gas. The hotwell reached 0.26 µS/cm after 5 min in this state and was still rising, where an estimate of its final value gives 0.35 µS/cm. A conductivity alarm of the hotwell in this range is therefore a correct indication that the startup ejectors should be in service.
 
+The gas in the hotwell also limits the vacuum, because it can not condense. Up to 0.04 µS/cm of `gas`, the full vacuum can be reached. Above this value, the lowest absolute condenser pressure rises by 5 kPa for each 0.01 µS/cm up to 25 kPa, so that the alarm LOW1 of the vacuum at 10 kPa stays active above 0.06 µS/cm, while the gas alone never reaches the alarm LOW2 at 30 kPa. The pressure rises by at most 100 Pa/s, because the low pressure turbine would otherwise be tripped by its differential expansion. The gas is about 0.016 µS/cm at full load and 0.034 µS/cm at 50 % load, so that the main ejectors are sufficient there. At about 20 % load, the main ejectors alone leave more than 0.06 µS/cm, so that the vacuum stays at LOW1 until a startup ejector is in service.
+
 ### 4.3 Condensate Polishing
 
 The condensate polishing is an ion exchange plant with two parallel polishing lines between the main ejectors and the booster pumps. The condensate mnemonic only shows it as a plain rectangle with a bypass valve, while the details are shown on a mnemonic of its own. Two common valves in front of and behind both lines isolate the whole plant in addition to the valves of each line.

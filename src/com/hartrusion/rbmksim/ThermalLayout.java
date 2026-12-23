@@ -638,6 +638,37 @@ public class ThermalLayout extends Subsystem implements Runnable {
      */
     private final Integrator condenserVacuum = new Integrator();
 
+    /**
+     * Gas in the hotwell in µS/cm up to which the full vacuum can be reached.
+     * The gas is about 0.016 at full load, 0.034 at 50 % load and 0.026 during
+     * the startup with one startup ejector, so that none of these states
+     * limits the vacuum.
+     */
+    private static final double VACUUM_GAS_ONSET = 0.04;
+
+    /**
+     * Rise of the lowest condenser pressure in Pa for each µS/cm of gas above
+     * VACUUM_GAS_ONSET. The alarm LOW1 of the vacuum, which is raised at an
+     * absolute pressure of 10 kPa, therefore stays active above 0.06 µS/cm.
+     */
+    private static final double VACUUM_GAS_FACTOR = 5e5;
+
+    /**
+     * Highest value in Pa to which the gas can raise the lowest condenser
+     * pressure. It is below the 30 kPa of the alarm LOW2, so that the gas alone
+     * never leads to a trip of the turbine.
+     */
+    private static final double VACUUM_GAS_MAX_PRESSURE = 2.5e4;
+
+    /**
+     * Highest rise of the condenser pressure in Pa per cycle that the gas
+     * causes. The exhaust steam gets hotter with the pressure, and the low
+     * pressure turbine is tripped by its differential expansion if this happens
+     * as fast as 50 Pa per cycle, for example after loading a state with a
+     * better vacuum than its gas allows.
+     */
+    private static final double VACUUM_GAS_MAX_RISE = 10.0;
+
     private ControlCommand balanceControlState;
     private ControlCommand oldBalanceControlState;
 
@@ -5828,7 +5859,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // </editor-fold>
         // Time condstant for condenser
         condenserVacuum.setMaxOutput(1e5); // 1 bar
-        condenserVacuum.setMinOutput(0); // 0 bar
+        condenserVacuum.setMinOutput(0); // 0 bar, raised by gas in the hotwell
         condenserVacuum.setTi(5e-4);
         condenserVacuum.forceOutputValue(1e5); // initialize with ambient press.
 
@@ -6057,6 +6088,14 @@ public class ThermalLayout extends Subsystem implements Runnable {
         } else {
             condenserVacuum.setInput(condenserVacuumFactor);
         }
+        // Gas that the ejectors do not remove from the hotwell can not
+        // condense, so it limits the vacuum that can be reached.
+        double gasPressure = Math.min(VACUUM_GAS_MAX_PRESSURE,
+                Math.max(0.0, VACUUM_GAS_FACTOR
+                        * (waterChemistry.getHotwellGas()
+                        - VACUUM_GAS_ONSET)));
+        condenserVacuum.setMinOutput(Math.min(gasPressure,
+                condenserVacuum.getOutput() + VACUUM_GAS_MAX_RISE));
         condenserVacuum.run();
 
         // MCP pump cavitation: This should only be a problem at startup. Some 
@@ -7406,6 +7445,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 save.getSolverState(solver.toString()));
         runner.setRunnablesAutomationCondition(
                 save.getRunnerState("thermalLayout"));
+        // The limit belongs to the state before loading and is set again in the
+        // next cycle, it must not change the loaded value.
+        condenserVacuum.setMinOutput(0);
         condenserVacuum.forceOutputValue(save.getCondenserVacuum());
         save.writeCavitationState(mcpCavitaionState);
         save.writeBoosterCavitationState(boosterCavitationState);

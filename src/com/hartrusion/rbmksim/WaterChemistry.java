@@ -38,7 +38,8 @@ import java.util.List;
  * expressed directly in µS/cm above the conductivity of pure water:
  * <ul>
  * <li>"gas" is the air that gets into the condenser because of the vacuum. The
- * ejectors and the deaerators remove it.</li>
+ * ejectors and the deaerators remove it. ThermalLayout limits the condenser
+ * vacuum with the gas that remains in the hotwell.</li>
  * <li>"ions" are the corrosion products of the turbine and of all pumps. They
  * do not evaporate, so that they enrich in the steam drums. The condensate
  * polishing and the treatment of the blowdown system remove them.</li>
@@ -126,6 +127,7 @@ public class WaterChemistry implements Runnable {
     private FlowThrough turbineOutMass;
     private MaterialVirtualFlow turbineCorrosion;
 
+    private PhasedClosedSteamedReservoir hotwell;
     private Integrator condenserVacuum;
     private PhasedValve[] startupEjector;
     private PhasedValve[] mainEjectorSteamValve;
@@ -188,6 +190,7 @@ public class WaterChemistry implements Runnable {
             Integrator condenserVacuum, PhasedValve[] startupEjector,
             PhasedValve[] mainEjectorSteamValve,
             DummyValve[] mainEjectorSuctionValve) {
+        this.hotwell = hotwell;
         this.condenserVacuum = condenserVacuum;
         this.startupEjector = startupEjector;
         this.mainEjectorSteamValve = mainEjectorSteamValve;
@@ -266,6 +269,17 @@ public class WaterChemistry implements Runnable {
 
         treatmentRemoval.setFlow(TREATMENT_FACTOR
                 * Math.abs(treatment.getFlow()));
+    }
+
+    /**
+     * Returns the gas in the hotwell, with which ThermalLayout limits the
+     * condenser vacuum.
+     *
+     * @return Concentration in µS/cm
+     */
+    public double getHotwellGas() {
+        return ((MaterialElementMass) hotwell.getMaterialElement())
+                .getConcentration("gas");
     }
 
     /**
