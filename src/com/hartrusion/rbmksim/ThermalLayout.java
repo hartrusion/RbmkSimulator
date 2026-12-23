@@ -374,6 +374,58 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private final HeatValve polishingBypass;
     private final HeatValve polishingToStorageValve;
 
+    /**
+     * Load in percent above which the automatic regeneration considers a
+     * polishing line as spent.
+     */
+    private static final double POLISHING_AUTOMATIC_SPENT_LOAD = 75.0;
+
+    /**
+     * Load in percent below which the automatic regeneration considers a
+     * polishing line as fresh enough to replace the spent line.
+     */
+    private static final double POLISHING_AUTOMATIC_FRESH_LOAD = 20.0;
+
+    /**
+     * Steps of the automatic regeneration of the condensate polishing, which
+     * are performed in this order. The fresh line is put into service by
+     * opening its outlet valve before its intake valve, and the spent line is
+     * taken out of service by closing its intake valve before its outlet
+     * valve.
+     */
+    private enum PolishingAutomaticStep {
+        /**
+         * Only this step decides what happens next. All other steps run until
+         * the automatic regeneration returns to this step.
+         */
+        WAITING,
+        OPEN_FRESH_OUTLET,
+        OPEN_FRESH_INTAKE,
+        CLOSE_SPENT_INTAKE,
+        CLOSE_SPENT_OUTLET,
+        /**
+         * Waits until the regeneration of the spent line has finished, which
+         * the line performs on its own.
+         */
+        REGENERATE_SPENT
+    }
+
+    private boolean polishingAutomaticActive;
+    private PolishingAutomaticStep polishingAutomaticStep
+            = PolishingAutomaticStep.WAITING;
+
+    /**
+     * Index of the line that is taken out of service and regenerated, the
+     * other line is the fresh one. It has no meaning in the step WAITING.
+     */
+    private int polishingSpentLine;
+
+    /**
+     * State of the automatic regeneration that was sent last, or null if the
+     * state has to be sent again.
+     */
+    private ControlCommand sentPolishingControlState;
+
     private final PhasedCondenserNoMass[] preheater
             = new PhasedCondenserNoMass[3];
     private final PhasedHeatExchangerNoMass[] preheaterCondensateCooler
@@ -5866,6 +5918,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // model.
         runner.invokeAll();
 
+        runPolishingAutomatic();
         for (int idx = 0; idx < 2; idx++) {
             condensatePolisher[idx].run();
         }
@@ -6967,6 +7020,12 @@ public class ThermalLayout extends Subsystem implements Runnable {
             }
             ejectorMainBypass.handleAction(ac);
         } else if (ac.getPropertyName().startsWith("Polish")) {
+            if (ac.getPropertyName().equals(
+                    "Polishing#RegenerationControlCommand")) {
+                switchPolishingAutomatic(
+                        ac.getValue().equals(ControlCommand.AUTOMATIC));
+                return;
+            }
             // Includes both prefixes, "Polishing#" and "Polisher1#".
             polishingIntakeValve.handleAction(ac);
             polishingOutletValve.handleAction(ac);
@@ -7144,6 +7203,166 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 || !turbineStartupSteamValve[1].getController().isManualMode();
     }
 
+    /**
+     * Switches the automatic regeneration of the condensate polishing on or
+     * off. It always starts with the step WAITING, so that switching it off
+     * and on again resets the step sequence. Switching it off stops neither a
+     * valve that is already moving nor a regeneration that has been started.
+     * <p>
+     * It is only switched on if exactly one line is in service, if none of
+     * them is being regenerated and if not both of them are spent. The state
+     * is sent again after a refused command, so that the switch on the panel
+     * returns to its off position.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @param active true to switch it on
+     */
+    private void switchPolishingAutomatic(boolean active) {
+        if (active && polishingAutomaticActive) {
+            return;
+        }
+        polishingAutomaticActive = active && isPolishingAutomaticPossible()
+                && condensatePolisher[0].isReadyForService()
+                && condensatePolisher[1].isReadyForService();
+        polishingAutomaticStep = PolishingAutomaticStep.WAITING;
+        sentPolishingControlState = null;
+    }
+
+    /**
+     * Tells whether the lines are in a condition that the automatic
+     * regeneration can handle.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @return false if no line or both lines are in service, or if both lines
+     * are spent
+     */
+    private boolean isPolishingAutomaticPossible() {
+        if (condensatePolisher[0].isOperational()
+                == condensatePolisher[1].isOperational()) {
+            return false;
+        }
+        return condensatePolisher[0].getLoad() <= POLISHING_AUTOMATIC_SPENT_LOAD
+                || condensatePolisher[1].getLoad()
+                <= POLISHING_AUTOMATIC_SPENT_LOAD;
+    }
+
+    /**
+     * Runs one cycle of the automatic regeneration of the condensate
+     * polishing, which replaces a spent line in service by the fresh one and
+     * regenerates it afterwards.
+     * <p>
+     * The limits of this sequence are intended and have to be handled by the
+     * operator. It only acts if one line is spent while the other one is
+     * fresh. If the load of the other line lies between both limits, the
+     * sequence keeps waiting, even if the line in service is exhausted. This
+     * happens after the start of the simulator if line 1 with a load of 12 %
+     * is put into service first, because line 2 has a load of 57 %.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     */
+    private void runPolishingAutomatic() {
+        if (polishingAutomaticActive) {
+            CondensatePolisher spent = condensatePolisher[polishingSpentLine];
+            CondensatePolisher fresh
+                    = condensatePolisher[1 - polishingSpentLine];
+            // The valve commands are repeated in each cycle, because a valve
+            // discards a command while its safety condition is missing.
+            switch (polishingAutomaticStep) {
+                case WAITING -> {
+                    if (isPolishingAutomaticPossible()) {
+                        decidePolishingAutomatic();
+                    } else {
+                        polishingAutomaticActive = false;
+                    }
+                }
+                case OPEN_FRESH_OUTLET -> {
+                    fresh.getOutletValve().operateOpenValve();
+                    if (fresh.getOutletValve().getOpening() >= 100.0) {
+                        polishingAutomaticStep
+                                = PolishingAutomaticStep.OPEN_FRESH_INTAKE;
+                    }
+                }
+                case OPEN_FRESH_INTAKE -> {
+                    fresh.getOutletValve().operateOpenValve();
+                    fresh.getIntakeValve().operateOpenValve();
+                    if (fresh.getOutletValve().getOpening() >= 100.0
+                            && fresh.getIntakeValve().getOpening() >= 100.0) {
+                        polishingAutomaticStep
+                                = PolishingAutomaticStep.CLOSE_SPENT_INTAKE;
+                    }
+                }
+                case CLOSE_SPENT_INTAKE -> {
+                    spent.getIntakeValve().operateCloseValve();
+                    if (spent.getIntakeValve().getOpening() <= 0) {
+                        polishingAutomaticStep
+                                = PolishingAutomaticStep.CLOSE_SPENT_OUTLET;
+                    }
+                }
+                case CLOSE_SPENT_OUTLET -> {
+                    spent.getIntakeValve().operateCloseValve();
+                    spent.getOutletValve().operateCloseValve();
+                    if (spent.getIntakeValve().getOpening() <= 0
+                            && spent.getOutletValve().getOpening() <= 0) {
+                        spent.startRegeneration();
+                        polishingAutomaticStep
+                                = PolishingAutomaticStep.REGENERATE_SPENT;
+                    }
+                }
+                case REGENERATE_SPENT -> {
+                    if (spent.isReadyForService()) {
+                        polishingAutomaticStep = PolishingAutomaticStep.WAITING;
+                    }
+                }
+            }
+        }
+
+        ControlCommand state = ControlCommand.MANUAL_OPERATION;
+        if (polishingAutomaticActive) {
+            state = ControlCommand.AUTOMATIC;
+        }
+        if (state != sentPolishingControlState) {
+            controller.propertyChange(new PropertyChangeEvent(
+                    this, "Polishing#RegenerationControlState",
+                    sentPolishingControlState, state));
+            sentPolishingControlState = state;
+        }
+    }
+
+    /**
+     * Leaves the step WAITING if one line is spent and the other one is fresh.
+     * If the spent line is already out of service, the lines do not have to be
+     * switched and it is only regenerated.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     */
+    private void decidePolishingAutomatic() {
+        // The operator can start a regeneration by hand in the step WAITING,
+        // which has to be finished first.
+        if (!condensatePolisher[0].isReadyForService()
+                || !condensatePolisher[1].isReadyForService()) {
+            return;
+        }
+        for (int idx = 0; idx < 2; idx++) {
+            if (condensatePolisher[idx].getLoad()
+                    > POLISHING_AUTOMATIC_SPENT_LOAD
+                    && condensatePolisher[1 - idx].getLoad()
+                    < POLISHING_AUTOMATIC_FRESH_LOAD) {
+                polishingSpentLine = idx;
+                if (condensatePolisher[idx].isOperational()) {
+                    polishingAutomaticStep
+                            = PolishingAutomaticStep.OPEN_FRESH_OUTLET;
+                } else {
+                    // This also closes a single valve that is still open and
+                    // would prevent the regeneration.
+                    polishingAutomaticStep
+                            = PolishingAutomaticStep.CLOSE_SPENT_INTAKE;
+                }
+            }
+        }
+    }
+
     @Override
     public void saveTo(SaveGame save) {
         save.addSolverState(solver.toString(),
@@ -7159,6 +7378,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
         save.setStartupPressureSetpointActive(startupPressureSetpointActive);
         for (CondensatePolisher polisher : condensatePolisher) {
             polisher.saveTo(save);
+        }
+        if (polishingAutomaticActive) {
+            save.setPolishingAutomatic(polishingAutomaticStep.name(),
+                    polishingSpentLine);
         }
     }
 
@@ -7182,6 +7405,14 @@ public class ThermalLayout extends Subsystem implements Runnable {
         for (CondensatePolisher polisher : condensatePolisher) {
             polisher.load(save);
         }
+        polishingAutomaticActive = save.getPolishingAutomaticStep() != null;
+        polishingAutomaticStep = PolishingAutomaticStep.WAITING;
+        if (polishingAutomaticActive) {
+            polishingAutomaticStep = PolishingAutomaticStep.valueOf(
+                    save.getPolishingAutomaticStep());
+            polishingSpentLine = save.getPolishingAutomaticLine();
+        }
+        sentPolishingControlState = null; // reset to refire property change
         // A manual opening that was requested before loading must not open the
         // valves of the loaded state.
         eccsFeedOpenCountdown = 0;

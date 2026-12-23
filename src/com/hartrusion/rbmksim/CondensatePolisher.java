@@ -483,7 +483,7 @@ public class CondensatePolisher extends Subsystem implements Runnable {
         if (step != RegenerationStep.IDLE) {
             return step.name();
         }
-        if (intakeValve.getOpening() > 0 && outletValve.getOpening() > 0) {
+        if (isOperational()) {
             return "OPERATIONAL";
         }
         return "READY";
@@ -517,13 +517,30 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     }
 
     /**
+     * Tells whether condensate can pass the line.
+     *
+     * @return true if neither the intake nor the outlet valve is closed
+     */
+    public boolean isOperational() {
+        return intakeValve.getOpening() > 0 && outletValve.getOpening() > 0;
+    }
+
+    public HeatValve getIntakeValve() {
+        return intakeValve;
+    }
+
+    public HeatValve getOutletValve() {
+        return outletValve;
+    }
+
+    /**
      * Tells whether the line may be put into service, which is the case when
      * no regeneration is active and all valves of the regeneration are
      * closed. It keeps the intake and the outlet valve closed otherwise.
      *
      * @return true if the intake and the outlet valve may be opened
      */
-    private boolean isReadyForService() {
+    public boolean isReadyForService() {
         if (step != RegenerationStep.IDLE) {
             return false;
         }

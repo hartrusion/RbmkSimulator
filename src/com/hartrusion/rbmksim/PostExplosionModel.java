@@ -1159,6 +1159,8 @@ public class PostExplosionModel extends Subsystem implements Runnable {
         for (int idx = 0; idx < 2; idx++) {
             sendDisplayState("Polisher" + (idx + 1) + "#State", "OFFLINE");
         }
+        sendDisplayState("Polishing#RegenerationControlState",
+                ControlCommand.MANUAL_OPERATION);
         writeFrozenValues();
         turbine.setShaftPower(0.0);
     }

@@ -52,6 +52,8 @@ The following parts are part of the simulator.
 - The mnemonic of the polishing shows the state, the load, the outlet flow and the outlet temperature of each line. The state is OPERATIONAL while both valves of the line are open, READY while at least one of them is closed, and the name of the current step during the regeneration.
 - The bypass of the polishing has the resistance of one line and leads around the common valves, so that the condensate flow stays the same when it replaces the line. A further valve leads the clean condensate into the makeup storage, so that one hotwell pump can circulate about 600 kg/s through the polishing.
 - PanelPolishing operates all valves and starts the regeneration of a line whose valves are closed.
+- The automatic regeneration is a step sequence in ThermalLayout. If one line has a load above 75 % and the other one a load below 20 %, it puts the fresh line into service, takes the spent line out of service and regenerates it. It switches itself off if no line or both lines are in service, or if both loads are above 75 %.
+- The automatic regeneration has an intended limit, because it keeps waiting while the load of the other line lies between 20 % and 75 %, even if the line in service is exhausted. This happens from the initial state if line 1 with a load of 12 % is put into service first, because line 2 has a load of 57 %. The operator then has to regenerate line 2 by hand, after which the sequence continues on its own.
 - The booster bypass lies in parallel to the booster pumps behind the polishing, so that the hotwell pumps alone can feed the deaerators through the polishing. Only the bypass of the polishing leads the condensate around the lines.
 - The class WaterChemistry contains the corrosion of the turbine, the air in-leakage, the gas removal of the ejectors and the deaerators, the moisture of the drum steam and the treatment of the blowdown. The pumps calculate their corrosion themselves.
 - The reactor circuit starts with 0.8 µS/cm of `ions`, all six conductivity readings of the mnemonics show their values, and the conductivity alarms of the hotwell, both polishing lines, the deaerators and the drums are registered.
@@ -62,10 +64,9 @@ The following parts are part of the simulator.
 The following points are missing to complete the condensate polishing.
 
 1. Both lines can be regenerated at the same time, although the plant has only one regeneration station.
-2. The automatic regeneration, which also switches between both lines, is not part of the concept yet. The panel already sends its switch as `Polishing#RegenerationControlCommand` and shows the state `Polishing#RegenerationControlState` with a light, but the model does not process the command.
-3. The mnemonic of the polishing has no readings for the outlet conductivity of the lines, although the values `Polisher1#Conductivity` and `Polisher2#Conductivity` are available.
-4. The alarm of a line has to be suppressed while the line is isolated, because its water keeps its last conductivity. ValueAlarmMonitor has no public method for this.
-5. The dimensioning spreadsheet of the condensation still contains the old resistance of 500 Pa·s/kg for the ejector valves.
+2. The mnemonic of the polishing has no readings for the outlet conductivity of the lines, although the values `Polisher1#Conductivity` and `Polisher2#Conductivity` are available.
+3. The alarm of a line has to be suppressed while the line is isolated, because its water keeps its last conductivity. ValueAlarmMonitor has no public method for this.
+4. The dimensioning spreadsheet of the condensation still contains the old resistance of 500 Pa·s/kg for the ejector valves.
 
 ### 2.3 Other Components
 

@@ -103,6 +103,19 @@ public class SaveGame implements Serializable {
      */
     private LinkedHashMap<String, Integer> polisherRemainingCycles;
 
+    /**
+     * Name of the current step of the automatic regeneration of the condensate
+     * polishing. It is null if the automatic regeneration is switched off, as
+     * well as in save games that were written before it existed.
+     */
+    private String polishingAutomaticStep;
+
+    /**
+     * Index of the polishing line that the automatic regeneration takes out of
+     * service and regenerates. It has no meaning in the waiting step.
+     */
+    private int polishingAutomaticLine;
+
     public SaveGame() {
         this.timestamp = LocalDateTime.now();
         this.networkIC = new LinkedHashMap<>();
@@ -295,6 +308,28 @@ public class SaveGame implements Serializable {
      */
     public int getPolisherRemainingCycles(String lineName) {
         return polisherRemainingCycles.get(lineName);
+    }
+
+    /**
+     * Stores the state of the automatic regeneration of the condensate
+     * polishing.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @param stepName Name of the current step, or null if it is switched off
+     * @param line Index of the line that is regenerated
+     */
+    public void setPolishingAutomatic(String stepName, int line) {
+        polishingAutomaticStep = stepName;
+        polishingAutomaticLine = line;
+    }
+
+    public String getPolishingAutomaticStep() {
+        return polishingAutomaticStep;
+    }
+
+    public int getPolishingAutomaticLine() {
+        return polishingAutomaticLine;
     }
 
     public boolean isBlowdownBalanceActive() {
