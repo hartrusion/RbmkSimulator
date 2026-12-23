@@ -91,6 +91,7 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
         jLabelEjector4 = new javax.swing.JLabel();
         jLabelReadingCondensateTempFromHotwell = new javax.swing.JLabel();
         jLabelReadingHotwellConductivity = new javax.swing.JLabel();
+        jLabelPol = new javax.swing.JLabel();
         mnemonicBackground = new com.hartrusion.rbmksim.gui.mnemonic.MnemonicCondensateBackground();
 
         setMaximumSize(new java.awt.Dimension(652, 228));
@@ -164,6 +165,7 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
         valveCondensatePump3Discharge.setVertical(true);
         add(valveCondensatePump3Discharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(138, 168, -1, -1));
         add(valveEjectorBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 203, -1, -1));
+
         valveBoosterBypass.setVertical(true);
         add(valveBoosterBypass, new org.netbeans.lib.awtextra.AbsoluteConstraints(164, 82, -1, -1));
 
@@ -282,6 +284,12 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
         jLabelReadingHotwellConductivity.setText("__,_ µS/cm");
         jLabelReadingHotwellConductivity.setOpaque(true);
         add(jLabelReadingHotwellConductivity, new org.netbeans.lib.awtextra.AbsoluteConstraints(566, 18, 76, 16));
+
+        jLabelPol.setFont(jLabelPol.getFont().deriveFont(jLabelPol.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelPol.getFont().getSize()-3));
+        jLabelPol.setForeground(new java.awt.Color(14, 222, 194));
+        jLabelPol.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelPol.setText("Pol.");
+        add(jLabelPol, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 32, 26, -1));
         add(mnemonicBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
@@ -292,6 +300,7 @@ public class PanelMnemonicCondensate extends com.hartrusion.util.JPanelScaleable
     private javax.swing.JLabel jLabelEjector3;
     private javax.swing.JLabel jLabelEjector4;
     private javax.swing.JLabel jLabelFromHotwell;
+    private javax.swing.JLabel jLabelPol;
     private javax.swing.JLabel jLabelReadingCondensate2Flow;
     private javax.swing.JLabel jLabelReadingCondensate2Pressure;
     private javax.swing.JLabel jLabelReadingCondensate2Temperature;
