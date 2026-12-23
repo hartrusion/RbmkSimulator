@@ -17,12 +17,11 @@ import java.beans.PropertyChangeEvent;
  * PanelMnemonicPolishing, while the two gauges show the load of the resin of
  * each line in percent.
  * <p>
- * The switch for the automatic regeneration returns to its off position if the
- * model refuses the command or switches the automatic regeneration off on its
- * own, and the light next to it shows whether it is active. ThermalLayout
- * describes the conditions, which are intended limits. While the light is on
- * and nothing happens, the two gauges tell the reason: One line needs a load
- * above 75 % and the other one a load below 20 %.
+ * The switch for the automatic regeneration behaves like a mechanical switch,
+ * which stays where the operator has put it, even if the model refuses the
+ * command or switches the automatic regeneration off on its own. Only the light
+ * next to it shows whether the automatic regeneration is active. ThermalLayout
+ * describes the conditions under which it can be switched on.
  * <p>
  * LLM code generated with Claude Opus 5.5
  *
@@ -430,17 +429,15 @@ public class PanelPolishing extends AbstractPanelWidget
                 setValveButtons(jButtonToStorageClose,
                         jButtonToStorageOpen, evt.getNewValue());
             case "Polishing#RegenerationControlState" -> {
-                // The switch always follows the model, because the model can
-                // refuse the command or end the automatic regeneration.
-                boolean automatic = ControlCommand.AUTOMATIC
-                        == (ControlCommand) evt.getNewValue();
-                jToggleButtonAutoRegenerate.setSelected(automatic);
-                if (automatic) {
+                // Set the initial position of the switch button
+                if (ControlCommand.AUTOMATIC
+                        == (ControlCommand) evt.getNewValue()
+                        && !jToggleButtonAutoRegenerate.isSelected()) {
+                    jToggleButtonAutoRegenerate.setSelected(true);
                     jToggleButtonAutoRegenerate.setText("↑");
-                } else {
-                    jToggleButtonAutoRegenerate.setText("←");
                 }
-                lightBulbAutoRegenerate.setActive(automatic);
+                lightBulbAutoRegenerate.setActive(ControlCommand.AUTOMATIC
+                        == (ControlCommand) evt.getNewValue());
             }
         }
     }

@@ -7209,10 +7209,12 @@ public class ThermalLayout extends Subsystem implements Runnable {
      * and on again resets the step sequence. Switching it off stops neither a
      * valve that is already moving nor a regeneration that has been started.
      * <p>
-     * It is only switched on if exactly one line is in service, if none of
-     * them is being regenerated and if not both of them are spent. The state
-     * is sent again after a refused command, so that the switch on the panel
-     * returns to its off position.
+     * It is only switched on if one line is in service while the other one is
+     * ready with a load below POLISHING_AUTOMATIC_FRESH_LOAD. Otherwise it
+     * would wait without any feedback for a switchover that can never happen,
+     * for example in the initial state with line 2 at a load of 57 %. A refused
+     * command has no effect, which the operator notices by the light that
+     * stays off.
      * <p>
      * LLM code generated with Claude Opus 5.6
      *
@@ -7222,16 +7224,33 @@ public class ThermalLayout extends Subsystem implements Runnable {
         if (active && polishingAutomaticActive) {
             return;
         }
-        polishingAutomaticActive = active && isPolishingAutomaticPossible()
-                && condensatePolisher[0].isReadyForService()
-                && condensatePolisher[1].isReadyForService();
+        polishingAutomaticActive = active
+                && (isPolishingLineFreshAndReady(0)
+                && condensatePolisher[1].isOperational()
+                || isPolishingLineFreshAndReady(1)
+                && condensatePolisher[0].isOperational());
         polishingAutomaticStep = PolishingAutomaticStep.WAITING;
-        sentPolishingControlState = null;
     }
 
     /**
-     * Tells whether the lines are in a condition that the automatic
-     * regeneration can handle.
+     * Tells whether a polishing line stands by to replace the other one.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @param idx Index of the line
+     * @return true if the line is fresh, out of service and not being
+     * regenerated
+     */
+    private boolean isPolishingLineFreshAndReady(int idx) {
+        return !condensatePolisher[idx].isOperational()
+                && condensatePolisher[idx].isReadyForService()
+                && condensatePolisher[idx].getLoad()
+                < POLISHING_AUTOMATIC_FRESH_LOAD;
+    }
+
+    /**
+     * Tells whether the automatic regeneration may stay active while it is
+     * waiting.
      * <p>
      * LLM code generated with Claude Opus 5.6
      *
@@ -7253,12 +7272,8 @@ public class ThermalLayout extends Subsystem implements Runnable {
      * polishing, which replaces a spent line in service by the fresh one and
      * regenerates it afterwards.
      * <p>
-     * The limits of this sequence are intended and have to be handled by the
-     * operator. It only acts if one line is spent while the other one is
-     * fresh. If the load of the other line lies between both limits, the
-     * sequence keeps waiting, even if the line in service is exhausted. This
-     * happens after the start of the simulator if line 1 with a load of 12 %
-     * is put into service first, because line 2 has a load of 57 %.
+     * It only acts if one line is spent while the other one is fresh, for which
+     * switchPolishingAutomatic requires a fresh line before it is switched on.
      * <p>
      * LLM code generated with Claude Opus 5.6
      */
