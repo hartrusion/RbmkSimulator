@@ -1156,6 +1156,9 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                 : explosionState.getAllRunnerStates().values()) {
             sendUnavailableStates(states);
         }
+        for (int idx = 0; idx < 2; idx++) {
+            sendDisplayState("Polisher" + (idx + 1) + "#State", "OFFLINE");
+        }
         writeFrozenValues();
         turbine.setShaftPower(0.0);
     }
@@ -1308,6 +1311,8 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                     "Turbine" + (idx + 1) + "#ReheaterToDAFlow", 0.0);
             outputValues.setParameterValue(
                     "EjectorStartup" + (idx + 1) + "#Flow", 0.0);
+            outputValues.setParameterValue(
+                    "Polisher" + (idx + 1) + "#OutletFlow", 0.0);
         }
         for (int idx = 0; idx < 3; idx++) {
             outputValues.setParameterValue(

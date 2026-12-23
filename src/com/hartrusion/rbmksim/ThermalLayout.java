@@ -6434,6 +6434,12 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     "Polisher" + (idx + 1) + "#Load",
                     condensatePolisher[idx].getLoad());
             outputValues.setParameterValue(
+                    "Polisher" + (idx + 1) + "#OutletFlow",
+                    condensatePolisher[idx].getOutletFlow());
+            outputValues.setParameterValue(
+                    "Polisher" + (idx + 1) + "#OutletTemperature",
+                    condensatePolisher[idx].getOutletTemperature() - 273.15);
+            outputValues.setParameterValue(
                     "Deaerator" + (idx + 1) + "#Conductivity",
                     WaterChemistry.getConductivity(deaerator[idx]));
             outputValues.setParameterValue(

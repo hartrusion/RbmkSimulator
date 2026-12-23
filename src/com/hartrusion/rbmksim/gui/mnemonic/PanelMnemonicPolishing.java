@@ -28,7 +28,9 @@ import java.beans.PropertyChangeEvent;
  * ion exchange resin and a resin trap.
  *
  * <p>
- * The display only shows the states of valves. The valves of a polishing line
+ * The display shows the states of the valves, and for each line its state, the
+ * load of its resin as well as the flow and the temperature at its outlet
+ * valve. The valves and the readings of a polishing line
  * belong to its CondensatePolisher, whose number is part of the property name
  * ("Polisher1#", "Polisher2#"). The four valves that both lines have in
  * common use the prefix "Polishing#".
@@ -517,6 +519,10 @@ public class PanelMnemonicPolishing extends com.hartrusion.util.JPanelScaleable
                 valveToCondensateStorage.showValveState(evt.getNewValue());
             case "Polishing#Bypass_Pos" ->
                 valveBypass.showValveState(evt.getNewValue());
+            case "Polisher1#State" ->
+                jLabelReadingState1.setText((String) evt.getNewValue());
+            case "Polisher2#State" ->
+                jLabelReadingState2.setText((String) evt.getNewValue());
         }
     }
 
@@ -527,7 +533,26 @@ public class PanelMnemonicPolishing extends com.hartrusion.util.JPanelScaleable
 
     @Override
     public void updateComponent(String propertyName, double newValue) {
-
+        switch (propertyName) {
+            case "Polisher1#Load" ->
+                jLabelReadingLoad1.setText(
+                        String.format("%2.0f", newValue) + " %");
+            case "Polisher1#OutletFlow" ->
+                jLabelReadingCondensate1Flow.setText(
+                        String.format("%4.0f", newValue) + " kg/s");
+            case "Polisher1#OutletTemperature" ->
+                jLabelReadingCondensate1Temperature.setText(
+                        String.format("%5.1f", newValue) + " °C");
+            case "Polisher2#Load" ->
+                jLabelReadingLoad2.setText(
+                        String.format("%2.0f", newValue) + " %");
+            case "Polisher2#OutletFlow" ->
+                jLabelReadingCondensate2Flow.setText(
+                        String.format("%4.0f", newValue) + " kg/s");
+            case "Polisher2#OutletTemperature" ->
+                jLabelReadingCondensate2Temperature.setText(
+                        String.format("%5.1f", newValue) + " °C");
+        }
     }
 
     @Override

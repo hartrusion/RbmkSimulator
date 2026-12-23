@@ -25,6 +25,7 @@ import com.hartrusion.modeling.initial.AbstractAC;
 import com.hartrusion.modeling.material.MaterialFraction;
 import com.hartrusion.modeling.material.MaterialLayer;
 import com.hartrusion.mvc.ActionCommand;
+import java.beans.PropertyChangeEvent;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -75,6 +76,12 @@ import java.util.Map;
  * position for the mnemonic display. The label
  * of each valve in MnemonicPolishing.svg is mentioned at its declaration,
  * where the second line uses the same labels with the suffix "-2".
+ *
+ * <p>
+ * The line reports its state as text for the mnemonic display. It is
+ * "OPERATIONAL" while the intake and the outlet valve are open, "READY" while
+ * at least one of them is closed, and the name of the current step during the
+ * regeneration.
  *
  * <p>
  * LLM code generated with Claude Opus 5.5
@@ -257,6 +264,16 @@ public class CondensatePolisher extends Subsystem implements Runnable {
      */
     private int remainingCycles;
 
+    /**
+     * Property name under which the state of the line is sent.
+     */
+    private final String stateName;
+
+    /**
+     * State that was sent last, or null if the state has to be sent again.
+     */
+    private String sentState;
+
     private final AutomationRunner runner = new AutomationRunner();
 
     /**
@@ -269,6 +286,7 @@ public class CondensatePolisher extends Subsystem implements Runnable {
         String prefix = "Polisher" + lineNumber + "#";
         runnerName = "condensatePolisher" + lineNumber;
         regenerateActionName = prefix + "Regenerate";
+        stateName = prefix + "State";
 
         intakeValve.initName(prefix + "IntakeValve");
         intakeNode.setName(prefix + "IntakeNode");
@@ -410,6 +428,27 @@ public class CondensatePolisher extends Subsystem implements Runnable {
         return WaterChemistry.getConductivity(filterLine);
     }
 
+    /**
+     * Returns the flow through the outlet valve.
+     *
+     * @return Flow in kg/s, positive towards the booster pumps
+     */
+    public double getOutletFlow() {
+        return outletValve.getValveElement().getFlow();
+    }
+
+    /**
+     * Returns the temperature of the water at the outlet valve. It is taken
+     * from the filter line, whose content leaves through this valve, because
+     * the valve has no mass and therefore no valid temperature of its own
+     * while no water flows.
+     *
+     * @return Temperature in K
+     */
+    public double getOutletTemperature() {
+        return filterLine.getHeatHandler().getTemperature();
+    }
+
     @Override
     public void run() {
         if (step != RegenerationStep.IDLE) {
@@ -425,6 +464,29 @@ public class CondensatePolisher extends Subsystem implements Runnable {
         }
         operateRegenerationValves();
         runner.invokeAll();
+
+        String state = getState();
+        if (!state.equals(sentState)) {
+            controller.propertyChange(new PropertyChangeEvent(
+                    this, stateName, sentState, state));
+            sentState = state;
+        }
+    }
+
+    /**
+     * Determines the state of the line that is shown to the operator.
+     *
+     * @return Name of the step during a regeneration, "OPERATIONAL" if
+     * condensate can pass the line, "READY" otherwise
+     */
+    private String getState() {
+        if (step != RegenerationStep.IDLE) {
+            return step.name();
+        }
+        if (intakeValve.getOpening() > 0 && outletValve.getOpening() > 0) {
+            return "OPERATIONAL";
+        }
+        return "READY";
     }
 
     private void enterStep(RegenerationStep nextStep) {
@@ -509,6 +571,8 @@ public class CondensatePolisher extends Subsystem implements Runnable {
     public void saveTo(SaveGame save) {
         save.addRunnerState(runnerName, runner.getCurrentAutomationCondition());
         save.setPolisherLoad(runnerName, load);
+        save.setPolisherRegeneration(runnerName, step.name(),
+                remainingCycles);
     }
 
     @Override
@@ -524,7 +588,17 @@ public class CondensatePolisher extends Subsystem implements Runnable {
         if (savedLoad != null) {
             load = savedLoad;
         }
-        // The regeneration is not part of the save game.
-        step = RegenerationStep.IDLE;
+        // Save games from before the regeneration was saved end it.
+        String savedStep = save.getPolisherRegenerationStep(runnerName);
+        if (savedStep != null) {
+            step = RegenerationStep.valueOf(savedStep);
+            remainingCycles = save.getPolisherRemainingCycles(runnerName);
+        } else {
+            step = RegenerationStep.IDLE;
+            remainingCycles = 0;
+        }
+        // The state has to be sent again, because the display might show the
+        // state of a model that was replaced by loading.
+        sentState = null;
     }
 }

@@ -48,7 +48,8 @@ The following parts are part of the simulator.
 
 - Both polishing lines lie in parallel between the two common valves of the polishing, behind the collector node of the main ejectors. When the simulator starts, the condensate passes the bypass of the polishing, while both lines are isolated. A line removes ions according to its flow and its load.
 - The load of a line is integrated from the exchange rate of its removal and lowers the efficiency above 85 %. It starts with 12 % for line 1 and with 57 % for line 2, is part of the save game and is shown in percent on the two gauges of the panel.
-- The regeneration takes 60 s and can only be started while the intake and the outlet valve of the line are closed. It resets the load to 0 as soon as the spent resin has been flushed out, and the safe closed provider of both valves keeps them closed until the regeneration has finished.
+- The regeneration takes about two minutes and can only be started while the intake and the outlet valve of the line are closed. It resets the load to 0 as soon as the spent resin has been flushed out, and the safe closed provider of both valves keeps them closed until the regeneration has finished. Its current step and the remaining time of this step are part of the save game, so that it continues at the same point after loading.
+- The mnemonic of the polishing shows the state, the load, the outlet flow and the outlet temperature of each line. The state is OPERATIONAL while both valves of the line are open, READY while at least one of them is closed, and the name of the current step during the regeneration.
 - The bypass of the polishing has the resistance of one line and leads around the common valves, so that the condensate flow stays the same when it replaces the line. A further valve leads the clean condensate into the makeup storage, so that one hotwell pump can circulate about 600 kg/s through the polishing.
 - PanelPolishing operates all valves and starts the regeneration of a line whose valves are closed.
 - The booster bypass lies in parallel to the booster pumps behind the polishing, so that the hotwell pumps alone can feed the deaerators through the polishing. Only the bypass of the polishing leads the condensate around the lines.
@@ -60,12 +61,11 @@ The following parts are part of the simulator.
 
 The following points are missing to complete the condensate polishing.
 
-1. The step of the regeneration is not part of the save game, so that a regeneration that was saved has ended after loading. The line then keeps the saved load, which is 0 if the spent resin had already been flushed out.
-2. Both lines can be regenerated at the same time, although the plant has only one regeneration station.
-3. The automatic regeneration, which also switches between both lines, is not part of the concept yet. The panel already sends its switch as `Polishing#RegenerationControlCommand` and shows the state `Polishing#RegenerationControlState` with a light, but the model does not process the command.
-4. The mnemonic of the polishing has no readings for the outlet conductivity of the lines, although the values `Polisher1#Conductivity` and `Polisher2#Conductivity` are available.
-5. The alarm of a line has to be suppressed while the line is isolated, because its water keeps its last conductivity. ValueAlarmMonitor has no public method for this.
-6. The dimensioning spreadsheet of the condensation still contains the old resistance of 500 Pa·s/kg for the ejector valves.
+1. Both lines can be regenerated at the same time, although the plant has only one regeneration station.
+2. The automatic regeneration, which also switches between both lines, is not part of the concept yet. The panel already sends its switch as `Polishing#RegenerationControlCommand` and shows the state `Polishing#RegenerationControlState` with a light, but the model does not process the command.
+3. The mnemonic of the polishing has no readings for the outlet conductivity of the lines, although the values `Polisher1#Conductivity` and `Polisher2#Conductivity` are available.
+4. The alarm of a line has to be suppressed while the line is isolated, because its water keeps its last conductivity. ValueAlarmMonitor has no public method for this.
+5. The dimensioning spreadsheet of the condensation still contains the old resistance of 500 Pa·s/kg for the ejector valves.
 
 ### 2.3 Other Components
 
