@@ -16,6 +16,9 @@
  */
 package com.hartrusion.rbmksim;
 
+import com.hartrusion.plot.FigureJPane;
+import com.hartrusion.rbmksim.gui.charts.ChartPresets;
+import com.hartrusion.rbmksim.gui.charts.InternalFrameChart;
 import com.hartrusion.rbmksim.gui.diagrams.DiagramPresets;
 import com.hartrusion.rbmksim.gui.diagrams.InternalFrameDiagram;
 import com.hartrusion.rbmksim.gui.panels.PanelCondensation;
@@ -51,6 +54,7 @@ import java.beans.PropertyVetoException;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiConsumer;
 import javax.swing.JDialog;
 import javax.swing.JFileChooser;
 import javax.swing.JInternalFrame;
@@ -84,6 +88,9 @@ public class ControlPanel extends javax.swing.JFrame implements
     public void updatePlots() {
         for (InternalFrameDiagram df : diagrams) {
             df.updatePlots();
+        }
+        for (InternalFrameChart cf : charts) {
+            cf.updatePlots();
         }
     }
 
@@ -129,6 +136,8 @@ public class ControlPanel extends javax.swing.JFrame implements
     private final List<InternalFrameMnemonic> mnemonics = new ArrayList<>();
 
     private final List<InternalFrameDiagram> diagrams = new ArrayList<>();
+
+    private final List<InternalFrameChart> charts = new ArrayList<>();
 
     private InternalFrameSelsyns rodPositions;
 
@@ -266,6 +275,8 @@ public class ControlPanel extends javax.swing.JFrame implements
         jMenuItemTurbineExpansion = new javax.swing.JMenuItem();
         jMenuItemPRV1 = new javax.swing.JMenuItem();
         jMenuItemPRV2 = new javax.swing.JMenuItem();
+        jMenuCharts = new javax.swing.JMenu();
+        jMenuItemChartHotwellLevel = new javax.swing.JMenuItem();
         jMenuPresets = new javax.swing.JMenu();
         jMenuItemPresetFull = new javax.swing.JMenuItem();
         jMenuItemPresetMnemonics = new javax.swing.JMenuItem();
@@ -585,6 +596,14 @@ public class ControlPanel extends javax.swing.JFrame implements
 
         jMenuBar1.add(jMenuDiagrams);
 
+        jMenuCharts.setText("Charts");
+
+        jMenuItemChartHotwellLevel.setText("Hotwell Level");
+        jMenuItemChartHotwellLevel.addActionListener(this::jMenuItemChartHotwellLevelActionPerformed);
+        jMenuCharts.add(jMenuItemChartHotwellLevel);
+
+        jMenuBar1.add(jMenuCharts);
+
         jMenuPresets.setText("Presets");
 
         jMenuItemPresetFull.setText("All control widgets");
@@ -804,6 +823,7 @@ public class ControlPanel extends javax.swing.JFrame implements
         panels.clear();
         mnemonics.clear();
         diagrams.clear();
+        charts.clear();
     }//GEN-LAST:event_jMenuItemPresetNoneActionPerformed
 
     private void jMenuItemCoreControlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemCoreControlActionPerformed
@@ -2049,6 +2069,10 @@ public class ControlPanel extends javax.swing.JFrame implements
         );
     }//GEN-LAST:event_jMenuItemPresetECCSActionPerformed
 
+    private void jMenuItemChartHotwellLevelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemChartHotwellLevelActionPerformed
+        openChart("Hotwell Level", ChartPresets::hotwellLevel);
+    }//GEN-LAST:event_jMenuItemChartHotwellLevelActionPerformed
+
     /**
      * Makes some initializations to the mnemonic frame object and add it to the
      * list to have a reference to the created instance.
@@ -2158,6 +2182,49 @@ public class ControlPanel extends javax.swing.JFrame implements
         diagrams.add(cpf);
     }
 
+    /**
+     * Opens a chart in a new internal frame, or brings the frame to the front
+     * if the chart is already open. The frame is added to the list of charts,
+     * so that it receives updates until it is closed.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @param title title of the frame, which also identifies the chart
+     * @param preset method of ChartPresets that configures the figure
+     */
+    private void openChart(String title,
+            BiConsumer<FigureJPane, ValueHandler> preset) {
+        for (InternalFrameChart cf : charts) {
+            if (cf.getTitle().equals(title)) {
+                cf.toFront();
+                return;
+            }
+        }
+        InternalFrameChart cf = new InternalFrameChart();
+        cf.setTitle(title);
+        preset.accept(cf.getFigure(), plotData);
+        // All axes exist after the preset was applied, so that they can get
+        // the colors of the GUI theme.
+        cf.applyGuiTheme();
+        cf.setVisible(true);
+        jDesktopPane1.add(cf);
+
+        cf.addInternalFrameListener(new InternalFrameAdapter() {
+            @Override
+            public void internalFrameClosed(InternalFrameEvent e) {
+                charts.remove(cf);
+            }
+        });
+
+        try {
+            cf.setSelected(true);
+        } catch (PropertyVetoException ex) {
+            // ignore
+        }
+        cf.toFront();
+        charts.add(cf);
+    }
+
     private InternalFramePanel getControlPanelInstance(String designator) {
         for (InternalFramePanel pf : panels) {
             if (pf.getPanelName().equals(designator)) {
@@ -2191,6 +2258,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private com.hartrusion.swing.JDesktopPaneEnhanced jDesktopPane1;
     private javax.swing.JMenuItem jMenuAbout;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenu jMenuCharts;
     private javax.swing.JMenu jMenuControls;
     private javax.swing.JMenu jMenuDiagrams;
     private javax.swing.JMenuItem jMenuDrumSeparators;
@@ -2200,6 +2268,7 @@ public class ControlPanel extends javax.swing.JFrame implements
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItemAuxCond;
     private javax.swing.JMenuItem jMenuItemBlowdown;
+    private javax.swing.JMenuItem jMenuItemChartHotwellLevel;
     private javax.swing.JMenuItem jMenuItemCondensation;
     private javax.swing.JMenuItem jMenuItemCoolant;
     private javax.swing.JMenuItem jMenuItemCoreControl;
@@ -2359,9 +2428,7 @@ public class ControlPanel extends javax.swing.JFrame implements
             plotData.processSnapshot((com.hartrusion.values.ValueSnapshot) newValue);
             plotData.fireAllToMvcView(this);
 
-            for (InternalFrameDiagram df : diagrams) {
-                df.updatePlots();
-            }
+            updatePlots();
 
             // use this event to update the alarm list also.
             if (alarmTable != null) {

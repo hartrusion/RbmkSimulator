@@ -16,7 +16,14 @@
  */
 package com.hartrusion.rbmksim.gui;
 
+import com.hartrusion.plot.AbstractAxes;
+import com.hartrusion.plot.ChartMatrix;
+import com.hartrusion.plot.FigureJPane;
+import com.hartrusion.plot.Legend;
+import com.hartrusion.plot.SubPlot;
 import com.hartrusion.swing.ChornobylMetalTheme;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.UIManager;
@@ -174,5 +181,56 @@ public enum GuiThemeManager {
         }
         activeTheme = this;
         return true;
+    }
+
+    /**
+     * Applies the dark or light theme of the jmplot library to a figure, to
+     * all of its axes and to its legend, depending on whether this GUI theme
+     * is dark. The figure only sets its own background, whereas each axes sets
+     * the colors of its box and rulers and passes the theme on to its cursors
+     * and texts, also to those that are added later, which is the reason why
+     * all axes have to be visited. A figure either holds one axes directly or
+     * it holds its axes in a subplot or in a chart matrix, so that the method
+     * has to be called after the figure was configured by a preset. The legend
+     * belongs to the figure and not to an axes, and only one legend per figure
+     * is supported here. Called from the frames of the diagrams and of the
+     * charts before they are shown.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @param figure completely configured figure
+     */
+    public void applyToFigure(FigureJPane figure) {
+        List<AbstractAxes> allAxes = new ArrayList<>();
+        if (figure.getLastAxes() != null) {
+            allAxes.add(figure.getLastAxes());
+        }
+        SubPlot subPlot = figure.getSubPlot();
+        if (subPlot != null) {
+            subPlot.getAxesIterator().forEachRemaining(allAxes::add);
+        }
+        ChartMatrix chartMatrix = figure.getChartMatrix();
+        if (chartMatrix != null) {
+            chartMatrix.getAxesIterator().forEachRemaining(allAxes::add);
+        }
+        Legend legend = figure.getLastLegend();
+
+        if (chornobylMetalTheme.isDarkTheme()) {
+            figure.setThemeDark();
+            for (AbstractAxes axes : allAxes) {
+                axes.setThemeDark();
+            }
+            if (legend != null) {
+                legend.setThemeDark();
+            }
+        } else {
+            figure.setThemeLight();
+            for (AbstractAxes axes : allAxes) {
+                axes.setThemeLight();
+            }
+            if (legend != null) {
+                legend.setThemeLight();
+            }
+        }
     }
 }

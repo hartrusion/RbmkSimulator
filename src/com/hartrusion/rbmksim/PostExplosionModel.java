@@ -1431,6 +1431,14 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                 + condenserPressure.getOutput()) / 100000 - 1.0);
         outputValues.setParameterValue("Condensation#HotwellPumpsOutTemp",
                 condensationPumpOut.getTemperature() - 273.15);
+        // Total flow from the hotwell to the hotwell pumps, which are called
+        // condensate pumps on the GUI. LLM code generated with Claude Opus 5.6
+        double hotwellPumpsFlow = 0.0;
+        for (ThermalHeatFluidPump pump : condensationHotwellPump) {
+            hotwellPumpsFlow += pump.getDischargeValve().getFlow();
+        }
+        outputValues.setParameterValue("Condensation#HotwellPumpsFlow",
+                hotwellPumpsFlow);
         outputValues.setParameterValue("EjectorMain#FeedwaterTemperature",
                 condensationBoosterPumpIn.getTemperature() - 273.15);
         outputValues.setParameterValue("EjectorMain#FeedwaterPressure",

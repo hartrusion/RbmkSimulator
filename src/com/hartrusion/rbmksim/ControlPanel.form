@@ -552,6 +552,21 @@
             </MenuItem>
           </SubComponents>
         </Menu>
+        <Menu class="javax.swing.JMenu" name="jMenuCharts">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Charts"/>
+          </Properties>
+          <SubComponents>
+            <MenuItem class="javax.swing.JMenuItem" name="jMenuItemChartHotwellLevel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Hotwell Level"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemChartHotwellLevelActionPerformed"/>
+              </Events>
+            </MenuItem>
+          </SubComponents>
+        </Menu>
         <Menu class="javax.swing.JMenu" name="jMenuPresets">
           <Properties>
             <Property name="text" type="java.lang.String" value="Presets"/>

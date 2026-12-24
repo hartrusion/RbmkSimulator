@@ -6471,6 +6471,14 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 condensationPumpOut.getEffort() / 100000 - 1.0);
         outputValues.setParameterValue("Condensation#HotwellPumpsOutTemp",
                 condensationPumpOut.getTemperature() - 273.15);
+        // Total flow from the hotwell to the hotwell pumps, which are called
+        // condensate pumps on the GUI. LLM code generated with Claude Opus 5.6
+        double hotwellPumpsFlow = 0.0;
+        for (ThermalHeatFluidPump pump : condensationHotwellPump) {
+            hotwellPumpsFlow += pump.getDischargeValve().getFlow();
+        }
+        outputValues.setParameterValue("Condensation#HotwellPumpsFlow",
+                hotwellPumpsFlow);
 
         // Make a 0..100 kPa value like in the old sim game with 0 being 
         // 1 barabs and 100 kPa being 0 barabs.
