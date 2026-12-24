@@ -16,6 +16,7 @@
  */
 package com.hartrusion.rbmksim.gui.diagrams;
 
+import com.hartrusion.plot.AbstractAxes;
 import com.hartrusion.plot.Axes;
 import com.hartrusion.plot.Legend;
 import com.hartrusion.plot.FigureJPane;
@@ -124,7 +125,7 @@ public class InternalFrameDiagram extends javax.swing.JInternalFrame {
      * @param axes Axes to color, nothing happens if it is null
      * @param darkTheme true to apply the dark jmplot theme
      */
-    private void applyGuiThemeToAxes(Axes axes, boolean darkTheme) {
+    private void applyGuiThemeToAxes(AbstractAxes axes, boolean darkTheme) {
         if (axes == null) {
             return;
         }

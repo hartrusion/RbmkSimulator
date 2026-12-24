@@ -16,7 +16,7 @@
  */
 package com.hartrusion.rbmksim.gui.diagrams;
 
-import com.hartrusion.plot.Axes;
+import com.hartrusion.plot.AbstractAxes;
 import com.hartrusion.plot.Cursor;
 import com.hartrusion.plot.Line;
 import com.hartrusion.rbmksim.ThermalLayout;
@@ -66,7 +66,7 @@ public class DiagramStartupPressureSetpoint extends InternalFrameDiagram {
         drum1Pressure = new Cursor();
         drum2Pressure = new Cursor();
 
-        Axes ax = getFigure().getLastAxes(); // access field of super
+        AbstractAxes ax = getFigure().getLastAxes(); // access field of super
         ax.addLine(pressureGradient);
 
         ax.yLim(0, 80);

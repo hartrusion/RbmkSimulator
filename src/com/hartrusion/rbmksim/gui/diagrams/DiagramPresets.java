@@ -16,7 +16,7 @@
  */
 package com.hartrusion.rbmksim.gui.diagrams;
 
-import com.hartrusion.plot.Axes;
+import com.hartrusion.plot.AbstractAxes;
 import com.hartrusion.plot.FigureJPane;
 import com.hartrusion.plot.Legend;
 import com.hartrusion.plot.Line;
@@ -60,9 +60,9 @@ public class DiagramPresets {
         boolean darkTheme = GuiThemeManager.getActiveTheme()
                 .getChornobylMetalTheme().isDarkTheme();
         if (darkTheme) {
-            return Axes.THEME_DARK_AXIS_RULER_COLOR;
+            return AbstractAxes.THEME_DARK_AXIS_RULER_COLOR;
         }
-        return Axes.THEME_LIGHT_AXIS_RULER_COLOR;
+        return AbstractAxes.THEME_LIGHT_AXIS_RULER_COLOR;
     }
 
     public static void drums(FigureJPane figure, ValueHandler plotData) {
@@ -274,7 +274,7 @@ public class DiagramPresets {
     }
 
     public static void debugTurbineWarmup(FigureJPane figure, ValueHandler plotData) {
-        Axes ax = figure.getLastAxes();
+        AbstractAxes ax = figure.getLastAxes();
         Legend le = new Legend();
         ax.setHold(true);
         Line l;
@@ -307,7 +307,7 @@ public class DiagramPresets {
     }
 
     public static void turbineHPTemperatures(FigureJPane figure, ValueHandler plotData, boolean debug) {
-        Axes ax = figure.getLastAxes();
+        AbstractAxes ax = figure.getLastAxes();
         Legend le = new Legend();
         ax.setHold(true);
         Line l;
@@ -366,7 +366,7 @@ public class DiagramPresets {
     }
     
     public static void turbineLPTemperatures(FigureJPane figure, ValueHandler plotData, boolean debug) {
-        Axes ax = figure.getLastAxes();
+        AbstractAxes ax = figure.getLastAxes();
         Legend le = new Legend();
         ax.setHold(true);
         Line l;
@@ -714,7 +714,7 @@ public class DiagramPresets {
     }
     
    public static void drumPressures(FigureJPane figure, ValueHandler plotData) {
-        Axes ax = figure.getLastAxes();
+        AbstractAxes ax = figure.getLastAxes();
         Legend le = new Legend();
         ax.setHold(true);
         Line l;
@@ -752,7 +752,7 @@ public class DiagramPresets {
     public static void preheaterTemperaturesDebugging(FigureJPane figure, ValueHandler plotData) {
         // figure.setYRulers(2);
         // YYAxes ax = (YYAxes) figure.getLastAxes();
-        Axes ax = figure.getLastAxes();
+        AbstractAxes ax = figure.getLastAxes();
         Legend le = new Legend();
         ax.setHold(true);
         Line l;
@@ -810,7 +810,7 @@ public class DiagramPresets {
     }
     
     public static void coreReactivityComponents(FigureJPane figure, ValueHandler plotData) {
-        Axes ax = figure.getLastAxes();
+        AbstractAxes ax = figure.getLastAxes();
         Legend le = new Legend();
         ax.setHold(true);
         Line l;
