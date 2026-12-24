@@ -20,6 +20,7 @@ import com.hartrusion.plot.ChartRecorder;
 import com.hartrusion.plot.FigureJPane;
 import com.hartrusion.plot.Legend;
 import com.hartrusion.plot.Line;
+import com.hartrusion.plot.Placement;
 import com.hartrusion.values.ValueHandler;
 import java.awt.Color;
 
@@ -92,6 +93,7 @@ public class ChartPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(recorder);
+        le.setPlacement(Placement.South);
     }
 
     /**

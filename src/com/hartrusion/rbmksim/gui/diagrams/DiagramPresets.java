@@ -21,6 +21,7 @@ import com.hartrusion.plot.FigureJPane;
 import com.hartrusion.plot.Legend;
 import com.hartrusion.plot.Line;
 import com.hartrusion.plot.MYAxes;
+import com.hartrusion.plot.Placement;
 import com.hartrusion.plot.SubPlot;
 import com.hartrusion.plot.YYAxes;
 import com.hartrusion.rbmksim.gui.GuiThemeManager;
@@ -180,6 +181,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
     }
 
     public static void neutronFlux(FigureJPane figure, ValueHandler plotData) {
@@ -268,6 +270,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
 
         ax.ylabel(1, "Drum Level and Setpoint (cm)");
         ax.ylabel(2, "Flow Valve Positions (%)");
@@ -304,6 +307,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
     }
 
     public static void turbineHPTemperatures(FigureJPane figure, ValueHandler plotData, boolean debug) {
@@ -363,6 +367,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
     }
     
     public static void turbineLPTemperatures(FigureJPane figure, ValueHandler plotData, boolean debug) {
@@ -422,6 +427,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
     }
 
     public static void turbineExpansion(FigureJPane figure, ValueHandler plotData) {
@@ -473,6 +479,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
     }
     
     public static void reheaterControl(FigureJPane figure, ValueHandler plotData) {
@@ -540,6 +547,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
 
         ax.ylabel(1, "Temperature (°C)");
         ax.ylabel(2, "Valve Positions (%)");
@@ -601,6 +609,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
 
         ax.ylabel(1, "Drum Pressure (bar)");
         ax.ylabel(2, "Valve Positions (%)");
@@ -663,6 +672,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
 
         ax.ylabel(1, "Temperature (°C)");
         ax.ylabel(2, "Valve Positions (%)");
@@ -708,6 +718,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
 
         ax.ylabel(1, "DA Level (cm)");
         ax.ylabel(2, "Hotwell Level (cm)");
@@ -747,6 +758,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
     }
     
     public static void preheaterTemperaturesDebugging(FigureJPane figure, ValueHandler plotData) {
@@ -805,6 +817,7 @@ public class DiagramPresets {
 
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
 
         ax.ylabel("Temperature (°C)");
     }
@@ -856,6 +869,7 @@ public class DiagramPresets {
         ax.autoX();
         figure.addLegend(le);
         le.setLocationInsideAxes(ax);
+        le.setPlacement(Placement.South);
         ax.ylabel("Reactivity");
     }
 }
