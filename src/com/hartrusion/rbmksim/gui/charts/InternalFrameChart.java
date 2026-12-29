@@ -77,10 +77,8 @@ public class InternalFrameChart extends javax.swing.JInternalFrame {
     }
 
     /**
-     * Applies the active GUI theme to the figure of this frame. The method has
-     * to be called after the chart was configured by a preset, because only
-     * existing axes and legends are colored. Called from ControlPanel when a
-     * chart is opened.
+     * Applies the active GUI theme to the figure of this frame. Called from
+     * ControlPanel when a chart is opened.
      */
     public void applyGuiTheme() {
         GuiThemeManager.getActiveTheme().applyToFigure(figureJPane1);

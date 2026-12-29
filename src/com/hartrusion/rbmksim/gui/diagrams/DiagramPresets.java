@@ -48,7 +48,7 @@ public class DiagramPresets {
     /**
      * Returns the color for lines that are drawn in the foreground color of
      * the diagram, such as setpoint lines. It is the axis ruler color of the
-     * jmplot theme that matches the active GUI theme, which is black for the
+     * plot theme that belongs to the active GUI theme, which is black for the
      * light theme and the light gray of the rulers for the dark theme. The
      * GUI theme can be read when the preset is configured, because all
      * diagrams are created again when the GUI theme is switched.
@@ -58,12 +58,7 @@ public class DiagramPresets {
      * @return Color for foreground lines
      */
     private static Color getForegroundLineColor() {
-        boolean darkTheme = GuiThemeManager.getActiveTheme()
-                .getChornobylMetalTheme().isDarkTheme();
-        if (darkTheme) {
-            return AbstractAxes.THEME_DARK_AXIS_RULER_COLOR;
-        }
-        return AbstractAxes.THEME_LIGHT_AXIS_RULER_COLOR;
+        return GuiThemeManager.getActiveTheme().getPlotTheme().getRulerColor();
     }
 
     public static void drums(FigureJPane figure, ValueHandler plotData) {

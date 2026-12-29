@@ -73,10 +73,8 @@ public class InternalFrameDiagram extends javax.swing.JInternalFrame {
     }
 
     /**
-     * Applies the active GUI theme to the figure of this frame. The method has
-     * to be called after the diagram was configured by a preset, because only
-     * existing axes and legends are colored. Called from ControlPanel when a
-     * diagram is initialized.
+     * Applies the active GUI theme to the figure of this frame. Called from
+     * ControlPanel when a diagram is initialized.
      * <p>
      * LLM code generated with Claude Opus 5.6
      */

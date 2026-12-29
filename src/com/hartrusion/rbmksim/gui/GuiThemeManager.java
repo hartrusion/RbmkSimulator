@@ -16,14 +16,9 @@
  */
 package com.hartrusion.rbmksim.gui;
 
-import com.hartrusion.plot.AbstractAxes;
-import com.hartrusion.plot.ChartMatrix;
 import com.hartrusion.plot.FigureJPane;
-import com.hartrusion.plot.Legend;
-import com.hartrusion.plot.SubPlot;
+import com.hartrusion.plot.Theme;
 import com.hartrusion.swing.ChornobylMetalTheme;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.UIManager;
@@ -40,7 +35,9 @@ import javax.swing.plaf.metal.MetalLookAndFeel;
  * panel buttons and of the self drawn elements that are only used by the
  * simulator, so that AbstractPanelWidget can read the button colors with
  * getPanelButtonColors() and the elements like ChornobylGauge can read their
- * colors with getElementColors() from the active GUI theme.
+ * colors with getElementColors() from the active GUI theme. The diagrams and
+ * charts are colored by a Theme of the jmplot library, which is therefore also
+ * assigned to each GUI theme.
  * <p>
  * Swing only applies a look and feel to components that are created after it
  * was installed. The simulator therefore does not update existing windows,
@@ -61,11 +58,12 @@ public enum GuiThemeManager {
      * Metal look and feel with the gray RbmkTheme, which is the original
      * appearance of the simulator.
      */
-    CHORNOBYL_METAL("Chornobyl Metal", new RbmkTheme()),
+    CHORNOBYL_METAL("Chornobyl Metal", new RbmkTheme(), Theme.LIGHT),
     /**
      * Metal look and feel with the dark RbmkThemeDark.
      */
-    CHORNOBYL_METAL_DARK("Chornobyl Metal Dark", new RbmkThemeDark());
+    CHORNOBYL_METAL_DARK("Chornobyl Metal Dark", new RbmkThemeDark(),
+            Theme.DARK);
 
     /**
      * The GUI theme that is installed by default on startup.
@@ -104,6 +102,12 @@ public enum GuiThemeManager {
     private final RbmkElementColors elementColors;
 
     /**
+     * Theme of the jmplot library that colors the diagrams and charts while
+     * this GUI theme is active.
+     */
+    private final Theme plotTheme;
+
+    /**
      * Takes the theme as a type that is a ChornobylMetalTheme and implements
      * RbmkPanelButtonColors and RbmkElementColors, so that the compiler
      * ensures that every GUI theme provides all simulator colors and no cast
@@ -112,11 +116,12 @@ public enum GuiThemeManager {
      * LLM code generated with Claude Opus 5.5
      */
     <T extends ChornobylMetalTheme & RbmkPanelButtonColors & RbmkElementColors> GuiThemeManager(
-            String displayName, T theme) {
+            String displayName, T theme, Theme plotTheme) {
         this.displayName = displayName;
         this.chornobylMetalTheme = theme;
         this.panelButtonColors = theme;
         this.elementColors = theme;
+        this.plotTheme = plotTheme;
     }
 
     public String getDisplayName() {
@@ -143,6 +148,15 @@ public enum GuiThemeManager {
      */
     public RbmkElementColors getElementColors() {
         return elementColors;
+    }
+
+    /**
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @return Theme for the diagrams and charts of this GUI theme
+     */
+    public Theme getPlotTheme() {
+        return plotTheme;
     }
 
     /**
@@ -184,53 +198,21 @@ public enum GuiThemeManager {
     }
 
     /**
-     * Applies the dark or light theme of the jmplot library to a figure, to
-     * all of its axes and to its legend, depending on whether this GUI theme
-     * is dark. The figure only sets its own background, whereas each axes sets
-     * the colors of its box and rulers and passes the theme on to its cursors
-     * and texts, also to those that are added later, which is the reason why
-     * all axes have to be visited. A figure either holds one axes directly or
-     * it holds its axes in a subplot or in a chart matrix, so that the method
-     * has to be called after the figure was configured by a preset. The legend
-     * belongs to the figure and not to an axes, and only one legend per figure
-     * is supported here. Called from the frames of the diagrams and of the
+     * Applies the plot theme of this GUI theme to a figure, which passes it on
+     * to its axes and legends, including those that are added later. The
+     * background of the figure is not taken from the plot theme, so that the
+     * figure shows the panel background of the look and feel around its axes
+     * in both GUI themes. Called from the frames of the diagrams and of the
      * charts before they are shown.
      * <p>
      * LLM code generated with Claude Opus 5.6
      *
-     * @param figure completely configured figure
+     * @param figure figure to apply the plot theme to
      */
     public void applyToFigure(FigureJPane figure) {
-        List<AbstractAxes> allAxes = new ArrayList<>();
-        if (figure.getLastAxes() != null) {
-            allAxes.add(figure.getLastAxes());
-        }
-        SubPlot subPlot = figure.getSubPlot();
-        if (subPlot != null) {
-            subPlot.getAxesIterator().forEachRemaining(allAxes::add);
-        }
-        ChartMatrix chartMatrix = figure.getChartMatrix();
-        if (chartMatrix != null) {
-            chartMatrix.getAxesIterator().forEachRemaining(allAxes::add);
-        }
-        Legend legend = figure.getLastLegend();
-
-        if (chornobylMetalTheme.isDarkTheme()) {
-            figure.setThemeDark();
-            for (AbstractAxes axes : allAxes) {
-                axes.setThemeDark();
-            }
-            if (legend != null) {
-                legend.setThemeDark();
-            }
-        } else {
-            figure.setThemeLight();
-            for (AbstractAxes axes : allAxes) {
-                axes.setThemeLight();
-            }
-            if (legend != null) {
-                legend.setThemeLight();
-            }
-        }
+        figure.setTheme(plotTheme);
+        // The dark plot theme has set its own gray, which is brighter than
+        // the panels of the dark GUI theme.
+        figure.setBackground(null);
     }
 }

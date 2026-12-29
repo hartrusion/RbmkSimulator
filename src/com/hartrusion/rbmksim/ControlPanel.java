@@ -2157,8 +2157,6 @@ public class ControlPanel extends javax.swing.JFrame implements
      * @param object JInternalFrame object
      */
     private void initializeDiagram(InternalFrameDiagram cpf) {
-        // The diagram is configured completely at this point, so that all of
-        // its axes exist and can get the colors of the GUI theme.
         cpf.applyGuiTheme();
         cpf.setVisible(true);
         jDesktopPane1.add(cpf);
@@ -2203,8 +2201,6 @@ public class ControlPanel extends javax.swing.JFrame implements
         InternalFrameChart cf = new InternalFrameChart();
         cf.setTitle(title);
         preset.accept(cf.getFigure(), plotData);
-        // All axes exist after the preset was applied, so that they can get
-        // the colors of the GUI theme.
         cf.applyGuiTheme();
         cf.setVisible(true);
         jDesktopPane1.add(cf);
