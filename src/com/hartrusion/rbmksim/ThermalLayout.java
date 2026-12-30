@@ -724,18 +724,26 @@ public class ThermalLayout extends Subsystem implements Runnable {
     private static final double BOOSTER_CAVITATION_DECREASE = 20.0;
 
     /**
-     * Control error in cm that closes the valves from feed pump 3 into the
-     * ECCS lines while the pressure of the pump is too low. It only has to be
-     * below the negative hysteresis of their two-point controllers.
+     * Control error in cm that closes the valves from feed pump 3 and from the
+     * pressure vessels into the ECCS lines while the pressure of their source
+     * is too low. It only has to be below the negative hysteresis of their
+     * two-point controllers.
      */
-    private static final double ECCS_FP_FILL_CLOSE_ERROR = -100.0;
+    private static final double ECCS_FILL_CLOSE_ERROR = -100.0;
 
     /**
-     * Pressure difference in Pa between the outlet of feed pump 3 and the
-     * third ECCS line, below which both pressures are regarded as equal. The
-     * open valve passes 0.2 kg/s with this difference.
+     * Pressure difference in Pa between the source of an ECCS line, which is
+     * feed pump 3 or a pressure vessel, and the line itself, below which both
+     * pressures are regarded as equal. An open valve passes 0.2 kg/s from feed
+     * pump 3 or 0.5 kg/s from a pressure vessel with this difference.
      */
-    private static final double ECCS_FP_FILL_PRESSURE_BAND = 1000.0;
+    private static final double ECCS_FILL_PRESSURE_BAND = 1000.0;
+
+    /**
+     * Pressure difference in Pa between a pressure vessel and the ECCS line
+     * from which the two-point controller opens the valve between them.
+     */
+    private static final double ECCS_PV_OPEN_PRESSURE = 5e5;
 
     /**
      * Number of cycles between the action that opens the feed valves of the
@@ -3191,6 +3199,9 @@ public class ThermalLayout extends Subsystem implements Runnable {
             eccsPressureVessel[idx].initCharacteristic(25.0, 1.4, 1000, 25e5);
             eccsPvValve[0][idx].initCharacteristicSimple(2000);
             eccsPvValve[1][idx].initCharacteristicSimple(2000);
+            // Full stroke in one second
+            eccsPvValve[0][idx].getIntegrator().setMaxRate(100);
+            eccsPvValve[1][idx].getIntegrator().setMaxRate(100);
         }
 
         // Static masses of all elements with a variable mass. The static mass
@@ -4261,18 +4272,21 @@ public class ThermalLayout extends Subsystem implements Runnable {
                     .setHysteresis(16);
         }
 
+        // The valves of the pressure vessels need only one second for their full
+        // stroke, so that the controller can prevent a backward flow into the
+        // vessel on its own. It stays on automatic while the pressure of the
+        // loop is too high and waits until the vessel can feed it.
         for (int idx = 0; idx < 2; idx++) {
-            eccsPvValve[0][idx].getController().addInputProvider(()
-                    -> setpointDrumLevel[0].getOutput() - 8.0
-                    - ((loopSteamDrum[0].getFillHeight() - 1.15) * 100));
-            eccsPvValve[1][idx].getController().addInputProvider(()
-                    -> setpointDrumLevel[0].getOutput() - 8.0
-                    - ((loopSteamDrum[1].getFillHeight() - 1.15) * 100));
-
-            ((TwoPointControl) eccsPvValve[0][idx].getController())
-                    .setHysteresis(16);
-            ((TwoPointControl) eccsPvValve[1][idx].getController())
-                    .setHysteresis(16);
+            for (int jdx = 0; jdx < 2; jdx++) {
+                final int loop = idx;
+                final int vessel = jdx;
+                eccsPvValve[idx][jdx].getController().addInputProvider(()
+                        -> getEccsFillError(eccsPvNode[vessel],
+                                eccsFeedLineIn[loop][vessel], loop,
+                                ECCS_PV_OPEN_PRESSURE));
+                ((TwoPointControl) eccsPvValve[idx][jdx].getController())
+                        .setHysteresis(16);
+            }
         }
 
         // The valves from feed pump 3 follow the drum level as well, but they
@@ -4283,28 +4297,10 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // way, it stays on automatic and waits for the pressure.
         for (int idx = 0; idx < 2; idx++) {
             final int loop = idx;
-            eccsFPFillValve[idx].getController().addInputProvider(() -> {
-                // Both pressures are not calculated yet in the first cycle.
-                if (!feedwaterSparePumpOut.effortUpdated()
-                        || !eccsFeedLineIn[loop][2].effortUpdated()) {
-                    return ECCS_FP_FILL_CLOSE_ERROR;
-                }
-                double pressureDifference = feedwaterSparePumpOut.getEffort()
-                        - eccsFeedLineIn[loop][2].getEffort();
-                if (pressureDifference < -ECCS_FP_FILL_PRESSURE_BAND) {
-                    return ECCS_FP_FILL_CLOSE_ERROR;
-                }
-                double levelError = setpointDrumLevel[0].getOutput() - 8.0
-                        - ((loopSteamDrum[loop].getFillHeight() - 1.15) * 100);
-                if (pressureDifference > ECCS_FP_FILL_PRESSURE_BAND) {
-                    return levelError;
-                }
-                // Without a pressure difference, the valve may close but not
-                // open. An open valve in front of a closed feed valve has no
-                // pressure difference and would open and close all the time if
-                // it was closed here.
-                return Math.min(levelError, 0.0);
-            });
+            eccsFPFillValve[idx].getController().addInputProvider(()
+                    -> getEccsFillError(feedwaterSparePumpOut,
+                            eccsFeedLineIn[loop][2], loop,
+                            ECCS_FILL_PRESSURE_BAND));
             ((TwoPointControl) eccsFPFillValve[idx].getController())
                     .setHysteresis(16);
         }
@@ -5446,7 +5442,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
             HeatClosedFluidTank vessel = eccsPressureVessel[idx];
             am = new ValueAlarmMonitor();
             am.setName("ECCS" + (idx + 1) + "PVPressure");
-            am.addInputProvider(() -> vessel.getEffort() / 100000 + 1.0);
+            am.addInputProvider(() -> vessel.getEffort() / 100000 - 1.0);
             am.defineAlarm(70.0, AlarmState.LOW1);
             am.registerAlarmManager(alarmManager);
             alarmUpdater.submit(am);
@@ -5930,18 +5926,14 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // its main functionality, the safety logic is used here only to 
         // ensure it can't be operated in a way that would make the model crash.
         // PV vessels: Must not run empty and no backwards flow.
-        eccsPvValve[0][0].addSafeClosedProvider(()
-                -> eccsPvNode[0].getEffort() > eccsFeedLineIn[0][0].getEffort()
-                && eccsPressureVessel[0].getEffort() > 32e5);
-        eccsPvValve[1][0].addSafeClosedProvider(()
-                -> eccsPvNode[0].getEffort() > eccsFeedLineIn[1][0].getEffort()
-                && eccsPressureVessel[0].getEffort() > 32e5);
-        eccsPvValve[0][1].addSafeClosedProvider(()
-                -> eccsPvNode[1].getEffort() > eccsFeedLineIn[0][01].getEffort()
-                && eccsPressureVessel[1].getEffort() > 32e5);
-        eccsPvValve[1][1].addSafeClosedProvider(()
-                -> eccsPvNode[1].getEffort() > eccsFeedLineIn[1][1].getEffort()
-                && eccsPressureVessel[1].getEffort() > 32e5);
+        for (int idx = 0; idx < 2; idx++) {
+            for (int jdx = 0; jdx < 2; jdx++) {
+                final int loop = idx;
+                final int vessel = jdx;
+                eccsPvValve[idx][jdx].addSafeClosedProvider(()
+                        -> isPvValveSafeToOpen(loop, vessel));
+            }
+        }
 
         // </editor-fold>
         // Time condstant for condenser
@@ -6771,7 +6763,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         for (int idx = 0; idx < 2; idx++) {
             outputValues.setParameterValue(
                     "ECCS" + (idx + 1) + "#PVPressure",
-                    eccsPressureVessel[idx].getEffort() / 100000 + 1.0);
+                    eccsPressureVessel[idx].getEffort() / 100000 - 1.0); // rel
         }
 
         // Readings of the ECCS mnemonic. The flow out of a pressure vessel is
@@ -7763,6 +7755,72 @@ public class ThermalLayout extends Subsystem implements Runnable {
             return Double.NaN;
         }
         return weightedTemperatureSum / flowSum - 273.15;
+    }
+
+    /**
+     * Calculates the control error of a valve that feeds an ECCS line from feed
+     * pump 3 or from a pressure vessel. It is the level error of the steam
+     * drum, but the valve may only open while the source has a higher pressure
+     * than the line, and it closes when the pressure of the line is higher.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @param source Node of feed pump 3 or of the pressure vessel
+     * @param line Node at the beginning of the ECCS line
+     * @param loop Index of the loop that is fed by the line
+     * @param openPressure Pressure difference between source and line in Pa
+     * from which the valve may open
+     * @return Control error in cm for the two-point controller
+     */
+    private double getEccsFillError(HeatNode source, HeatNode line, int loop,
+            double openPressure) {
+        // Both pressures are not calculated yet in the first cycle.
+        if (!source.effortUpdated() || !line.effortUpdated()) {
+            return ECCS_FILL_CLOSE_ERROR;
+        }
+        double pressureDifference = source.getEffort() - line.getEffort();
+        if (pressureDifference < -ECCS_FILL_PRESSURE_BAND) {
+            return ECCS_FILL_CLOSE_ERROR;
+        }
+        double levelError = setpointDrumLevel[0].getOutput() - 8.0
+                - ((loopSteamDrum[loop].getFillHeight() - 1.15) * 100);
+        if (pressureDifference > openPressure) {
+            return levelError;
+        }
+        // Without a sufficient pressure difference, the valve may close but
+        // not open. An open valve in front of a closed feed valve has no
+        // pressure difference and would open and close all the time if it was
+        // closed here.
+        return Math.min(levelError, 0.0);
+    }
+
+    /**
+     * Decides whether a valve between a pressure vessel and an ECCS line may be
+     * open. The vessel must not run empty in any case. The backward flow is
+     * only checked on manual operation, because a missing safety signal
+     * switches the controller to manual, whereas the controller has to stay on
+     * automatic and wait while the pressure of the loop is too high. A closed
+     * valve is always safe, so that the controller can be switched to automatic
+     * in this situation. Called from the safe closed providers of the valves.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @param loop Index of the loop
+     * @param vessel Index of the pressure vessel, which is also the index of
+     * its ECCS line
+     * @return true if the valve may be opened or stay open
+     */
+    private boolean isPvValveSafeToOpen(int loop, int vessel) {
+        if (eccsPressureVessel[vessel].getEffort() <= 32e5) {
+            return false;
+        }
+        HeatValveControlled valve = eccsPvValve[loop][vessel];
+        if (!valve.getController().isManualMode()
+                || valve.getOpening() <= 0.0) {
+            return true;
+        }
+        return eccsPvNode[vessel].getEffort()
+                > eccsFeedLineIn[loop][vessel].getEffort();
     }
 
     /**
