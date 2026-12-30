@@ -73,9 +73,10 @@ public class AlarmTablePanel extends JPanel {
     private static final int BLINK_PHASE_MILLIS = 500;
 
     /**
-     * Fixed width in pixels of the column that holds the alarm state.
+     * Fixed width in pixels of the column that holds the alarm state, which
+     * has to fit the longest state NOT_READY in bold.
      */
-    private static final int STATE_COLUMN_WIDTH = 50;
+    private static final int STATE_COLUMN_WIDTH = 82;
 
     /**
      * Index of the column that holds the description of the alarm.
@@ -89,8 +90,8 @@ public class AlarmTablePanel extends JPanel {
 
     /**
      * Sort rank of each alarm state, where a lower rank is placed further up
-     * in the table. States which are not listed, like ACTIVE and NONE, are
-     * placed below the listed ones.
+     * in the table. States which are not listed, like ACTIVE, CLOSED and
+     * NONE, are placed below the listed ones.
      */
     private static final Map<AlarmState, Integer> STATE_SORT_RANK
             = createStateSortRank();

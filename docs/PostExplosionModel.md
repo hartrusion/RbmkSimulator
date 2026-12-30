@@ -14,6 +14,8 @@ PostExplosionModel is initialized with a snapshot that ThermalLayout writes into
 - Vessels that replace a vessel of a different class, which are the hotwell, the deaerators and the pressure suppression pool, are initialized from their last measured level and temperature. They carry names with the prefix `PostExplosion#`, so that no initial condition of the other class is applied to them.
 - The condenser pressure is taken from the vacuum integrator of ThermalLayout.
 
+The explosion also breaks the burst disc of the reactor, which ThermalLayout otherwise breaks as soon as the first fuel channel ruptures. PostExplosionModel therefore raises the alarm `OverpressureRelief` with the state DAMAGED when it is initialized, and this alarm stays active until a save game is loaded.
+
 MainLoop calls the Turbine before PostExplosionModel in each cycle, because the Turbine still writes its frozen temperatures and PostExplosionModel overwrites them with the values of its own thermal model.
 
 ## 2 Remaining Systems

@@ -186,6 +186,7 @@ public class MainLoop implements Runnable, ModelManipulation {
      * LLM code generated with Claude Opus 5.5.
      */
     private void startPostExplosionModel() {
+        process.breakReactorBurstDisc();
         SaveGame explosionState = new SaveGame();
         process.saveTo(explosionState);
         postExplosionModel = new PostExplosionModel();

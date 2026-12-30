@@ -978,6 +978,7 @@ public class Turbine extends Subsystem implements Runnable {
         // The closed steam valves keep the hot condensate in the reheater as long
         // as the TPS is active, so this alarm must not prevent the reset.
         tpsCriteria.addTripCause("ReheaterCondensateTemp", AlarmState.MAX1);
+        tpsCriteria.addTripCriterion("TurbineLPInTemp", AlarmState.MAX1);
         tpsCriteria.addTripCriterion("TurbineSpeed", AlarmState.MAX1);
         tpsCriteria.addTripCriterion("TurbineVibrations", AlarmState.MAX1);
         tpsCriteria.addTripCriterion("DiffExpansionHPTurbine", AlarmState.MAX1);

@@ -1904,6 +1904,21 @@ public class ReactorCore extends Subsystem implements Runnable {
         return exploded;
     }
 
+    /**
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @return true while at least one fuel channel is ruptured, which breaks
+     * the burst disc of the reactor in ThermalLayout
+     */
+    public boolean hasRupturedChannel() {
+        for (FuelElement f : fuelElements) {
+            if (f.isRuptured()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public void registerController(ModelListener controller) {
         // Will be called after init() - note that it is the other way round in

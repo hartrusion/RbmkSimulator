@@ -63,6 +63,7 @@ public class PanelTurbineProtection extends AbstractPanelWidget {
         jLabelReheaterCondensateTempMAX1 = new javax.swing.JLabel();
         jLabelTurbineSpinning = new javax.swing.JLabel();
         jLabelTurningGearEngaged = new javax.swing.JLabel();
+        jLabelTurbineLPInTempMAX1 = new javax.swing.JLabel();
 
         setMaximumSize(new java.awt.Dimension(370, 180));
         setMinimumSize(new java.awt.Dimension(370, 180));
@@ -187,6 +188,15 @@ public class PanelTurbineProtection extends AbstractPanelWidget {
         jLabelTurningGearEngaged.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
         jLabelTurningGearEngaged.setOpaque(true);
         add(jLabelTurningGearEngaged, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 152, 174, 20));
+
+        jLabelTurbineLPInTempMAX1.setBackground(new java.awt.Color(128, 128, 128));
+        jLabelTurbineLPInTempMAX1.setFont(jLabelTurbineLPInTempMAX1.getFont().deriveFont(jLabelTurbineLPInTempMAX1.getFont().getStyle() & ~java.awt.Font.BOLD, jLabelTurbineLPInTempMAX1.getFont().getSize()-2));
+        jLabelTurbineLPInTempMAX1.setForeground(new java.awt.Color(0, 0, 0));
+        jLabelTurbineLPInTempMAX1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelTurbineLPInTempMAX1.setText("TurbineLPInTemp > MAX1");
+        jLabelTurbineLPInTempMAX1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+        jLabelTurbineLPInTempMAX1.setOpaque(true);
+        add(jLabelTurbineLPInTempMAX1, new org.netbeans.lib.awtextra.AbsoluteConstraints(188, 152, 174, 20));
     }// </editor-fold>//GEN-END:initComponents
 
     @Override
@@ -225,6 +235,9 @@ public class PanelTurbineProtection extends AbstractPanelWidget {
             case "TurbineProtection#ReheaterCondensateTempMAX1" ->
                 setAnnunciatorLabel(jLabelReheaterCondensateTempMAX1,
                         (boolean) evt.getNewValue());
+            case "TurbineProtection#TurbineLPInTempMAX1" ->
+                setAnnunciatorLabel(jLabelTurbineLPInTempMAX1,
+                        (boolean) evt.getNewValue());
             case "TurbineProtection#TurbineSpinning" ->
                 setAnnunciatorLabel(jLabelTurbineSpinning,
                         (boolean) evt.getNewValue());
@@ -259,6 +272,7 @@ public class PanelTurbineProtection extends AbstractPanelWidget {
     private javax.swing.JLabel jLabelHotwellLevelMAX1;
     private javax.swing.JLabel jLabelHotwellLevelMIN1;
     private javax.swing.JLabel jLabelReheaterCondensateTempMAX1;
+    private javax.swing.JLabel jLabelTurbineLPInTempMAX1;
     private javax.swing.JLabel jLabelTurbineLubeOilPressureMIN1;
     private javax.swing.JLabel jLabelTurbineSpeedMAX1;
     private javax.swing.JLabel jLabelTurbineSpinning;

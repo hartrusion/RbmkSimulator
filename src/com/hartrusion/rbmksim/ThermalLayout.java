@@ -750,6 +750,22 @@ public class ThermalLayout extends Subsystem implements Runnable {
      */
     private int eccsFeedOpenCountdown;
 
+    /**
+     * Valve opening in percent up to which a valve is regarded as closed. It is
+     * the limit of ValveActuatorMonitor, so that the alarms of the ECCS feed
+     * valves match the valve positions on the GUI.
+     */
+    private static final double VALVE_CLOSED_OPENING = 5.0;
+
+    /**
+     * Burst disc of the reactor, which releases the steam of a ruptured fuel
+     * channel into the pressure suppression pool. It is true after the disc has
+     * broken and stays true, even if the channels are repaired. The disc has no
+     * element in the model, as the leak of the channels always leads into the
+     * pool.
+     */
+    private boolean reactorBurstDisc;
+
     ThermalLayout() {
         // calculate linear factor for pressure setpoint y=m(x-x1)+y1
         // with m = (y2-y1)/(x2-x1) with x power and y pressure
@@ -5325,6 +5341,20 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.registerAlarmManager(alarmManager);
         alarmUpdater.submit(am);
 
+        // Condensate of the heating steam in the preheaters. It is about 41, 66
+        // and 105 °C at full load.
+        double[] preheaterCondensateLimit = {55.0, 75.0, 115.0};
+        for (int idx = 0; idx < 3; idx++) {
+            PhasedCondenserNoMass condenser = preheater[idx];
+            am = new ValueAlarmMonitor();
+            am.setName("Preheater" + (idx + 1) + "CondensateTemp");
+            am.addInputProvider(() -> condenser.getPrimarySideReservoir()
+                    .getTemperature() - 273.15);
+            am.defineAlarm(preheaterCondensateLimit[idx], AlarmState.HIGH1);
+            am.registerAlarmManager(alarmManager);
+            alarmUpdater.submit(am);
+        }
+
         am = new ValueAlarmMonitor();
         am.setName("ReheaterCondensateTemp");
         am.addInputProvider(new DoubleSupplier() {
@@ -5364,6 +5394,63 @@ public class ThermalLayout extends Subsystem implements Runnable {
         am.defineAlarm(30.0, AlarmState.MIN1);
         am.registerAlarmManager(alarmManager);
         alarmUpdater.submit(am);
+
+        // Steam that enters the low pressure turbine behind the reheater. The
+        // default setpoint of the reheater is 263 °C.
+        am = new ValueAlarmMonitor();
+        am.setName("TurbineLPInTemp");
+        am.addInputProvider(()
+                -> turbineLowPressureInMass.getTemperature() - 273.15);
+        am.defineAlarm(280.0, AlarmState.MAX1);
+        am.defineAlarm(270.0, AlarmState.HIGH2);
+        am.defineAlarm(265.0, AlarmState.HIGH1);
+        am.addAlarmAction(new AlarmAction(AlarmState.MAX1) {
+            @Override
+            public void run() {
+                turbine.triggerTurbineTrip("TurbineLPInTemp",
+                        AlarmState.MAX1);
+            }
+        });
+        am.registerAlarmManager(alarmManager);
+        alarmUpdater.submit(am);
+
+        // Control valves that are almost fully open on automatic, so that their
+        // controller has no more reserve to increase the flow.
+        for (int idx = 0; idx < 2; idx++) {
+            addValvePositionAlarm("StartupFeed" + (idx + 1) + "ValvePos",
+                    feedwaterFlowRegulationValve[idx][0],
+                    feedwaterFlowRegulationValve[idx][0].getController());
+            for (int jdx = 1; jdx < 3; jdx++) {
+                addValvePositionAlarm(
+                        "MainFeed" + (idx + 1) + jdx + "ValvePos",
+                        feedwaterFlowRegulationValve[idx][jdx],
+                        feedwaterFlowRegulationValve[idx][jdx]
+                                .getController());
+            }
+            addValvePositionAlarm("Condensate" + (idx + 1) + "ToDAValvePos",
+                    condensationValveToDA[idx],
+                    condensationValveToDA[idx].getController());
+            addValvePositionAlarm("Turbine" + (idx + 1) + "MainValvePos",
+                    turbineMainSteamValve[idx],
+                    turbineMainSteamValve[idx].getController());
+            addValvePositionAlarm("Turbine" + (idx + 1) + "StartupValvePos",
+                    turbineStartupSteamValve[idx],
+                    turbineStartupSteamValve[idx].getController());
+            addValvePositionAlarm("Turbine" + (idx + 1) + "ReheaterValvePos",
+                    turbineReheaterSteamValve[idx],
+                    turbineReheaterSteamValve[idx].getController());
+        }
+
+        // Pressure of the ECCS vessels as it is displayed on the ECCS panel.
+        for (int idx = 0; idx < 2; idx++) {
+            HeatClosedFluidTank vessel = eccsPressureVessel[idx];
+            am = new ValueAlarmMonitor();
+            am.setName("ECCS" + (idx + 1) + "PVPressure");
+            am.addInputProvider(() -> vessel.getEffort() / 100000 + 1.0);
+            am.defineAlarm(70.0, AlarmState.LOW1);
+            am.registerAlarmManager(alarmManager);
+            alarmUpdater.submit(am);
+        }
 
         // Pressure relieve valves will fire an alarm if they are open, just to
         // make the situation become more dramatic. Those alarms can be fired 
@@ -6218,8 +6305,14 @@ public class ThermalLayout extends Subsystem implements Runnable {
         core.setDowncomerTemperature(
                 loopDownflow[1].getHeatHandler().getTemperature(), 1);
 
+        // The steam of the first ruptured channel breaks the burst disc.
+        if (core.hasRupturedChannel()) {
+            reactorBurstDisc = true;
+        }
+
         // Update Alarms
         alarmUpdater.invokeAll();
+        updateComponentAlarms();
 
         // <editor-fold defaultstate="collapsed" desc="Gain measurement data and set it to parameter out handler">
         outputValues.setParameterValue("MakeupStorage#Level",
@@ -6744,6 +6837,105 @@ public class ThermalLayout extends Subsystem implements Runnable {
         outputValues.setParameterValue("Bubbler#SprinklerOutTemp",
                 getOutflowTemperature(sprinklerOutNodes, sprinklerOutElements));
         // </editor-fold>
+    }
+
+    /**
+     * Adds an alarm monitor that raises HIGH1 when a control valve on automatic
+     * has reached an opening of 98 %. A valve on manual operation raises no
+     * alarm, because the operator has chosen its position. Called during the
+     * alarm definitions in init().
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @param alarm Name of the alarm
+     * @param valve Control valve
+     * @param controller Controller of this valve
+     */
+    private void addValvePositionAlarm(String alarm, BaseAutomatedValve valve,
+            AbstractController controller) {
+        ValueAlarmMonitor am = new ValueAlarmMonitor();
+        am.setName(alarm);
+        am.addInputProvider(() -> {
+            if (controller.isManualMode()) {
+                return 0.0;
+            }
+            return valve.getOpening();
+        });
+        am.defineAlarm(98.0, AlarmState.HIGH1);
+        am.registerAlarmManager(alarmManager);
+        alarmUpdater.submit(am);
+    }
+
+    /**
+     * Updates the alarms that describe the condition of a component instead of
+     * the level of a value, which are the closed feed valves of the ECCS, the
+     * missing readiness of the ECCS pressure vessels and the broken burst disc
+     * of the reactor. Called from run() in each cycle.
+     * <p>
+     * Each pressure vessel is connected to both loops, where it uses the feed
+     * line with its own number. A loop is ready as long as one vessel can feed
+     * it, which needs a control valve on automatic and an open feed valve in
+     * the same line.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     */
+    private void updateComponentAlarms() {
+        for (int idx = 0; idx < 2; idx++) {
+            for (int jdx = 0; jdx < 3; jdx++) {
+                updateComponentAlarm(
+                        "ECCS" + (idx + 1) + (jdx + 1) + "FeedValve",
+                        AlarmState.CLOSED, isEccsFeedValveClosed(idx, jdx));
+            }
+            boolean vesselReady = false;
+            for (int jdx = 0; jdx < 2; jdx++) {
+                if (!eccsPvValve[idx][jdx].getController().isManualMode()
+                        && !isEccsFeedValveClosed(idx, jdx)) {
+                    vesselReady = true;
+                }
+            }
+            updateComponentAlarm("ECCSLoop" + (idx + 1) + "PV",
+                    AlarmState.NOT_READY, !vesselReady);
+        }
+        updateComponentAlarm("OverpressureRelief", AlarmState.DAMAGED,
+                reactorBurstDisc);
+    }
+
+    /**
+     * Fires an alarm with only one possible state if its condition has changed.
+     * The alarm manager is asked for the previous condition, so that the alarm
+     * is fired again after the alarms were cleared by loading a save game.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     *
+     * @param alarm Name of the alarm
+     * @param state State of the alarm while its condition is present
+     * @param present true while the condition is present
+     */
+    private void updateComponentAlarm(String alarm, AlarmState state,
+            boolean present) {
+        if (alarmManager.isAlarmActive(alarm, state) == present) {
+            return;
+        }
+        if (present) {
+            alarmManager.fireAlarm(alarm, state, false);
+        } else {
+            alarmManager.fireAlarm(alarm, AlarmState.NONE, false);
+        }
+    }
+
+    private boolean isEccsFeedValveClosed(int loopIdx, int lineIdx) {
+        return eccsFeedValve[loopIdx][lineIdx].getOpening()
+                <= VALVE_CLOSED_OPENING;
+    }
+
+    /**
+     * Breaks the burst disc of the reactor. Called from MainLoop when the
+     * reactor explodes, because run() is not called anymore from then on.
+     * <p>
+     * LLM code generated with Claude Opus 5.6
+     */
+    public void breakReactorBurstDisc() {
+        reactorBurstDisc = true;
     }
 
     /**
@@ -7438,6 +7630,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
                 !blowdownBalanceControlLoop.isManualMode());
         save.setTurbineHPOutSatTemp(turbineHPOutSatTemp);
         save.setStartupPressureSetpointActive(startupPressureSetpointActive);
+        save.setReactorBurstDisc(reactorBurstDisc);
         for (CondensatePolisher polisher : condensatePolisher) {
             polisher.saveTo(save);
         }
@@ -7467,6 +7660,7 @@ public class ThermalLayout extends Subsystem implements Runnable {
         // force property change event with this:
         oldStartupPressureSetpointActive = !startupPressureSetpointActive;
         startupPressureSetpointAlarmFired = false;
+        reactorBurstDisc = save.isReactorBurstDisc();
         for (CondensatePolisher polisher : condensatePolisher) {
             polisher.load(save);
         }

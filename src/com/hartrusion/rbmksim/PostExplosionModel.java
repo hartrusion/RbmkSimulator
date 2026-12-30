@@ -1163,6 +1163,11 @@ public class PostExplosionModel extends Subsystem implements Runnable {
                 ControlCommand.MANUAL_OPERATION);
         writeFrozenValues();
         turbine.setShaftPower(0.0);
+
+        // The explosion has broken the burst disc of the reactor. Nothing
+        // changes this alarm anymore, so it stays active.
+        alarmManager.fireAlarm("OverpressureRelief", AlarmState.DAMAGED,
+                false);
     }
 
     /**

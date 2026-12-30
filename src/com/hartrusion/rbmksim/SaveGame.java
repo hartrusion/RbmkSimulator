@@ -69,6 +69,12 @@ public class SaveGame implements Serializable {
 
     private boolean startupPressureSetpointActive;
 
+    /**
+     * True if the burst disc of the reactor is broken. It is false in save
+     * games that were written before the burst disc existed.
+     */
+    private boolean reactorBurstDisc;
+
     private final double[][] mcpCavitaionState = new double[2][4];
 
     /**
@@ -346,6 +352,14 @@ public class SaveGame implements Serializable {
 
     public void setTurbineHPOutSatTemp(double turbineHPOutSatTemp) {
         this.turbineHPOutSatTemp = turbineHPOutSatTemp;
+    }
+
+    public boolean isReactorBurstDisc() {
+        return reactorBurstDisc;
+    }
+
+    public void setReactorBurstDisc(boolean reactorBurstDisc) {
+        this.reactorBurstDisc = reactorBurstDisc;
     }
 
     public TurbineState getTurbineState() {
